@@ -1,0 +1,65 @@
+[
+  {
+    "task_id": "M1-T1",
+    "milestone": "M1",
+    "title": "Vet and install MCP SDK + zod",
+    "estimate_fresh_tokens": 15000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T2",
+    "milestone": "M1",
+    "title": "Graph IR schema + JSON Schema export",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T3",
+    "milestone": "M1",
+    "title": "Structured errors",
+    "estimate_fresh_tokens": 10000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T4",
+    "milestone": "M1",
+    "title": "Config + sandbox",
+    "estimate_fresh_tokens": 35000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T5",
+    "milestone": "M1",
+    "title": "Server skeleton, tools, launcher, build",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T6",
+    "milestone": "M1",
+    "title": "E2E, security, zero-egress tests",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M1-T7",
+    "milestone": "M1",
+    "title": "Reviewer pass, fixes, docs, commit/tag",
+    "estimate_fresh_tokens": 35000,
+    "baseline_est_fresh_tokens": 300000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]
