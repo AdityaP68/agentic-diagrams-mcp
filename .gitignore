@@ -1,0 +1,13 @@
+node_modules/
+out/
+diagram-out/
+coverage/
+dist/
+.env*
+*.pem
+*.log
+.DS_Store
+.claude/settings.local.json
+docs/ledger/.subagent-events.jsonl
+docs/ledger/.current.json
+.tsbuildinfo
