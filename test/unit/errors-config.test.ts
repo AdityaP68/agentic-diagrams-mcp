@@ -25,7 +25,7 @@ describe('errors', () => {
     expect(r.structuredContent).toEqual({
       error: { code: 'PATH_DENIED', message: 'nope', hint: 'h' },
     });
-    expect(JSON.parse(r.content[0]!.text).error.code).toBe('PATH_DENIED');
+    expect(JSON.parse((r.content[0] as { text: string }).text).error.code).toBe('PATH_DENIED');
   });
 
   it('hides internals of unknown errors (stack goes to stderr only)', () => {

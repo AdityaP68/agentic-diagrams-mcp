@@ -1,25 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // End-to-end: spawn the real built server over stdio and talk to it with the SDK client.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 
 const repo = resolve(import.meta.dirname, '../..');
 const launcher = join(repo, 'bin/diagram-mcp.mjs');
 const guard = join(repo, 'scripts/no-network.cjs');
 const tracer = join(repo, 'test/helpers/trace-modules.cjs');
-
-beforeAll(() => {
-  execFileSync(
-    process.execPath,
-    [join(repo, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.build.json'],
-    { cwd: repo },
-  );
-}, 120_000);
 
 function cleanEnv(extra: Record<string, string> = {}) {
   const env: Record<string, string> = {};
@@ -57,10 +49,11 @@ describe('stdio server', () => {
     const first = Date.now() - t0;
     expect(tools.tools.map((t) => t.name).sort()).toEqual([
       'list_diagram_types',
+      'render_graph',
       'validate_diagram',
     ]);
     for (const t of tools.tools) {
-      expect(t.annotations?.readOnlyHint).toBe(true);
+      expect(t.annotations?.readOnlyHint).toBe(t.name !== 'render_graph');
       expect(t.inputSchema.type).toBe('object');
     }
     expect(first).toBeLessThan(1500);
@@ -250,7 +243,7 @@ describe('zero-egress enforcement', () => {
         args: ['-p', '(version 1)(allow default)(deny network*)', process.execPath, launcher],
       });
       const tools = await client.listTools();
-      expect(tools.tools).toHaveLength(2);
+      expect(tools.tools).toHaveLength(3);
       const r = (await client.callTool({ name: 'list_diagram_types', arguments: {} })) as Result;
       expect(r.isError).toBeFalsy();
       await client.close();
@@ -265,7 +258,7 @@ describe('zero-egress enforcement', () => {
         command: 'unshare',
         args: ['-n', process.execPath, launcher],
       });
-      expect((await client.listTools()).tools).toHaveLength(2);
+      expect((await client.listTools()).tools).toHaveLength(3);
       await client.close();
     },
     30_000,

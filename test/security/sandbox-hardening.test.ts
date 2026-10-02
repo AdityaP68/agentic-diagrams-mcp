@@ -1,4 +1,5 @@
 // Regression tests for the M1 reviewer findings (oracle, secrets, symlinked outDir, hard links, ..foo).
+import { spawnSync } from 'node:child_process';
 import {
   linkSync,
   mkdirSync,
@@ -151,5 +152,25 @@ describe('output directory safety', () => {
     symlinkSync(victim, join(base, 'out', 'sym.json'));
     expect(code(() => sb.writeOutFile('sym.json', 'CLOBBER'))).toBe('PATH_DENIED');
     expect(readFileSync(victim, 'utf8')).toBe('KEEP');
+  });
+});
+
+describe('special files in the output directory', () => {
+  it('a FIFO named like an output file is refused quickly instead of hanging the server', () => {
+    mkdirSync(join(base, 'out'), { recursive: true });
+    const fifo = join(base, 'out', 'pipe.svg');
+    expect(spawnSync('mkfifo', [fifo]).status).toBe(0);
+    const t0 = Date.now();
+    expect(code(() => sb.writeOutFile('pipe.svg', '<svg/>'))).toBe('PATH_DENIED');
+    expect(Date.now() - t0).toBeLessThan(2000);
+  });
+  it('a directory named like an output file is refused', () => {
+    mkdirSync(join(base, 'out', 'dir.svg'), { recursive: true });
+    expect(code(() => sb.writeOutFile('dir.svg', '<svg/>'))).toBe('PATH_DENIED');
+  });
+  it('large writes are written completely', () => {
+    const big = Buffer.alloc(3_000_000, 7);
+    const p = sb.writeOutFile('big.png', big);
+    expect(readFileSync(p).length).toBe(3_000_000);
   });
 });

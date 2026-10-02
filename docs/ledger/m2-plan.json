@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": "M2-T1",
+    "milestone": "M2",
+    "title": "Install deps, bundle font, vet",
+    "estimate_fresh_tokens": 8000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T2",
+    "milestone": "M2",
+    "title": "DOT emitter, labels, font metrics",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T3",
+    "milestone": "M2",
+    "title": "Graphviz engine in worker with timeout",
+    "estimate_fresh_tokens": 30000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T4",
+    "milestone": "M2",
+    "title": "ELK engine + SVG writer",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T5",
+    "milestone": "M2",
+    "title": "PNG via resvg-wasm",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T6",
+    "milestone": "M2",
+    "title": "render_graph tool",
+    "estimate_fresh_tokens": 25000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T7",
+    "milestone": "M2",
+    "title": "Tests: golden, determinism, perf, property, e2e",
+    "estimate_fresh_tokens": 35000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M2-T8",
+    "milestone": "M2",
+    "title": "Reviewer pass, fixes, docs, commit/tag",
+    "estimate_fresh_tokens": 35000,
+    "baseline_est_fresh_tokens": 450000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

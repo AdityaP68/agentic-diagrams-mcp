@@ -5,8 +5,23 @@ export const IR_VERSION = 1;
 export const MAX_NODES = 50_000;
 export const MAX_EDGES = 200_000;
 export const MAX_GROUPS = 20_000;
+export const MAX_GROUP_DEPTH = 32;
 
-const Id = z.string().min(1).max(512);
+// Ids end up in tooltips and <title> elements: no C0 controls, DEL, or line/paragraph separators.
+const Id = z
+  .string()
+  .min(1)
+  .max(512)
+  .refine(
+    (v) =>
+      ![...v].some(
+        (c) =>
+          c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f || c === '\u2028' || c === '\u2029',
+      ),
+    {
+      message: 'id must not contain control characters',
+    },
+  );
 const Label = z.string().max(2_000);
 const Scalar = z.union([z.string().max(2_000), z.number(), z.boolean(), z.null()]);
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -121,6 +136,23 @@ export const GraphSchema = GraphBase.superRefine((g, ctx) => {
   }
   g.groups.forEach((gr, i) => {
     if (cyclic.has(gr.id)) add(['groups', i, 'parent'], `group hierarchy cycle through "${gr.id}"`);
+  });
+  // Depth of the (acyclic part of the) group forest, memoized so the pass stays linear.
+  const depth = new Map<string, number>();
+  const depthOf = (id: string): number => {
+    const stack: string[] = [];
+    let cur: string | undefined = id;
+    while (cur !== undefined && groupParent.has(cur) && !cyclic.has(cur) && !depth.has(cur)) {
+      stack.push(cur);
+      cur = groupParent.get(cur);
+    }
+    let d = cur !== undefined && depth.has(cur) ? depth.get(cur)! : 0;
+    while (stack.length) depth.set(stack.pop()!, ++d);
+    return depth.get(id) ?? 0;
+  };
+  g.groups.forEach((gr, i) => {
+    if (!cyclic.has(gr.id) && depthOf(gr.id) > MAX_GROUP_DEPTH)
+      add(['groups', i, 'parent'], `groups nest deeper than ${MAX_GROUP_DEPTH} levels`);
   });
   g.nodes.forEach((n, i) => {
     if (n.group !== undefined && !groupParent.has(n.group))

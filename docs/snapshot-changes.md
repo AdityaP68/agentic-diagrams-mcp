@@ -1,0 +1,1 @@
+- 2026-10-02T08:58:04.813Z initial goldens for M2 graph renderers (flat and modules, graphviz and elk, LR)

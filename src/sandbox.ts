@@ -204,15 +204,24 @@ export class Sandbox {
   writeOutFile(name: string, data: string | Uint8Array): string {
     const target = this.resolveOutPath(name);
     mkdirSync(this.cfg.outDir, { recursive: true });
-    const fd = openSync(
-      target,
-      constants.O_WRONLY | constants.O_CREAT | constants.O_NOFOLLOW,
-      0o644,
-    );
+    let fd: number;
     try {
-      if (fstatSync(fd).nlink > 1) throw denied('output target is hard-linked elsewhere');
+      // O_NONBLOCK: opening a FIFO for writing must fail fast instead of blocking the whole server
+      fd = openSync(
+        target,
+        constants.O_WRONLY | constants.O_CREAT | constants.O_NOFOLLOW | constants.O_NONBLOCK,
+        0o644,
+      );
+    } catch {
+      throw denied('output target cannot be opened (not a regular file, or a symlink)');
+    }
+    try {
+      const st = fstatSync(fd);
+      if (!st.isFile()) throw denied('output target is not a regular file');
+      if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
       ftruncateSync(fd, 0);
-      writeSync(fd, typeof data === 'string' ? Buffer.from(data) : data);
+      const buf = typeof data === 'string' ? Buffer.from(data) : data;
+      for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
     } finally {
       closeSync(fd);
     }

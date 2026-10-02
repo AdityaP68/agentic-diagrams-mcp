@@ -26,6 +26,18 @@ Input: `{ category?: string, status?: "planned" | "supported" }`. Output: `{ cou
 
 Input: `{ kind: "graph", source: <Graph IR> }`. Output on success: `{ valid: true, nodes, edges, groups, unresolved }`. Failure: `INVALID_INPUT` with `path`/`expected`/`got` and up to 50 `issues`, or `LIMIT_EXCEEDED` when counts exceed the configured limits. Does not write files.
 
+### `render_graph`
+
+Input: `{ graph: <Graph IR>, engine?: "auto"|"graphviz"|"elk" (auto), format?: "svg"|"png"|"both" (both), theme?: "light"|"dark", rankdir?: "TB"|"LR"|"BT"|"RL", name?: /^[A-Za-z0-9._-]{1,48}$/, preview?: boolean (true) }`. `auto` picks ELK when the graph has groups and edges, otherwise Graphviz.
+
+Output: `{ engine, files: [{ kind: "svg"|"png"|"source", path, bytes }], stats: { nodes, edges, groups, unresolved, pngWidth?, pngHeight?, durationMs }, preview?: { width, height } }` plus an MCP `image` content block (PNG, at most 800 px wide and 150 KB). The SVG is never returned inline.
+
+Files: written only to `outDir` as `[<name>-]graph-<12 hex>.{svg,png}` plus the source (`.dot` for Graphviz, the ELK input graph as `.json` for ELK). The hash covers the IR, engine, theme, direction and `RENDER_VERSION`; identical input gives byte-identical files across runs and processes. Unresolved nodes and edges are drawn dashed with a distinct color.
+
+Render caps (checked before any work, `LIMIT_EXCEEDED` with a hint): Graphviz 1000 nodes / 2000 edges; ELK 200 nodes / 500 edges (`auto` falls back to Graphviz above the ELK cap). Group nesting is limited to 32 levels; ids must not contain control characters. At most 2 render workers run at once (others queue); one time budget (`limits.timeoutMs`) covers layout and PNG together; nothing is written unless layout and PNG both succeed.
+
+Errors: `INVALID_INPUT` (IR), `LIMIT_EXCEEDED` (node/edge limits, render caps, PNG cap, worker out of memory), `TIMEOUT` (worker terminated at `limits.timeoutMs`), `PATH_DENIED` (output name/dir), `INTERNAL` (engine failure; details on stderr only).
+
 ## Sandbox contract (library, used by all later tools)
 
 - `resolveReadPath(p)`: only inside configured roots after symlink resolution; denies `..`, encoded/look-alike separators, backslashes, control chars, secret files (`.env*`, `*.pem`, keys, `.ssh`, `.aws`, ...). Outside-root paths never reveal existence (`PATH_DENIED`, not `NOT_FOUND`).

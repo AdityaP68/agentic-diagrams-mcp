@@ -86,7 +86,7 @@ export function invalidInput(err: z.ZodError, input: unknown, what = 'input'): D
 export interface ToolResult {
   [key: string]: unknown;
   isError?: boolean;
-  content: { type: 'text'; text: string }[];
+  content: ({ type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string })[];
   structuredContent?: Record<string, unknown>;
 }
 

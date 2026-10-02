@@ -1,0 +1,89 @@
+<svg width="814pt" height="138pt"
+ viewBox="0.00 0.00 814.00 138.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 116.6)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-116.6 791.91,-116.6 791.91,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a">
+<path fill="#fef3c7" stroke="#334155" stroke-width="1.2" d="M45,-63C45,-63 11,-63 11,-63 5.5,-63 0,-57.5 0,-52 0,-52 0,-41 0,-41 0,-35.5 5.5,-30 11,-30 11,-30 45,-30 45,-30 50.5,-30 56,-35.5 56,-41 56,-41 56,-52 56,-52 56,-57.5 50.5,-63 45,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="28" y="-42.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Start</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b">
+<path fill="#fce7f3" stroke="#334155" stroke-width="1.2" d="M327,-80C327,-80 113,-80 113,-80 107,-80 101,-74 101,-68 101,-68 101,-25 101,-25 101,-19 107,-13 113,-13 113,-13 327,-13 327,-13 333,-13 339,-19 339,-25 339,-25 339,-68 339,-68 339,-74 333,-80 327,-80"/>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-58.2" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Validate input and normalize the</text>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-42.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">request payload before</text>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-27" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">processing</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#475569" d="M56.22,-46.5C66.23,-46.5 78.33,-46.5 91.36,-46.5"/>
+<polygon fill="#475569" stroke="#475569" points="91,-49.3 99,-46.5 91,-43.7 91,-49.3"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="c">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M443,-63C443,-63 395,-63 395,-63 389.5,-63 384,-57.5 384,-52 384,-52 384,-41 384,-41 384,-35.5 389.5,-30 395,-30 395,-30 443,-30 443,-30 448.5,-30 454,-35.5 454,-41 454,-41 454,-52 454,-52 454,-57.5 448.5,-63 443,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="419" y="-42.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Decide</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M339.58,-46.5C351.81,-46.5 363.6,-46.5 374.17,-46.5"/>
+<polygon fill="#475569" stroke="#475569" points="374,-49.3 382,-46.5 374,-43.7 374,-49.3"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="d">
+<path fill="#fce7f3" stroke="#334155" stroke-width="1.2" d="M621.31,-95C621.31,-95 572.31,-95 572.31,-95 566.81,-95 561.31,-89.5 561.31,-84 561.31,-84 561.31,-73 561.31,-73 561.31,-67.5 566.81,-62 572.31,-62 572.31,-62 621.31,-62 621.31,-62 626.81,-62 632.31,-67.5 632.31,-73 632.31,-73 632.31,-84 632.31,-84 632.31,-89.5 626.81,-95 621.31,-95"/>
+<text xml:space="preserve" text-anchor="middle" x="596.81" y="-74.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Render</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M454.32,-52.74C482.21,-57.82 521.74,-65.02 551.93,-70.51"/>
+<polygon fill="#475569" stroke="#475569" points="551.12,-73.21 559.49,-71.89 552.12,-67.7 551.12,-73.21"/>
+<text xml:space="preserve" text-anchor="middle" x="490.66" y="-64.84" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">ok</text>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="e">
+<path fill="#fffbeb" stroke="#b45309" stroke-width="1.2" stroke-dasharray="5,2" d="M655.31,-33C655.31,-33 538.31,-33 538.31,-33 532.81,-33 527.31,-27.5 527.31,-22 527.31,-22 527.31,-11 527.31,-11 527.31,-5.5 532.81,0 538.31,0 538.31,0 655.31,0 655.31,0 660.81,0 666.31,-5.5 666.31,-11 666.31,-11 666.31,-22 666.31,-22 666.31,-27.5 660.81,-33 655.31,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="596.81" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Unknown handler</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M454.48,-31.68C461.49,-29.17 468.9,-26.87 476,-25.3 489.37,-22.34 503.75,-20.33 517.76,-18.96"/>
+<polygon fill="#b45309" stroke="#b45309" points="517.66,-21.78 525.38,-18.28 517.17,-16.2 517.66,-21.78"/>
+<text xml:space="preserve" text-anchor="middle" x="490.66" y="-28.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">other</text>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="f">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M759.31,-63C759.31,-63 722.31,-63 722.31,-63 716.81,-63 711.31,-57.5 711.31,-52 711.31,-52 711.31,-41 711.31,-41 711.31,-35.5 716.81,-30 722.31,-30 722.31,-30 759.31,-30 759.31,-30 764.81,-30 770.31,-35.5 770.31,-41 770.31,-41 770.31,-52 770.31,-52 770.31,-57.5 764.81,-63 759.31,-63"/>
+<text xml:space="preserve" text-anchor="middle" x="740.81" y="-42.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Done</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M632.55,-70.67C653.57,-65.93 680.4,-59.89 701.97,-55.03"/>
+<polygon fill="#475569" stroke="#475569" points="702.5,-57.78 709.68,-53.29 701.26,-52.31 702.5,-57.78"/>
+</g>
+<g id="edge6" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M666.73,-31.06C678.75,-33.6 690.86,-36.16 701.66,-38.44"/>
+<polygon fill="#b45309" stroke="#b45309" points="700.9,-41.14 709.3,-40.05 702.05,-35.66 700.9,-41.14"/>
+</g>
+</g>
+</svg>

@@ -42,12 +42,12 @@ describe('IR hardening', () => {
     }
   });
 
-  it('validates a 20,000-deep group chain in linear time', () => {
+  it('rejects (in linear time) a 20,000-deep group chain', () => {
     const groups = Array.from({ length: 20_000 }, (_, i) =>
       i === 0 ? { id: 'g0' } : { id: `g${i}`, parent: `g${i - 1}` },
     );
     const t0 = Date.now();
-    expect(ok({ ...base, groups })).toBe(true);
+    expect(ok({ ...base, groups })).toBe(false);
     expect(Date.now() - t0).toBeLessThan(1500);
   });
 
@@ -59,5 +59,21 @@ describe('IR hardening', () => {
     const t0 = Date.now();
     expect(ok({ ...base, groups })).toBe(false);
     expect(Date.now() - t0).toBeLessThan(2500);
+  });
+
+  it('limits group nesting depth to 32 and stays linear on deep chains', () => {
+    const chain = (n: number) =>
+      Array.from({ length: n }, (_, i) =>
+        i === 0 ? { id: 'g0' } : { id: `g${i}`, parent: `g${i - 1}` },
+      );
+    expect(ok({ ...base, groups: chain(32) })).toBe(true); // 32 levels allowed
+    expect(ok({ ...base, groups: chain(33) })).toBe(false);
+    const t0 = Date.now();
+    expect(ok({ ...base, groups: chain(20_000) })).toBe(false);
+    expect(Date.now() - t0).toBeLessThan(1500);
+  });
+
+  it('rejects control characters in ids', () => {
+    expect(ok({ version: 1, nodes: [{ id: 'a\u0001' }] })).toBe(false);
   });
 });

@@ -13,3 +13,37 @@ Quirks learned during the build. Append as discovered.
 - Source uses `.ts` import specifiers; the build (`tsconfig.build.json`) rewrites them with `rewriteRelativeImportExtensions`. `dist/` is gitignored.
 - `module.registerHooks` (Node 24) sees both ESM and CJS resolution; `test/helpers/trace-modules.cjs` uses it to prove which modules load.
 - macOS: `sandbox-exec -p '(version 1)(allow default)(deny network*)' ...` works for the whole stdio server (pipes are not network).
+
+## Graphviz (@viz-js/viz 3.31)
+
+- `const viz = await instance(); viz.render(dot, { format: 'svg', engine: 'dot' })` returns `{ status, output, errors }` (no throw on bad DOT). The WASM is embedded in the package; no fetch is needed.
+- Graphviz uses its own font estimates. We emit `fixedsize=true` with node width/height computed from the bundled DejaVu metrics (`src/render/font.ts`), so text cannot overflow its box in either SVG or PNG.
+- Output carries an XML prolog, DOCTYPE and a version comment; `normalizeSvg` strips them (version strings would change bytes across upgrades) and swaps the font family for the system stack.
+- DOT ids are never user text: nodes are `n0..`, clusters `cluster_0..`; the original id appears only inside a quoted `tooltip`.
+
+## ELK (elkjs 0.12, bundled build)
+
+- `import ELK from 'elkjs/lib/elk.bundled.js'`: under native ESM the default import is `module.exports` (the class); the code handles both shapes. It runs on the calling thread (FakeWorker), so we run it inside our worker thread.
+- Compound graphs: `elk.hierarchyHandling: INCLUDE_CHILDREN` plus `elk.json.edgeCoords: ROOT` gives root-relative edge and label coordinates; node coordinates are parent-relative and are accumulated while drawing.
+- Results contain `$H` hash fields; we never serialize the laid-out graph, only our own input graph (saved as the `.json` source).
+- Determinism: `elk.randomSeed=1` and `considerModelOrder` (nodes and edges) keep layouts stable.
+
+## resvg-wasm (@resvg/resvg-wasm 2.6.2)
+
+- `initWasm(readFileSync(require.resolve('@resvg/resvg-wasm/index_bg.wasm')))` once per worker; never pass a URL (it would fetch).
+- No system fonts: pass `fontBuffers` (DejaVu Sans) with `loadSystemFonts: false` and set default/sans/serif/monospace families to it. PNG output is therefore identical on every machine.
+- A `font-family` attribute containing double quotes inside a double-quoted attribute makes the SVG invalid XML ("expected space"); the system stack is written unquoted (`Segoe UI`).
+- PNG size policy: full PNG up to 2400x4000 px and 5 MB; the inline preview is capped at 800 px width and 150 KB and is downscaled in steps of 0.8 until it fits.
+
+## Workers
+
+- Every render runs in a throwaway `worker_threads` Worker (timeout, `terminate()`, 1 GB old-space limit). The worker entry requires `scripts/no-network.cjs` before importing any engine, because workers started by a launcher-installed guard do not inherit it from `NODE_OPTIONS`.
+- Worker code runs unbundled under Node type stripping in tests (`src/render/*.ts`): it must not use enums, parameter properties or value imports of `errors.ts`.
+
+## Performance (M1 MacBook, seeded random graphs)
+
+- Cost depends on structure far more than size. Sparse DAG-like graphs: Graphviz 500 nodes 0.4 s, 1000 nodes 1.1 s, 2000 nodes 3 s; ELK 500 nodes 1.8 s, 1000 nodes 8.9 s, 2000 nodes 44 s. Random cyclic graphs are much worse: Graphviz flat 1000 nodes / 2500 edges 30 s, ELK grouped 250 / 600 21 s, 400 / 1000 over 60 s and over 1 GB heap.
+- Above 400 nodes+edges (`LARGE_GRAPH`) both engines use a cheaper profile: Graphviz `mclimit=0.2, nslimit=4, nslimit1=4, splines=line` (grouped 500 / 1000: 53 s down to 1.7 s); ELK POLYLINE routing and `thoroughness=1`.
+- Hence the render caps (`RENDER_LIMITS`) and the worker timeout as the backstop. Group nesting beyond ~2000 levels crashes Graphviz (wasm assertion); the schema caps depth at 32.
+- ELK `elk.nodeSize.minimum` for compound nodes is in layout space, so it is transposed for TB/BT (`minSize()` in `elk.ts`); without it ELK ignores long group labels.
+- Graphviz decodes HTML entities and `\N`-style escapes in labels and tooltips; we escape `&` and replace backslashes in tooltips so both engines show the same text.

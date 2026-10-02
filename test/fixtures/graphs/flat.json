@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "nodes": [
+    { "id": "a", "label": "Start", "kind": "start" },
+    {
+      "id": "b",
+      "label": "Validate input and normalize the request payload before processing",
+      "kind": "step"
+    },
+    { "id": "c", "label": "Decide", "kind": "decision" },
+    { "id": "d", "label": "Render", "kind": "step" },
+    { "id": "e", "label": "Unknown handler", "unresolved": true, "reason": "reflection" },
+    { "id": "f", "label": "Done", "kind": "end" }
+  ],
+  "edges": [
+    { "source": "a", "target": "b" },
+    { "source": "b", "target": "c" },
+    { "source": "c", "target": "d", "label": "ok" },
+    { "source": "c", "target": "e", "label": "other", "unresolved": true },
+    { "source": "d", "target": "f" },
+    { "source": "e", "target": "f", "unresolved": true }
+  ]
+}

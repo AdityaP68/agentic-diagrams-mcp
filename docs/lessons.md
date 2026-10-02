@@ -12,3 +12,8 @@
 - Sandbox: a missing path under an escaping symlink must be PATH_DENIED, not NOT_FOUND (existence oracle); secrets must be re-checked per directory entry.
 - zod z.record silently drops an own `__proto__` key; reject reserved names on the raw input (preprocess). Use strictObject so typos fail loudly.
 - Cycle checks on user-sized inputs must be linear (memoized walk), not O(n^2).
+- Layout cost depends on graph structure, not just size: benchmark random cyclic graphs, not only DAGs, before setting caps; keep a worker timeout as the real backstop.
+- Ids and labels that reach XML must be sanitized or rejected: C0 control characters make SVG invalid (resvg then fails); render PNG in hostile-input tests because resvg is the XML well-formedness check.
+- Opening a path for write can block forever on a FIFO: use O_NONBLOCK and fstat isFile before writing.
+- ELK compound-node minimum size is transposed for vertical directions; test all four rankdirs.
+- Validate everything (including PNG size caps) before writing any output file so failures leave no orphans.

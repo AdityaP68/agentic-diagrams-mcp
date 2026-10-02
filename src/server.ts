@@ -4,8 +4,9 @@ import { z } from 'zod';
 import { CATALOG, NOT_SUPPORTED } from './catalog.ts';
 import type { Config } from './config.ts';
 import { invalidInput, ok, toToolResult, DiagramError, type ToolResult } from './errors.ts';
-import { GraphSchema, MAX_EDGES, MAX_NODES } from './ir/schema.ts';
-import { assertWithin } from './sandbox.ts';
+import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from './ir/schema.ts';
+import { renderGraph } from './render/index.ts';
+import { Sandbox, assertWithin } from './sandbox.ts';
 
 export const SERVER_NAME = 'diagram-mcp';
 export const SERVER_VERSION = '0.1.0';
@@ -21,7 +22,22 @@ function safe<A>(fn: (args: A) => ToolResult | Promise<ToolResult>) {
   };
 }
 
+/** Validate untrusted IR input: raw size pre-check, schema, then configured limits. */
+function parseGraph(source: unknown, config: Config): Graph {
+  const raw = source as { nodes?: unknown; edges?: unknown } | null;
+  const maxN = Math.min(config.limits.maxNodes, MAX_NODES);
+  const maxE = Math.min(config.limits.maxEdges, MAX_EDGES);
+  if (Array.isArray(raw?.nodes)) assertWithin('node count', raw.nodes.length, maxN);
+  if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, maxE);
+  const parsed = GraphSchema.safeParse(source);
+  if (!parsed.success) throw invalidInput(parsed.error, source, 'graph');
+  assertWithin('node count', parsed.data.nodes.length, maxN);
+  assertWithin('edge count', parsed.data.edges.length, maxE);
+  return parsed.data;
+}
+
 export function createServer(config: Config): McpServer {
+  const sandbox = new Sandbox({ ...config, maxFileBytes: config.limits.maxFileBytes });
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
 
   server.registerTool(
@@ -63,17 +79,7 @@ export function createServer(config: Config): McpServer {
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     safe(({ source }) => {
-      // cheap pre-check on raw sizes so oversized input is refused before any deep validation
-      const raw = source as { nodes?: unknown; edges?: unknown } | null;
-      if (Array.isArray(raw?.nodes))
-        assertWithin('node count', raw.nodes.length, Math.min(config.limits.maxNodes, MAX_NODES));
-      if (Array.isArray(raw?.edges))
-        assertWithin('edge count', raw.edges.length, Math.min(config.limits.maxEdges, MAX_EDGES));
-      const parsed = GraphSchema.safeParse(source);
-      if (!parsed.success) throw invalidInput(parsed.error, source, 'graph');
-      const g = parsed.data;
-      assertWithin('node count', g.nodes.length, Math.min(config.limits.maxNodes, MAX_NODES));
-      assertWithin('edge count', g.edges.length, Math.min(config.limits.maxEdges, MAX_EDGES));
+      const g = parseGraph(source, config);
       const unresolved =
         g.nodes.filter((n) => n.unresolved).length + g.edges.filter((e) => e.unresolved).length;
       return ok({
@@ -83,6 +89,61 @@ export function createServer(config: Config): McpServer {
         groups: g.groups.length,
         unresolved,
       });
+    }),
+  );
+
+  server.registerTool(
+    'render_graph',
+    {
+      title: 'Render a graph',
+      description:
+        'Render a Graph IR to SVG and/or PNG with Graphviz (flat graphs) or ELK (grouped graphs); files are written to the configured output directory with content-hash names, next to the saved source (.dot or ELK .json). Returns file paths, stats and a small PNG preview. Deterministic: same input gives byte-identical files.',
+      inputSchema: {
+        graph: z
+          .unknown()
+          .describe('Graph IR object: { version: 1, nodes: [...], edges: [...], groups?: [...] }'),
+        engine: z
+          .enum(['auto', 'graphviz', 'elk'])
+          .default('auto')
+          .describe('auto: ELK when groups and edges exist, else Graphviz'),
+        format: z.enum(['svg', 'png', 'both']).default('both'),
+        theme: z.enum(['light', 'dark']).default('light'),
+        rankdir: z.enum(['TB', 'LR', 'BT', 'RL']).default('TB').describe('Layout direction'),
+        name: z
+          .string()
+          .regex(/^[A-Za-z0-9._-]{1,48}$/)
+          .optional()
+          .describe('Readable file-name prefix'),
+        preview: z.boolean().default(true).describe('Include a small inline PNG preview'),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    safe(async ({ graph, engine, format, theme, rankdir, name, preview }) => {
+      const g = parseGraph(graph, config);
+      const r = await renderGraph(
+        g,
+        { engine, format, theme, rankdir, name, preview, timeoutMs: config.limits.timeoutMs },
+        sandbox,
+      );
+      const structured = {
+        engine: r.engine,
+        files: r.files,
+        stats: r.stats,
+        ...(r.preview ? { preview: { width: r.preview.width, height: r.preview.height } } : {}),
+      };
+      const result = ok(structured);
+      if (r.preview)
+        result.content.push({
+          type: 'image',
+          data: Buffer.from(r.preview.png).toString('base64'),
+          mimeType: 'image/png',
+        });
+      return result;
     }),
   );
 

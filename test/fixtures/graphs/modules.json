@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "directed": true,
+  "groups": [
+    { "id": "app", "label": "app" },
+    { "id": "core", "label": "core", "parent": "app" },
+    { "id": "ui", "label": "ui", "parent": "app" },
+    { "id": "libs", "label": "external libs" }
+  ],
+  "nodes": [
+    { "id": "main", "label": "main.ts", "kind": "entry", "group": "app" },
+    { "id": "config", "label": "config.ts", "kind": "file", "group": "core" },
+    { "id": "server", "label": "server.ts", "kind": "file", "group": "core" },
+    {
+      "id": "sandbox",
+      "label": "sandbox.ts (path checks and limits)",
+      "kind": "file",
+      "group": "core"
+    },
+    { "id": "view", "label": "view.tsx", "kind": "component", "group": "ui" },
+    { "id": "button", "label": "Button.tsx", "kind": "component", "group": "ui" },
+    { "id": "zod", "label": "zod", "kind": "package", "group": "libs" },
+    {
+      "id": "dyn",
+      "label": "plugin loaded at runtime",
+      "unresolved": true,
+      "reason": "dynamic import",
+      "group": "libs"
+    }
+  ],
+  "edges": [
+    { "source": "main", "target": "server", "kind": "import" },
+    { "source": "main", "target": "view", "kind": "import" },
+    { "source": "server", "target": "config", "kind": "import" },
+    { "source": "server", "target": "sandbox", "kind": "import", "label": "uses" },
+    { "source": "config", "target": "zod", "kind": "import" },
+    { "source": "view", "target": "button", "kind": "import" },
+    {
+      "source": "view",
+      "target": "dyn",
+      "kind": "import",
+      "unresolved": true,
+      "reason": "dynamic import"
+    },
+    { "source": "sandbox", "target": "config", "kind": "import", "label": "cycle" }
+  ]
+}

@@ -1,0 +1,122 @@
+// Render jobs. They run inside a worker thread (see pool.ts) so a hard timeout can terminate them.
+// Pure and worker-safe: no fs writes, no DiagramError import (this file runs under Node type stripping in tests).
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { instance, type Viz } from '@viz-js/viz';
+import { initWasm, Resvg } from '@resvg/resvg-wasm';
+import type { Graph } from '../ir/schema.ts';
+import { toDot } from './dot.ts';
+import { layoutElk } from './elk.ts';
+import { FONT_FAMILY, SYSTEM_FONT_STACK, fontBytes } from './font.ts';
+import { buildModel, type RenderOptions } from './model.ts';
+
+export interface PngVariant {
+  maxWidth: number;
+  maxHeight: number;
+  maxBytes: number;
+}
+export type Job =
+  | { kind: 'graphviz'; graph: Graph; opts: RenderOptions }
+  | { kind: 'elk'; graph: Graph; opts: RenderOptions }
+  | { kind: 'png'; svg: string; variants: PngVariant[] };
+
+export interface SvgResult {
+  svg: string;
+  /** DOT text (graphviz) or the ELK input graph as JSON (elk), saved next to the render. */
+  source: string;
+}
+export interface PngResult {
+  png: Uint8Array;
+  width: number;
+  height: number;
+  /** True when the variant's byte cap could not be met even at the minimum size. */
+  overCap: boolean;
+}
+
+let vizPromise: Promise<Viz> | undefined;
+let wasmPromise: Promise<void> | undefined;
+
+/** Drop the XML prolog, DOCTYPE and comments (they carry tool versions), and use the system font stack. */
+export function normalizeSvg(svg: string): string {
+  return (
+    svg
+      .replace(/<\?xml[^>]*\?>\s*/g, '')
+      .replace(/<!DOCTYPE[^>]*>\s*/g, '')
+      .replace(/<!--[\s\S]*?-->\s*/g, '')
+      .replace(
+        new RegExp(`font-family="${FONT_FAMILY}"`, 'g'),
+        `font-family="${SYSTEM_FONT_STACK}"`,
+      )
+      .trim() + '\n'
+  );
+}
+
+async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
+  const dot = toDot(buildModel(graph, opts), opts.rankdir);
+  const viz = await (vizPromise ??= instance());
+  const r = viz.render(dot, { format: 'svg', engine: 'dot' });
+  if (r.status !== 'success') {
+    throw new Error(
+      `graphviz failed: ${r.errors
+        .map((e) => e.message)
+        .join('; ')
+        .slice(0, 500)}`,
+    );
+  }
+  return { svg: normalizeSvg(r.output), source: dot };
+}
+
+async function elk(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
+  return layoutElk(buildModel(graph, opts), opts.rankdir);
+}
+
+function initResvg(): Promise<void> {
+  const wasmPath = createRequire(import.meta.url).resolve('@resvg/resvg-wasm/index_bg.wasm');
+  return (wasmPromise ??= initWasm(readFileSync(wasmPath)));
+}
+
+async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
+  await initResvg();
+  const font = {
+    fontBuffers: [fontBytes()],
+    loadSystemFonts: false,
+    defaultFontFamily: FONT_FAMILY,
+    sansSerifFamily: FONT_FAMILY,
+    serifFamily: FONT_FAMILY,
+    monospaceFamily: FONT_FAMILY,
+  };
+  // PNG always uses the bundled font so output is identical on every machine
+  const forPng = svg.split(SYSTEM_FONT_STACK).join(FONT_FAMILY);
+  const probe = new Resvg(forPng, { font });
+  const natural = { w: probe.width, h: probe.height };
+  probe.free();
+  return variants.map((v) => {
+    let width = Math.max(
+      1,
+      Math.min(natural.w, v.maxWidth, Math.floor((v.maxHeight * natural.w) / natural.h)),
+    );
+    for (;;) {
+      const r = new Resvg(forPng, { font, fitTo: { mode: 'width', value: width } });
+      const img = r.render();
+      const bytes = img.asPng();
+      const out = { png: bytes, width: img.width, height: img.height };
+      img.free();
+      r.free();
+      if (bytes.length <= v.maxBytes) return { ...out, overCap: false };
+      const next = Math.floor(width * 0.8);
+      if (next < 120) return { ...out, overCap: true };
+      width = next;
+    }
+  });
+}
+
+export async function runJob(job: Job): Promise<SvgResult | PngResult[]> {
+  switch (job.kind) {
+    case 'graphviz':
+      return graphviz(job.graph, job.opts);
+    case 'elk':
+      return elk(job.graph, job.opts);
+    case 'png':
+      return png(job.svg, job.variants);
+  }
+}
