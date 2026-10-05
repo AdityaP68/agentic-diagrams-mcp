@@ -41,3 +41,13 @@ Do NOT edit: `src/server.ts`, `src/tools/index.ts`, `src/tools/context.ts`, `src
 ## Merge protocol (owner)
 
 Merge one branch at a time; after each merge run `npm run test:full`, append the milestone's lessons to `docs/lessons.md`, fold its `docs/knowledge/spec/*.md` into the index in `docs/knowledge/spec.md`, record the ledger (`docs/ledger/`), update `docs/STATE.md`, tag `mN`.
+
+## Wave 2 addendum (M4 and M7a)
+
+- Seams: `src/tools/m4.ts`, `src/tools/m7a.ts` (and `m7b.ts`, reserved for the parser-dependent half of M7), `src/catalog-status/m4.ts`, `m7a.ts`, `m7b.ts`.
+- Dependencies are installed and vetted (exact-pinned): `@vscode/tree-sitter-wasm` 0.3.1 (tree-sitter runtime plus java, javascript, typescript, tsx and python grammars; MIT), `yaml` 2.9.1 (ISC), `fast-xml-parser` 5.11.2 (MIT). Vetting report: `docs/knowledge/vet-m4-m7.md`. No other dependencies.
+- tree-sitter usage (verified under the network guard): `const { Parser, Language } = require('@vscode/tree-sitter-wasm')`, then `await Parser.init({ wasmBinary: readFileSync(<pkg dir>/wasm/tree-sitter.wasm) })`, `const lang = await Language.load(readFileSync(<pkg dir>/wasm/tree-sitter-<lang>.wasm))`, `const parser = new Parser(); parser.setLanguage(lang); parser.parse(code)`. Never pass URLs: the loader has fetch/XMLHttpRequest code paths that must stay unused (the network guard blocks them).
+- Heavy CPU (parsing thousands of files) must not block the server's event loop: run it in a killable worker thread with a timeout, following `src/render/pool.ts` and `src/render/worker.ts` (the worker entry loads `scripts/no-network.cjs` first). Keep such worker code under your own directory.
+- `Sandbox.readOutFile(name)` (new) reads back a Graph IR `.json` previously written to the output directory: use it so query and transform tools can take `graphFile` as an alternative to an inline `graph`.
+- Exception for M4 only: you may make minimal, tested edits to `src/render/model.ts`, `src/render/dot.ts` and `src/render/elk.ts` to support an optional `attrs.highlight` on nodes and edges (for example cycle edges in a distinct color plus dash, never color alone) so cycles can be highlighted in `render_graph` output. Keep determinism, and keep existing goldens unchanged for graphs without it.
+- Shared helper duplication is fine for now (each agent keeps its own small helper under its own directory); the owner unifies at merge.

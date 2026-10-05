@@ -275,6 +275,43 @@ export class Sandbox {
     return target;
   }
 
+  /**
+   * Read back a file this server wrote into the output directory (e.g. a saved Graph IR `.json`): a plain
+   * filename only, regular files only, O_NOFOLLOW, size-capped on the open fd. Never reaches outside outDir.
+   */
+  readOutFile(name: unknown, maxBytes = this.cfg.maxFileBytes ?? 2_000_000): Buffer {
+    const target = this.resolveOutPath(name);
+    let fd: number;
+    try {
+      fd = openSync(target, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === 'ENOENT')
+        throw new DiagramError('NOT_FOUND', 'no such file in the output directory', {
+          path: String(safeGot(name)),
+        });
+      throw denied('output file cannot be opened (not a regular file, or a symlink)');
+    }
+    try {
+      const st = fstatSync(fd);
+      if (!st.isFile()) throw denied('not a regular file');
+      if (st.size > maxBytes)
+        throw new DiagramError('LIMIT_EXCEEDED', 'file too large', {
+          expected: `<= ${maxBytes} bytes`,
+          got: st.size,
+        });
+      const buf = Buffer.alloc(st.size);
+      let off = 0;
+      while (off < buf.length) {
+        const n = readSync(fd, buf, off, buf.length - off, off);
+        if (n === 0) break;
+        off += n;
+      }
+      return buf.subarray(0, off);
+    } finally {
+      closeSync(fd);
+    }
+  }
+
   /** Write an output file: no symlink following, no hard-linked targets, atomic enough for deterministic content. */
   writeOutFile(name: string, data: string | Uint8Array): string {
     const target = this.resolveOutPath(name);
