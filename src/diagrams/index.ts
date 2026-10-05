@@ -1,0 +1,93 @@
+// Registry of the custom diagram kinds (M6) and the pure validation entry point shared with validate_diagram.
+// Pure and worker-safe (the worker imports it): no fs, no value imports of errors.ts or sandbox.ts.
+import { CYCLE } from './cycle.ts';
+import { FISHBONE } from './fishbone.ts';
+import { GANTT } from './gantt.ts';
+import { MATRIX } from './comparison-matrix.ts';
+import { PYRAMID } from './pyramid.ts';
+import { RAILROAD } from './railroad.ts';
+import { SEQUENCE } from './sequence.ts';
+import { SWOT } from './swot.ts';
+import { TIMELINE } from './timeline.ts';
+import { TWO_BY_TWO } from './two-by-two.ts';
+import { VENN } from './venn.ts';
+import { parseSpec, type DiagramSvg, type Issue, type KindDef, type ThemeName } from './common.ts';
+
+export type { DiagramSvg, Issue, ThemeName } from './common.ts';
+
+/** Kind ids are the catalog ids. */
+export const KIND_IDS = [
+  'sequence',
+  'fishbone',
+  'swot',
+  'venn',
+  'comparison-matrix',
+  'timeline',
+  'railroad',
+  'two-by-two',
+  'pyramid',
+  'cycle',
+  'gantt',
+] as const;
+export type KindId = (typeof KIND_IDS)[number];
+
+const KINDS = new Map<string, KindDef<never>>(
+  [
+    SEQUENCE,
+    FISHBONE,
+    SWOT,
+    VENN,
+    MATRIX,
+    TIMELINE,
+    RAILROAD,
+    TWO_BY_TWO,
+    PYRAMID,
+    CYCLE,
+    GANTT,
+  ].map((k) => [k.id, k as unknown as KindDef<never>]),
+);
+
+export const isKind = (kind: string): kind is KindId => KINDS.has(kind);
+
+export type Validation =
+  { valid: true; kind: KindId; spec: unknown } | { valid: false; kind: string; issues: Issue[] };
+
+/**
+ * Validate a custom-diagram spec without drawing it: strict schema (unknown keys, bad types, control characters,
+ * unknown references), size limits, and layout-dependent limits. Issues carry path/expected/got.
+ */
+export function validateCustomDiagram(kind: string, spec: unknown): Validation {
+  const def =
+    typeof kind === 'string' ? (KINDS.get(kind) as KindDef<unknown> | undefined) : undefined;
+  if (!def)
+    return {
+      valid: false,
+      kind,
+      issues: [
+        {
+          path: 'kind',
+          expected: `one of: ${KIND_IDS.join(', ')}`,
+          got:
+            typeof kind !== 'string'
+              ? typeof kind
+              : kind.length > 80
+                ? `${kind.slice(0, 80)}…`
+                : kind,
+        },
+      ],
+    };
+  const parsed = parseSpec(def.schema, spec, def.maxDepth);
+  if (!parsed.ok) return { valid: false, kind, issues: parsed.issues };
+  const extra = def.check?.(parsed.spec) ?? [];
+  if (extra.length) return { valid: false, kind, issues: extra.slice(0, 50) };
+  return { valid: true, kind: kind as KindId, spec: parsed.spec };
+}
+
+/** Validate and draw. Throws a plain Error when the spec is invalid (callers validate first for structured errors). */
+export function drawDiagram(kind: string, spec: unknown, theme: ThemeName): DiagramSvg {
+  const v = validateCustomDiagram(kind, spec);
+  if (!v.valid)
+    throw new Error(`invalid ${kind} spec: ${v.issues[0]?.path}: ${v.issues[0]?.expected}`);
+  const def = KINDS.get(kind) as KindDef<unknown>;
+  return def.render(v.spec, theme);
+}
