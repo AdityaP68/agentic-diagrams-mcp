@@ -1,0 +1,9 @@
+C4Context
+    title Shop context
+    Person(e0, "Customer", "Buys things")
+    System_Ext(e2, "Payments")
+    Enterprise_Boundary(b0, "Our company") {
+        System(e1, "Shop", "Online store")
+    }
+    Rel(e0, e1, "Uses")
+    Rel(e1, e2, "Charges", "HTTPS")

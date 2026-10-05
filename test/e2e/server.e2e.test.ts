@@ -52,7 +52,7 @@ describe('stdio server', () => {
     expect(tools.tools.map((t) => t.name)).toEqual(expect.arrayContaining(base));
     for (const t of tools.tools.filter((x) => base.includes(x.name))) {
       expect(t.annotations?.readOnlyHint).toBe(
-        !['render_graph', 'analyze_filesystem'].includes(t.name),
+        !['render_graph', 'analyze_filesystem', 'export_mermaid'].includes(t.name),
       );
       expect(t.inputSchema.type).toBe('object');
     }

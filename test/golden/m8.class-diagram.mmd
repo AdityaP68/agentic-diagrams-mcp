@@ -1,0 +1,19 @@
+classDiagram
+    direction LR
+    class n0["Animal"]
+    class n3["Owner"]
+    namespace g0 {
+        class n1["Dog"]
+        class n2["Walker"]
+    }
+    <<abstract>> n0
+    n0 : -String name
+    n0 : +speak() void
+    n0 : +move(dist: int) bool
+    n1 : +List~String~ tricks
+    n1 : +fetch()
+    <<interface>> n2
+    n0 <|-- n1
+    n2 <|.. n1
+    n3 o-- n1 : owns
+    n3 ..> n0

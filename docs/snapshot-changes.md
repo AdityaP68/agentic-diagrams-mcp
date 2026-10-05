@@ -1,3 +1,4 @@
 - 2026-10-02T08:58:04.813Z initial goldens for M2 graph renderers (flat and modules, graphviz and elk, LR)
 - 2026-10-05T07:13:56.724Z initial goldens for M3 filesystem renderers (tree, treemap by size and loc, sunburst)
 - 2026-10-05T13:41:02.036Z M6: initial goldens for the custom SVG kit (11 kinds, light and dark)
+- 2026-10-05T14:00:59.000Z M8 initial goldens for Mermaid text export (16 types)
