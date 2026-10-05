@@ -47,13 +47,25 @@ describe('stdio server', () => {
     const { client } = await connect();
     const tools = await client.listTools();
     const first = Date.now() - t0;
-    // later milestones add tools: assert the base set is present, not the exact list
-    const base = ['analyze_filesystem', 'list_diagram_types', 'render_graph', 'validate_diagram'];
-    expect(tools.tools.map((t) => t.name)).toEqual(expect.arrayContaining(base));
-    for (const t of tools.tools.filter((x) => base.includes(x.name))) {
-      expect(t.annotations?.readOnlyHint).toBe(
-        !['render_graph', 'analyze_filesystem', 'export_mermaid'].includes(t.name),
-      );
+    // later milestones add tools: the core must stay registered; tools that write files are not read-only
+    expect(tools.tools.map((t) => t.name)).toEqual(
+      expect.arrayContaining([
+        'analyze_filesystem',
+        'list_diagram_types',
+        'render_graph',
+        'validate_diagram',
+      ]),
+    );
+    const writers = [
+      'render_graph',
+      'render_diagram',
+      'render_data_structure',
+      'render_algorithm_trace',
+      'analyze_filesystem',
+      'export_mermaid',
+    ];
+    for (const t of tools.tools) {
+      expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));
       expect(t.inputSchema.type).toBe('object');
     }
     expect(first).toBeLessThan(1500);
@@ -70,7 +82,9 @@ describe('stdio server', () => {
     const sc = r.structuredContent!;
     expect(sc.count).toBe(21);
     expect(
-      sc.types.every((t: any) => t.category === 'data-structure' && t.status === 'planned'),
+      sc.types.every(
+        (t: any) => t.category === 'data-structure' && ['planned', 'supported'].includes(t.status),
+      ),
     ).toBe(true);
     expect(sc.notSupported.length).toBeGreaterThan(5);
     const supported = (await client.callTool({

@@ -1,6 +1,9 @@
-// Tools owned by milestone M5. Add tool registrations here (one file per milestone avoids merge conflicts).
+// Tools owned by milestone M5 (data structures and algorithm traces).
 import type { ToolContext } from './context.ts';
+import { register as renderAlgorithmTrace } from './render-algorithm-trace.ts';
+import { register as renderDataStructure } from './render-data-structure.ts';
 
 export function register(ctx: ToolContext): void {
-  void ctx;
+  renderDataStructure(ctx);
+  renderAlgorithmTrace(ctx);
 }

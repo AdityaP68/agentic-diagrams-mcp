@@ -1,0 +1,13 @@
+# Syntax notes: `render_algorithm_trace`
+
+Call: `render_algorithm_trace({ kind, params, maxFrames?, frames?, format?, theme?, name?, preview? })`. The tool runs the algorithm itself and draws STEP FRAMES on one contact sheet (no animation). At most `maxFrames` (default 12, max 48) frames are drawn, chosen `spread` (evenly, first and last included; default) or `first`; `frames.total/drawn/truncated` say what happened and the saved JSON holds every frame. Full contract: `docs/knowledge/spec/render_algorithm_trace.md`.
+
+| kind                  | params example                                                                                                                     | frames                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `bfs-dfs-trace`       | `{"traversal":"bfs","edges":[{"from":"A","to":"B"}],"start":"A","directed":false}`                                                 | 1 + reachable vertices                                        |
+| `recursion-tree`      | `{"fn":"fibonacci","n":5,"memo":false}`; also `factorial`, `gcd`, `hanoi`, `merge-sort`                                            | number of calls (at most 127)                                 |
+| `dp-table`            | `{"problem":"lcs","a":"ABCB","b":"BDCB"}`; `edit-distance`; `{"problem":"knapsack","items":[{"weight":2,"value":3}],"capacity":5}` | 1 + interior cells                                            |
+| `sorting-frames`      | `{"algorithm":"quick","values":[5,2,9,1]}`; `bubble`, `insertion`, `merge`                                                         | bubble 1 + passes, insertion n, merge n, quick 1 + partitions |
+| `call-stack-snapshot` | recursion params, or `{"events":[{"op":"call","name":"f","args":"n=2"},{"op":"return","value":"1"}]}`                              | number of events (2 x calls for built-in programs)            |
+
+Neighbors in BFS/DFS are explored in vertex order (the order of `nodes`, or of first appearance in `edges`). Sorting frames: yellow = moved or swapped by the step, pink dashed = quick-sort pivot, green = final position, blue = active or sorted range; bars are scaled between the minimum and maximum value. DP frames mark the filled cell (orange), the cells it depends on (blue, dashed) and, in the last frame, the traceback path (green). Frames are drawn at full size, so wide inputs (60-vertex graphs, 16x16 tables) give very large sheets: prefer `format: "svg"` or a small `maxFrames`.
