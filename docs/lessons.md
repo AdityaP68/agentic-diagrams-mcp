@@ -24,3 +24,4 @@
 - When a walk stops early, mark what was not visited (unexplored/partial) so nothing looks empty; truncated reasons must be distinguishable.
 - Zero-width and bidi override characters in names can disguise extensions ("gpj.exe" reads as ".exe"): strip or reject them wherever names are displayed.
 - Writing test files that contain invisible characters: build them with escapes or code points, not literal characters (the writer and the linter both mangle them).
+- Ledger caveat: `cache_write` is re-incurred whenever the prompt cache expires (e.g. a multi-day gap), so "fresh" tokens overstate work after idle periods (M3 showed 1.3M fresh, of which 0.92M was cache re-creation). Judge budget by output tokens plus subagent fresh tokens, and keep cache_write reported separately.
