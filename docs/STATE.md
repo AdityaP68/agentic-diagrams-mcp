@@ -1,22 +1,24 @@
 # STATE
 
-**Current milestone:** M3 complete (tag `m3`). Next: M4 (import-graph analyzer for TS/JS, Python, Java; `query_graph`, `transform_graph`).
-**Status:** `analyze_filesystem` walks a directory read-only (gitignore with git semantics, secrets/symlinks/special files skipped and counted, hostile names counted, caps with reported truncation) and renders a folder tree, treemap or sunburst (custom SVG kit, no new rendering dependency). 361 tests green (one Linux-only case skipped on macOS).
+**Done and tagged:** M0, M1, M2, M3, M5, M6, M8 (M5, M6 and M8 were built in parallel worktrees and merged). **Remaining:** M4, M7, M9, M10.
+**Status:** `main` has 8 tools: `list_diagram_types`, `validate_diagram`, `render_graph`, `analyze_filesystem` (folder tree, treemap, sunburst), `render_data_structure` and `render_algorithm_trace` (M5, 26 kinds), `render_diagram` (M6, 11 kinds), `export_mermaid` (M8, 16 Mermaid types). 1,855 tests green (one Linux-only test skipped on macOS).
 
 ## Next steps
 
-1. Plan M4 in plan mode and write the plan into `docs/plans/M4.md` (the plan file under `~/.claude/plans` is outside the workspace, so the write guard blocks it). Wait for approval.
-2. M4 needs a parser. Candidates: web-tree-sitter (WASM) with grammars for TS/JS, Python and Java. Vet with `node scripts/vet-deps.mjs` (grammar WASM files are separate packages), check licenses, and ask the owner to install.
-3. Use `Sandbox.readFile/listDirDetailed` for all file access and reuse `walk()` (gitignore, secret skipping, caps). Unresolved imports must be IR nodes/edges with `unresolved: true` and a reason.
-4. Process: run `.claude/skills/pre-review-checklist` before the reviewer; benchmark adversarial inputs before setting caps; `ledger start <task-id>` per task; report at 1.4x; use the `test-writer` subagent for ground-truth tests (it found 4 real spec/implementation gaps in M3).
+1. **M4** (import-graph analyzer for TS/JS, Python, Java; `query_graph`, `transform_graph`). Needs a parser: candidate web-tree-sitter (WASM) plus three grammar packages; vet with `node scripts/vet-deps.mjs` and ask the owner to install. Reuse `walk()` (gitignore, secrets, caps), `Sandbox.readFile`, Graph IR, `render_graph`. Unresolved imports must be IR nodes/edges with `unresolved: true` and a reason.
+2. **M7** (calls, types, schema/DDL, infra, git, BPMN, OpenAPI). The non-parser half (schema/DDL, infra, BPMN, OpenAPI, git) can run in parallel worktrees now; calls/types need M4's parser. Consider splitting M7 into two commits.
+3. **M9** (shipped skill, slash commands, plugin packaging) after the tools exist; hook `validateCustomDiagram()` (M6) into `validate_diagram`; extend `list_diagram_types` and the diagram-catalog doc.
+4. **M10** hardening: Linux `unshare -n` run, performance budgets, evals, mutation tests, evidence pack; fold per-milestone docs under `docs/knowledge/spec/`, `engine-notes/`, `syntax/` into the main docs.
+
+## Process (see docs/PARALLEL.md for parallel runs)
+
+- Pre-review checklist before any reviewer; benchmark adversarial inputs before caps; `ledger start <id>` per task (agents report totals; record with `ledger actual`); report at 1.4x of output + subagent tokens (cache writes inflate "fresh").
+- Parallel agents must add helper-subagent token reports to their running total before spawning more.
+- Worktrees from the M5/M6/M8 run are still under `.claude/worktrees/` (merged; can be removed with `git worktree remove`).
 
 ## Known follow-ups
 
-- Auto engine thresholds (`RENDER_LIMITS`, `LARGE_GRAPH`) and walker speed (100k files with LOC: 9 s) come from one machine; revisit at M10.
-- Catalog statuses: `folder-tree`, `treemap`, `sunburst` are `supported`; the rest are `planned`. `render_graph` renders any Graph IR.
-- Linux `unshare -n` run is still untested (skipped on macOS).
-- The sunburst of very wide directories (100k tiny files) is mostly an `(other N)` arc; acceptable but not pretty.
-
-## Open questions
-
-- Should the write guard allow `~/.claude/plans/*` so plan mode works without the `docs/plans/` workaround? (Security setting; not changed.)
+- `SvgResult.stats` lacks a typed `truncatedLabels` field (M6 casts it); `docs/knowledge/diagram-catalog.md` rows not filled in yet (M10 machine-check).
+- Mermaid export is validated by our own structural checker (pinned Mermaid 11.4 subset), not Mermaid; risks in `docs/knowledge/engine-notes/m8.md`.
+- Auto engine thresholds (`RENDER_LIMITS`, `LARGE_GRAPH`), walker speed (100k files with LOC: 9 s) and max-size data-structure drawings (very large SVGs) come from one machine; revisit at M10.
+- Open question for the owner: should the write guard allow `~/.claude/plans/*` so plan mode works without the `docs/plans/` workaround?

@@ -90,3 +90,4 @@ The launcher `bin/diagram-mcp.mjs` loads `scripts/no-network.cjs` before any dep
 
 - `render_diagram` (M6): see `docs/knowledge/spec/render_diagram.md`; syntax notes per kind in `docs/knowledge/syntax/`.
 - `export_mermaid` (M8): see `docs/knowledge/spec/export_mermaid.md`; per-type notes in `docs/knowledge/syntax/mermaid-<type>.md`; pinned Mermaid version and validator limits in `docs/knowledge/engine-notes/m8.md`.
+- `render_data_structure` and `render_algorithm_trace` (M5): see `docs/knowledge/spec/render_data_structure.md` and `render_algorithm_trace.md`; syntax notes in `docs/knowledge/syntax/data-structure.md` and `algorithm-trace.md`; engine notes in `docs/knowledge/engine-notes/m5.md`.

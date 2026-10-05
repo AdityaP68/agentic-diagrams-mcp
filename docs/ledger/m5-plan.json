@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M5",
+    "milestone": "M5",
+    "title": "Data-structure renderers and algorithm traces (worktree agent)",
+    "estimate_fresh_tokens": 315000,
+    "baseline_est_fresh_tokens": 650000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

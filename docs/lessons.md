@@ -37,3 +37,9 @@
 - (M8) When the test-writer role is not a registered subagent type, use general-purpose/sonnet with the `.claude/agents/test-writer.md` role prompt.
 - (M8) Budget: helper subagents (test-writer + reviewer) re-run after a rate-limit kill roughly doubled their cost; the agent noticed the 1.4x line only when the helper totals came in. Agents must add helper token reports to their own running total before spawning more.
 - (M8) Mermaid export is validated by our own structural checker against a pinned Mermaid 11.4 subset, not by Mermaid; unverified risks are listed in docs/knowledge/engine-notes/m8.md (composite-state description line, quadrant unquoted special characters, entity decoding without render-time encodeEntities, beta types).
+- (M5) Check drawn edges against vertex boxes, not just endpoints: circle layouts hide chords under neighbouring boxes (fixed by bowing edges inward).
+- (M5) Frame/step definitions must be written into the spec so counts can be computed independently of the code (traces: BFS/DFS 1 + reachable, bubble 1 + passes, ...).
+- (M5) A contact sheet translates its frames, so box coordinates are frame-local: check overlap per frame.
+- (M5) `z.record` as a tool input schema drops an own `__proto__` key before the handler sees it: take `params` as `unknown` and pre-check it.
+- (M5) Sheet widths from `measureText` are floats: round up. Maximum-size drawings can be huge (a 48-frame sheet of 60-vertex graphs is ~1500x76,000 px); SVG is full size and the PNG is downscaled by the shared policy.
+- (M5) Parallel merges: tool-list and supported-id assertions in `test/e2e/server.e2e.test.ts` conflicted in all three branches; use the explicit "writers" list for readOnlyHint and containment for the rest.
