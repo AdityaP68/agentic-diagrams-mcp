@@ -35,6 +35,8 @@ Read `docs/STATE.md` first, every session.
 - Decisions (brief §10): config file `diagram-mcp.config.json` + `DIAGRAM_MCP_*` env overrides; Chromium path in v1.1;
   no Serena/code-review-graph adapters in v1 (own Tree-sitter); plugin installed from a local path.
 
+- Parallel milestones (worktrees): follow `docs/PARALLEL.md` (file ownership seams, no shared-file edits, merge protocol).
+
 ## Pointers
 
 @docs/knowledge/ir-schema.md @docs/knowledge/engine-notes.md @docs/lessons.md @docs/knowledge/pitfalls.md

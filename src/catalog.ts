@@ -1,4 +1,5 @@
 // Diagram catalog (brief §5). Engines: G Graphviz/ELK, C custom SVG kit, V Vega-Lite, M Mermaid text export.
+import { SUPPORTED } from './catalog-status/index.ts';
 // Status is `planned` until the owning milestone ships a renderer; list_diagram_types reports it honestly.
 export type Engine = 'G' | 'C' | 'V' | 'M';
 export type Status = 'planned' | 'supported';
@@ -29,8 +30,6 @@ function rows(
     status: 'planned' as const,
   }));
 }
-
-const SUPPORTED = new Set(['folder-tree', 'treemap', 'sunburst']);
 
 export const CATALOG: CatalogEntry[] = [
   ...rows('code', ['C', 'V'], 'M3', ['folder-tree', 'treemap', 'sunburst']),

@@ -8,6 +8,7 @@ import type { Graph } from '../ir/schema.ts';
 import { renderFs } from '../fs/render/index.ts';
 import type { FsKind, FsRenderOpts } from '../fs/render/index.ts';
 import type { FsNode } from '../fs/walk.ts';
+import { CUSTOM, type CustomName } from './custom/index.ts';
 import { toDot } from './dot.ts';
 import { layoutElk } from './elk.ts';
 import { FONT_FAMILY, SYSTEM_FONT_STACK, fontBytes } from './font.ts';
@@ -19,6 +20,7 @@ export interface PngVariant {
   maxBytes: number;
 }
 export type Job =
+  | { kind: 'custom'; name: CustomName; payload: unknown }
   | { kind: 'fs'; tree: FsNode; fsKind: FsKind; opts: FsRenderOpts }
   | { kind: 'graphviz'; graph: Graph; opts: RenderOptions }
   | { kind: 'elk'; graph: Graph; opts: RenderOptions }
@@ -127,6 +129,8 @@ async function fs(tree: FsNode, kind: FsKind, opts: FsRenderOpts): Promise<SvgRe
 
 export async function runJob(job: Job): Promise<SvgResult | PngResult[]> {
   switch (job.kind) {
+    case 'custom':
+      return (await CUSTOM[job.name]()).run(job.payload);
     case 'fs':
       return fs(job.tree, job.fsKind, job.opts);
     case 'graphviz':
