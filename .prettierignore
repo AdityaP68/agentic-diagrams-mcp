@@ -4,3 +4,4 @@ node_modules/
 package-lock.json
 diagram-out/
 assets/
+.claude/worktrees/

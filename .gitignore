@@ -11,3 +11,4 @@ dist/
 docs/ledger/.subagent-events.jsonl
 docs/ledger/.current.json
 .tsbuildinfo
+.claude/worktrees/
