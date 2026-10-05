@@ -47,3 +47,11 @@ Quirks learned during the build. Append as discovered.
 - Hence the render caps (`RENDER_LIMITS`) and the worker timeout as the backstop. Group nesting beyond ~2000 levels crashes Graphviz (wasm assertion); the schema caps depth at 32.
 - ELK `elk.nodeSize.minimum` for compound nodes is in layout space, so it is transposed for TB/BT (`minSize()` in `elk.ts`); without it ELK ignores long group labels.
 - Graphviz decodes HTML entities and `\N`-style escapes in labels and tooltips; we escape `&` and replace backslashes in tooltips so both engines show the same text.
+
+## Filesystem analyzer (M3)
+
+- `.gitignore` matching uses the `ignore` package (7.x): `ig.test(path)` returns `{ ignored, unignored }`; directories need a trailing `/`; paths must be relative and non-empty or it throws (we count a throw as `hostileName`). Git precedence is reproduced by testing each level's file from outermost to innermost, so deeper files override shallower ones; an ignored directory is never entered.
+- Walker performance (M1 MacBook): 100,000 files in one directory: 0.5 s without render, 1.8 s treemap, 2.4 s tree view, 9 s with LOC (each file is resolved and opened through the Sandbox). A 64-level chain renders in under 0.7 s. The walker yields to the event loop every 200 directories; one huge directory is still a single synchronous readdir+lstat loop.
+- Draw cap: at most 4,000 nodes (the root included) are drawn; `limitNodes` selects the largest nodes parent-first with a heap and folds the rest into one `(other N)` leaf per drawn directory. A budget of 0 is valid (only the root and one `(other)` entry).
+- Treemap: squarified (Bruls) with nested headers up to 6 levels; labels are truncated or omitted by available width, tiles keep a `<title>` tooltip. Sunburst: 5 rings, arcs narrower than 0.004 rad are not drawn (they stay in the parent's angle); tangential labels are `rotate(angle)` flipped on the lower half.
+- `toLocaleString('en-US')` is used for thousands separators (deterministic in Node with full ICU).

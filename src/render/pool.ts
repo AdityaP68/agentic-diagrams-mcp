@@ -27,7 +27,7 @@ async function withSlot<T>(fn: () => Promise<T>): Promise<T> {
 
 export function runInWorker(job: Job & { kind: 'png' }, timeoutMs: number): Promise<PngResult[]>;
 export function runInWorker(
-  job: Job & { kind: 'graphviz' | 'elk' },
+  job: Job & { kind: 'graphviz' | 'elk' | 'fs' },
   timeoutMs: number,
 ): Promise<SvgResult>;
 export function runInWorker(job: Job, timeoutMs: number): Promise<SvgResult | PngResult[]> {

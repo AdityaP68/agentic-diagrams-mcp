@@ -38,6 +38,37 @@ Render caps (checked before any work, `LIMIT_EXCEEDED` with a hint): Graphviz 10
 
 Errors: `INVALID_INPUT` (IR), `LIMIT_EXCEEDED` (node/edge limits, render caps, PNG cap, worker out of memory), `TIMEOUT` (worker terminated at `limits.timeoutMs`), `PATH_DENIED` (output name/dir), `INTERNAL` (engine failure; details on stderr only).
 
+### `analyze_filesystem`
+
+Walks a directory (read-only, inside the configured read roots) and optionally renders it. Output never includes absolute paths other than the written file paths; entries are named relative to the analyzed root.
+
+Input: `{ path?: string ("."), maxDepth?: int 1..64 (10), collapseBelow?: int 1..64, metric?: "size"|"loc"|"count" ("size"), loc?: boolean (false; implied by metric "loc"), respectGitignore?: boolean (true), render?: "tree"|"treemap"|"sunburst"|"none" ("tree"), format?: "svg"|"png"|"both" ("both"), theme?: "light"|"dark", name?: /^[A-Za-z0-9._-]{1,48}$/, preview?: boolean (true) }`.
+
+Walk rules:
+
+- `.gitignore` files are honored at every level with git semantics (negation, anchoring, directory-only patterns, `**`; deeper files override shallower ones; an ignored directory is not entered). `.git` is always skipped. Without `respectGitignore`, `.gitignore` files are not applied (`.git` and secrets are still skipped).
+- Secret files and directories (see sandbox contract: `.env*`, `*.pem`, keys, `.ssh`, ...) are omitted and only counted in `skipped.secret`; their names are never reported.
+- Symbolic links are not followed; they are counted in `skipped.symlink`. Sockets, FIFOs and devices are counted in `skipped.special`. Names containing control characters or look-alike separators are counted in `skipped.hostileName`.
+- Files with a NUL byte in their first 8 KiB are binary: size counts, LOC is 0, counted in `skipped.binary` only for LOC purposes (the file still appears). Files larger than `limits.maxFileBytes` are not read for LOC (counted in `skipped.tooLarge`); they still appear with their size. Unreadable entries are counted in `skipped.unreadable`.
+- LOC (when requested) is the number of lines: count of `\n` plus one if the file does not end with a newline; an empty file has 0.
+- Language is derived from the file extension (case-insensitive); unknown extensions are `other`.
+- Depth convention: the root is depth 0, its children depth 1. A directory at depth `d` is entered when `d <= maxDepth`. Directories deeper than `maxDepth` are not entered: they appear as nodes marked `unexplored`, and `truncated` contains `"maxDepth"`. More than `limits.maxFiles` files, or exceeding the time budget, stops the walk: `truncated` contains `"maxFiles"` / `"timeout"` and the partial result is returned (never an error, never silent).
+- `truncated` values: `maxDepth`, `maxFiles`, `maxDirs` (more than `limits.maxFiles` directories), `timeout`, `gitignore` (a `.gitignore` over 256 KiB or 5,000 lines was skipped, so ignoring is incomplete; counted in `skipped.unreadable`) and `renderTimeout` (the render could not finish in the remaining budget; the tree JSON is still written and returned). Directories that were queued but not listed are marked `unexplored` in the tree JSON; a directory whose listing stopped early is marked `partial`. With a render, the walk gets 60% of `limits.timeoutMs` (measured from the start of the call) so a truncated walk can still be drawn.
+
+Hostile names (control, zero-width, bidi override/isolate characters, look-alike separators, percent-encoded separators or dots, backslashes) are omitted and counted in `skipped.hostileName`. Secret detection uses the path below the read root (`.config/gh`, `.ssh`, ...), and `.git` is matched case-insensitively.
+
+Ordering is deterministic: directories first, then files, each sorted by code-unit order of the name.
+
+`collapseBelow: N` folds every directory at depth >= N into a single leaf node named `name (N files)` carrying the summed size, LOC and file count. Metrics `size` (bytes), `loc` and `count` (files) choose the quantity that drives areas and angles.
+
+Output (structured): `{ root: string (basename), counts: { files, dirs, bytes, loc }, skipped: { ignored, secret, symlink, special, binary, tooLarge, unreadable, hostileName }, truncated: string[], languages: [{ language, files, bytes, loc }] (top 10 by metric), largest: [{ path, size, loc }] (top 10 files by metric), render: { kind, files: [{ kind: "svg"|"png"|"source", path, bytes }] , preview?: { width, height } } }`. The tree JSON (`fs-<kind>-<hash>.json`) is always written as the `source` file; SVG/PNG only when `render` is not `none`. `render.preview` (`{ width, height }`) and an MCP `image` block (PNG preview, at most 150 KB) are added when `preview` is true and a render happened; the preview PNG is produced even for `format: "svg"` (no PNG file is written then).
+
+`.gitignore` files are ordinary files and are counted. `counts.files` counts files that were listed (not ignored, secret, symlink or special); `counts.dirs` counts entered directories including the root. `skipped.ignored` counts entries (files and directories, once per ignored directory, not its contents) removed by `.gitignore`.
+
+Errors: `PATH_DENIED` (outside roots, secret path, symlink escape), `NOT_FOUND`, `INVALID_INPUT` (bad options, path is not a directory), `LIMIT_EXCEEDED` (render caps), `TIMEOUT`.
+
+Render caps: at most 4,000 nodes in total (directories, files and `(other N)` entries together; rows for the tree view) are drawn. The largest nodes win and a node is drawn only if its parent is; the unselected children of a drawn directory are merged into one `(other N)` leaf with their summed totals, and `render.merged` reports how many nodes were folded. Text never overflows its tile: labels are truncated with an ellipsis or omitted (the tile keeps a `<title>` tooltip).
+
 ## Sandbox contract (library, used by all later tools)
 
 - `resolveReadPath(p)`: only inside configured roots after symlink resolution; denies `..`, encoded/look-alike separators, backslashes, control chars, secret files (`.env*`, `*.pem`, keys, `.ssh`, `.aws`, ...). Outside-root paths never reveal existence (`PATH_DENIED`, not `NOT_FOUND`).

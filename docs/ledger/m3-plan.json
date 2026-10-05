@@ -1,0 +1,65 @@
+[
+  {
+    "task_id": "M3-T1",
+    "milestone": "M3",
+    "title": "Vet and install ignore",
+    "estimate_fresh_tokens": 5000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T2",
+    "milestone": "M3",
+    "title": "Sandbox listDirDetailed, gitignore stack, walker",
+    "estimate_fresh_tokens": 30000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T3",
+    "milestone": "M3",
+    "title": "Tree model: metrics, depth, collapse",
+    "estimate_fresh_tokens": 20000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T4",
+    "milestone": "M3",
+    "title": "SVG kit: tree, treemap, sunburst",
+    "estimate_fresh_tokens": 35000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T5",
+    "milestone": "M3",
+    "title": "analyze_filesystem tool",
+    "estimate_fresh_tokens": 20000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T6",
+    "milestone": "M3",
+    "title": "Tests: ground truth, goldens, perf, e2e",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": null,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "M3-T7",
+    "milestone": "M3",
+    "title": "Checklist, reviewer, docs, commit/tag",
+    "estimate_fresh_tokens": 45000,
+    "baseline_est_fresh_tokens": 300000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

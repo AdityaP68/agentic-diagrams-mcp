@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs';
 import { instance, type Viz } from '@viz-js/viz';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 import type { Graph } from '../ir/schema.ts';
+import { renderFs } from '../fs/render/index.ts';
+import type { FsKind, FsRenderOpts } from '../fs/render/index.ts';
+import type { FsNode } from '../fs/walk.ts';
 import { toDot } from './dot.ts';
 import { layoutElk } from './elk.ts';
 import { FONT_FAMILY, SYSTEM_FONT_STACK, fontBytes } from './font.ts';
@@ -16,6 +19,7 @@ export interface PngVariant {
   maxBytes: number;
 }
 export type Job =
+  | { kind: 'fs'; tree: FsNode; fsKind: FsKind; opts: FsRenderOpts }
   | { kind: 'graphviz'; graph: Graph; opts: RenderOptions }
   | { kind: 'elk'; graph: Graph; opts: RenderOptions }
   | { kind: 'png'; svg: string; variants: PngVariant[] };
@@ -24,6 +28,8 @@ export interface SvgResult {
   svg: string;
   /** DOT text (graphviz) or the ELK input graph as JSON (elk), saved next to the render. */
   source: string;
+  /** Renderer-specific numbers (filesystem renders). */
+  stats?: { drawn: number; width: number; height: number };
 }
 export interface PngResult {
   png: Uint8Array;
@@ -110,8 +116,19 @@ async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
   });
 }
 
+async function fs(tree: FsNode, kind: FsKind, opts: FsRenderOpts): Promise<SvgResult> {
+  const r = renderFs(tree, kind, opts);
+  return {
+    svg: normalizeSvg(r.svg),
+    source: '',
+    stats: { drawn: r.drawn, width: r.width, height: r.height },
+  };
+}
+
 export async function runJob(job: Job): Promise<SvgResult | PngResult[]> {
   switch (job.kind) {
+    case 'fs':
+      return fs(job.tree, job.fsKind, job.opts);
     case 'graphviz':
       return graphviz(job.graph, job.opts);
     case 'elk':

@@ -30,6 +30,8 @@ function rows(
   }));
 }
 
+const SUPPORTED = new Set(['folder-tree', 'treemap', 'sunburst']);
+
 export const CATALOG: CatalogEntry[] = [
   ...rows('code', ['C', 'V'], 'M3', ['folder-tree', 'treemap', 'sunburst']),
   ...rows('code', ['G'], 'M4', [
@@ -136,7 +138,7 @@ export const CATALOG: CatalogEntry[] = [
     'chart-funnel',
   ]),
   ...rows('education', ['G', 'C'], 'M6', ['taxonomy-tree', 'learning-path']),
-];
+].map((e) => (SUPPORTED.has(e.id) ? { ...e, status: 'supported' as const } : e));
 
 export const NOT_SUPPORTED = [
   'illustration, logos, icons, photo-style art',

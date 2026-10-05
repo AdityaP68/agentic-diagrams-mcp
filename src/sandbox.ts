@@ -12,6 +12,7 @@ import {
   readSync,
   readdirSync,
   realpathSync,
+  statSync,
   writeSync,
   ftruncateSync,
 } from 'node:fs';
@@ -22,8 +23,9 @@ import { DiagramError, safeGot } from './errors.ts';
 const MAX_PATH = 4096;
 // Unicode look-alikes for "." "/" "\" that could smuggle traversal past naive checks.
 const LOOKALIKES = /[․‥∕∖⧸⧵．／＼。]/;
+// C0/DEL plus zero-width, bidi override/isolate and BOM characters (they can disguise names)
 // eslint-disable-next-line no-control-regex
-const CONTROL = /[\u0000-\u001f\u007f]/;
+const CONTROL = /[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/;
 const ENCODED = /%(2e|2f|5c|00)/i;
 
 const SECRET_NAME = [
@@ -75,6 +77,19 @@ export function realPrefix(abs: string): string {
       cur = parent;
     }
   }
+}
+
+export interface DirEntry {
+  name: string;
+  kind: 'file' | 'dir' | 'symlink' | 'other';
+  size: number;
+}
+export interface DirListing {
+  entries: DirEntry[];
+  hiddenSecret: number;
+  hiddenName: number;
+  /** The deadline passed while listing: the entry list is incomplete. */
+  timedOut: boolean;
 }
 
 export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir'> {
@@ -167,6 +182,11 @@ export class Sandbox {
     }
   }
 
+  /** True when an already-resolved path (from resolveReadPath) is a directory. */
+  isDirectory(resolved: string): boolean {
+    return statSync(resolved).isDirectory();
+  }
+
   /** List a directory inside the roots; secret entries are omitted (never exposed, not even by name). */
   listDir(input: string): { name: string; isDir: boolean }[] {
     const real = this.resolveReadPath(input);
@@ -174,6 +194,61 @@ export class Sandbox {
       .filter((e) => !isSecretPath(e.name) && !LOOKALIKES.test(e.name) && !CONTROL.test(e.name))
       .map((e) => ({ name: e.name, isDir: e.isDirectory() }))
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  }
+
+  /**
+   * List a directory with entry types and file sizes (lstat; symlinks are reported, never followed).
+   * Secret entries and names with control/look-alike characters are omitted and only counted, never named.
+   */
+  listDirDetailed(input: string, endMs?: number): DirListing {
+    const real = this.resolveReadPath(input);
+    const root = this.cfg.readRoots.find((r) => inside(r, real)) ?? real;
+    const relDir = relative(root, real);
+    let dirents;
+    try {
+      dirents = readdirSync(real, { withFileTypes: true });
+    } catch {
+      throw denied('directory cannot be read');
+    }
+    const entries: DirEntry[] = [];
+    let hiddenSecret = 0;
+    let hiddenName = 0;
+    let timedOut = false;
+    let n = 0;
+    for (const e of dirents) {
+      if (endMs !== undefined && ++n % 512 === 0 && Date.now() > endMs) {
+        timedOut = true;
+        break;
+      }
+      // judged by the path below the read root, so e.g. ".config/gh" is secret even when ".config" is the root's child
+      if (isSecretPath(join(relDir, e.name))) {
+        hiddenSecret++;
+        continue;
+      }
+      // names that resolveReadPath would refuse could never be entered: treat them like other hostile names
+      if (
+        LOOKALIKES.test(e.name) ||
+        CONTROL.test(e.name) ||
+        ENCODED.test(e.name) ||
+        e.name.includes('\\')
+      ) {
+        hiddenName++;
+        continue;
+      }
+      if (e.isSymbolicLink()) entries.push({ name: e.name, kind: 'symlink', size: 0 });
+      else if (e.isDirectory()) entries.push({ name: e.name, kind: 'dir', size: 0 });
+      else if (e.isFile()) {
+        let size = 0;
+        try {
+          size = lstatSync(join(real, e.name)).size;
+        } catch {
+          /* vanished between readdir and lstat: size 0 */
+        }
+        entries.push({ name: e.name, kind: 'file', size });
+      } else entries.push({ name: e.name, kind: 'other', size: 0 });
+    }
+    entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    return { entries, hiddenSecret, hiddenName, timedOut };
   }
 
   /** Resolve an output filename (not a path) inside the output directory. */

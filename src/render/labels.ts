@@ -32,7 +32,14 @@ export function cleanLabel(text: string): string {
   let out = '';
   for (const ch of text) {
     const c = ch.codePointAt(0)!;
-    out += c < 0x20 || c === 0x7f || c === 0x2028 || c === 0x2029 ? ' ' : ch;
+    const hidden =
+      c < 0x20 ||
+      c === 0x7f ||
+      (c >= 0x200b && c <= 0x200f) || // zero-width, LRM/RLM
+      (c >= 0x2028 && c <= 0x202e) || // separators, bidi embeddings and overrides
+      (c >= 0x2066 && c <= 0x2069) || // bidi isolates
+      c === 0xfeff;
+    out += hidden ? ' ' : ch;
   }
   return out.replace(/ {2,}/g, ' ').trim();
 }

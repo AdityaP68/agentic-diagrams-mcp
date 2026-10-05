@@ -17,3 +17,10 @@
 - Opening a path for write can block forever on a FIFO: use O_NONBLOCK and fstat isFile before writing.
 - ELK compound-node minimum size is transposed for vertical directions; test all four rankdirs.
 - Validate everything (including PNG size caps) before writing any output file so failures leave no orphans.
+- Never index a plain object with file-derived strings (`LANGS[ext]` returned `Object` for `a.constructor`): use `Object.hasOwn` or a Map.
+- A deadline measured from the start of a multi-stage call must be shared: give each stage a slice, or the later stage always sees a negative budget.
+- Pattern files from the analyzed repo are untrusted input: cap their size and line count (a 1.8 MB .gitignore made every match take 80 ms), and report that ignoring is incomplete.
+- `ignore` (gitignore matcher) tests a path's ancestors too: when emulating git's deeper-file-overrides precedence, discount matches caused only by an ancestor.
+- When a walk stops early, mark what was not visited (unexplored/partial) so nothing looks empty; truncated reasons must be distinguishable.
+- Zero-width and bidi override characters in names can disguise extensions ("gpj.exe" reads as ".exe"): strip or reject them wherever names are displayed.
+- Writing test files that contain invisible characters: build them with escapes or code points, not literal characters (the writer and the linter both mangle them).

@@ -110,7 +110,7 @@ function pkgVersion(name: string): string {
 
 let fingerprint: string | undefined;
 /** Everything outside the IR that changes output bytes: engine versions, bundled font, PNG policy, our render version. */
-function engineFingerprint(): string {
+export function engineFingerprint(): string {
   fingerprint ??= createHash('sha256')
     .update(
       JSON.stringify([
@@ -147,6 +147,68 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
     .slice(0, 12);
 }
 
+export interface FinishInput {
+  svg: string;
+  sourceText: string;
+  names: { svg: string; png: string; source: string };
+  format: Format;
+  preview: boolean;
+  timeoutMs: number;
+  /** Wall-clock deadline shared with the layout step. */
+  budgetEnd: number;
+}
+export interface Finished {
+  files: RenderedFile[];
+  pngWidth?: number;
+  pngHeight?: number;
+  preview?: { png: Uint8Array; width: number; height: number };
+}
+
+/**
+ * PNG rendering, validation, then writes: everything is validated before the first byte is written, so a
+ * failure leaves no orphan files; the PNG step only gets the time the layout step left over.
+ */
+export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Finished> {
+  const wantPng = f.format !== 'svg';
+  const variants: PngVariant[] = [];
+  if (wantPng) variants.push(FULL_PNG);
+  if (f.preview) variants.push(PREVIEW_PNG);
+  const remaining = f.budgetEnd - Date.now();
+  if (variants.length && remaining <= 0)
+    throw new DiagramError('TIMEOUT', `render exceeded ${f.timeoutMs} ms`, {
+      expected: `<= ${f.timeoutMs} ms`,
+    });
+  const pngs = variants.length
+    ? await runInWorker({ kind: 'png', svg: f.svg, variants }, remaining)
+    : [];
+  const full = wantPng ? pngs[0] : undefined;
+  const prev = f.preview ? pngs[wantPng ? 1 : 0] : undefined;
+  if (full?.overCap)
+    throw new DiagramError('LIMIT_EXCEEDED', 'PNG exceeds the size cap even when downscaled', {
+      hint: 'use format "svg" or a smaller input',
+    });
+
+  const files: RenderedFile[] = [];
+  const write = (kind: RenderedFile['kind'], name: string, data: string | Uint8Array) => {
+    const path = sandbox.writeOutFile(name, data);
+    files.push({
+      kind,
+      path,
+      bytes: typeof data === 'string' ? Buffer.byteLength(data) : data.length,
+    });
+  };
+  if (f.format !== 'png') write('svg', f.names.svg, f.svg);
+  write('source', f.names.source, f.sourceText);
+  if (full) write('png', f.names.png, full.png);
+  return {
+    files,
+    ...(full ? { pngWidth: full.width, pngHeight: full.height } : {}),
+    ...(prev && !prev.overCap
+      ? { preview: { png: prev.png, width: prev.width, height: prev.height } }
+      : {}),
+  };
+}
+
 export async function renderGraph(
   g: Graph,
   req: RenderRequest,
@@ -168,57 +230,31 @@ export async function renderGraph(
   for (const nm of Object.values(names)) sandbox.resolveOutPath(nm);
 
   const svgRes = await runInWorker({ kind: engine, graph: g, opts }, req.timeoutMs);
-  const files: RenderedFile[] = [];
-  const write = (kind: RenderedFile['kind'], name: string, data: string | Uint8Array) => {
-    const path = sandbox.writeOutFile(name, data);
-    files.push({
-      kind,
-      path,
-      bytes: typeof data === 'string' ? Buffer.byteLength(data) : data.length,
-    });
-  };
-
-  const wantPng = req.format !== 'svg';
-  const variants: PngVariant[] = [];
-  if (wantPng) variants.push(FULL_PNG);
-  if (req.preview) variants.push(PREVIEW_PNG);
-  // one time budget for the whole call: the PNG step only gets what the layout step left over
-  const remaining = budgetEnd - Date.now();
-  if (variants.length && remaining <= 0)
-    throw new DiagramError('TIMEOUT', `render exceeded ${req.timeoutMs} ms`, {
-      expected: `<= ${req.timeoutMs} ms`,
-    });
-  const pngs = variants.length
-    ? await runInWorker({ kind: 'png', svg: svgRes.svg, variants }, remaining)
-    : [];
-  const full = wantPng ? pngs[0] : undefined;
-  const prev = req.preview ? pngs[wantPng ? 1 : 0] : undefined;
-  // validate everything before writing anything, so a failure leaves no orphan files
-  if (full?.overCap)
-    throw new DiagramError('LIMIT_EXCEEDED', 'PNG exceeds the size cap even when downscaled', {
-      hint: 'use format "svg" or a smaller graph',
-    });
-
-  if (req.format !== 'png') write('svg', names.svg, svgRes.svg);
-  write('source', names.source, svgRes.source);
-  const pngWidth = full?.width;
-  const pngHeight = full?.height;
-  if (full) write('png', names.png, full.png);
+  const fin = await finishRender(
+    {
+      svg: svgRes.svg,
+      sourceText: svgRes.source,
+      names,
+      format: req.format,
+      preview: req.preview,
+      timeoutMs: req.timeoutMs,
+      budgetEnd,
+    },
+    sandbox,
+  );
 
   return {
     engine,
-    files,
+    files: fin.files,
     stats: {
       nodes: g.nodes.length,
       edges: g.edges.length,
       groups: g.groups.length,
       unresolved:
         g.nodes.filter((n) => n.unresolved).length + g.edges.filter((e) => e.unresolved).length,
-      ...(pngWidth ? { pngWidth, pngHeight } : {}),
+      ...(fin.pngWidth ? { pngWidth: fin.pngWidth, pngHeight: fin.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },
-    ...(prev && !prev.overCap
-      ? { preview: { png: prev.png, width: prev.width, height: prev.height } }
-      : {}),
+    ...(fin.preview ? { preview: fin.preview } : {}),
   };
 }
