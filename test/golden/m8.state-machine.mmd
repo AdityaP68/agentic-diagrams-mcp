@@ -1,0 +1,15 @@
+stateDiagram-v2
+    direction TB
+    state "Idle" as n1
+    state "Working" as g0
+    state g0 {
+        state "Busy" as n2
+        state n3 <<fork>>
+        state "Done" as n4
+        n2 --> n3
+        n3 --> n4 : ok
+    }
+    [*] --> n1
+    n1 --> n2 : start
+    n4 --> n1 : reset
+    n1 --> [*] : shutdown

@@ -49,13 +49,14 @@ describe('stdio server', () => {
     const first = Date.now() - t0;
     expect(tools.tools.map((t) => t.name).sort()).toEqual([
       'analyze_filesystem',
+      'export_mermaid',
       'list_diagram_types',
       'render_graph',
       'validate_diagram',
     ]);
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(
-        !['render_graph', 'analyze_filesystem'].includes(t.name),
+        !['render_graph', 'analyze_filesystem', 'export_mermaid'].includes(t.name),
       );
       expect(t.inputSchema.type).toBe('object');
     }
@@ -81,9 +82,25 @@ describe('stdio server', () => {
       arguments: { status: 'supported' },
     })) as Result;
     expect(supported.structuredContent!.types.map((t: any) => t.id).sort()).toEqual([
+      'c4-component',
+      'c4-container',
+      'c4-context',
+      'class-diagram',
+      'er-diagram',
+      'flowchart',
       'folder-tree',
+      'gantt',
+      'git-graph',
+      'kanban',
+      'mind-map',
+      'quadrant-chart',
+      'roadmap',
+      'sequence',
+      'state-machine',
       'sunburst',
+      'timeline',
       'treemap',
+      'user-journey',
     ]);
     await client.close();
   });
@@ -250,7 +267,7 @@ describe('zero-egress enforcement', () => {
         args: ['-p', '(version 1)(allow default)(deny network*)', process.execPath, launcher],
       });
       const tools = await client.listTools();
-      expect(tools.tools).toHaveLength(4);
+      expect(tools.tools).toHaveLength(5);
       const r = (await client.callTool({ name: 'list_diagram_types', arguments: {} })) as Result;
       expect(r.isError).toBeFalsy();
       await client.close();
@@ -265,7 +282,7 @@ describe('zero-egress enforcement', () => {
         command: 'unshare',
         args: ['-n', process.execPath, launcher],
       });
-      expect((await client.listTools()).tools).toHaveLength(4);
+      expect((await client.listTools()).tools).toHaveLength(5);
       await client.close();
     },
     30_000,

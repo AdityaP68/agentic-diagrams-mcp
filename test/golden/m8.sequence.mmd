@@ -1,0 +1,11 @@
+sequenceDiagram
+    title Login
+    participant p0 as User
+    participant p1 as Web
+    participant p2 as api
+    p0->>p1: Open login page
+    p1-)p2: POST /login
+    Note over p1,p2: TLS enforced
+    p2->>p2: check password
+    p2-->>p1: 200 OK
+    Note over p0: done

@@ -1,0 +1,15 @@
+flowchart LR
+    n0(["Start"])
+    n1{"Valid input?"}
+    n4["Third party"]
+    subgraph s0["Backend"]
+        n2[("Users DB")]
+        n3["Auth service"]
+    end
+    n0 --> n1
+    n1 -->|"yes"| n3
+    n1 -.->|"no"| n0
+    n3 ==> n2
+    n3 -.-> n4
+    classDef unresolved stroke-dasharray:5 5,stroke:#b45309,color:#92400e
+    class n4 unresolved

@@ -1,0 +1,6 @@
+C4Component
+    Component(e0, "Controller", "Express")
+    Component(e1, "Service")
+    Component_Ext(e2, "Mailer", "", "Sends email")
+    Rel(e0, e1, "Delegates")
+    BiRel(e1, e2, "Notifies")
