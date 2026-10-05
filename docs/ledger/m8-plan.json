@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M8",
+    "milestone": "M8",
+    "title": "Mermaid text export (worktree agent)",
+    "estimate_fresh_tokens": 170000,
+    "baseline_est_fresh_tokens": 300000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

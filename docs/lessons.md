@@ -31,3 +31,9 @@
 - (M6) A "within" box derived from the text's own width proves nothing; record the real constraint (the next lifeline or column edge) and assert against it.
 - (M6) Shared tests must not assert exact tool or supported-type lists: check containment, because every milestone adds to them.
 - (M6) A black-box test-writer subagent is worth it for edge cases (it found a non-string `kind` crash); a worktree agent can finish a whole milestone inside budget when the seams and rules are written down first (docs/PARALLEL.md).
+- (M8) A `*.test.ts` file imported from another test re-registers its suites: share constants and fixtures from `test/helpers/`.
+- (M8) fast-check with hostile string arbitraries found validator/generator disagreements that goldens missed (empty titles after sanitizing, apostrophe lead guard, `onerror=`): property-test every generator against its own validator.
+- (M8) Run vitest through npm scripts (`npm run test:unit -- <args>`); `node scripts/run-guarded.mjs vitest` only resolves vitest inside npm scripts.
+- (M8) When the test-writer role is not a registered subagent type, use general-purpose/sonnet with the `.claude/agents/test-writer.md` role prompt.
+- (M8) Budget: helper subagents (test-writer + reviewer) re-run after a rate-limit kill roughly doubled their cost; the agent noticed the 1.4x line only when the helper totals came in. Agents must add helper token reports to their own running total before spawning more.
+- (M8) Mermaid export is validated by our own structural checker against a pinned Mermaid 11.4 subset, not by Mermaid; unverified risks are listed in docs/knowledge/engine-notes/m8.md (composite-state description line, quadrant unquoted special characters, entity decoding without render-time encodeEntities, beta types).
