@@ -122,6 +122,25 @@ function main() {
       CURRENT,
       JSON.stringify({ task_id: process.argv[3], since: new Date().toISOString() }),
     );
+  } else if (cmd === 'actual') {
+    // actual <id> --tokens N [--notes ".."]: record usage reported by a worktree agent (not in this transcript)
+    const id = process.argv[3]!;
+    const planned = latestByTask(existsSync(LEDGER) ? readFileSync(LEDGER, 'utf8') : '').get(id);
+    if (!planned) throw new Error(`unknown task ${id}`);
+    const tokens = Number(arg('--tokens'));
+    if (!Number.isFinite(tokens) || tokens <= 0) throw new Error('--tokens N required');
+    const est = planned.estimate_fresh_tokens;
+    appendFileSync(
+      LEDGER,
+      JSON.stringify({
+        task_id: id,
+        status: 'actual',
+        ended: new Date().toISOString(),
+        actual_fresh_tokens: tokens,
+        variance_pct: est ? Math.round(((tokens - est) / est) * 100) : undefined,
+        ...(arg('--notes') ? { notes: arg('--notes') } : {}),
+      }) + '\n',
+    );
   } else if (cmd === 'end') {
     if (existsSync(CURRENT)) unlinkSync(CURRENT);
   } else if (cmd === 'usage') {

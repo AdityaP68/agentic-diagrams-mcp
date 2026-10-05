@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M6",
+    "milestone": "M6",
+    "title": "Custom SVG kit (worktree agent)",
+    "estimate_fresh_tokens": 330000,
+    "baseline_est_fresh_tokens": 600000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

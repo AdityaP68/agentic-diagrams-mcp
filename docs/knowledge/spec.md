@@ -85,3 +85,7 @@ The launcher `bin/diagram-mcp.mjs` loads `scripts/no-network.cjs` before any dep
 ## Manual protocol check (optional, outside the repo)
 
 `npx @modelcontextprotocol/inspector node bin/diagram-mcp.mjs` from a scratch directory. The Inspector is not a repo dependency (large, network-capable); the SDK-client e2e suite covers the same checks. Revisit in M10.
+
+## Tool contracts in separate files (parallel milestones)
+
+- `render_diagram` (M6): see `docs/knowledge/spec/render_diagram.md`; syntax notes per kind in `docs/knowledge/syntax/`.

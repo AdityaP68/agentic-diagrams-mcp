@@ -25,3 +25,9 @@
 - Zero-width and bidi override characters in names can disguise extensions ("gpj.exe" reads as ".exe"): strip or reject them wherever names are displayed.
 - Writing test files that contain invisible characters: build them with escapes or code points, not literal characters (the writer and the linter both mangle them).
 - Ledger caveat: `cache_write` is re-incurred whenever the prompt cache expires (e.g. a multi-day gap), so "fresh" tokens overstate work after idle periods (M3 showed 1.3M fresh, of which 0.92M was cache re-creation). Judge budget by output tokens plus subagent fresh tokens, and keep cache_write reported separately.
+- (M6) Regex literals with unicode escapes get rewritten to raw characters by the write and format hooks, which breaks the source: use code-point range tables instead.
+- (M6) Never scan whole SVG text for `NaN`/`Infinity` (user labels can contain them); check numeric attribute values only.
+- (M6) Error payloads must render rejected characters as `\u{hex}` and slice by code points (never echo raw hostile characters or split surrogate pairs).
+- (M6) A "within" box derived from the text's own width proves nothing; record the real constraint (the next lifeline or column edge) and assert against it.
+- (M6) Shared tests must not assert exact tool or supported-type lists: check containment, because every milestone adds to them.
+- (M6) A black-box test-writer subagent is worth it for edge cases (it found a non-string `kind` crash); a worktree agent can finish a whole milestone inside budget when the seams and rules are written down first (docs/PARALLEL.md).
