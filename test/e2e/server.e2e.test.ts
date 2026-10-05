@@ -47,15 +47,18 @@ describe('stdio server', () => {
     const { client } = await connect();
     const tools = await client.listTools();
     const first = Date.now() - t0;
-    expect(tools.tools.map((t) => t.name).sort()).toEqual([
-      'analyze_filesystem',
-      'list_diagram_types',
-      'render_graph',
-      'validate_diagram',
-    ]);
+    // later milestones add tools: the M1-M3 core must stay registered
+    expect(tools.tools.map((t) => t.name)).toEqual(
+      expect.arrayContaining([
+        'analyze_filesystem',
+        'list_diagram_types',
+        'render_graph',
+        'validate_diagram',
+      ]),
+    );
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(
-        !['render_graph', 'analyze_filesystem'].includes(t.name),
+        !t.name.startsWith('render_') && t.name !== 'analyze_filesystem',
       );
       expect(t.inputSchema.type).toBe('object');
     }
@@ -73,18 +76,18 @@ describe('stdio server', () => {
     const sc = r.structuredContent!;
     expect(sc.count).toBe(21);
     expect(
-      sc.types.every((t: any) => t.category === 'data-structure' && t.status === 'planned'),
+      sc.types.every(
+        (t: any) => t.category === 'data-structure' && ['planned', 'supported'].includes(t.status),
+      ),
     ).toBe(true);
     expect(sc.notSupported.length).toBeGreaterThan(5);
     const supported = (await client.callTool({
       name: 'list_diagram_types',
       arguments: { status: 'supported' },
     })) as Result;
-    expect(supported.structuredContent!.types.map((t: any) => t.id).sort()).toEqual([
-      'folder-tree',
-      'sunburst',
-      'treemap',
-    ]);
+    expect(supported.structuredContent!.types.map((t: any) => t.id)).toEqual(
+      expect.arrayContaining(['folder-tree', 'sunburst', 'treemap']),
+    );
     await client.close();
   });
 
@@ -250,7 +253,7 @@ describe('zero-egress enforcement', () => {
         args: ['-p', '(version 1)(allow default)(deny network*)', process.execPath, launcher],
       });
       const tools = await client.listTools();
-      expect(tools.tools).toHaveLength(4);
+      expect(tools.tools.length).toBeGreaterThanOrEqual(4);
       const r = (await client.callTool({ name: 'list_diagram_types', arguments: {} })) as Result;
       expect(r.isError).toBeFalsy();
       await client.close();

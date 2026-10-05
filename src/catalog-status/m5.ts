@@ -1,2 +1,31 @@
 // Catalog ids this milestone has made supported (must match ids in src/catalog.ts).
-export const SUPPORTED_IDS: string[] = [];
+export const SUPPORTED_IDS: string[] = [
+  // data structures (render_data_structure)
+  'array',
+  'singly-linked-list',
+  'doubly-linked-list',
+  'circular-linked-list',
+  'stack',
+  'queue',
+  'deque',
+  'bst',
+  'avl-tree',
+  'red-black-tree',
+  'heap',
+  'trie',
+  'b-tree',
+  'segment-tree',
+  'graph',
+  'adjacency-list',
+  'adjacency-matrix',
+  'union-find',
+  'hash-table',
+  'lru-cache',
+  'skip-list',
+  // algorithm traces (render_algorithm_trace)
+  'bfs-dfs-trace',
+  'recursion-tree',
+  'dp-table',
+  'sorting-frames',
+  'call-stack-snapshot',
+];
