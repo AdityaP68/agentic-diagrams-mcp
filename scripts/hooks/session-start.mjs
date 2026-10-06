@@ -14,6 +14,3 @@ const sh = (c) => {
 };
 console.log('## docs/STATE.md\n' + read('docs/STATE.md'));
 console.log('## git status -sb\n' + sh('git status -sb'));
-console.log(
-  '## lessons.md (last 20 lines)\n' + read('docs/lessons.md').split('\n').slice(-20).join('\n'),
-);

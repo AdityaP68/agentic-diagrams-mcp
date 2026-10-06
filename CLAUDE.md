@@ -28,7 +28,7 @@ Read `docs/STATE.md` first, every session.
 - Write the test first, from the spec (`docs/knowledge/spec.md`). Prefer the `test-writer` subagent for it.
 - Never edit `package-lock.json`, `fixtures/**/expected/**`, `docs/ledger/tasks.jsonl` by hand (hooks block it).
 - Delegate "where is X" exploration to `explorer`; milestone-end review goes to `reviewer`.
-- After any user correction, append one line to `docs/lessons.md` in the same turn.
+- After any user correction, append one line to `docs/lessons.md` in the same turn; if it is a rule that should always apply, also add it to `docs/rules.md` (keep that file under 45 lines).
 - Budget: each task has an estimate in the ledger. Past 1.5x, stop and report why.
 - Git: local only, no push. One commit per milestone `M<n>: <title>` + tag `m<n>`, after criteria pass and
   `npm run check` is green; task commits `M<n>/<id>: ...` are fine. End commits with the Co-Authored-By trailer.
@@ -39,4 +39,6 @@ Read `docs/STATE.md` first, every session.
 
 ## Pointers
 
-@docs/knowledge/ir-schema.md @docs/knowledge/engine-notes.md @docs/lessons.md @docs/knowledge/pitfalls.md
+@docs/rules.md @docs/knowledge/ir-schema.md @docs/knowledge/pitfalls.md
+
+Read on demand (not loaded every session): `docs/lessons.md` (append-only archive, grep it), `docs/knowledge/engine-notes.md` and `engine-notes/m*.md`, `docs/knowledge/spec/*.md`.

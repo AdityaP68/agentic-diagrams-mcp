@@ -17,6 +17,7 @@ import type {
   SymMember,
   SymType,
 } from '../parse/types.ts';
+import { text } from './ids.ts';
 import type { SymbolSource } from './load.ts';
 
 export interface FileInfo {
@@ -116,9 +117,13 @@ export class SymbolIndex {
     for (const s of usable) {
       const syms = s.parse!.symbols!;
       const idx = this.files.length;
-      const typeQ = syms.types.map((_, i) => qualifiedType(syms.types, i));
+      // qualified names become ids: escape hostile characters once, here (escaping keeps names distinct)
+      const typeQ = syms.types.map((_, i) => text(qualifiedType(syms.types, i), 400));
       const fnQ = syms.fns.map((f) =>
-        f.owner !== undefined ? `${qualifiedType(syms.types, f.owner)}.${f.name}` : f.name,
+        text(
+          f.owner !== undefined ? `${qualifiedType(syms.types, f.owner)}.${f.name}` : f.name,
+          400,
+        ),
       );
       const info: FileInfo = {
         idx,

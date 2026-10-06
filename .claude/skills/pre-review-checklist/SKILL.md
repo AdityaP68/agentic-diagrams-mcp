@@ -16,4 +16,6 @@ Walk the diff once per item and write down the answer; do not skim.
 9. **Errors.** Structured code/path/expected/got; no stack traces, file contents or absolute roots leaked to the client.
 10. **Tests.** Hostile-input test per sink; test at the configured maximums; tests not derived from reading the implementation (use the `test-writer` subagent for analyzer ground truth).
 
+Mechanical first: add the new analyzer to `test/harness/analyzer-invariants.test.ts` (fixture with canary text in comments, literals, defaults; asserts valid IR, unique ids, no canary in output, determinism) and make it pass before walking the list.
+
 Then run `npm run test:full`, then spawn the narrow reviewer (about 25 tool calls, only the changed files).
