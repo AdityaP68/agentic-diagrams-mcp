@@ -6,3 +6,8 @@ diagram-out/
 assets/
 .claude/worktrees/
 plugin/runtime/
+docs/evidence/sbom.cdx.json
+docs/evidence/dependencies.md
+docs/evidence/licenses.md
+docs/evidence/static-grep.md
+docs/evidence/network-denial.md
