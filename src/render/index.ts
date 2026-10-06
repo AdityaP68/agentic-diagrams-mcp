@@ -127,6 +127,10 @@ export function engineFingerprint(): string {
   return fingerprint;
 }
 
+/** `attrs.highlight` changes the drawing; appended only when present so existing names stay stable. */
+const highlightOf = (attrs: Record<string, unknown> | undefined): unknown[] =>
+  attrs && attrs.highlight !== undefined ? [attrs.highlight] : [];
+
 /** Hash of exactly what influences the drawing (not attrs, meta, provenance or reasons) plus the engine fingerprint. */
 export function contentHash(g: Graph, engine: string, req: RenderRequest): string {
   const drawn = [
@@ -137,8 +141,15 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       n.kind ?? null,
       n.group ?? null,
       n.unresolved === true,
+      ...highlightOf(n.attrs),
     ]),
-    g.edges.map((e) => [e.source, e.target, e.label ?? null, e.unresolved === true]),
+    g.edges.map((e) => [
+      e.source,
+      e.target,
+      e.label ?? null,
+      e.unresolved === true,
+      ...highlightOf(e.attrs),
+    ]),
     g.groups.map((x) => [x.id, x.label ?? null, x.parent ?? null]),
   ];
   return createHash('sha256')

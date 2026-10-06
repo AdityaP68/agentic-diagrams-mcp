@@ -43,3 +43,14 @@
 - (M5) `z.record` as a tool input schema drops an own `__proto__` key before the handler sees it: take `params` as `unknown` and pre-check it.
 - (M5) Sheet widths from `measureText` are floats: round up. Maximum-size drawings can be huge (a 48-frame sheet of 60-vertex graphs is ~1500x76,000 px); SVG is full size and the PNG is downscaled by the shared policy.
 - (M5) Parallel merges: tool-list and supported-id assertions in `test/e2e/server.e2e.test.ts` conflicted in all three branches; use the explicit "writers" list for readOnlyHint and containment for the rest.
+- (M4) The write hook rewrites unicode escapes in string and regex literals into raw characters: build such strings with `String.fromCodePoint`.
+- (M4) A zod `maxLength` on a tool input is rejected at the MCP layer, so error-path tests need a value that is valid for the schema but invalid for the handler.
+- (M4) Walk-based analyzers need a vendored-directory filter (node_modules, venvs, caches): a Sandbox wrapper overriding `listDirDetailed` does it without editing walk.ts.
+- (M4) Every pipeline stage (parse, resolve, render) needs its own deadline; memoize resolutions (5,000-import files outrun the budget otherwise); a global worker-slot semaphore needs a deadline on its wait.
+- (M4) When merging parallel import statements into one edge, typeOnly/dynamic/static/wildcard mean "all statements", reexport means "any".
+- (M4) Back edges of a strongly connected component must include member self-loops, or removing them does not make it acyclic (found by a property test).
+- (M4) Glob matchers need a bound on tokens x alternatives and a per-node deadline check, not only a DP; reject unterminated `[`/`{`.
+- (M4) Stdlib names must not be shadowed by stray modules in non-conventional source roots; bare `test`/`sqlite`/`sea` are npm packages, not node: builtins.
+- (M4) Timing-based tests need generous timeouts: worker-heavy test files slow neighbours during the full run (render byte-identical test went 5 s to 30 s+; now 120 s).
+- (M4) A black-box test-writer on a large tool surface writes ~2,700 lines and costs ~300k reported tokens: budget for it before spawning, and stop it once triage is done.
+- (M4) Over-budget agents: M4 stopped correctly at the 1.4x line (about 610k counted vs 380k plan, helpers included); the owner extended the budget for ~60k of remaining fixes. Two rate-limit kills cost wasted tokens but no lost work.

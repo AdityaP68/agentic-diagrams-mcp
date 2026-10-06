@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M4",
+    "milestone": "M4",
+    "title": "Import-graph analyzer, query_graph, transform_graph (worktree agent)",
+    "estimate_fresh_tokens": 380000,
+    "baseline_est_fresh_tokens": 900000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

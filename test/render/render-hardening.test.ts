@@ -220,4 +220,22 @@ describe('content hash covers what changes the drawing and nothing else', () => 
     ]);
     expect(hashes.size).toBe(1 + variants.length + 3);
   });
+  it('covers attrs.highlight on nodes and edges (it changes the drawing) and keeps other names stable', () => {
+    const a = base();
+    const plain = contentHash(a, 'graphviz', req());
+    const n = structuredClone(a);
+    n.nodes[0]!.attrs = { highlight: 'cycle' };
+    const e = structuredClone(a);
+    e.edges[0]!.attrs = { highlight: 'cycle' };
+    const hashes = new Set([
+      plain,
+      contentHash(n, 'graphviz', req()),
+      contentHash(e, 'graphviz', req()),
+    ]);
+    expect(hashes.size).toBe(3);
+    // unrelated attrs still do not change the name
+    const other = structuredClone(a);
+    other.nodes[0]!.attrs = { churn: 3 };
+    expect(contentHash(other, 'graphviz', req())).toBe(plain);
+  });
 });
