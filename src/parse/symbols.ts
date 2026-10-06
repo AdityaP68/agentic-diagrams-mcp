@@ -957,7 +957,10 @@ function pyType(n: Node | null | undefined): string | undefined {
     return cleanType(content ? content.text : undefined) ?? '(complex)';
   }
   if (span(inner) > 400) return '(complex)';
-  return cleanType(inner.text);
+  // forward references inside subscripts (`Optional["Owner"]`) are plain names
+  // (string literal types are values, not names: `Literal[...]` is never shown)
+  if (/\bLiteral\b/.test(inner.text)) return '(complex)';
+  return cleanType(inner.text.replace(/["']([A-Za-z_][\w.]*)["']/g, '$1'));
 }
 
 function pyDecoratorNames(d: Node): string[] {

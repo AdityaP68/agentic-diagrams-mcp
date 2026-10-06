@@ -46,6 +46,8 @@ export type Ent =
 
 const MAX_DEPTH = 8;
 const MAX_HIERARCHY = 200;
+/** Star imports considered per file when looking a name up (each is a module resolution). */
+const MAX_WILDCARDS = 64;
 
 /** Unique ids within a file: duplicates (overloads, redefinitions) get the parameter count, then `#n`. */
 function uniqueIds(base: string[], disambiguator: (i: number) => string): string[] {
@@ -84,6 +86,12 @@ export class SymbolIndex {
   private readonly javaFq = new Map<string, { f: number; t: number }>();
   private readonly javaByPkg = new Map<string, Map<string, { f: number; t: number }[]>>();
   private readonly bindingCache = new Map<string, Ent | undefined>();
+  private readonly nameCache = new Map<string, Ent | undefined>();
+  private readonly hierarchyCache = new Map<
+    string,
+    { types: { f: number; t: number }[]; externals: string[] }
+  >();
+  private readonly moduleCache = new Map<string, Ent | undefined>();
   private readonly jsCache = new Map<string, Resolution>();
   /** Bindings that resolve to nothing the analyzer can see, keyed by file: used for external reporting. */
   deadlineAt: number;
@@ -172,20 +180,32 @@ export class SymbolIndex {
     return this.files[f]!.syms.types[t]!;
   }
 
+  private methodIdx = new Map<
+    number,
+    { byName: Map<string, number[]>; ctors: Map<number, number[]> }
+  >();
+  private methodsOfFile(f: number): {
+    byName: Map<string, number[]>;
+    ctors: Map<number, number[]>;
+  } {
+    let m = this.methodIdx.get(f);
+    if (m) return m;
+    m = { byName: new Map(), ctors: new Map() };
+    this.files[f]!.syms.fns.forEach((fn, i) => {
+      if (fn.owner === undefined) return;
+      if (fn.kind === 'ctor') push(m!.ctors, fn.owner, i);
+      else push(m!.byName, `${fn.owner}\u0000${fn.name}`, i);
+    });
+    this.methodIdx.set(f, m);
+    return m;
+  }
+
   /** Methods (not constructors) of a type, by name. */
   ownMethods(f: number, t: number, name: string): number[] {
-    const out: number[] = [];
-    this.files[f]!.syms.fns.forEach((fn, i) => {
-      if (fn.owner === t && fn.name === name && fn.kind !== 'ctor') out.push(i);
-    });
-    return out;
+    return this.methodsOfFile(f).byName.get(`${t}\u0000${name}`) ?? [];
   }
   ctors(f: number, t: number): number[] {
-    const out: number[] = [];
-    this.files[f]!.syms.fns.forEach((fn, i) => {
-      if (fn.owner === t && fn.kind === 'ctor') out.push(i);
-    });
-    return out;
+    return this.methodsOfFile(f).ctors.get(t) ?? [];
   }
 
   // ---- bindings --------------------------------------------------------------------------------------------
@@ -203,6 +223,15 @@ export class SymbolIndex {
 
   /** The file a module specifier names (JS or Python), or an external package. */
   private moduleOf(from: FileInfo, spec: string, imp?: RawImport): Ent | undefined {
+    if (imp) return this.moduleOfUncached(from, spec, imp);
+    const key = `${from.idx}\u0000${spec}`;
+    if (this.moduleCache.has(key)) return this.moduleCache.get(key);
+    const e = this.moduleOfUncached(from, spec);
+    if (this.moduleCache.size < 200_000) this.moduleCache.set(key, e);
+    return e;
+  }
+
+  private moduleOfUncached(from: FileInfo, spec: string, imp?: RawImport): Ent | undefined {
     if (from.family === 'js') {
       const r = this.resolveJs(from, spec);
       if (r.kind === 'file') {
@@ -315,7 +344,7 @@ export class SymbolIndex {
       if (hit) return hit;
     }
     if (f.family === 'python') {
-      for (const w of f.wildcards) {
+      for (const w of f.wildcards.slice(0, MAX_WILDCARDS)) {
         const mod = this.moduleOf(f, w.spec);
         if (mod?.k !== 'module') continue;
         const hit = this.lookupExport(mod.f, name, depth + 1, seen);
@@ -332,6 +361,18 @@ export class SymbolIndex {
    * import binding, wildcard. Returns an `ext` entity when the head is bound to an external package.
    */
   resolveName(f: FileInfo, ref: string, want: 'type' | 'fn' | 'any'): Ent | undefined {
+    const key = `${f.idx}\u0000${want}\u0000${ref}`;
+    if (this.nameCache.has(key)) return this.nameCache.get(key);
+    const e = this.resolveNameUncached(f, ref, want);
+    if (this.nameCache.size < 500_000) this.nameCache.set(key, e);
+    return e;
+  }
+
+  private resolveNameUncached(
+    f: FileInfo,
+    ref: string,
+    want: 'type' | 'fn' | 'any',
+  ): Ent | undefined {
     if (f.family === 'java') return this.resolveJavaName(f, ref);
     const segs = ref.split('.');
     // local declaration (single segment)
@@ -358,7 +399,7 @@ export class SymbolIndex {
       return ent;
     }
     if (segs.length === 1 && f.wildcards.length > 0) {
-      for (const w of f.wildcards) {
+      for (const w of f.wildcards.slice(0, MAX_WILDCARDS)) {
         const mod = this.moduleOf(f, w.spec);
         if (mod?.k !== 'module') continue;
         const hit = this.lookupExport(mod.f, segs[0]!, 0, new Set());
@@ -475,6 +516,18 @@ export class SymbolIndex {
 
   /** The type and its ancestors, nearest first (breadth first), bounded. */
   hierarchy(f: number, t: number): { types: { f: number; t: number }[]; externals: string[] } {
+    const ck = `${f}:${t}`;
+    const cached = this.hierarchyCache.get(ck);
+    if (cached) return cached;
+    const h = this.hierarchyUncached(f, t);
+    if (this.hierarchyCache.size < 200_000) this.hierarchyCache.set(ck, h);
+    return h;
+  }
+
+  private hierarchyUncached(
+    f: number,
+    t: number,
+  ): { types: { f: number; t: number }[]; externals: string[] } {
     const out: { f: number; t: number }[] = [];
     const externals: string[] = [];
     const seen = new Set<string>();
@@ -523,7 +576,9 @@ export class SymbolIndex {
   entOfTypeText(f: FileInfo, text: string | undefined): Ent | undefined {
     const r = receiverType(text);
     if (!r) return undefined;
-    return this.resolveName(f, r, 'type');
+    const e = this.resolveName(f, r, 'type');
+    // only types (and external packages) can be the type of a value; a function or module cannot
+    return e && (e.k === 'type' || e.k === 'ext' || e.k === 'amb') ? e : undefined;
   }
 }
 

@@ -70,6 +70,8 @@ describe('stdio server', () => {
       'analyze_bpmn',
       'analyze_openapi',
       'analyze_git',
+      'analyze_calls',
+      'analyze_types',
     ];
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));

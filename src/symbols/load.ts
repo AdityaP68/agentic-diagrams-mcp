@@ -48,6 +48,43 @@ const BATCH_FILES = 48;
 const BATCH_BYTES = 800_000;
 const RESERVED_PREFIXES = ['ext:', 'unresolved:'];
 
+/** Whole-run budgets on retained symbols: a repository of huge files cannot exhaust the main thread's memory. */
+export const TOTAL_CAPS = { calls: 1_500_000, fns: 300_000, types: 100_000 } as const;
+
+interface Totals {
+  calls: number;
+  fns: number;
+  types: number;
+}
+
+function capTotals(parse: FileParse, t: Totals, truncated: Set<string>): void {
+  const s = parse.symbols;
+  if (!s) return;
+  if (t.calls + s.calls.length > TOTAL_CAPS.calls) {
+    s.dropped.calls += s.calls.length;
+    s.calls = [];
+    s.jsx = [];
+    truncated.add('callSiteCap');
+  }
+  t.calls += s.calls.length;
+  if (t.fns + s.fns.length > TOTAL_CAPS.fns || t.types + s.types.length > TOTAL_CAPS.types) {
+    // declarations are referenced by index everywhere: drop the whole file's symbols, keep it a (declaration-free) source
+    s.dropped.fns += s.fns.length;
+    s.dropped.types += s.types.length;
+    s.dropped.calls += s.calls.length;
+    s.fns = [];
+    s.types = [];
+    s.calls = [];
+    s.jsx = [];
+    s.bindings = [];
+    s.reexports = [];
+    truncated.add('declarationCap');
+    return;
+  }
+  t.fns += s.fns.length;
+  t.types += s.types.length;
+}
+
 export async function loadSources(
   o: LoadOptions,
   sandbox: Sandbox,
@@ -87,6 +124,7 @@ export async function loadSources(
 
   const truncated = new Set<string>(discovery.truncated);
   const results = new Map<number, FileParse>();
+  const totals: Totals = { calls: 0, fns: 0, types: 0 };
   const pool = await ParsePool.open({ deadlineAt: o.parseDeadlineAt });
   const poolStats = pool.stats;
   try {
@@ -100,7 +138,10 @@ export async function loadSources(
       batch = [];
       batchBytes = 0;
       const p: Promise<void> = pool.submit(b).then((outcomes) => {
-        for (const x of outcomes) results.set(x.index, x.parse);
+        for (const x of outcomes) {
+          capTotals(x.parse, totals, truncated);
+          results.set(x.index, x.parse);
+        }
         inflight.delete(p);
       });
       p.catch(() => undefined);

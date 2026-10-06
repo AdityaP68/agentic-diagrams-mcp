@@ -100,19 +100,24 @@ export async function analyzeTypes(
     throw new DiagramError('INTERNAL', 'analyzer produced an invalid graph; see server stderr');
   }
   const graph = check.data;
+  // compute everything that can fail before writing anything
+  let mermaidOut: ReturnType<typeof exportMermaid> | undefined;
+  let mermaidFile: string | undefined;
+  if (input.mermaid) {
+    mermaidOut = exportMermaid({ type: 'class-diagram', spec: graph, direction: 'TB', config });
+    mermaidFile = `${input.name ? `${input.name}-` : ''}types-${mermaidOut.hash}.mmd`;
+    sandbox.resolveOutPath(mermaidFile);
+  }
   const saved = saveGraph(graph, 'types', sandbox, input.name);
 
   let mermaid: TypesResult['mermaid'];
-  if (input.mermaid) {
-    const r = exportMermaid({ type: 'class-diagram', spec: graph, direction: 'TB', config });
-    const file = `${input.name ? `${input.name}-` : ''}types-${r.hash}.mmd`;
-    sandbox.resolveOutPath(file);
+  if (mermaidOut && mermaidFile) {
     mermaid = {
-      path: sandbox.writeOutFile(file, r.text),
-      bytes: Buffer.byteLength(r.text),
-      validate: { ok: r.validate.ok },
-      warnings: r.warnings,
-      truncated: r.truncated,
+      path: sandbox.writeOutFile(mermaidFile, mermaidOut.text),
+      bytes: Buffer.byteLength(mermaidOut.text),
+      validate: { ok: mermaidOut.validate.ok },
+      warnings: mermaidOut.warnings,
+      truncated: mermaidOut.truncated,
     };
   }
 

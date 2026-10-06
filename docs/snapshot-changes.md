@@ -5,3 +5,4 @@
 - 2026-10-05T14:06:53.000Z M5 initial goldens for data structures and algorithm traces (27 files, m5.*)
 - 2026-10-06T00:27:53.000Z M4 goldens: highlight (graphviz, elk), import graph svg and ir.txt (m4.*); ir.txt regenerated once after dropping attrs.dynamic from non-literal dynamic imports
 - 2026-10-06T00:30:04.263Z M7a add m7a goldens
+- 2026-10-06T04:21:36.000Z M7b: initial goldens for analyze_calls and analyze_types (m7b.*)

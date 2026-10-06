@@ -1,0 +1,46 @@
+classDiagram
+    direction TB
+    class n0["Component"]
+    class n9["Missing"]
+    namespace g0 {
+        class n1["Widget"]
+    }
+    namespace g1 {
+        class n2["Base"]
+        class n3["Circle"]
+        class n4["Color"]
+        class n5["Named"]
+        class n6["Opts"]
+        class n7["Point"]
+        class n8["Shape"]
+    }
+    n1 : +Circle null shape
+    <<abstract>> n2
+    n2 : #number id
+    n2 : +name
+    n2 : +area() number
+    n3 : -Point center
+    n3 : +number radius
+    n3 : +constructor(center: Point, radius: number)
+    n3 : +area() number
+    n3 : +unit() Circle
+    <<enumeration>> n4
+    n4 : +Red
+    n4 : +Green
+    <<interface>> n5
+    n5 : +string label
+    <<interface>> n6
+    n6 : +boolean verbose
+    n6 : +run(cb: string) void
+    n7 : +number x
+    n7 : +number y
+    <<interface>> n8
+    n8 : +string name
+    n8 : +area() number
+    n0 <|-- n1
+    n1 --> n3
+    n9 <|.. n1
+    n8 <|.. n2
+    n2 <|-- n3
+    n3 --> n7
+    n8 <|-- n5

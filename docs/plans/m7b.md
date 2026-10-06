@@ -43,3 +43,11 @@ Estimate (output tokens plus helper-subagent tokens): about 420k. STOP and repor
 - Python and Java call resolution is weaker than TypeScript (dynamic typing, overloads); the spec lists supported patterns per language and the fixtures cover exactly those.
 - Worker protocol change touches shared parse code: M4 tests and goldens are the guard; any golden change needs a `snapshots:update` reason.
 - Rendering is delegated to `renderGraph` (caps apply and are reported; the saved IR is never discarded when a render hits a cap).
+
+## Deviations from the approved plan (recorded during the build)
+
+- Receivers resolve through **explicit declared types** (annotations, `new T()`, typed parameters and fields), not only unique-by-name statics: this is name-based, not inference, and gives Java and TypeScript useful recall. Python `x = T()` counts as a constructed type when `T` resolves to a class.
+- One shared extractor (`src/parse/symbols.ts`) and one shared index (`src/symbols/`) serve both tools; `src/calls/` and `src/types/` hold the builders. A `mode: "symbols"` job was added to the M4 parse worker (the default `imports` path is unchanged).
+- `analyze_types` writes a Mermaid `classDiagram` (`mermaid: true`) because Graphviz/ELK boxes show the type name only; member lists live in the IR attrs (`field:`/`method:` keys that `export_mermaid` reads).
+- Whole-run symbol budgets (`TOTAL_CAPS`) were added after the adversarial benchmark: 1.5M call sites, 300k functions, 100k types.
+- The React component tree (T6, stretch) is **not** built: the extractor already records JSX usage (`FileSymbols.jsx`) so `react-component-tree` can be added later without parser changes. It stays `planned`.
