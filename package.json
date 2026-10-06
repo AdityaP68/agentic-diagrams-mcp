@@ -24,6 +24,9 @@
     "catalog:matrix": "tsx scripts/catalog-matrix.ts",
     "evals": "node scripts/run-evals.mjs",
     "tools:cost": "node scripts/tool-cost.mjs",
+    "coverage": "node scripts/run-guarded.mjs vitest run --coverage",
+    "mutation": "stryker run",
+    "perf": "node scripts/perf.mjs",
     "plugin:pack": "node scripts/plugin-pack.mjs",
     "plugin:validate": "claude plugin validate plugin && claude plugin validate ."
   },

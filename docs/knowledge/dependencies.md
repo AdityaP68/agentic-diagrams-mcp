@@ -21,3 +21,15 @@ Bundled asset (not an npm dependency): `assets/fonts/DejaVuSans.ttf` v2.37 with 
 ## Development (exact-pinned)
 
 typescript 6.0.3, vitest 5.0.3, eslint 10.11.0, @eslint/js 10.0.1, typescript-eslint 8.71.0, prettier 3.9.9, tsx 4.23.15, @types/node 26.6.4, fast-check 4.10.2 (MIT, one dependency: pure-rand). Install-script packages: `esbuild`, `fsevents` (dev-only, scripts disabled by `.npmrc`).
+
+## Proposed development additions (M10, vetted, NOT installed: the owner adds them)
+
+Report: `docs/knowledge/vet-m10.md` (233 transitive packages; licenses: 187 MIT, 17 Apache-2.0, 12 MPL-2.0, 10 ISC, 4 BSD-3-Clause, 1 each 0BSD, BlueOak-1.0.0, CC-BY-4.0; an install script only in `fsevents`, which `.npmrc` keeps disabled).
+
+| Package                        | Version | Purpose                                          | Verdict                                                                                                                                                                       |
+| ------------------------------ | ------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| @vitest/coverage-v8            | 5.0.3   | line coverage (matches vitest 5.0.3)             | GO, dev-only                                                                                                                                                                  |
+| @stryker-mutator/core          | 10.0.0  | mutation testing (IR, graph algorithms, sandbox) | GO, dev-only. Uses `child_process` and a local `net` socket for its worker processes; its dashboard reporter sends results out only when configured (we do not configure it). |
+| @stryker-mutator/vitest-runner | 10.0.0  | runs the unit tests under mutation               | GO, dev-only                                                                                                                                                                  |
+
+None are in the production tree, so they are absent from the plugin runtime, the SBOM of the runtime and the static grep of production packages. The owner adds them from a terminal with `--save-dev --save-exact --ignore-scripts` (the exact command is in `docs/evidence/exit-criteria.md`), then runs `npm run coverage` and `npm run mutation`.

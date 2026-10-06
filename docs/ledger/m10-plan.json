@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M10",
+    "milestone": "M10",
+    "title": "Hardening, proofs and the evidence pack",
+    "estimate_fresh_tokens": 300000,
+    "baseline_est_fresh_tokens": 700000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

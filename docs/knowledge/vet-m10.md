@@ -1,0 +1,317 @@
+# Dependency vetting report
+
+Requested: @vitest/coverage-v8@5.0.3, @stryker-mutator/core, @stryker-mutator/vitest-runner
+Transitive packages: 233
+
+## Licenses
+- 0BSD: 1
+- Apache-2.0: 17
+- BSD-3-Clause: 4
+- BlueOak-1.0.0: 1
+- CC-BY-4.0: 1
+- ISC: 10
+- MIT: 187
+- MPL-2.0: 12
+
+## Install scripts (installed with --ignore-scripts)
+- fsevents@2.3.3
+
+## Packages containing network-API references (first 3 hits each)
+- @inquirer/external-editor
+    - @inquirer/external-editor/dist/index.js:2 from 'node:child_process'
+- @stryker-mutator/core
+    - @stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:1 from 'child_process'
+    - @stryker-mutator/core/dist/src/initializer/stryker-initializer.js:1 from 'child_process'
+    - @stryker-mutator/core/dist/src/logging/logging-client.js:1 from 'net'
+- @stryker-mutator/util
+    - @stryker-mutator/util/dist/src/child-process-as-promised.js:1 from 'child_process'
+- caniuse-lite
+    - caniuse-lite/data/features/xhr2.js:1 XMLHttpRequest
+- commander
+    - commander/lib/command.js:2 require('node:child_process'
+- cross-spawn
+    - cross-spawn/index.js:3 require('child_process'
+- detect-libc
+    - detect-libc/lib/detect-libc.js:6 require('child_process'
+- execa
+    - execa/lib/methods/main-async.js:2 from 'node:child_process'
+    - execa/lib/methods/main-sync.js:1 from 'node:child_process'
+    - execa/lib/methods/template.js:1 from 'node:child_process'
+- fast-uri
+    - fast-uri/test/websocket-query-preservation.test.js:6 WebSocket
+- mutation-testing-elements
+    - mutation-testing-elements/dist/index.cjs:20 fetch(
+    - mutation-testing-elements/dist/index.js:3616 fetch(
+    - mutation-testing-elements/dist/index.js:3685 EventSource
+- rolldown
+    - rolldown/dist/shared/binding-B4m_2rFW.mjs:29 require("node:child_process"
+    - rolldown/dist/shared/binding-B4m_2rFW.mjs:87 require("child_process"
+    - rolldown/dist/shared/bindingify-input-options-DCTviPFW.mjs:2357 WebSocket
+- rxjs
+    - rxjs/dist/bundles/rxjs.umd.js:6216 XMLHttpRequest
+    - rxjs/dist/bundles/rxjs.umd.js:6230 XMLHttpRequest
+    - rxjs/dist/bundles/rxjs.umd.js:6407 WebSocket
+- source-map
+    - source-map/lib/read-wasm-browser.js:7 fetch(
+- tinyexec
+    - tinyexec/dist/main.mjs:1 from "node:child_process"
+- tree-kill
+    - tree-kill/index.js:3 require('child_process'
+- tunnel
+    - tunnel/lib/tunnel.js:3 require('net'
+    - tunnel/lib/tunnel.js:4 require('tls'
+    - tunnel/lib/tunnel.js:5 require('http'
+- typed-rest-client
+    - typed-rest-client/HttpClient.js:17 require("http"
+    - typed-rest-client/HttpClient.js:18 require("https"
+    - typed-rest-client/handlers/ntlm.js:6 require("http"
+- unicorn-magic
+    - unicorn-magic/node.js:2 from 'node:child_process'
+- update-browserslist-db
+    - update-browserslist-db/check-npm-version.js:1 require('child_process'
+    - update-browserslist-db/index.js:1 require('child_process'
+- vite
+    - vite/dist/client/bundledDevClient.mjs:689 WebSocket
+    - vite/dist/client/bundledDevClient.mjs:1155 fetch(
+    - vite/dist/client/bundledDevClient.mjs:1186 WebSocket
+- vitest
+    - vitest/dist/chunks/doctor.CpHPRoza.js:1 from 'node:child_process'
+    - vitest/dist/chunks/index.DpLw24bj.js:12 from 'https'
+    - vitest/dist/chunks/index.DpLw24bj.js:13 from 'http'
+- why-is-node-running
+    - why-is-node-running/cli.js:2 from 'node:child_process'
+
+## All packages
+- @babel/code-frame@8.0.6 (MIT)
+- @babel/compat-data@8.0.5 (MIT)
+- @babel/core@8.0.6 (MIT)
+- @babel/generator@8.0.6 (MIT)
+- @babel/helper-annotate-as-pure@8.0.0 (MIT)
+- @babel/helper-compilation-targets@8.0.6 (MIT)
+- @babel/helper-create-class-features-plugin@8.0.6 (MIT)
+- @babel/helper-globals@8.0.6 (MIT)
+- @babel/helper-member-expression-to-functions@8.0.5 (MIT)
+- @babel/helper-module-imports@8.0.0 (MIT)
+- @babel/helper-module-transforms@8.0.6 (MIT)
+- @babel/helper-optimise-call-expression@8.0.0 (MIT)
+- @babel/helper-plugin-utils@8.0.1 (MIT)
+- @babel/helper-replace-supers@8.0.1 (MIT)
+- @babel/helper-skip-transparent-expression-wrappers@8.0.0 (MIT)
+- @babel/helper-string-parser@8.0.6 (MIT)
+- @babel/helper-validator-identifier@8.0.6 (MIT)
+- @babel/helper-validator-option@8.0.0 (MIT)
+- @babel/helpers@8.0.5 (MIT)
+- @babel/parser@8.0.6 (MIT)
+- @babel/plugin-proposal-decorators@8.0.2 (MIT)
+- @babel/plugin-syntax-decorators@8.0.1 (MIT)
+- @babel/plugin-syntax-jsx@8.0.1 (MIT)
+- @babel/plugin-syntax-typescript@8.0.3 (MIT)
+- @babel/plugin-transform-destructuring@8.0.5 (MIT)
+- @babel/plugin-transform-explicit-resource-management@8.0.5 (MIT)
+- @babel/plugin-transform-modules-commonjs@8.0.1 (MIT)
+- @babel/plugin-transform-react-display-name@8.0.1 (MIT)
+- @babel/plugin-transform-react-jsx@8.0.1 (MIT)
+- @babel/plugin-transform-react-jsx-development@8.0.1 (MIT)
+- @babel/plugin-transform-react-pure-annotations@8.0.1 (MIT)
+- @babel/plugin-transform-typescript@8.0.6 (MIT)
+- @babel/preset-react@8.0.1 (MIT)
+- @babel/preset-typescript@8.0.1 (MIT)
+- @babel/template@8.0.0 (MIT)
+- @babel/traverse@8.0.6 (MIT)
+- @babel/types@8.0.6 (MIT)
+- @bcoe/v8-coverage@1.0.2 (MIT)
+- @inquirer/ansi@2.0.9 (MIT)
+- @inquirer/checkbox@5.2.6 (MIT)
+- @inquirer/confirm@6.3.3 (MIT)
+- @inquirer/core@12.0.4 (MIT)
+- @inquirer/editor@5.3.4 (MIT)
+- @inquirer/expand@5.1.6 (MIT)
+- @inquirer/external-editor@3.0.6 (MIT)
+- @inquirer/figures@2.0.9 (MIT)
+- @inquirer/input@5.1.7 (MIT)
+- @inquirer/number@4.2.4 (MIT)
+- @inquirer/password@5.2.3 (MIT)
+- @inquirer/prompts@8.7.3 (MIT)
+- @inquirer/rawlist@5.3.6 (MIT)
+- @inquirer/search@4.3.4 (MIT)
+- @inquirer/select@5.2.6 (MIT)
+- @inquirer/type@4.2.0 (MIT)
+- @jridgewell/gen-mapping@0.4.0-beta.0 (MIT)
+- @jridgewell/resolve-uri@3.1.2 (MIT)
+- @jridgewell/sourcemap-codec@1.6.0 (MIT)
+- @jridgewell/trace-mapping@0.3.31 (MIT)
+- @oxc-project/types@0.152.0 (MIT)
+- @rolldown/binding-android-arm-eabi@1.2.12 (MIT)
+- @rolldown/binding-android-arm64@1.2.12 (MIT)
+- @rolldown/binding-darwin-arm64@1.2.12 (MIT)
+- @rolldown/binding-darwin-x64@1.2.12 (MIT)
+- @rolldown/binding-freebsd-x64@1.2.12 (MIT)
+- @rolldown/binding-linux-arm-gnueabihf@1.2.12 (MIT)
+- @rolldown/binding-linux-arm64-gnu@1.2.12 (MIT)
+- @rolldown/binding-linux-arm64-musl@1.2.12 (MIT)
+- @rolldown/binding-linux-ppc64-gnu@1.2.12 (MIT)
+- @rolldown/binding-linux-s390x-gnu@1.2.12 (MIT)
+- @rolldown/binding-linux-x64-gnu@1.2.12 (MIT)
+- @rolldown/binding-linux-x64-musl@1.2.12 (MIT)
+- @rolldown/binding-openharmony-arm64@1.2.12 (MIT)
+- @rolldown/binding-win32-arm64-msvc@1.2.12 (MIT)
+- @rolldown/binding-win32-x64-msvc@1.2.12 (MIT)
+- @rolldown/pluginutils@1.0.1 (MIT)
+- @sec-ant/readable-stream@0.4.1 (MIT)
+- @sindresorhus/merge-streams@4.0.0 (MIT)
+- @stryker-mutator/api@10.0.0 (Apache-2.0)
+- @stryker-mutator/core@10.0.0 (Apache-2.0)
+- @stryker-mutator/instrumenter@10.0.0 (Apache-2.0)
+- @stryker-mutator/util@10.0.0 (Apache-2.0)
+- @stryker-mutator/vitest-runner@10.0.0 (Apache-2.0)
+- @types/chai@5.2.3 (MIT)
+- @types/deep-eql@4.0.2 (MIT)
+- @types/estree@1.0.9 (MIT)
+- @types/gensync@1.0.5 (MIT)
+- @types/jsesc@2.5.1 (MIT)
+- @vitest/coverage-v8@5.0.3 (MIT)
+- @vitest/istanbul-lib-coverage@1.0.2 (MIT)
+- @vitest/istanbul-lib-report@1.0.2 (MIT)
+- @vitest/mocker@5.0.3 (MIT)
+- @vitest/spy@5.0.3 (MIT)
+- ajv@8.20.0 (MIT)
+- angular-html-parser@10.11.0 (MIT)
+- assertion-error@2.0.1 (MIT)
+- ast-v8-to-istanbul@1.0.7 (MIT)
+- balanced-match@4.0.4 (MIT)
+- baseline-browser-mapping@2.11.27 (Apache-2.0)
+- brace-expansion@5.0.12 (MIT)
+- browserslist@4.29.3 (MIT)
+- call-bind-apply-helpers@1.0.2 (MIT)
+- call-bound@1.0.4 (MIT)
+- caniuse-lite@1.0.30001814 (CC-BY-4.0)
+- chai@6.3.0 (MIT)
+- chalk@5.6.2 (MIT)
+- chardet@2.2.0 (MIT)
+- cli-width@4.1.0 (ISC)
+- commander@14.0.3 (MIT)
+- convert-source-map@2.0.0 (MIT)
+- cross-spawn@7.0.6 (MIT)
+- des.js@1.1.0 (MIT)
+- detect-libc@2.1.2 (Apache-2.0)
+- diff-match-patch@1.0.5 (Apache-2.0)
+- dunder-proto@1.0.1 (MIT)
+- electron-to-chromium@1.5.445 (ISC)
+- emoji-regex@10.6.0 (MIT)
+- empathic@2.1.0 (MIT)
+- es-define-property@1.0.1 (MIT)
+- es-errors@1.3.0 (MIT)
+- es-module-lexer@2.3.2 (MIT)
+- es-object-atoms@1.1.2 (MIT)
+- escalade@3.2.0 (MIT)
+- estree-walker@3.0.3 (MIT)
+- execa@9.6.1 (MIT)
+- expect-type@1.4.0 (Apache-2.0)
+- fast-deep-equal@3.1.3 (MIT)
+- fast-string-truncated-width@3.0.3 (MIT)
+- fast-string-width@3.0.2 (MIT)
+- fast-uri@3.1.8 (BSD-3-Clause)
+- fast-wrap-ansi@0.2.2 (MIT)
+- fdir@6.5.0 (MIT)
+- figures@6.1.0 (MIT)
+- flru@1.0.2 (MIT)
+- fsevents@2.3.3 (MIT)
+- function-bind@1.1.2 (MIT)
+- gensync@1.0.0-beta.2 (MIT)
+- get-intrinsic@1.3.0 (MIT)
+- get-proto@1.0.1 (MIT)
+- get-stream@9.0.1 (MIT)
+- gopd@1.2.0 (MIT)
+- has-symbols@1.1.0 (MIT)
+- hasown@2.0.4 (MIT)
+- human-signals@8.0.1 (Apache-2.0)
+- iconv-lite@0.7.3 (MIT)
+- import-meta-resolve@4.2.0 (MIT)
+- inherits@2.0.4 (ISC)
+- is-plain-obj@4.1.0 (MIT)
+- is-stream@4.0.1 (MIT)
+- is-unicode-supported@2.1.0 (MIT)
+- isexe@2.0.0 (ISC)
+- js-md4@0.3.2 (MIT)
+- js-tokens@10.0.0 (MIT)
+- jsesc@3.1.0 (MIT)
+- json-rpc-2.0@1.8.1 (MIT)
+- json-schema-traverse@1.0.0 (MIT)
+- json5@2.2.3 (MIT)
+- lightningcss@1.33.0 (MPL-2.0)
+- lightningcss-android-arm64@1.33.0 (MPL-2.0)
+- lightningcss-darwin-arm64@1.33.0 (MPL-2.0)
+- lightningcss-darwin-x64@1.33.0 (MPL-2.0)
+- lightningcss-freebsd-x64@1.33.0 (MPL-2.0)
+- lightningcss-linux-arm-gnueabihf@1.33.0 (MPL-2.0)
+- lightningcss-linux-arm64-gnu@1.33.0 (MPL-2.0)
+- lightningcss-linux-arm64-musl@1.33.0 (MPL-2.0)
+- lightningcss-linux-x64-gnu@1.33.0 (MPL-2.0)
+- lightningcss-linux-x64-musl@1.33.0 (MPL-2.0)
+- lightningcss-win32-arm64-msvc@1.33.0 (MPL-2.0)
+- lightningcss-win32-x64-msvc@1.33.0 (MPL-2.0)
+- lodash.groupby@4.6.0 (MIT)
+- magic-string@1.4.3 (MIT)
+- magicast@0.5.5 (MIT)
+- @babel/helper-string-parser@7.29.7 (MIT)
+- @babel/helper-validator-identifier@7.29.7 (MIT)
+- @babel/parser@7.29.9 (MIT)
+- @babel/types@7.29.8 (MIT)
+- math-intrinsics@1.1.0 (MIT)
+- minimalistic-assert@1.0.1 (ISC)
+- minimatch@10.2.6 (BlueOak-1.0.0)
+- mutation-server-protocol@0.4.1 (Apache-2.0)
+- mutation-testing-elements@3.8.4 (Apache-2.0)
+- mutation-testing-metrics@3.8.4 (Apache-2.0)
+- mutation-testing-report-schema@3.8.4 (Apache-2.0)
+- mute-stream@3.0.0 (ISC)
+- nanoid@3.3.20 (MIT)
+- node-releases@2.0.57 (MIT)
+- npm-run-path@6.0.0 (MIT)
+- path-key@4.0.0 (MIT)
+- object-inspect@1.13.4 (MIT)
+- obug@2.2.1 (MIT)
+- parse-ms@4.0.0 (MIT)
+- path-key@3.1.1 (MIT)
+- picocolors@1.1.1 (ISC)
+- picomatch@4.0.7 (MIT)
+- postcss@8.5.29 (MIT)
+- pretty-ms@9.3.1 (MIT)
+- progress@2.0.3 (MIT)
+- qs@6.15.1 (BSD-3-Clause)
+- require-from-string@2.0.2 (MIT)
+- rolldown@1.2.12 (MIT)
+- rxjs@7.8.2 (Apache-2.0)
+- safer-buffer@2.1.2 (MIT)
+- semver@7.8.5 (ISC)
+- shebang-command@2.0.0 (MIT)
+- shebang-regex@3.0.0 (MIT)
+- side-channel@1.1.1 (MIT)
+- side-channel-list@1.0.1 (MIT)
+- side-channel-map@1.0.1 (MIT)
+- side-channel-weakmap@1.0.2 (MIT)
+- signal-exit@4.1.0 (ISC)
+- source-map@0.7.6 (BSD-3-Clause)
+- source-map-js@1.2.2 (BSD-3-Clause)
+- std-env@4.3.0 (MIT)
+- strip-final-newline@4.0.0 (MIT)
+- tinybench@6.2.0 (MIT)
+- tinyexec@1.3.1 (MIT)
+- tinyglobby@0.2.17 (MIT)
+- tinyrainbow@3.2.0 (MIT)
+- tree-kill@1.2.2 (MIT)
+- tslib@2.8.1 (0BSD)
+- tunnel@0.0.6 (MIT)
+- typed-inject@5.0.0 (Apache-2.0)
+- typed-rest-client@2.3.1 (MIT)
+- underscore@1.13.8 (MIT)
+- unicorn-magic@0.3.0 (MIT)
+- update-browserslist-db@1.3.3 (MIT)
+- verkit@0.3.2 (MIT)
+- vite@8.3.3 (MIT)
+- vitest@5.0.3 (MIT)
+- weapon-regex@2.0.6 (Apache-2.0)
+- which@2.0.2 (ISC)
+- why-is-node-running@3.2.1 (MIT)
+- yoctocolors@2.2.0 (MIT)
+- zod@4.6.5 (MIT)

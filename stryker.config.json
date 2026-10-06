@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker/master/packages/core/schema/stryker-core.schema.json",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.mutation.config.ts" },
+  "mutate": ["src/ir/**/*.ts", "src/graph/**/*.ts", "src/sandbox.ts"],
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": { "fileName": "diagram-out/mutation/report.json" },
+  "thresholds": { "high": 85, "low": 70, "break": 70 },
+  "tempDirName": "diagram-out/stryker-tmp",
+  "cleanTempDir": true,
+  "timeoutMS": 30000
+}
