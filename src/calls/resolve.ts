@@ -159,12 +159,14 @@ export class CallResolver {
   private bare(f: FileInfo, fn: SymFn | undefined, c: SymCall): Target {
     const idx = this.idx;
     if (fn?.nested.includes(c.name)) return { k: 'skip', why: 'nested' };
+    let externalBase: string | undefined;
     if (f.family === 'java') {
       // methods of the enclosing class (and its outer classes), then inherited ones
       let t: number | undefined = fn?.owner;
       for (let hops = 0; t !== undefined && hops < 8; hops++) {
         const found = idx.findMethods(f.idx, t, c.name);
         if (found.fns.length > 0) return this.pick(found.fns, c.argc, c.name);
+        externalBase ??= found.externals.find((e) => !e.startsWith('?'));
         t = f.syms.types[t]?.outer;
       }
       const statics = idx.resolveStaticImport(f, c.name);
@@ -183,6 +185,7 @@ export class CallResolver {
     }
     if (ent?.k === 'ext') return { k: 'ext', name: ent.name };
     if (ent?.k === 'module') return { k: 'unres', reason: 'not-found', name: c.name };
+    if (externalBase) return { k: 'ext', name: externalBase };
     if (isBuiltinName(f, c.name)) return { k: 'skip', why: 'builtin' };
     return { k: 'unres', reason: 'not-found', name: c.name };
   }

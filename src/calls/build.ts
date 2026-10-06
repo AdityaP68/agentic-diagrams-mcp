@@ -71,6 +71,7 @@ export function findEntries(idx: SymbolIndex, entry: string): string[] {
   const qualified: string[] = [];
   const simple: string[] = [];
   const labels: string[] = [];
+  const typeHits: string[][] = [];
   for (const f of idx.files) {
     f.syms.fns.forEach((fn, i) => {
       if (fn.synthetic) return;
@@ -83,12 +84,15 @@ export function findEntries(idx: SymbolIndex, entry: string): string[] {
     f.syms.types.forEach((t, ti) => {
       if (f.typeQ[ti] !== entry && `${f.rel}#${f.typeId[ti]!}` !== entry) return;
       const ctors = f.syms.fns.flatMap((fn, i) =>
-        fn.owner === ti && fn.kind === 'ctor' ? [i] : [],
+        fn.owner === ti && !fn.synthetic && fn.kind === 'ctor' ? [i] : [],
       );
-      if (ctors.length > 0) for (const i of ctors) qualified.push(keyF(f.idx, i));
-      else qualified.push(keyC(f.idx, ti));
+      const keys = ctors.length > 0 ? ctors.map((i) => keyF(f.idx, i)) : [keyC(f.idx, ti)];
+      typeHits.push(keys);
     });
   }
+  // a class name means all its constructors (or the class node); two classes with that name are ambiguous
+  if (exact.length === 0 && qualified.length === 0 && typeHits.length === 1) return typeHits[0]!;
+  for (const keys of typeHits) qualified.push(...keys);
   const pick = exact.length > 0 ? exact : qualified.length > 0 ? qualified : simple;
   if (pick.length === 1 || (exact.length > 0 && pick.length > 0)) return pick;
   if (pick.length === 0)
@@ -196,9 +200,11 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
   const all = [...edges.values()].sort((a, b) => cmp(a.src, b.src) || cmp(a.dst, b.dst));
   let selected = all;
   let entryInfo: CallsSummary['entry'];
+  let entryKeys: string[] = [];
   const more = new Set<string>();
   if (o.mode !== 'all') {
     const entries = findEntries(idx, o.entry ?? '');
+    entryKeys = entries;
     entryInfo = { id: entries[0]!, count: entries.length };
     const out = new Map<string, Edge[]>();
     const inn = new Map<string, Edge[]>();
@@ -240,7 +246,7 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
     nodeKeys.add(e.src);
     nodeKeys.add(e.dst);
   }
-  if (entryInfo) nodeKeys.add(entryInfo.id);
+  for (const k of entryKeys) nodeKeys.add(k);
   if (o.mode === 'all') {
     // functions that make no calls and receive none are still functions of the program: keep them
     for (const f of idx.files)
@@ -480,7 +486,9 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
       },
       externals,
       byLanguage: sortRecord(byLanguage),
-      ...(entryInfo ? { entry: entryInfo } : {}),
+      ...(entryInfo
+        ? { entry: { id: idOf.get(entryInfo.id) ?? entryInfo.id, count: entryInfo.count } }
+        : {}),
     },
     truncated: [...truncated].sort(cmp),
   };

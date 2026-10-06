@@ -817,6 +817,13 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
           // components: `const App: FC = () => ...` is a function named App
           continue;
         }
+        if (
+          name &&
+          value &&
+          (value.type === 'arrow_function' || value.type === 'function_expression') &&
+          ctx.fn >= 0
+        )
+          st.fns[ctx.fn]!.nested.push(name);
         if (name) {
           let type = declared;
           if (!type && value?.type === 'new_expression') {
@@ -1189,14 +1196,16 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
         }
       }
       if (form === 'bare' && name === '') form = 'dynamic';
-      st.addCall({
-        fn: ctx.fn,
-        line: line(n),
-        form,
-        name,
-        ...(recv ? { recv } : {}),
-        argc: argCount(args),
-      });
+      // `super()` only supplies the receiver of `super().m()` (a member call): it is not a construction
+      if (form !== 'super')
+        st.addCall({
+          fn: ctx.fn,
+          line: line(n),
+          form,
+          name,
+          ...(recv ? { recv } : {}),
+          argc: argCount(args),
+        });
       if (f && f.type !== 'identifier') push(f, ctx);
       push(args, ctx);
       return;
@@ -1215,6 +1224,7 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       }
       if (left?.type === 'identifier') {
         const nm = nameOf(left);
+        if (nm && right?.type === 'lambda' && ctx.fn >= 0) st.fns[ctx.fn]!.nested.push(nm);
         if (nm && ctx.fn === -1 && ctx.ty >= 0) {
           st.addMember(ctx.ty, {
             name: nm,
