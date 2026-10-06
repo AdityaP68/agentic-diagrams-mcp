@@ -77,7 +77,9 @@ describe('stdio server', () => {
       expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));
       expect(t.inputSchema.type).toBe('object');
     }
-    expect(first).toBeLessThan(1500);
+    // the 1.5 s budget is measured in isolation by `npm run perf` (0.17 s); inside the parallel suite and on a cold
+    // clone the first start can take several times longer, so this only guards against a hang
+    expect(first).toBeLessThan(6000);
     await client.close();
   });
 
