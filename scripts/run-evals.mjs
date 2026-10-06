@@ -17,7 +17,7 @@ const arg = (name, d) => {
 const prompts = JSON.parse(readFileSync(join(root, 'test/evals/prompts.json'), 'utf8'));
 const ids = arg('ids')?.split(',');
 const limit = Number(arg('limit', '0'));
-const concurrency = Number(arg('concurrency', '3'));
+const concurrency = Math.max(1, Number.parseInt(arg('concurrency', '3'), 10) || 3);
 const timeoutMs = Number(arg('timeout', '120')) * 1000;
 const chosen = prompts.filter((p) => !ids || ids.includes(p.id)).slice(0, limit || undefined);
 
@@ -53,6 +53,7 @@ function runOne(p) {
     let buf = '';
     let finished = false;
     let apiError;
+    let sawResult = false;
     const finish = (note) => {
       if (finished) return;
       finished = true;
@@ -62,6 +63,8 @@ function runOne(p) {
       const usedDiagrams = calls.some((c) => c.skill || c.tool);
       const first = calls.find((c) => c.tool)?.tool;
       // a run that never reached the model (auth, network, rate limit) proves nothing: invalid, never a pass
+      // no result event at all (process exit, timeout, spawn failure) means the run is not evidence either way
+      if (!apiError && !sawResult && note !== 'decided') apiError = note;
       const pass = apiError
         ? false
         : p.expect.length === 0
@@ -104,12 +107,17 @@ function runOne(p) {
           }
         }
         if (ev.type === 'result') {
+          sawResult = true;
           if (ev.is_error) apiError = ev.terminal_reason ?? 'error';
           return finish('result');
         }
       }
     });
     child.on('exit', () => finish('exit'));
+    child.on('error', (e) => {
+      apiError = `spawn: ${e.code ?? 'error'}`;
+      finish('spawn-error');
+    });
   });
 }
 

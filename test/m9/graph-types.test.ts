@@ -1,5 +1,6 @@
 // One sample per Graph IR catalog type, rendered through render_graph (evidence for the `supported` status of those
 // types in src/catalog-tools.ts) and, where a Mermaid form exists, exported as Mermaid text.
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { validateAuthoring } from '../../src/authoring/validate.ts';
 import { CATALOG } from '../../src/catalog.ts';
@@ -309,6 +310,14 @@ describe('Graph IR catalog types', () => {
         expect(r.engine).toBe(engine);
         expect(r.files.map((f) => f.kind).sort()).toEqual(['png', 'source', 'svg']);
         expect(r.stats.nodes).toBe(sample.nodes.length);
+        // the picture carries every label (nodes, edges and groups), not just any graph
+        const svg = readFileSync(r.files.find((f) => f.kind === 'svg')!.path, 'utf8');
+        for (const [, label] of sample.nodes)
+          expect(svg, `${id}/${engine}: ${label}`).toContain(label);
+        for (const [, , label] of sample.edges)
+          if (label) expect(svg, `${id}/${engine}: edge ${label}`).toContain(label);
+        for (const [, label] of sample.groups ?? [])
+          expect(svg, `${id}/${engine}: group ${label}`).toContain(label);
       }
     },
     120_000,

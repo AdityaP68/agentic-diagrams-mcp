@@ -34,7 +34,8 @@ const deps = listing
 
 rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
-const copy = (rel) => cpSync(join(root, rel), join(dest, rel), { recursive: true });
+const copy = (rel) =>
+  cpSync(join(root, rel), join(dest, rel), { recursive: true, verbatimSymlinks: true });
 for (const rel of [
   'bin',
   'dist',

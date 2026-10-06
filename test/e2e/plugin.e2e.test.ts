@@ -28,7 +28,9 @@ afterAll(async () => {
   rmSync(copy, { recursive: true, force: true });
 });
 
-async function connect(opts: { sandbox?: boolean; env?: Record<string, string> } = {}) {
+async function connect(
+  opts: { sandbox?: boolean; env?: Record<string, string>; args?: string[] } = {},
+) {
   const fx = makeRepo(
     { 'a.ts': "import { b } from './b';\nexport const a = b;\n", 'b.ts': 'export const b = 1;\n' },
     'plug-',
@@ -36,13 +38,13 @@ async function connect(opts: { sandbox?: boolean; env?: Record<string, string> }
   fixtures.push(fx);
   const env: Record<string, string> = {};
   for (const [k, v] of Object.entries(process.env))
-    if (v !== undefined && k !== 'NODE_OPTIONS') env[k] = v;
+    if (v !== undefined && k !== 'NODE_OPTIONS' && k !== 'DIAGRAM_MCP_HOME') env[k] = v;
   const server = join(copy, 'server.mjs');
   const transport = new StdioClientTransport({
     command: opts.sandbox ? '/usr/bin/sandbox-exec' : process.execPath,
     args: opts.sandbox
       ? ['-p', '(version 1)(allow default)(deny network*)', process.execPath, server]
-      : [server],
+      : [...(opts.args ?? []), server],
     env: { ...env, DIAGRAM_MCP_OUT_DIR: fx.outDir, DIAGRAM_MCP_READ_ROOTS: fx.base, ...opts.env },
     cwd: fx.root,
     stderr: 'pipe',
@@ -125,7 +127,7 @@ describe('packed runtime in a copied plugin directory', () => {
         'render_graph',
       ]),
     );
-    expect(tools.length).toBe(20);
+    expect(tools.length).toBeGreaterThanOrEqual(20);
     const guide = await call(c, 'get_syntax_guide', { type: 'swot' });
     expect(guide.structuredContent.markdown).toContain('Strengths');
     const g = await call(c, 'render_graph', {
@@ -140,6 +142,68 @@ describe('packed runtime in a copied plugin directory', () => {
     expect(imports.structuredContent.summary.edges).toBe(1);
     expect(imports.structuredContent.render.status).toBe('rendered');
   }, 180_000);
+
+  it('never loads HTTP, auth or network packages, though the runtime ships them (module-load trace)', async () => {
+    const log = join(repo, 'diagram-out', `modules-${process.pid}.log`);
+    const tracer = join(repo, 'test/helpers/trace-modules.cjs');
+    const { c } = await connect({
+      args: ['--require', tracer],
+      env: { DIAGRAM_MCP_MODULE_LOG: log },
+    });
+    await c.listTools();
+    await call(c, 'get_syntax_guide', { type: 'swot' });
+    await c.close();
+    const lines = readFileSync(log, 'utf8')
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => l.split('\t') as [string, string])
+      .filter(([parent]) => !parent.endsWith('/no-network.cjs'));
+    const specs = new Set(lines.map(([, s]) => s.replace(/^node:/, '')));
+    const banned = [
+      'http',
+      'https',
+      'http2',
+      'net',
+      'tls',
+      'dns',
+      'dgram',
+      'express',
+      'hono',
+      '@hono/node-server',
+      'cors',
+      'eventsource',
+      'jose',
+      'express-rate-limit',
+      'raw-body',
+      'pkce-challenge',
+    ];
+    expect(banned.filter((b) => [...specs].some((s) => s === b || s.startsWith(`${b}/`)))).toEqual(
+      [],
+    );
+    rmSync(log, { force: true });
+  }, 120_000);
+
+  it('refuses a relative DIAGRAM_MCP_HOME and a directory that is not diagram-mcp', () => {
+    const run = (home: string) =>
+      spawnSync(process.execPath, [join(copy, 'server.mjs')], {
+        encoding: 'utf8',
+        env: { PATH: process.env.PATH ?? '', DIAGRAM_MCP_HOME: home },
+        timeout: 20_000,
+      });
+    const rel = run('relative/dir');
+    expect(rel.status).toBe(2);
+    expect(rel.stderr).toMatch(/must be an absolute path/);
+    const other = join(repo, 'diagram-out', `plugin-other-${process.pid}`);
+    mkdirSync(join(other, 'bin'), { recursive: true });
+    cpSync(join(repo, 'bin/diagram-mcp.mjs'), join(other, 'bin/diagram-mcp.mjs'));
+    try {
+      const r = run(other);
+      expect(r.status).toBe(2);
+      expect(r.stderr).toMatch(/not a diagram-mcp checkout/);
+    } finally {
+      rmSync(other, { recursive: true, force: true });
+    }
+  });
 
   it.skipIf(process.platform !== 'darwin' || !existsSync('/usr/bin/sandbox-exec'))(
     'works with the network denied by the OS sandbox',

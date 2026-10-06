@@ -1,13 +1,13 @@
 # STATE
 
-**Done and tagged:** M0, M1, M2, M3, M4, M5, M6, M7a, M7b, M8. **Remaining:** M9, M10; charts are v1.1.
-**Status:** `main` has 18 tools (M7b added `analyze_calls`, `analyze_types`): `list_diagram_types`, `validate_diagram`, `render_graph`, `analyze_filesystem`, `render_data_structure`, `render_algorithm_trace`, `render_diagram`, `export_mermaid`, `analyze_imports`, `query_graph`, `transform_graph`, `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`, `analyze_git`. 2,452 tests green (one Linux-only test skipped on macOS).
+**Done and tagged:** M0, M1, M2, M3, M4, M5, M6, M7a, M7b, M8, M9. **Remaining:** M10 (after the tool-surface decision); charts are v1.1.
+**Status:** `main` has 20 tools (M7b added `analyze_calls`, `analyze_types`; M9 added `get_syntax_guide`, `render_batch`): `list_diagram_types`, `validate_diagram`, `render_graph`, `analyze_filesystem`, `render_data_structure`, `render_algorithm_trace`, `render_diagram`, `export_mermaid`, `analyze_imports`, `query_graph`, `transform_graph`, `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`, `analyze_git`, `get_syntax_guide`, `render_batch`. 2,600 tests green (one Linux-only test skipped on macOS).
 
 ## Next steps
 
-1. **Process task before M9 (proposed, not started)**: shared hostile-input harness for all analyzers (no-file-text-in-output fuzz, determinism at caps, id uniqueness), a short top-rules file replacing the always-loaded `lessons.md`, one black-box writer per milestone. See the owner discussion after M7b.
+1. **Tool surface decision (owner)**: `docs/plans/tool-surface.md` (20 tools, about 10,500 tokens of tool definitions; proposal: 8 to 11 tools). Decide before M10 because the evals, evidence pack and plugin skill name the tools. `npm run tools:cost` measures it.
 2. **Charts: decided 2026-10-06, after M10 (v1.1).** The 16 chart catalog types stay `planned` in v1; v1 ships as M9, M10 after M7b. Plan for v1.1: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap/chart-sunburst; sankey and chord either custom or vetted `d3-sankey`/`d3-chord` (owner picks then). `list_diagram_types` must report charts as not supported in v1 (M9 check).
-3. **M9**: shipped skill, slash commands, plugin packaging from a local path; `get_syntax_guide`; hook `validateCustomDiagram()` (M6) into `validate_diagram`; extend `list_diagram_types`; fill `docs/knowledge/diagram-catalog.md`.
+3. **M9 done** (plugin: `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local`; `claude --plugin-dir plugin` also works). Open: the live skill-trigger eval could not run inside a session (`npm run evals` from a normal terminal; 40 prompts in `test/evals/prompts.json`).
 4. **M10**: Linux `unshare -n` run, performance budgets, LLM evals, mutation tests, coverage targets, evidence pack (SBOM, licenses, static network grep, threat model); fold per-milestone docs under `docs/knowledge/spec/`, `engine-notes/`, `syntax/` into the main docs.
 
 ## Process

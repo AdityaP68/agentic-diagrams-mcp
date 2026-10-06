@@ -39,7 +39,7 @@ export function register(ctx: ToolContext): void {
         const p = PLANNED[c.id];
         return {
           ...c,
-          ...(s ? { tools: s.tools, guide: c.id } : {}),
+          ...(s ? { tools: s.tools, guide: c.id, ...(s.note ? { note: s.note } : {}) } : {}),
           ...(!s && p ? { reason: p.reason, plannedFor: p.plannedFor } : {}),
         };
       });

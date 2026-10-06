@@ -31,7 +31,7 @@ export function register(ctx: ToolContext): void {
     }),
   );
 
-  const item = z.object({
+  const item = z.strictObject({
     graph: z.unknown().describe('Graph IR document'),
     name: z
       .string()
@@ -63,14 +63,16 @@ export function register(ctx: ToolContext): void {
       const total = config.limits.timeoutMs;
       const results: Record<string, unknown>[] = [];
       for (const [i, it] of items.entries()) {
-        const remaining = total - (Date.now() - t0);
         try {
-          if (remaining <= 0)
+          const early = total - (Date.now() - t0);
+          if (early <= 0)
             throw new DiagramError('TIMEOUT', 'the batch time budget is spent before this item', {
               path: `items[${i}]`,
               hint: 'send fewer or smaller graphs per call',
             });
           const g = parseGraph(it.graph, config);
+          // the budget left AFTER parsing and validating this item
+          const remaining = total - (Date.now() - t0);
           const r = await renderGraph(
             g,
             {

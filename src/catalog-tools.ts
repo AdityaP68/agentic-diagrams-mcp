@@ -9,6 +9,10 @@ export interface Support {
   guide: string;
   /** Repository files that prove it works (goldens, ground-truth tests); all must exist. */
   evidence: string[];
+  /** Pattern that at least one evidence file must contain, so the evidence is about THIS type. */
+  proof?: string;
+  /** Caveat shown in listings and the matrix (for example: drawn as plain boxes). */
+  note?: string;
 }
 export interface Planned {
   reason: string;
@@ -27,10 +31,12 @@ const mermaidOnly = (id: string): Support => ({
   guide: `mermaid-${id}`,
   evidence: [`test/golden/m8.${id}.mmd`],
 });
+/** Graph IR types whose notation (diamonds, pseudo states, persons) exists only in the Mermaid export. */
 const mermaidGraph = (id: string, evidence: string[]): Support => ({
-  tools: ['render_graph', 'export_mermaid'],
-  guide: `mermaid-${id}`,
+  tools: ['export_mermaid', 'render_graph'],
+  guide: 'graph-ir',
   evidence: [`test/golden/m8.${id}.mmd`, ...evidence],
+  note: 'export_mermaid draws the notation; render_graph draws every node as a plain box (kind only changes the fill)',
 });
 const ds = (id: string): Support => ({
   tools: ['render_data_structure'],
@@ -46,11 +52,13 @@ const graphIr = (): Support => ({
   tools: ['render_graph'],
   guide: 'graph-ir',
   evidence: ['test/m9/graph-types.test.ts'],
+  note: 'drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape',
 });
-const analyzer = (tool: string, evidence: string[]): Support => ({
+const analyzer = (tool: string, evidence: string[], proof?: string): Support => ({
   tools: [tool],
   guide: 'analyzers',
   evidence,
+  ...(proof ? { proof } : {}),
 });
 
 export const SUPPORT: Record<string, Support> = {
@@ -62,27 +70,27 @@ export const SUPPORT: Record<string, Support> = {
   'call-graph': analyzer('analyze_calls', ['test/golden/m7b.calls.ts.ir.txt']),
   'class-diagram': {
     tools: ['analyze_types', 'export_mermaid'],
-    guide: 'mermaid-class-diagram',
+    guide: 'analyzers',
     evidence: ['test/golden/m7b.types.ts.ir.txt', 'test/golden/m8.class-diagram.mmd'],
   },
   'git-graph': {
     tools: ['analyze_git', 'export_mermaid'],
-    guide: 'mermaid-git-graph',
+    guide: 'analyzers',
     evidence: ['test/golden/m8.git-graph.mmd', 'test/m7a/gt-git.e2e.test.ts'],
   },
   // data and infra analyzers
   'er-diagram': {
     tools: ['analyze_schema', 'export_mermaid'],
-    guide: 'mermaid-er-diagram',
+    guide: 'analyzers',
     evidence: ['test/golden/m7a.schema.er.txt', 'test/golden/m8.er-diagram.mmd'],
   },
   'schema-dependency': analyzer('analyze_schema', ['test/golden/m7a.schema.dependency.txt']),
   'openapi-endpoint-tree': analyzer('analyze_openapi', ['test/golden/m7a.openapi.txt']),
-  'helm-topology': analyzer('analyze_infra', ['test/golden/m7a.infra.txt']),
-  'k8s-topology': analyzer('analyze_infra', ['test/golden/m7a.infra.txt']),
-  'docker-compose': analyzer('analyze_infra', ['test/golden/m7a.infra.txt']),
-  'terraform-graph': analyzer('analyze_infra', ['test/golden/m7a.infra.txt']),
-  'ci-cd-dag': analyzer('analyze_infra', ['test/golden/m7a.infra.txt']),
+  'helm-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'helm'),
+  'k8s-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'kubernetes'),
+  'docker-compose': analyzer('analyze_infra', ['test/golden/m7a.infra.txt'], 'compose'),
+  'terraform-graph': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'terraform'),
+  'ci-cd-dag': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'github-actions'),
   bpmn: analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),
   swimlane: analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),
   // Graph IR diagrams drawn by render_graph (flowcharts, architecture maps, org charts, networks, trees)

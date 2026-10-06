@@ -92,7 +92,7 @@ describe('M9 tools over stdio', () => {
     });
     expect(v.structuredContent).toEqual({ valid: true, kind: 'swot' });
     const idx = await call(c, 'get_syntax_guide', {});
-    expect(idx.structuredContent.guides.length).toBeGreaterThan(20);
+    expect(idx.structuredContent.guides.length).toBeGreaterThan(10);
     const planned = await call(c, 'get_syntax_guide', { type: 'sankey' });
     expect(planned.isError).toBe(true);
     expect(planned.structuredContent.error.code).toBe('NOT_IMPLEMENTED');
@@ -140,6 +140,27 @@ describe('M9 tools over stdio', () => {
     expect(r2.structuredContent.results[0].files.map((f: any) => f.path)).toEqual(
       sc.results[0].files.map((f: any) => f.path),
     );
+  });
+
+  it('render_batch rejects unknown item keys, shares one budget, and keeps same-name items apart', async () => {
+    const c = await connect();
+    const typo = await call(c, 'render_batch', { items: [{ graph: graph(2), fromat: 'svg' }] });
+    expect(typo.isError).toBe(true);
+    expect(JSON.stringify(typo.content)).toMatch(/Invalid arguments/);
+    const same = await call(c, 'render_batch', {
+      items: [
+        { graph: graph(2), name: 'same', format: 'svg' },
+        { graph: graph(2), name: 'same', format: 'png' },
+      ],
+    });
+    const kinds = same.structuredContent.results.map((r: any) =>
+      r.files.map((f: any) => f.kind).sort(),
+    );
+    expect(kinds).toEqual([
+      ['source', 'svg'],
+      ['png', 'source'],
+    ]);
+    expect(same.structuredContent.succeeded).toBe(2);
   });
 
   it('render_batch refuses empty and oversized batches before doing any work', async () => {

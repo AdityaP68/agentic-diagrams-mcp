@@ -15,16 +15,13 @@ const NAME = /^[a-z0-9-]+$/;
 
 /** The `kind` to give validate_diagram for this catalog type, when there is a validator for it. */
 export function validateKindOf(id: string, variant?: 'mermaid'): string | undefined {
-  const s = SUPPORT[id];
+  const s = Object.hasOwn(SUPPORT, id) ? SUPPORT[id] : undefined;
   if (!s) return undefined;
   if (variant === 'mermaid')
     return (MERMAID_TYPES as readonly string[]).includes(id) ? `mermaid:${id}` : undefined;
   if ((KIND_IDS as readonly string[]).includes(id)) return id;
-  if (
-    (DS_KINDS as readonly string[]).includes(id) ||
-    (TRACE_KINDS as readonly string[]).includes(id)
-  )
-    return id;
+  if ((DS_KINDS as readonly string[]).includes(id)) return id === 'graph' ? 'ds:graph' : id;
+  if ((TRACE_KINDS as readonly string[]).includes(id)) return id;
   if (s.guide === 'graph-ir') return 'graph';
   if (s.tools[0] === 'export_mermaid') return `mermaid:${id}`;
   if (s.tools.includes('render_graph') && (MERMAID_TYPES as readonly string[]).includes(id))
@@ -40,15 +37,31 @@ function readNote(file: string): string {
     : buf.toString('utf8');
 }
 
-/** The first fenced json block of a note, when it parses and is small. */
-export function exampleOf(markdown: string): unknown {
-  const m = /```json\n([\s\S]*?)\n```/.exec(markdown);
-  if (!m || m[1]!.length > MAX_EXAMPLE_BYTES) return undefined;
+function parseSmall(text: string): unknown {
+  if (text.length > MAX_EXAMPLE_BYTES) return undefined;
   try {
-    return JSON.parse(m[1]!) as unknown;
+    return JSON.parse(text) as unknown;
   } catch {
     return undefined;
   }
+}
+
+/**
+ * An example input for a type: the first fenced json block of its note, else the first `{...}` in backticks of the
+ * table row that names the type (the data-structure and trace notes list one params example per kind).
+ */
+export function exampleOf(markdown: string, id?: string): unknown {
+  const block = /```json\n([\s\S]*?)\n```/.exec(markdown);
+  if (block) return parseSmall(block[1]!);
+  if (!id) return undefined;
+  for (const line of markdown.split('\n')) {
+    if (!line.startsWith('|')) continue;
+    const cells = line.split('|');
+    if (!cells[1]?.includes(`\`${id}\``)) continue;
+    const m = /`(\{[^`]*\})`/.exec(cells[2] ?? '');
+    return m ? parseSmall(m[1]!) : undefined;
+  }
+  return undefined;
 }
 
 export interface Guide {
@@ -83,7 +96,7 @@ export function guideFor(type: string, variant?: 'mermaid'): Guide {
   const mermaidNote = (MERMAID_TYPES as readonly string[]).includes(type)
     ? `mermaid-${type}`
     : undefined;
-  const variants = mermaidNote && support.guide !== mermaidNote ? ['mermaid'] : [];
+  const variants = mermaidNote ? ['mermaid'] : [];
   if (variant === 'mermaid' && !mermaidNote)
     throw new DiagramError('INVALID_INPUT', `${type} has no Mermaid form`, {
       path: 'variant',
@@ -91,7 +104,7 @@ export function guideFor(type: string, variant?: 'mermaid'): Guide {
     });
   const file = variant === 'mermaid' ? mermaidNote! : support.guide;
   const markdown = readNote(file);
-  const example = exampleOf(markdown);
+  const example = exampleOf(markdown, type);
   const validateKind = validateKindOf(type, variant);
   return {
     type,

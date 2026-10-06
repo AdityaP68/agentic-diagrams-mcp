@@ -22,14 +22,40 @@ import { parseGraph } from '../tools/context.ts';
 export const AUTHORING_KINDS: readonly string[] = [
   'graph',
   ...KIND_IDS,
-  ...DS_KINDS,
+  ...DS_KINDS.map((k) => (k === 'graph' ? 'ds:graph' : k)),
   ...TRACE_KINDS,
   ...MERMAID_TYPES.map((t) => `mermaid:${t}`),
 ];
 
 export type Verdict = Record<string, unknown> & { valid: boolean };
 
+/** Issue paths are relative to `source`: drop the `spec.` / `params.` prefix the builders use internally. */
+function relativeToSource(e: unknown): never {
+  if (e instanceof DiagramError) {
+    const fix = (p: string | undefined): string | undefined =>
+      p === undefined ? p : p.replace(/^(?:spec|params)(?:\.|(?=\[)|$)/, '') || '(root)';
+    throw new DiagramError(
+      e.code,
+      e.message,
+      { ...e.detail, ...(e.detail.path !== undefined ? { path: fix(e.detail.path)! } : {}) },
+      e.issues.map((i) => (i.path !== undefined ? { ...i, path: fix(i.path)! } : i)),
+    );
+  }
+  throw e;
+}
+
 export function validateAuthoring(kind: string, source: unknown, config: Config): Verdict {
+  try {
+    return validateUnscoped(kind, source, config);
+  } catch (e) {
+    return relativeToSource(e);
+  }
+}
+
+function validateUnscoped(kind: string, source: unknown, config: Config): Verdict {
+  // `graph` alone is the Graph IR; the data structure of the same name is `ds:graph` (`ds:<kind>` works for all)
+  if (kind.startsWith('ds:') && (DS_KINDS as readonly string[]).includes(kind.slice(3)))
+    return validateDs(kind.slice(3), source);
   if (kind === 'graph') {
     const g = parseGraph(source, config);
     const unresolved =
@@ -48,10 +74,7 @@ export function validateAuthoring(kind: string, source: unknown, config: Config)
     return { valid: true, kind };
   }
   try {
-    if ((DS_KINDS as readonly string[]).includes(kind)) {
-      const built = buildStructure(kind, parseDsParams(kind as DsKind, source));
-      return { valid: true, kind, warnings: warningsOf(built) };
-    }
+    if ((DS_KINDS as readonly string[]).includes(kind)) return validateDs(kind, source);
     if ((TRACE_KINDS as readonly string[]).includes(kind)) {
       const built = buildTrace(kind, parseTraceParams(kind as TraceKind, source));
       return { valid: true, kind, warnings: warningsOf(built) };
@@ -77,6 +100,16 @@ export function validateAuthoring(kind: string, source: unknown, config: Config)
     path: 'kind',
     expected: `one of: ${AUTHORING_KINDS.slice(0, 12).join(', ')}, ... (get_syntax_guide lists them per diagram type)`,
   });
+}
+
+function validateDs(kind: string, source: unknown): Verdict {
+  try {
+    const built = buildStructure(kind, parseDsParams(kind as DsKind, source));
+    return { valid: true, kind, warnings: warningsOf(built) };
+  } catch (e) {
+    if (e instanceof ModelError) throw fromModelError(e);
+    throw e;
+  }
 }
 
 function warningsOf(built: unknown): string[] {

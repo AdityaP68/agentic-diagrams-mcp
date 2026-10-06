@@ -12,7 +12,7 @@ These diagrams are computed from files, never typed by hand: point the tool at a
 | `openapi-endpoint-tree`                                                           | `analyze_openapi { path }` on an OpenAPI 3 YAML or JSON file                                                                                     |
 | `helm-topology`, `k8s-topology`, `docker-compose`, `terraform-graph`, `ci-cd-dag` | `analyze_infra { path, kinds? }` (the file kinds are detected: compose, Kubernetes manifests, Helm charts, Terraform, GitHub Actions, GitLab CI) |
 | `bpmn`, `swimlane`                                                                | `analyze_bpmn { path }` on a `.bpmn` file                                                                                                        |
-| `git-graph`                                                                       | `analyze_git { path, maxCommits, authors: "name" or "hash" or "none" }` (history; author names are never emailed, `none` omits them)             |
+| `git-graph`                                                                       | `analyze_git { path, maxCommits, authors: "name" or "hash" or "none" }` (history; emails are never shown, `none` omits them)                     |
 
 Reading results: tool results return the file paths, summary counts (`unresolved.byReason`, `truncated`, `skipped`) and a small PNG, never the picture inline. When `truncated` is not empty, say so to the user and offer a narrower path, a smaller `depth`, or `transform_graph` (filter, collapse by folder, focus on a node and its neighbours).
 

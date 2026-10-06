@@ -27,6 +27,9 @@ describe('get_syntax_guide', () => {
       expect(g.markdown.length).toBeGreaterThan(50);
       expect(g.tools).toEqual(SUPPORT[id]!.tools);
       expect(g.type).toBe(id);
+      // every type with an authored input format ships an example that validates (analyzers take a path instead)
+      if (g.validateKind && !g.validateKind.startsWith('mermaid:'))
+        expect(g.example, `${id}: no example for ${g.validateKind}`).toBeDefined();
       if (g.example !== undefined && g.validateKind) {
         const v = validateAuthoring(g.validateKind, g.example, config);
         expect(v.valid, `${id}: example does not validate as ${g.validateKind}`).toBe(true);
@@ -54,6 +57,40 @@ describe('get_syntax_guide', () => {
       expect(g.validateKind, id).toBe(id);
       expect(validateAuthoring(id, g.example, config).valid).toBe(true);
     }
+  });
+
+  it('Graph IR types with Mermaid notation lead with the Graph IR guide and offer the Mermaid variant', () => {
+    for (const id of ['flowchart', 'state-machine', 'mind-map', 'c4-context']) {
+      const g = guideFor(id);
+      expect(g.guide, id).toBe('graph-ir');
+      expect(g.validateKind, id).toBe('graph');
+      expect(g.example, id).toBeDefined();
+      expect(g.variants, id).toEqual(['mermaid']);
+      expect(guideFor(id, 'mermaid').validateKind).toBe(`mermaid:${id}`);
+    }
+    for (const id of ['er-diagram', 'class-diagram', 'git-graph']) {
+      expect(guideFor(id).variants, id).toEqual(['mermaid']);
+      expect(guideFor(id, 'mermaid').validateKind, id).toBe(`mermaid:${id}`);
+    }
+    // the data structure called `graph` is not the Graph IR
+    expect(guideFor('graph').validateKind).toBe('ds:graph');
+  });
+
+  it('validate paths are relative to the source the caller sent', () => {
+    const { config } = cfg();
+    let err: any;
+    try {
+      validateAuthoring('swot', { title: 'x', strengths: 'no' }, config);
+    } catch (e) {
+      err = e;
+    }
+    expect(err.detail.path).not.toMatch(/^(spec|params)\b/);
+    try {
+      validateAuthoring('bst', { keys: 'x' }, config);
+    } catch (e) {
+      err = e;
+    }
+    expect(err.detail.path).not.toMatch(/^(spec|params)\b/);
   });
 
   it('offers the Mermaid variant for types with both forms and refuses it elsewhere', () => {

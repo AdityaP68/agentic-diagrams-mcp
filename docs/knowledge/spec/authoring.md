@@ -1,0 +1,17 @@
+# Authoring tools (M9): `get_syntax_guide`, `validate_diagram`, `render_batch`, `list_diagram_types`
+
+## `list_diagram_types`
+
+Input `{ category?, status?: "planned"|"supported", tool? }` (`category` and `tool` are exact, case-sensitive). Output `{ count, types, notSupported }`; every type has `id, title, category, engines, milestone, status`. Supported types add `tools` (first is the primary), `guide` (the id to pass to `get_syntax_guide`) and, for types drawn as plain boxes, a `note`. Planned types add `reason` and `plannedFor`. The data lives in `src/catalog-tools.ts`; `docs/knowledge/diagram-catalog.md` is generated from it and a test fails when it is stale, when a supported row lacks a registered tool, an existing syntax guide or existing evidence files (a per-type pattern must appear in them where one is declared), or when a planned row lacks a reason.
+
+## `get_syntax_guide`
+
+Input `{ type?, variant?: "mermaid" }`. Without `type`: `{ guides: [{ guide, tools, types }] }`. With a catalog id: `{ type, title, tools, guide, variant?, variants, validateKind?, markdown, example? }`. `markdown` is the note from `docs/knowledge/syntax` (at most 64 KB); `example` is the first fenced JSON block of the note, or, for data structures and traces, the params example of the type's table row; every example validates under `validateKind` (tested for all of them). `validateKind` is the `kind` for `validate_diagram` (`graph`, a custom diagram id, a data-structure or trace id, `ds:graph` for the data structure called graph, or `mermaid:<type>` for the Mermaid variant); analyzer types have none (they take a path). Types with a Mermaid text form list `variants: ["mermaid"]`. Graph IR types whose notation exists only in Mermaid (flowchart, state-machine, mind-map, C4) lead with the Graph IR guide. Errors: `INVALID_INPUT` (`path: "type"`, unknown id, any path-like or prototype name; `path: "variant"` when the type has no Mermaid form), `NOT_IMPLEMENTED` (planned types, with the reason and `plannedFor` in the hint). The file read is chosen by a fixed table, never from the caller's text.
+
+## `validate_diagram`
+
+Input `{ kind, source }`. Kinds: `graph` (a Graph IR; result `{ valid, nodes, edges, groups, unresolved }`), every custom diagram id (the `render_diagram` spec), every data-structure id and `ds:<id>` (the `render_data_structure` params; `graph` alone means the Graph IR), every trace id, and `mermaid:<type>` (the `export_mermaid` spec; result `{ valid, kind, issues, warnings, truncated }`). Valid results are `{ valid: true, kind, ... }`; invalid input is an `INVALID_INPUT` / `LIMIT_EXCEEDED` error with `path`, `expected`, `got` and `issues`, where `path` is relative to `source`. Unknown kinds: `INVALID_INPUT` (`path: "kind"`). Nothing is drawn or written.
+
+## `render_batch`
+
+Input `{ items: [{ graph, name?, engine?, format?, theme?, rankdir? }] }`, 1 to 12 items, unknown item keys rejected. Items are rendered one after another with the same engines, caps and file names as `render_graph` (no previews) under one time budget (`limits.timeoutMs`; the time each item spends parsing counts). Output `{ count, succeeded, results: [{ index, ok, engine?, files?, stats?, error? }], durationMs }`: an item that fails (invalid IR, over the caps, out of budget) reports its own structured error, others are unaffected and nothing is written for the failed one. One slow item can use the whole budget, leaving later items `TIMEOUT`.

@@ -64,6 +64,20 @@ describe('catalog rows', () => {
     }
   });
 
+  it('evidence is about the type it backs: a per-type pattern must appear in an evidence file', () => {
+    for (const [id, s] of Object.entries(SUPPORT)) {
+      if (!s.proof) continue;
+      const texts = s.evidence.map((e) => readFileSync(join(root, e), 'utf8'));
+      expect(
+        texts.some((t) => new RegExp(s.proof!, 'i').test(t)),
+        `${id}: no evidence file mentions /${s.proof}/`,
+      ).toBe(true);
+    }
+    // types drawn as plain boxes say so
+    for (const id of ['flowchart', 'decision-tree', 'state-machine', 'c4-context', 'mind-map'])
+      expect(SUPPORT[id]!.note, id).toMatch(/box/);
+  });
+
   it('keeps charts and the other unimplemented types out of the supported set', () => {
     const planned = new Set(CATALOG.filter((c) => c.status === 'planned').map((c) => c.id));
     for (const id of [

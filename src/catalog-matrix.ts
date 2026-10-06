@@ -14,11 +14,11 @@ export function renderMatrix(): string {
     '',
     '## Supported',
     '',
-    '| type | category | engines | tools | guide | evidence |',
-    '| --- | --- | --- | --- | --- | --- |',
+    '| type | category | engines | tools | guide | evidence | note |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...supported.map((c) => {
       const s = SUPPORT[c.id]!;
-      return `| \`${c.id}\` | ${c.category} | ${c.engines.join('')} | ${s.tools.map((t) => `\`${t}\``).join(', ')} | \`${s.guide}\` | ${s.evidence.map((e) => `\`${e}\``).join(', ')} |`;
+      return `| \`${c.id}\` | ${c.category} | ${c.engines.join('')} | ${s.tools.map((t) => `\`${t}\``).join(', ')} | \`${s.guide}\` | ${s.evidence.map((e) => `\`${e}\``).join(', ')} | ${s.note ?? ''} |`;
     }),
     '',
     '## Not supported yet',
