@@ -27,6 +27,24 @@ export interface GitArgs {
 
 const MAX_PATHS = 50_000;
 const FORMAT = '--format=%x1e%H%x1f%P%x1f%at%x1f%an%x1f%ae%x1f%s';
+
+/** The exact `git log` argv the tool runs (exported so tests can run the SAME command naively as a positive control). */
+export function logArgv(commitCap: number, numstat: boolean): string[] {
+  return [
+    'log',
+    '--all',
+    '--topo-order',
+    '--no-ext-diff',
+    '--no-textconv',
+    '--no-color',
+    '--no-renames',
+    `--max-count=${commitCap}`,
+    ...(numstat ? ['--numstat'] : []),
+    '-z',
+    FORMAT,
+    '--',
+  ];
+}
 const HEX40 = /^[0-9a-f]{40}$/;
 
 interface Commit {
@@ -112,26 +130,21 @@ export async function analyzeGit(
   let commits: Commit[];
   const refInfo = new Map<string, { type: string; peeled?: string; peeledType?: string }>();
   try {
-    const logRun = await runGit(
-      gitBin,
-      shadow.dir,
-      meta.objectsDir,
-      [
-        'log',
-        '--all',
-        '--topo-order',
-        '--no-ext-diff',
-        '--no-textconv',
-        '--no-color',
-        '--no-renames',
-        `--max-count=${commitCap}`,
-        '--numstat',
-        '-z',
-        FORMAT,
-        '--',
-      ],
-      Math.max(1000, analysisBudget - (Date.now() - t0)),
-    );
+    const remainingMs = () => analysisBudget - (Date.now() - t0);
+    // a partial clone has no blobs: --numstat would fail part-way, so history is read without churn numbers
+    const numstat = !meta.partialClone;
+    if (meta.partialClone) truncated.add('noChurn');
+    if (remainingMs() <= 0) truncated.add('timeout');
+    const logRun =
+      remainingMs() <= 0
+        ? { stdout: Buffer.alloc(0), code: 0, timedOut: true, truncatedBytes: false }
+        : await runGit(
+            gitBin,
+            shadow.dir,
+            meta.objectsDir,
+            logArgv(commitCap, numstat),
+            remainingMs(),
+          );
     if (logRun.timedOut) truncated.add('timeout');
     if (logRun.truncatedBytes) truncated.add('outputBytes');
     if (
@@ -144,8 +157,20 @@ export async function analyzeGit(
       throw new DiagramError('INVALID_INPUT', 'git could not read the repository history', {
         hint: 'the repository may be corrupt, use an unsupported object format, or have a missing object store',
       });
-    commits = parseLog(logRun.stdout, report, !(logRun.timedOut || logRun.truncatedBytes));
-    if (meta.refs.length > 0) {
+    // a non-zero exit that is not a timeout or the byte cap means git stopped part-way (missing objects, corruption)
+    if (!logRun.timedOut && !logRun.truncatedBytes && logRun.code !== 0 && logRun.stdout.length > 0)
+      truncated.add('gitError');
+    commits = parseLog(
+      logRun.stdout,
+      report,
+      !(
+        logRun.timedOut ||
+        logRun.truncatedBytes ||
+        (logRun.code !== 0 && logRun.stdout.length > 0)
+      ),
+    );
+    if (meta.refs.length > 0 && remainingMs() <= 0) truncated.add('timeout');
+    else if (meta.refs.length > 0) {
       const refRun = await runGit(
         gitBin,
         shadow.dir,
@@ -154,7 +179,7 @@ export async function analyzeGit(
           'for-each-ref',
           '--format=%(refname)%09%(objectname)%09%(objecttype)%09%(*objectname)%09%(*objecttype)',
         ],
-        Math.max(1000, analysisBudget - (Date.now() - t0)),
+        remainingMs(),
       );
       for (const line of refRun.stdout.toString('utf8').split('\n')) {
         const [name, , type, peeled, peeledType] = line.split('\t');
@@ -233,7 +258,11 @@ export async function analyzeGit(
     a.first = Math.min(a.first, c.at);
     a.last = Math.max(a.last, c.at);
   }
-  const pseudonym = (emailKey: string) => `author-${sha(`diagram-mcp:git:author:${emailKey}`, 8)}`;
+  // Salted with the repository's ref state so a pseudonym cannot be confirmed offline by guessing an email;
+  // it changes when the refs change (documented), and is not emitted at all with authors: "none".
+  const salt = sha(meta.refs.map((r) => `${r.name}=${r.hash}`).join('\n'), 32);
+  const pseudonym = (emailKey: string) =>
+    `author-${sha(`diagram-mcp:git:author:${salt}:${emailKey}`, 8)}`;
   const iso = (sec: number) => new Date(sec * 1000).toISOString();
   const authorRows = [...authorStats]
     .map(([key, a]) => {
@@ -292,7 +321,7 @@ export async function analyzeGit(
         date: iso(c.at),
         parents: c.parents.length,
         merge: c.parents.length > 1 || undefined,
-        authorKey: pseudonym(c.emailKey),
+        authorKey: args.authors === 'none' ? undefined : pseudonym(c.emailKey),
         filesChanged: c.files,
         insertions: c.ins,
         deletions: c.del,

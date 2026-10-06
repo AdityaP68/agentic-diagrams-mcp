@@ -36,7 +36,7 @@ function walkPointer(root: unknown, segs: string[]): unknown {
   let cur: unknown = root;
   for (const s of segs) {
     if (Array.isArray(cur)) {
-      if (!/^\d{1,9}$/.test(s)) return undefined;
+      if (!/^(0|[1-9]\d{0,8})$/.test(s)) return undefined; // RFC 6901: no leading zeros (aliases would defeat caches)
       cur = cur[Number(s)];
     } else if (isObj(cur) && Object.hasOwn(cur, s)) cur = cur[s];
     else return undefined;
@@ -46,13 +46,14 @@ function walkPointer(root: unknown, segs: string[]): unknown {
 }
 
 /** Every string `$ref` below `root` (iterative; data subtrees skipped), in document order. */
-function refsIn(root: unknown): string[] {
+function refsIn(root: unknown, overDeadline: () => boolean): string[] {
   const out: string[] = [];
   const stack: unknown[] = [root];
   let visited = 0;
   while (stack.length) {
     const v = stack.pop();
     if (++visited > 2_000_000) break;
+    if (visited % 4096 === 0 && overDeadline()) break;
     if (Array.isArray(v)) {
       for (let i = v.length - 1; i >= 0; i--) stack.push(v[i]);
     } else if (isObj(v)) {
@@ -158,6 +159,12 @@ export function analyzeOpenapi(
 
     // ---- ref resolution
     const indirect = new Map<string, Target[]>();
+    const indirectByNode = new WeakMap<object, Target[]>();
+    const overDeadline = () => {
+      if (Date.now() <= ctx.endMs) return false;
+      truncated.add('timeout');
+      return true;
+    };
     const inProgress = new Set<string>();
     const placeholder = (ref: string, reason: string): Target => {
       const id = mkId('unresolved', 'ref', f.path, redactUrl(ref));
@@ -191,11 +198,17 @@ export function analyzeOpenapi(
       const key = `#/${segs.join('/')}`;
       const cached = indirect.get(key);
       if (cached) return cached;
-      if (inProgress.has(key) || depth > MAX_INDIRECT_DEPTH) return [];
+      const target = walkPointer(root, segs);
+      // different spellings of one pointer (escapes) reach the same node: cache by node identity too
+      const byNode =
+        isObj(target) || Array.isArray(target) ? indirectByNode.get(target as object) : undefined;
+      if (byNode) return byNode;
+      if (inProgress.has(key)) return [placeholder(ref, 'ref-cycle')];
+      if (depth > MAX_INDIRECT_DEPTH) return [placeholder(ref, 'ref-too-deep')];
       inProgress.add(key);
       const out: Target[] = [];
       const seen = new Set<string>();
-      for (const r of refsIn(walkPointer(root, segs))) {
+      for (const r of refsIn(target, overDeadline)) {
         for (const t of resolveRef(r, depth + 1))
           if (!seen.has(t.id)) {
             seen.add(t.id);
@@ -204,12 +217,13 @@ export function analyzeOpenapi(
       }
       inProgress.delete(key);
       indirect.set(key, out);
+      if (isObj(target) || Array.isArray(target)) indirectByNode.set(target as object, out);
       return out;
     };
     const targetsOf = (node: unknown): Target[] => {
       const out: Target[] = [];
       const seen = new Set<string>();
-      for (const r of refsIn(node))
+      for (const r of refsIn(node, overDeadline))
         for (const t of resolveRef(r, 0))
           if (!seen.has(t.id)) {
             seen.add(t.id);

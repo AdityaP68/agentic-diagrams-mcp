@@ -33,3 +33,11 @@ Two git invocations run: `git log --all --topo-order --numstat -z --max-count=<n
 `paths`: `{ total, top: [{ path, commits, insertions, deletions }] }` sorted by commits, then insertions plus deletions (descending), then path. Binary files count a commit and no lines. At most 50,000 distinct paths are tracked (`truncated` has `paths`).
 
 `truncated` values: `maxCommits` (the window was filled: older history exists or may exist), `shallow`, `outputBytes`, `timeout`, `paths`, `maxNodes`, `maxEdges`. `parseErrors` code `GIT_BAD_RECORD` (a log record that did not parse).
+
+## Review hardening (after the M7a review)
+
+- **Object store allowlist.** Before git is pointed at the repository's `objects/`, every entry is validated against an exact allowlist: `objects/` holds only 2-hex loose-object directories (38-hex plain files inside), `pack/` (only `pack-<40 hex>.{pack,idx,rev,keep,promisor,mtimes,bitmap}`) and `info/` (only `packs`, `commit-graph`, `commit-graphs/` with commit-graph chain/graph files). Symlinks, special files, case variants (`INFO`, `Alternates`), alternates and http-alternates, and unknown entries are refused with `INVALID_INPUT` ("unsupported object store layout"), because git follows symlinks and alternates to objects outside the read roots. git also runs with `core.commitGraph=false` and `core.multiPackIndex=false`.
+- **Partial clones** (`.promisor` packs) are analyzed without `--numstat` and report `truncated: ["noChurn"]`. A non-zero git exit with partial output is reported as `truncated: ["gitError"]`; a time budget already spent skips git and reports `timeout`.
+- **Shallow files** up to 1 MiB are read (larger: counted unreadable). A loose-ref listing cut off by the walk cap counts into `skipped.tooManyRefs`.
+- **Author pseudonyms** (`authorKey`, `authors: "hash"`) are salted with a hash of the repository's ref state: they are stable for one repository state and change when refs change; they are not emitted with `authors: "none"`. Emails are never output.
+- Known remaining gap: scratch directories left by a killed server process are not swept at startup.

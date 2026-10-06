@@ -14,6 +14,8 @@ export interface RepoMeta {
   gitDir: string;
   /** Real path of the objects directory. */
   objectsDir: string;
+  /** `.promisor` packs present: a partial clone, blobs (and so file stats) are missing. */
+  partialClone: boolean;
   head: { ref?: string; hash?: string };
   refs: RefEntry[];
   shallow: string[];
@@ -48,6 +50,69 @@ export function validRefName(n: string): boolean {
 const bad = (message: string, hint?: string) =>
   new DiagramError('INVALID_INPUT', message, { hint });
 
+const LOOSE_DIR = /^[0-9a-f]{2}$/;
+const LOOSE_FILE = /^[0-9a-f]{38}$/;
+const PACK_FILE = /^pack-[0-9a-f]{40}\.(pack|idx|rev|keep|promisor|mtimes|bitmap)$/;
+const CG_FILE = /^(commit-graph-chain|graph-[0-9a-f]{40}\.graph)$/;
+const MAX_STORE_ENTRIES = 2_000_000;
+
+/**
+ * Strict allowlist of the object store layout: only 2-hex loose-object directories holding 38-hex plain files,
+ * `pack/` with pack-<40 hex> files, and `info/` with packs, commit-graph(s). Anything else (a symlink, a
+ * case-variant like `INFO/Alternates` that a case-insensitive filesystem would hand to git, alternates files,
+ * unknown files) is refused, because git follows symlinks and alternates to objects OUTSIDE the read roots.
+ * Returns true when the store belongs to a partial clone (.promisor packs: blobs are missing).
+ */
+function checkObjectStore(sandbox: Sandbox, objectsDir: string): boolean {
+  const refuse = (what: string) =>
+    bad(`unsupported object store layout (${what})`, 'run git repack -a -d in a plain clone first');
+  let partial = false;
+  let seen = 0;
+  const top = sandbox.listKinds(objectsDir);
+  for (const e of top) {
+    seen++;
+    if (e.name === 'pack' || e.name === 'info') {
+      if (e.kind !== 'dir') throw refuse(`${e.name} is not a plain directory`);
+    } else if (LOOSE_DIR.test(e.name)) {
+      if (e.kind !== 'dir') throw refuse('loose-object directory is not a plain directory');
+    } else throw refuse('unexpected entry in objects/');
+  }
+  for (const e of top) {
+    const dir = join(objectsDir, e.name);
+    const entries = sandbox.listKinds(dir);
+    seen += entries.length;
+    if (seen > MAX_STORE_ENTRIES) throw refuse('too many objects to validate');
+    if (e.name === 'pack') {
+      for (const x of entries) {
+        if (x.kind !== 'file' || !PACK_FILE.test(x.name))
+          throw refuse('unexpected entry in objects/pack');
+        if (x.name.endsWith('.promisor')) partial = true;
+      }
+    } else if (e.name === 'info') {
+      for (const x of entries) {
+        if (x.name === 'packs' || x.name === 'commit-graph') {
+          if (x.kind !== 'file') throw refuse(`info/${x.name} is not a plain file`);
+        } else if (x.name === 'commit-graphs') {
+          if (x.kind !== 'dir') throw refuse('info/commit-graphs is not a plain directory');
+          for (const g of sandbox.listKinds(join(dir, x.name)))
+            if (g.kind !== 'file' || !CG_FILE.test(g.name))
+              throw refuse('unexpected entry in info/commit-graphs');
+        } else
+          throw refuse(
+            x.name.toLowerCase().includes('alternates')
+              ? 'alternate object stores are not supported'
+              : 'unexpected entry in objects/info',
+          );
+      }
+    } else {
+      for (const x of entries)
+        if (x.kind !== 'file' || !LOOSE_FILE.test(x.name))
+          throw refuse('unexpected entry in a loose-object directory');
+    }
+  }
+  return partial;
+}
+
 export function readRepo(sandbox: Sandbox, rootInput: string): RepoMeta {
   const root = sandbox.resolveReadPath(rootInput);
   if (!sandbox.isDirectory(root))
@@ -78,24 +143,7 @@ export function readRepo(sandbox: Sandbox, rootInput: string): RepoMeta {
     if (entry(unsupported)) throw bad(`unsupported repository layout (${unsupported})`);
 
   const objectsDir = sandbox.resolveReadPath(join(gitDir, 'objects'));
-  const objs = sandbox.listDirDetailed(objectsDir);
-  for (const e of objs.entries)
-    if (e.kind === 'symlink' || e.kind === 'other')
-      throw bad('objects directory contains a symlink or special file');
-  for (const sub of ['pack', 'info']) {
-    const e = objs.entries.find((x) => x.name === sub);
-    if (!e || e.kind !== 'dir') continue;
-    const l = sandbox.listDirDetailed(join(objectsDir, sub));
-    for (const x of l.entries) {
-      if (x.kind === 'symlink' || x.kind === 'other')
-        throw bad('objects directory contains a symlink or special file');
-      if (sub === 'info' && (x.name === 'alternates' || x.name === 'http-alternates'))
-        throw bad(
-          'repositories with alternate object stores are not supported',
-          'run git repack -a -d first',
-        );
-    }
-  }
+  const partialClone = checkObjectStore(sandbox, objectsDir);
 
   const skipped = { symbolicRefs: 0, hostileRefs: 0, unreadableRefs: 0, tooManyRefs: 0 };
   const refs = new Map<string, string>();
@@ -157,7 +205,10 @@ export function readRepo(sandbox: Sandbox, rootInput: string): RepoMeta {
     skipped.hostileRefs += list.hiddenName;
     for (const e of list.entries) {
       const name = `${cur.name}/${e.name}`;
-      if (++visited > MAX_REFS * 4) break;
+      if (++visited > MAX_REFS * 4) {
+        skipped.tooManyRefs++; // the rest of this listing (and later directories) is not read: counted, not silent
+        break;
+      }
       if (e.kind === 'symlink' || e.kind === 'other') {
         skipped.hostileRefs++;
         continue;
@@ -203,7 +254,15 @@ export function readRepo(sandbox: Sandbox, rootInput: string): RepoMeta {
     if (validRefName(r)) head.ref = r;
   } else if (HEX40.test(headText)) head.hash = headText;
 
-  const shallowText = readSmall(join(gitDir, 'shallow'));
+  let shallowText: string | undefined;
+  try {
+    // up to one 41-byte line per ref-tip is plausible; more than 1 MiB is refused as unreadable
+    const b = sandbox.readFile(join(gitDir, 'shallow'));
+    shallowText = b.length > 1_048_576 ? undefined : b.toString('utf8');
+    if (b.length > 1_048_576) skipped.unreadableRefs++;
+  } catch {
+    shallowText = undefined;
+  }
   const shallow = (shallowText ?? '')
     .split('\n')
     .map((l) => l.trim())
@@ -212,6 +271,7 @@ export function readRepo(sandbox: Sandbox, rootInput: string): RepoMeta {
   return {
     gitDir,
     objectsDir,
+    partialClone,
     head,
     refs: [...refs]
       .map(([name, hash]) => ({ name, hash }))

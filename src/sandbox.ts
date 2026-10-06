@@ -182,6 +182,32 @@ export class Sandbox {
     }
   }
 
+  /**
+   * Raw directory entry kinds (Dirent types, no lstat, nothing filtered or hidden): for validators that must see
+   * EVERY entry, e.g. a git object store allowlist. Sorted by code unit.
+   */
+  listKinds(input: string): { name: string; kind: DirEntry['kind'] }[] {
+    const real = this.resolveReadPath(input);
+    let dirents;
+    try {
+      dirents = readdirSync(real, { withFileTypes: true });
+    } catch {
+      throw denied('directory cannot be read');
+    }
+    return dirents
+      .map((e) => ({
+        name: e.name,
+        kind: (e.isSymbolicLink()
+          ? 'symlink'
+          : e.isDirectory()
+            ? 'dir'
+            : e.isFile()
+              ? 'file'
+              : 'other') as DirEntry['kind'],
+      }))
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  }
+
   /** True when an already-resolved path (from resolveReadPath) is a directory. */
   isDirectory(resolved: string): boolean {
     return statSync(resolved).isDirectory();
