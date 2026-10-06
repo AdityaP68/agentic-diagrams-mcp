@@ -55,3 +55,16 @@ Quirks learned during the build. Append as discovered.
 - Draw cap: at most 4,000 nodes (the root included) are drawn; `limitNodes` selects the largest nodes parent-first with a heap and folds the rest into one `(other N)` leaf per drawn directory. A budget of 0 is valid (only the root and one `(other)` entry).
 - Treemap: squarified (Bruls) with nested headers up to 6 levels; labels are truncated or omitted by available width, tiles keep a `<title>` tooltip. Sunburst: 5 rings, arcs narrower than 0.004 rad are not drawn (they stay in the parent's angle); tangential labels are `rotate(angle)` flipped on the lower half.
 - `toLocaleString('en-US')` is used for thousands separators (deterministic in Node with full ICU).
+
+## Per-milestone notes (index)
+
+Each milestone keeps its own notes under `docs/knowledge/engine-notes/`; read them when working in that area. One line per file:
+
+- `m4.md`: import resolution rules (tsconfig, package.json, Python roots, Java), cycle highlighting, benchmarks and limits.
+- `m5.md`: data-structure builders and algorithm traces: invariants by construction, frame accounting, drawing geometry.
+- `m6.md`: the custom SVG kit: text measurement, per-kind layout rules, overflow checks.
+- `m7a.md`: schema, infra, BPMN, OpenAPI and git analyzers: supported syntax, parser limits, the git threat model.
+- `m7b.md`: symbol extraction and name-based call resolution: tree-sitter node shapes, budgets, review hardening.
+- `m8.md`: Mermaid export: pinned syntax subset, escaping rules, unverified risks.
+
+Contracts per tool: `docs/knowledge/spec/*.md` (indexed in `docs/knowledge/spec.md`). The evidence pack (SBOM, licenses, network proof, threat model, exit criteria) is `docs/evidence/`.

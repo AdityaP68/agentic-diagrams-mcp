@@ -27,6 +27,11 @@
     "coverage": "node scripts/run-guarded.mjs vitest run --coverage",
     "mutation": "stryker run",
     "perf": "node scripts/perf.mjs",
+    "evidence": "node scripts/evidence-pack.mjs",
+    "evidence:check": "node scripts/evidence-pack.mjs --check",
+    "clean-clone": "node scripts/clean-clone.mjs",
+    "net:capture": "node scripts/net-capture.mjs",
+    "net:linux": "unshare -rn npm run -s test:unit -- test/e2e test/harness",
     "plugin:pack": "node scripts/plugin-pack.mjs",
     "plugin:validate": "claude plugin validate plugin && claude plugin validate ."
   },

@@ -4,6 +4,7 @@ Requested: @vitest/coverage-v8@5.0.3, @stryker-mutator/core, @stryker-mutator/vi
 Transitive packages: 233
 
 ## Licenses
+
 - 0BSD: 1
 - Apache-2.0: 17
 - BSD-3-Clause: 4
@@ -14,74 +15,77 @@ Transitive packages: 233
 - MPL-2.0: 12
 
 ## Install scripts (installed with --ignore-scripts)
+
 - fsevents@2.3.3
 
 ## Packages containing network-API references (first 3 hits each)
+
 - @inquirer/external-editor
-    - @inquirer/external-editor/dist/index.js:2 from 'node:child_process'
+  - @inquirer/external-editor/dist/index.js:2 from 'node:child_process'
 - @stryker-mutator/core
-    - @stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:1 from 'child_process'
-    - @stryker-mutator/core/dist/src/initializer/stryker-initializer.js:1 from 'child_process'
-    - @stryker-mutator/core/dist/src/logging/logging-client.js:1 from 'net'
+  - @stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:1 from 'child_process'
+  - @stryker-mutator/core/dist/src/initializer/stryker-initializer.js:1 from 'child_process'
+  - @stryker-mutator/core/dist/src/logging/logging-client.js:1 from 'net'
 - @stryker-mutator/util
-    - @stryker-mutator/util/dist/src/child-process-as-promised.js:1 from 'child_process'
+  - @stryker-mutator/util/dist/src/child-process-as-promised.js:1 from 'child_process'
 - caniuse-lite
-    - caniuse-lite/data/features/xhr2.js:1 XMLHttpRequest
+  - caniuse-lite/data/features/xhr2.js:1 XMLHttpRequest
 - commander
-    - commander/lib/command.js:2 require('node:child_process'
+  - commander/lib/command.js:2 require('node:child_process'
 - cross-spawn
-    - cross-spawn/index.js:3 require('child_process'
+  - cross-spawn/index.js:3 require('child_process'
 - detect-libc
-    - detect-libc/lib/detect-libc.js:6 require('child_process'
+  - detect-libc/lib/detect-libc.js:6 require('child_process'
 - execa
-    - execa/lib/methods/main-async.js:2 from 'node:child_process'
-    - execa/lib/methods/main-sync.js:1 from 'node:child_process'
-    - execa/lib/methods/template.js:1 from 'node:child_process'
+  - execa/lib/methods/main-async.js:2 from 'node:child_process'
+  - execa/lib/methods/main-sync.js:1 from 'node:child_process'
+  - execa/lib/methods/template.js:1 from 'node:child_process'
 - fast-uri
-    - fast-uri/test/websocket-query-preservation.test.js:6 WebSocket
+  - fast-uri/test/websocket-query-preservation.test.js:6 WebSocket
 - mutation-testing-elements
-    - mutation-testing-elements/dist/index.cjs:20 fetch(
-    - mutation-testing-elements/dist/index.js:3616 fetch(
-    - mutation-testing-elements/dist/index.js:3685 EventSource
+  - mutation-testing-elements/dist/index.cjs:20 fetch(
+  - mutation-testing-elements/dist/index.js:3616 fetch(
+  - mutation-testing-elements/dist/index.js:3685 EventSource
 - rolldown
-    - rolldown/dist/shared/binding-B4m_2rFW.mjs:29 require("node:child_process"
-    - rolldown/dist/shared/binding-B4m_2rFW.mjs:87 require("child_process"
-    - rolldown/dist/shared/bindingify-input-options-DCTviPFW.mjs:2357 WebSocket
+  - rolldown/dist/shared/binding-B4m_2rFW.mjs:29 require("node:child_process"
+  - rolldown/dist/shared/binding-B4m_2rFW.mjs:87 require("child_process"
+  - rolldown/dist/shared/bindingify-input-options-DCTviPFW.mjs:2357 WebSocket
 - rxjs
-    - rxjs/dist/bundles/rxjs.umd.js:6216 XMLHttpRequest
-    - rxjs/dist/bundles/rxjs.umd.js:6230 XMLHttpRequest
-    - rxjs/dist/bundles/rxjs.umd.js:6407 WebSocket
+  - rxjs/dist/bundles/rxjs.umd.js:6216 XMLHttpRequest
+  - rxjs/dist/bundles/rxjs.umd.js:6230 XMLHttpRequest
+  - rxjs/dist/bundles/rxjs.umd.js:6407 WebSocket
 - source-map
-    - source-map/lib/read-wasm-browser.js:7 fetch(
+  - source-map/lib/read-wasm-browser.js:7 fetch(
 - tinyexec
-    - tinyexec/dist/main.mjs:1 from "node:child_process"
+  - tinyexec/dist/main.mjs:1 from "node:child_process"
 - tree-kill
-    - tree-kill/index.js:3 require('child_process'
+  - tree-kill/index.js:3 require('child_process'
 - tunnel
-    - tunnel/lib/tunnel.js:3 require('net'
-    - tunnel/lib/tunnel.js:4 require('tls'
-    - tunnel/lib/tunnel.js:5 require('http'
+  - tunnel/lib/tunnel.js:3 require('net'
+  - tunnel/lib/tunnel.js:4 require('tls'
+  - tunnel/lib/tunnel.js:5 require('http'
 - typed-rest-client
-    - typed-rest-client/HttpClient.js:17 require("http"
-    - typed-rest-client/HttpClient.js:18 require("https"
-    - typed-rest-client/handlers/ntlm.js:6 require("http"
+  - typed-rest-client/HttpClient.js:17 require("http"
+  - typed-rest-client/HttpClient.js:18 require("https"
+  - typed-rest-client/handlers/ntlm.js:6 require("http"
 - unicorn-magic
-    - unicorn-magic/node.js:2 from 'node:child_process'
+  - unicorn-magic/node.js:2 from 'node:child_process'
 - update-browserslist-db
-    - update-browserslist-db/check-npm-version.js:1 require('child_process'
-    - update-browserslist-db/index.js:1 require('child_process'
+  - update-browserslist-db/check-npm-version.js:1 require('child_process'
+  - update-browserslist-db/index.js:1 require('child_process'
 - vite
-    - vite/dist/client/bundledDevClient.mjs:689 WebSocket
-    - vite/dist/client/bundledDevClient.mjs:1155 fetch(
-    - vite/dist/client/bundledDevClient.mjs:1186 WebSocket
+  - vite/dist/client/bundledDevClient.mjs:689 WebSocket
+  - vite/dist/client/bundledDevClient.mjs:1155 fetch(
+  - vite/dist/client/bundledDevClient.mjs:1186 WebSocket
 - vitest
-    - vitest/dist/chunks/doctor.CpHPRoza.js:1 from 'node:child_process'
-    - vitest/dist/chunks/index.DpLw24bj.js:12 from 'https'
-    - vitest/dist/chunks/index.DpLw24bj.js:13 from 'http'
+  - vitest/dist/chunks/doctor.CpHPRoza.js:1 from 'node:child_process'
+  - vitest/dist/chunks/index.DpLw24bj.js:12 from 'https'
+  - vitest/dist/chunks/index.DpLw24bj.js:13 from 'http'
 - why-is-node-running
-    - why-is-node-running/cli.js:2 from 'node:child_process'
+  - why-is-node-running/cli.js:2 from 'node:child_process'
 
 ## All packages
+
 - @babel/code-frame@8.0.6 (MIT)
 - @babel/compat-data@8.0.5 (MIT)
 - @babel/core@8.0.6 (MIT)
