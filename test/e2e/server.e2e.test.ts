@@ -65,6 +65,11 @@ describe('stdio server', () => {
       'export_mermaid',
       'analyze_imports',
       'transform_graph',
+      'analyze_schema',
+      'analyze_infra',
+      'analyze_bpmn',
+      'analyze_openapi',
+      'analyze_git',
     ];
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));

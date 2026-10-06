@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "directed": true,
+ "nodes": [
+  {
+   "id": "table:app.users",
+   "attrs": {
+    "schema": "app",
+    "columns": 3,
+    "primaryKey": "id",
+    "foreignKeys": 0,
+    "indexes": 0,
+    "uniqueConstraints": 0,
+    "file": "db.sql",
+    "line": 2
+   },
+   "label": "app.users",
+   "kind": "table",
+   "group": "group:schema:app"
+  },
+  {
+   "id": "table:app.orders",
+   "attrs": {
+    "schema": "app",
+    "columns": 3,
+    "primaryKey": "id",
+    "foreignKeys": 3,
+    "indexes": 1,
+    "uniqueConstraints": 0,
+    "file": "db.sql",
+    "line": 3
+   },
+   "label": "app.orders",
+   "kind": "table",
+   "group": "group:schema:app"
+  },
+  {
+   "id": "unresolved:table:app.missing",
+   "attrs": {},
+   "label": "app.missing",
+   "kind": "table",
+   "unresolved": true,
+   "reason": "undefined-table"
+  }
+ ],
+ "edges": [
+  {
+   "source": "table:app.orders",
+   "target": "table:app.users",
+   "attrs": {
+    "references": 1
+   },
+   "kind": "depends-on"
+  },
+  {
+   "source": "table:app.orders",
+   "target": "table:app.orders",
+   "attrs": {
+    "references": 1,
+    "self": true
+   },
+   "kind": "depends-on"
+  },
+  {
+   "source": "table:app.orders",
+   "target": "unresolved:table:app.missing",
+   "attrs": {
+    "references": 1
+   },
+   "kind": "depends-on",
+   "unresolved": true,
+   "reason": "undefined-table"
+  }
+ ],
+ "groups": [
+  {
+   "id": "group:schema:app",
+   "label": "app",
+   "attrs": {}
+  }
+ ],
+ "meta": {
+  "view": "dependency",
+  "tables": 2
+ },
+ "provenance": {
+  "analyzer": "schema",
+  "version": "0.1.0"
+ }
+}

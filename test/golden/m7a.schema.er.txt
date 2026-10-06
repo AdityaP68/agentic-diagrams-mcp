@@ -1,0 +1,141 @@
+{
+ "graph": {
+  "version": 1,
+  "directed": true,
+  "nodes": [
+   {
+    "id": "table:app.users",
+    "attrs": {
+     "schema": "app",
+     "columns": 3,
+     "primaryKey": "id",
+     "foreignKeys": 0,
+     "indexes": 0,
+     "uniqueConstraints": 0,
+     "file": "db.sql",
+     "line": 2,
+     "col.id": "bigserial",
+     "flags.id": "PK,NN",
+     "col.email": "varchar(255)",
+     "flags.email": "UQ,NN",
+     "col.note": "text"
+    },
+    "label": "app.users",
+    "kind": "table",
+    "group": "group:schema:app"
+   },
+   {
+    "id": "table:app.orders",
+    "attrs": {
+     "schema": "app",
+     "columns": 3,
+     "primaryKey": "id",
+     "foreignKeys": 3,
+     "indexes": 1,
+     "uniqueConstraints": 0,
+     "file": "db.sql",
+     "line": 3,
+     "col.id": "serial",
+     "flags.id": "PK,FK,NN",
+     "col.user_id": "bigint",
+     "flags.user_id": "FK",
+     "col.parent_id": "int",
+     "flags.parent_id": "FK",
+     "index.idx_o": "user_id"
+    },
+    "label": "app.orders",
+    "kind": "table",
+    "group": "group:schema:app"
+   },
+   {
+    "id": "unresolved:table:app.missing",
+    "attrs": {},
+    "label": "app.missing",
+    "kind": "table",
+    "unresolved": true,
+    "reason": "undefined-table"
+   }
+  ],
+  "edges": [
+   {
+    "source": "table:app.orders",
+    "target": "table:app.users",
+    "attrs": {
+     "columns": "user_id",
+     "refColumns": "id",
+     "onDelete": "CASCADE",
+     "inline": true
+    },
+    "id": "fk:app.orders:0",
+    "kind": "fk",
+    "label": "user_id -> id"
+   },
+   {
+    "source": "table:app.orders",
+    "target": "table:app.orders",
+    "attrs": {
+     "columns": "parent_id",
+     "refColumns": "id",
+     "inline": false
+    },
+    "id": "fk:app.orders:1",
+    "kind": "fk",
+    "label": "parent_id -> id"
+   },
+   {
+    "source": "table:app.orders",
+    "target": "unresolved:table:app.missing",
+    "attrs": {
+     "columns": "id",
+     "refColumns": "id",
+     "constraint": "fk_x",
+     "inline": false
+    },
+    "id": "fk:app.orders:2",
+    "kind": "fk",
+    "label": "id -> id",
+    "unresolved": true,
+    "reason": "undefined-table"
+   }
+  ],
+  "groups": [
+   {
+    "id": "group:schema:app",
+    "label": "app",
+    "attrs": {}
+   }
+  ],
+  "meta": {
+   "view": "er",
+   "tables": 2
+  },
+  "provenance": {
+   "analyzer": "schema",
+   "version": "0.1.0"
+  }
+ },
+ "extra": {
+  "view": "er",
+  "tables": 2,
+  "columns": 6,
+  "foreignKeys": {
+   "total": 3,
+   "resolved": 2,
+   "unresolved": 1
+  },
+  "indexes": 1,
+  "schemas": [
+   "app"
+  ],
+  "statements": 5,
+  "dependencyOrder": [
+   "app.users",
+   "app.orders"
+  ],
+  "cycles": [],
+  "selfReferences": 1
+ },
+ "unsupported": {
+  "CREATE VIEW": 1
+ }
+}
