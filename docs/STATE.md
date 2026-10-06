@@ -1,27 +1,32 @@
 # STATE
 
-**Done and tagged:** M0, M1, M2, M3, M4, M5, M6, M7a, M7b, M8, M9. **Remaining:** M10 (after the tool-surface decision); charts are v1.1.
-**Status:** `main` has 18 tools (M7b added `analyze_calls`, `analyze_types`; M9 added `diagram_catalog` (replaces list_diagram_types and get_syntax_guide); `render_batch` became `render_graph` with `items`): `diagram_catalog`, `validate_diagram`, `render_graph`, `analyze_filesystem`, `render_data_structure`, `render_algorithm_trace`, `render_diagram`, `export_mermaid`, `analyze_imports`, `query_graph`, `transform_graph`, `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`, `analyze_git`, `diagram_catalog`, `render_batch`. 2,600 tests green (one Linux-only test skipped on macOS).
+**v1 is built.** Done and tagged: M0 to M9 (M7 as M7a and M7b); M10 (hardening and evidence pack) is committed and tagged `m10` once its clean-clone run is recorded. Charts are v1.1.
+**Status:** `main` has 18 tools: `diagram_catalog` (list and syntax guides), `validate_diagram`, `render_graph` (inline, `graphFile` or `items`), `render_diagram`, `render_data_structure`, `render_algorithm_trace`, `export_mermaid`, `query_graph`, `transform_graph`, and the analyzers `analyze_filesystem`, `analyze_imports`, `analyze_calls`, `analyze_types`, `analyze_schema`, `analyze_infra`, `analyze_openapi`, `analyze_bpmn`, `analyze_git`. About 2,640 tests green (one Linux-only test skipped on macOS). Tool definitions cost about 9,200 tokens (`npm run tools:cost`).
 
-## Next steps
+## Owner actions (what could not be done inside a session)
 
-1. **Tool surface decision (owner)**: `docs/plans/tool-surface.md` (now 18 tools, about 9,200 tokens of tool definitions after the cheap fixes; proposal: 8 to 11 tools, remaining lever is moving render options out of the analyzers). Decide before M10 because the evals, evidence pack and plugin skill name the tools. `npm run tools:cost` measures it.
-2. **Charts: decided 2026-10-06, after M10 (v1.1).** The 16 chart catalog types stay `planned` in v1; v1 ships as M9, M10 after M7b. Plan for v1.1: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap/chart-sunburst; sankey and chord either custom or vetted `d3-sankey`/`d3-chord` (owner picks then). `diagram_catalog` must report charts as not supported in v1 (M9 check).
-3. **M9 done** (plugin: `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local`; `claude --plugin-dir plugin` also works). Open: the live skill-trigger eval could not run inside a session (`npm run evals` from a normal terminal; 40 prompts in `test/evals/prompts.json`).
-4. **M10**: Linux `unshare -n` run, performance budgets, LLM evals, mutation tests, coverage targets, evidence pack (SBOM, licenses, static network grep, threat model); fold per-milestone docs under `docs/knowledge/spec/`, `engine-notes/`, `syntax/` into the main docs.
+1. Install the dev tools and measure: `npm install --save-dev --save-exact --ignore-scripts @vitest/coverage-v8@5.0.3 @stryker-mutator/core@10.0.0 @stryker-mutator/vitest-runner@10.0.0`, then `npm run coverage` (targets: 90% IR, graph, sandbox; 80% overall) and `npm run mutation` (70%). Record the numbers in `docs/evidence/exit-criteria.md`.
+2. From a normal terminal: `npm run evals` (40 prompts, tool selection and skill triggering; it cannot run inside a session), and `npm run net:linux` on a Linux machine.
+3. Decide the tool-surface question (`docs/plans/tool-surface.md`: 18 tools now; the next saving, moving render options out of the analyzers, changes behavior and should be decided with eval numbers).
+4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (no retained review evidence; exit criterion 8 is PARTIAL), clean-room ledger calibration (criterion 9), dogfooding on the work repositories (`docs/evidence/dogfood.md`).
+5. Plugin install from the local path: `npm run build`, `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local` (`claude --plugin-dir plugin` also works).
+
+## Next steps (v1.1)
+
+1. **Charts** (decided 2026-10-06): the 16 chart catalog types stay `planned` in v1. Plan: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap and chart-sunburst; sankey and chord either custom or vetted `d3-sankey` / `d3-chord` (owner picks then).
+2. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
+3. Tool-surface consolidation if the eval numbers support it.
 
 ## Process
 
-- Pre-review checklist, then an INDEPENDENT Opus review for every milestone (M7a skipped it and the owner-run review found a high-severity git object-store escape). Benchmark adversarial inputs before caps; `ledger start <id>` per task, agents report totals (record with `ledger actual`); report at 1.4x of output + subagent tokens, counting helper subagents (black-box test-writers cost ~300k each: one tool per writer).
-- Parallel runs: `docs/PARALLEL.md`. Worktrees from earlier runs are still under `.claude/worktrees/` (all merged; remove with `git worktree remove`).
-- Bash guard false positives: commands with bare `update`/`install` words or `>` followed by text can be blocked; use the Edit tool or reword.
+- Rules are in `docs/rules.md` (loaded every session); `docs/lessons.md` is the append-only archive (grep it). Every milestone: plan in `docs/plans/`, tests first from the spec, `ledger start`, pre-review checklist (including `test/harness/analyzer-invariants.test.ts`), an INDEPENDENT Opus review (it found HIGH issues in M7a, M7b and M10), regression test per finding, `npm run test:full`, commit and tag. Budget: stop and report at 1.4x of output plus helper reports.
+- Parallel runs: `docs/PARALLEL.md`. Worktrees from earlier runs are under `.claude/worktrees/` (all merged; remove with `git worktree remove`).
+- Bash guard false positives: commands with bare `update`/`install` words, `>` followed by text, or code-like heredocs can be blocked; use the Edit and Write tools inside the workspace.
 
 ## Known follow-ups
 
-- `SvgResult.stats` lacks a typed `truncatedLabels` field (M6 casts it); `docs/knowledge/diagram-catalog.md` rows not filled in yet (M10 machine-check).
-- Mermaid export is validated by our own structural checker (pinned Mermaid 11.4 subset), not Mermaid; risks in `docs/knowledge/engine-notes/m8.md`.
+- `SvgResult.stats` lacks a typed `truncatedLabels` field (M6 casts it).
+- Mermaid export is validated by our structural checker (pinned Mermaid 11.4 subset), not by Mermaid; risks in `docs/knowledge/engine-notes/m8.md`.
 - `analyze_git` leaves its scratch dir in the OS temp dir if the server is killed mid-run (no startup sweep yet); an absolute `tsconfig` `extends` path is resolved relative to the config (M4, documented).
-- Auto engine thresholds (`RENDER_LIMITS`, `LARGE_GRAPH`), walker speed and max-size drawings come from one machine; revisit at M10.
-- Open question for the owner: should the write guard allow `~/.claude/plans/*` so plan mode works without the `docs/plans/` workaround?
-
-> 2026-10-06T03:52:25.949Z context compaction (manual). Agent: rewrite "Next steps" above with the current plan and open questions.
+- Auto engine thresholds, walker speed and max-size drawings come from one machine (Apple M1); `docs/evidence/perf-baseline.json` is per machine.
+- Open question: should the write guard allow `~/.claude/plans/*` so plan mode works without the `docs/plans/` workaround?
