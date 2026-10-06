@@ -244,7 +244,7 @@ describe('render_diagram (stdio)', () => {
     const out = fresh();
     const c = await connect(out);
     const r: any = await c.callTool({
-      name: 'list_diagram_types',
+      name: 'diagram_catalog',
       arguments: { status: 'supported' },
     });
     const ids = r.structuredContent.types.map((t: any) => t.id);

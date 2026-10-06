@@ -215,12 +215,12 @@ describe('catalog and tool listing', () => {
     expect(t!.inputSchema.required).toEqual(expect.arrayContaining(['kind', 'params']));
   });
 
-  it('list_diagram_types reports all 21 data-structure ids as supported', async () => {
-    const r = await callTool(c, 'list_diagram_types', { category: 'data-structure' });
+  it('diagram_catalog reports all 21 data-structure ids as supported', async () => {
+    const r = await callTool(c, 'diagram_catalog', { category: 'data-structure' });
     expect(r.structuredContent.count).toBe(21);
     expect(r.structuredContent.types.map((t: any) => t.id).sort()).toEqual([...KINDS].sort());
     expect(r.structuredContent.types.every((t: any) => t.status === 'supported')).toBe(true);
-    const sup = await callTool(c, 'list_diagram_types', {
+    const sup = await callTool(c, 'diagram_catalog', {
       category: 'data-structure',
       status: 'supported',
     });

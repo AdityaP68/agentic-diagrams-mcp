@@ -119,16 +119,10 @@ describe('packed runtime in a copied plugin directory', () => {
     const { c, fx } = await connect();
     const tools = (await c.listTools()).tools.map((t) => t.name);
     expect(tools).toEqual(
-      expect.arrayContaining([
-        'get_syntax_guide',
-        'render_batch',
-        'analyze_calls',
-        'analyze_types',
-        'render_graph',
-      ]),
+      expect.arrayContaining(['diagram_catalog', 'analyze_calls', 'analyze_types', 'render_graph']),
     );
-    expect(tools.length).toBeGreaterThanOrEqual(20);
-    const guide = await call(c, 'get_syntax_guide', { type: 'swot' });
+    expect(tools.length).toBeGreaterThanOrEqual(18);
+    const guide = await call(c, 'diagram_catalog', { type: 'swot' });
     expect(guide.structuredContent.markdown).toContain('Strengths');
     const g = await call(c, 'render_graph', {
       graph: {
@@ -151,7 +145,7 @@ describe('packed runtime in a copied plugin directory', () => {
       env: { DIAGRAM_MCP_MODULE_LOG: log },
     });
     await c.listTools();
-    await call(c, 'get_syntax_guide', { type: 'swot' });
+    await call(c, 'diagram_catalog', { type: 'swot' });
     await c.close();
     const lines = readFileSync(log, 'utf8')
       .split('\n')

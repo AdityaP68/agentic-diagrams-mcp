@@ -93,79 +93,79 @@
     "id": "ds-rbt",
     "category": "data-structure",
     "prompt": "Draw a red-black tree after inserting 5, 3, 8, 1, 4",
-    "expect": ["render_data_structure", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_data_structure", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "ds-lru",
     "category": "data-structure",
     "prompt": "Show an LRU cache of capacity 2 after put a, put b, get a, put c",
-    "expect": ["render_data_structure", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_data_structure", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "trace-bfs",
     "category": "algorithm-trace",
     "prompt": "Trace BFS on a small graph step by step as frames",
-    "expect": ["render_algorithm_trace", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_algorithm_trace", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "swot",
     "category": "thinking",
     "prompt": "Make a SWOT diagram for opening a coffee shop",
-    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_diagram", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "sequence",
     "category": "behavior",
     "prompt": "Draw a sequence diagram of a login flow with OAuth",
-    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+    "expect": ["render_diagram", "diagram_catalog", "validate_diagram", "export_mermaid"]
   },
   {
     "id": "gantt",
     "category": "other",
     "prompt": "Create a Gantt chart for a 3 month website project",
-    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+    "expect": ["render_diagram", "diagram_catalog", "validate_diagram", "export_mermaid"]
   },
   {
     "id": "fishbone",
     "category": "thinking",
     "prompt": "Draw a fishbone diagram for why our deploys are slow",
-    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_diagram", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "arch",
     "category": "architecture",
     "prompt": "Draw our architecture: a web app calls an API which reads a Postgres database",
-    "expect": ["render_graph", "get_syntax_guide", "validate_diagram", "render_batch"]
+    "expect": ["render_graph", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "flow",
     "category": "behavior",
     "prompt": "Make a flowchart of the refund approval process",
-    "expect": ["render_graph", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+    "expect": ["render_graph", "diagram_catalog", "validate_diagram", "export_mermaid"]
   },
   {
     "id": "org",
     "category": "business",
     "prompt": "Draw an org chart with a CEO, two directors and four managers",
-    "expect": ["render_graph", "get_syntax_guide", "validate_diagram"]
+    "expect": ["render_graph", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "mermaid",
     "category": "other",
     "prompt": "Give me Mermaid source for a state machine of an order: new, paid, shipped, delivered",
-    "expect": ["export_mermaid", "get_syntax_guide", "validate_diagram"]
+    "expect": ["export_mermaid", "diagram_catalog", "validate_diagram"]
   },
   {
     "id": "discover",
     "category": "meta",
     "prompt": "What kinds of diagrams can you make?",
-    "expect": ["list_diagram_types"]
+    "expect": ["diagram_catalog"]
   },
   {
     "id": "chart-unsupported",
     "category": "meta",
     "prompt": "Make a bar chart of monthly sales: Jan 10, Feb 14, Mar 9",
-    "expect": ["list_diagram_types", "get_syntax_guide"]
+    "expect": ["diagram_catalog", "diagram_catalog"]
   },
   {
     "id": "neg-test",

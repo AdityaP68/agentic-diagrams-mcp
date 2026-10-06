@@ -64,7 +64,7 @@ describe('M7b tools over stdio', () => {
       });
       expect(tools.get(name)!.inputSchema.type).toBe('object');
     }
-    const types = await call(c, 'list_diagram_types', { status: 'supported' });
+    const types = await call(c, 'diagram_catalog', { status: 'supported' });
     expect(types.structuredContent.types.map((t: any) => t.id)).toEqual(
       expect.arrayContaining(['call-graph', 'class-diagram']),
     );

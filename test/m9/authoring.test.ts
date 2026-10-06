@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// get_syntax_guide, validate_diagram (all kinds), render_batch and list_diagram_types, in process.
+// diagram_catalog guides, validate_diagram (all kinds), in process.
 import { existsSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { guideFor, guideIndex } from '../../src/authoring/guides.ts';
@@ -16,7 +16,7 @@ const cfg = () => {
   return setup(fx);
 };
 
-describe('get_syntax_guide', () => {
+describe('diagram_catalog', () => {
   const supported = CATALOG.filter((c) => c.status === 'supported').map((c) => c.id);
 
   it.each(supported)(

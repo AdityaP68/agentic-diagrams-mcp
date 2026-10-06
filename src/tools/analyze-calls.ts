@@ -34,7 +34,7 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze calls',
       description:
-        'Build a static call graph of a directory (inside the read roots): TypeScript/JavaScript, Python and Java. Functions, methods and constructors are nodes (grouped by file and class), calls are edges with call counts. Resolution is name-based with no type inference: a call resolves through a declaration in scope, this/self/super, an import (real module resolution), or an explicit type annotation or `new T()` on the receiver. Every call that cannot be resolved becomes an unresolved sink node with one reason code (dynamic-receiver, computed-callee, external-package, ambiguous, not-found); builtins and calls to nested functions are counted, not drawn. mode all draws everything; forward shows what an entry calls (depth hops); reverse shows who calls an entry. Writes the call graph as a Graph IR JSON (use graphFile with query_graph and transform_graph); optionally renders it. Read-only; .gitignore honored, secrets and symlinks skipped.',
+        'Static call graph of a directory (TypeScript/JavaScript, Python, Java): functions, methods and constructors as nodes grouped by file and class, calls as edges with counts. Resolution is name-based with no type inference; every call it cannot resolve becomes an unresolved sink with one reason code (dynamic-receiver, computed-callee, external-package, ambiguous, not-found), and builtins are only counted. mode all draws everything; forward shows what an entry calls, reverse who calls it. Writes a Graph IR file for query_graph, transform_graph and render_graph; render: true also draws it. Read-only, .gitignore honored.',
       inputSchema: {
         path: z
           .string()

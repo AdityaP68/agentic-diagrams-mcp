@@ -18,7 +18,7 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze imports',
       description:
-        'Analyze a directory (inside the read roots) for TypeScript/JavaScript, Python and Java imports with real resolution (tsconfig paths/baseUrl/extends, package.json workspaces, Python packages and relative imports, Java source roots) and write the import graph as a Graph IR JSON in the output directory (use the returned graphFile with query_graph and transform_graph). Files are nodes (grouped by folder), imports are edges; external packages become ext:<name> nodes; anything not statically resolvable becomes an unresolved node/edge with a reason, never dropped. Optionally renders the graph with import cycles highlighted. Read-only; .gitignore honored, secrets and symlinks skipped.',
+        'Import graph of a directory (TypeScript/JavaScript, Python, Java) with real resolution (tsconfig paths, package.json workspaces, Python packages, Java source roots): files are nodes grouped by folder, imports are edges, external packages are ext:<name> nodes, anything unresolvable is an unresolved node with a reason. Writes a Graph IR file for query_graph, transform_graph and render_graph; render: true also draws it with import cycles highlighted. Read-only, .gitignore honored, secrets and symlinks skipped.',
       inputSchema: {
         path: z
           .string()

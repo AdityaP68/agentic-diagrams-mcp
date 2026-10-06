@@ -59,7 +59,7 @@ describe('M4 tools over stdio', () => {
     expect(tools.get('query_graph')!.annotations?.readOnlyHint).toBe(true);
     expect(tools.get('analyze_imports')!.annotations?.readOnlyHint).toBe(false);
     expect(tools.get('transform_graph')!.annotations?.readOnlyHint).toBe(false);
-    const types = await call(c, 'list_diagram_types', { status: 'supported' });
+    const types = await call(c, 'diagram_catalog', { status: 'supported' });
     expect(types.structuredContent.types.map((t: any) => t.id)).toContain('import-graph');
   });
 

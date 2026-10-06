@@ -9,13 +9,13 @@ Everything runs locally and offline. Results are files in the output directory p
 
 ## Pick the tool
 
-| The user wants                                              | Call                                                                                     |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| A picture of THEIR code, data or infra                      | an analyzer (below), pointed at a directory inside the read roots                        |
-| Something they describe (process, architecture, idea, plan) | write the spec yourself: `get_syntax_guide` then `validate_diagram` then the render tool |
-| A data structure or algorithm run                           | `render_data_structure` / `render_algorithm_trace`                                       |
-| Several graphs at once                                      | `render_batch` (up to 12)                                                                |
-| Not sure what exists                                        | `list_diagram_types` (filter by `category`, `tool`, `status`)                            |
+| The user wants                                              | Call                                                                                    |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| A picture of THEIR code, data or infra                      | an analyzer (below), pointed at a directory inside the read roots                       |
+| Something they describe (process, architecture, idea, plan) | write the spec yourself: `diagram_catalog` then `validate_diagram` then the render tool |
+| A data structure or algorithm run                           | `render_data_structure` / `render_algorithm_trace`                                      |
+| Several graphs at once                                      | `render_graph` with `items` (up to 12)                                                  |
+| Not sure what exists                                        | `diagram_catalog` (filter by `category`, `tool`, `status`)                              |
 
 Analyzers: `analyze_filesystem` (folder tree, treemap, sunburst), `analyze_imports` (import graph, cycles), `analyze_calls` (call graph; use `mode: "forward"` or `"reverse"` with an `entry` on big code bases), `analyze_types` (class and interface diagram, `mermaid: true` for Mermaid text), `analyze_schema` (SQL to ER or dependency order), `analyze_infra` (compose, Kubernetes, Helm, Terraform, CI), `analyze_openapi`, `analyze_bpmn`, `analyze_git`. Their output is a Graph IR file you can reduce with `transform_graph` (filter, collapse by folder, focus on a node and its neighbours) and inspect with `query_graph` (cycles, fan-in/out, paths, orphans) before drawing with `render_graph`.
 
@@ -23,8 +23,8 @@ Hand-written diagrams: `render_graph` for node-and-edge diagrams (flowchart, arc
 
 ## Workflow
 
-1. If the type is unclear, call `list_diagram_types`. Types marked `planned` are not available: say so (charts and a few others are planned for a later version) and offer the closest supported one.
-2. For anything you author, call `get_syntax_guide` with the type first: it gives the exact input format, limits and a valid example. Then `validate_diagram` with the `validateKind` it names; fix the reported `path` / `expected` and retry (one retry usually suffices) before rendering.
+1. If the type is unclear, call `diagram_catalog`. Types marked `planned` are not available: say so (charts and a few others are planned for a later version) and offer the closest supported one.
+2. For anything you author, call `diagram_catalog` with the type first: it gives the exact input format, limits and a valid example. Then `validate_diagram` with the `validateKind` it names; fix the reported `path` / `expected` and retry (one retry usually suffices) before rendering.
 3. For analyzers, start with the narrowest useful `path`. Large repositories: draw a subdirectory, use `externals: false`, or reduce with `transform_graph` first. If the result says `truncated` or `render.status: "skipped"`, tell the user what was cut and offer a narrower view.
 4. Report: files written (paths), counts, `unresolved` (with reasons: these are things the analysis could not determine, not errors), and what the picture does not show. Offer next steps (zoom into a subtree, highlight cycles, switch engine or theme).
 

@@ -23,7 +23,7 @@ Flowcharts, architecture maps, org charts, networks, trees and other node-and-ed
 ```
 
 - Ids are unique across nodes and groups; edge endpoints must be nodes; a node's `group` and a group's `parent` must exist. Labels are plain text (wrapped, never executed). `attrs` holds flat scalars. Anything you cannot resolve: `"unresolved": true` plus a `reason` (drawn dashed).
-- `render_graph` options: `engine` (`auto`, `graphviz`, `elk`; auto picks ELK for grouped graphs up to 200 nodes), `format`, `theme`, `rankdir` (`TB`, `LR`, `BT`, `RL`), `name`. Caps: 1,000 nodes and 2,000 edges (Graphviz), 200 and 500 (ELK). Many graphs in one call: `render_batch`.
+- `render_graph` options: `engine` (`auto`, `graphviz`, `elk`; auto picks ELK for grouped graphs up to 200 nodes), `format`, `theme`, `rankdir` (`TB`, `LR`, `BT`, `RL`), `name`. Caps: 1,000 nodes and 2,000 edges (Graphviz), 200 and 500 (ELK). Many graphs in one call: `render_graph` with `items`.
 - `kind` is free text that analyzers and exporters read; `render_graph` draws every node as a labelled box (the kind only changes the fill) and groups as clusters, so notations such as decision diamonds, start/end pseudo states or person shapes exist only in the Mermaid export (`export_mermaid`). Use these conventions so the same document also exports to Mermaid:
 
 | catalog id                                   | how to model it                                                                                                                   |

@@ -11,7 +11,7 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze types',
       description:
-        'Build a class/interface diagram of a directory (inside the read roots): TypeScript/JavaScript, Python and Java. Classes, interfaces, enums, records, Python protocols and TypeScript object-shape aliases are nodes (grouped by file) with their fields and methods as node attrs (field:<vis><name> = type, method:<vis><name>(params) = return type, the shape export_mermaid class-diagram reads); extends and implements are edges (source = the subtype); fields whose declared type is another analyzed type become association edges; with includeSignatureTypes, parameter and return types add uses edges. Bases from outside the analyzed files become ext nodes, names that cannot be found become unresolved nodes (never dropped). Writes the IR as a Graph IR JSON; mermaid=true also writes a classDiagram .mmd; render=true draws the boxes (member lists are in the IR and the Mermaid file). Read-only; .gitignore honored, secrets and symlinks skipped.',
+        'Class and interface diagram of a directory (TypeScript/JavaScript, Python, Java): classes, interfaces, enums, records and protocols as nodes with fields and methods as attrs (the shape export_mermaid reads), extends/implements as edges, field types as associations. External or unknown bases become ext or unresolved nodes, never dropped. Writes a Graph IR file; mermaid: true also writes a Mermaid classDiagram; render: true draws the boxes (names only). Read-only, .gitignore honored.',
       inputSchema: {
         path: z
           .string()

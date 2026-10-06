@@ -4,9 +4,8 @@ import { TRACE_KINDS } from '../ds/schema.ts';
 import { renderTrace } from '../ds/render.ts';
 import { addPreview, safe, type ToolContext } from './context.ts';
 
-const DESCRIPTION = `Run a small fixed algorithm on your data and draw the run as STEP FRAMES on one SVG contact sheet (no animation); the saved JSON source holds every frame. At most maxFrames frames are drawn (first N or evenly spread); frames.total/drawn/truncated report it.
-params by kind: bfs-dfs-trace {traversal: bfs|dfs, nodes?, edges: [{from,to}], directed?, start} (frames = 1 + reachable vertices); recursion-tree {fn: fibonacci (n, memo?) | factorial (n) | gcd (a,b) | hanoi (n) | merge-sort (values)} (frames = calls, at most 127); dp-table {problem: lcs|edit-distance (a,b strings) | knapsack (items: [{weight,value}], capacity)} (frames = 1 + interior cells); sorting-frames {algorithm: bubble|insertion|merge|quick, values} (frames: bubble 1+passes, insertion n, merge n, quick 1+partitions); call-stack-snapshot: recursion-tree params, or {events: [{op: call, name, args?} | {op: return, value?}]} (frames = events).
-Example: kind "sorting-frames", params {"algorithm":"quick","values":[5,2,9,1,7]}.`;
+const DESCRIPTION =
+  'Run a small fixed algorithm (BFS/DFS, recursion tree, DP table, sorting, call stack) on your data and draw the run as step frames on one SVG contact sheet; the saved JSON holds every frame. Call diagram_catalog with the kind for the params format and an example.';
 
 export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
@@ -19,9 +18,7 @@ export function register(ctx: ToolContext): void {
         kind: z.enum(TRACE_KINDS).describe('Which trace to run and draw'),
         params: z
           .unknown()
-          .describe(
-            'Kind-specific parameters (see the tool description); unknown keys are rejected',
-          ),
+          .describe('Kind-specific parameters (see diagram_catalog); unknown keys are rejected'),
         maxFrames: z
           .number()
           .int()

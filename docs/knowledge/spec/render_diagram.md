@@ -1,6 +1,6 @@
 # `render_diagram` (M6: custom SVG kit)
 
-Draws a diagram from a structured spec with the built-in SVG kit (no external engine, no network). Eleven kinds; `kind` is the catalog id. All are `supported` in `list_diagram_types` once this milestone is merged: `sequence`, `fishbone`, `swot`, `venn`, `comparison-matrix`, `timeline`, `railroad`, `two-by-two`, `pyramid`, `cycle`, `gantt`.
+Draws a diagram from a structured spec with the built-in SVG kit (no external engine, no network). Eleven kinds; `kind` is the catalog id. All are `supported` in `diagram_catalog` once this milestone is merged: `sequence`, `fishbone`, `swot`, `venn`, `comparison-matrix`, `timeline`, `railroad`, `two-by-two`, `pyramid`, `cycle`, `gantt`.
 
 ## Tool
 

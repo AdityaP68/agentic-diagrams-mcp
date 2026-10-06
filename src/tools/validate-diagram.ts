@@ -11,14 +11,14 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Validate diagram input',
       description:
-        'Check diagram input without drawing or writing anything. kind "graph": a Graph IR document. A custom diagram id (sequence, fishbone, swot, venn, comparison-matrix, timeline, railroad, two-by-two, pyramid, cycle, gantt): the render_diagram spec. A data structure or algorithm trace id (bst, heap, dp-table, ...): the render_data_structure / render_algorithm_trace params. "mermaid:<type>" (flowchart, class-diagram, kanban, ...): the export_mermaid spec. Returns structured issues with path, expected and got so the input can be fixed in one more try. get_syntax_guide gives the right kind and a valid example for a diagram type.',
+        'Check diagram input without drawing or writing: kind graph (Graph IR), a custom diagram id (render_diagram spec), a data-structure or trace id (params), or mermaid:<type> (export_mermaid spec). Returns structured issues with path, expected and got. diagram_catalog gives the right kind and a valid example per type.',
       inputSchema: {
         kind: z
           .string()
           .min(1)
           .max(80)
           .describe(
-            'graph | a custom diagram id | a data-structure or trace id | mermaid:<type> (see get_syntax_guide)',
+            'graph | a custom diagram id | a data-structure or trace id | mermaid:<type> (see diagram_catalog)',
           ),
         source: z
           .unknown()

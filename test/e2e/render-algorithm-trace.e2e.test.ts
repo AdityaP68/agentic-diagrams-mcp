@@ -171,8 +171,8 @@ describe('catalog and tool listing', () => {
     expect(props.frames).toBeDefined();
   });
 
-  it('list_diagram_types reports all 5 algorithm-trace ids as supported', async () => {
-    const r = await callTool(c, 'list_diagram_types', { category: 'algorithm-trace' });
+  it('diagram_catalog reports all 5 algorithm-trace ids as supported', async () => {
+    const r = await callTool(c, 'diagram_catalog', { category: 'algorithm-trace' });
     expect(r.structuredContent.count).toBe(5);
     expect(r.structuredContent.types.map((t: any) => t.id).sort()).toEqual([...KINDS].sort());
     expect(r.structuredContent.types.every((t: any) => t.status === 'supported')).toBe(true);

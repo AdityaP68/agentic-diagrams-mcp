@@ -1,4 +1,4 @@
-// get_syntax_guide: the syntax notes shipped in docs/knowledge/syntax, found through a fixed table (catalog id to
+// diagram_catalog: the syntax notes shipped in docs/knowledge/syntax, found through a fixed table (catalog id to
 // file name), never through a path or name taken from the caller. Pure apart from reading those package files.
 import { readFileSync } from 'node:fs';
 import { CATALOG } from '../catalog.ts';
@@ -81,7 +81,7 @@ export function guideFor(type: string, variant?: 'mermaid'): Guide {
   if (!entry)
     throw new DiagramError('INVALID_INPUT', `unknown diagram type "${type.slice(0, 80)}"`, {
       path: 'type',
-      expected: 'a catalog id from list_diagram_types',
+      expected: 'a catalog id from diagram_catalog',
       hint: `for example ${CATALOG.slice(0, 8)
         .map((c) => c.id)
         .join(', ')}`,

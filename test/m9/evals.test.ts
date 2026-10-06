@@ -46,7 +46,7 @@ describe('eval prompts', () => {
       'render_diagram',
       'render_graph',
       'export_mermaid',
-      'list_diagram_types',
+      'diagram_catalog',
     ])
       expect(expected.has(t), t).toBe(true);
     const neg = prompts.filter((p) => p.expect.length === 0);

@@ -68,9 +68,9 @@ describe('render_diagram (stdio, shared server)', () => {
     for (const k of KINDS) expect(schema).toContain(k);
   });
 
-  it('list_diagram_types reports the eleven kinds as supported', async () => {
+  it('diagram_catalog reports the eleven kinds as supported', async () => {
     const r: any = await c.callTool({
-      name: 'list_diagram_types',
+      name: 'diagram_catalog',
       arguments: { status: 'supported' },
     });
     const ids = (r.structuredContent.types as any[]).map((t) => t.id);

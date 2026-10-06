@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// M9 authoring tools over real stdio: get_syntax_guide, validate_diagram kinds, render_batch, list_diagram_types.
+// M9 authoring tools over real stdio: diagram_catalog, validate_diagram kinds and render_graph batches.
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -48,23 +48,22 @@ describe('M9 tools over stdio', () => {
   it('lists the new tools with honest annotations', async () => {
     const c = await connect();
     const tools = new Map((await c.listTools()).tools.map((t) => [t.name, t]));
-    expect(tools.get('get_syntax_guide')!.annotations?.readOnlyHint).toBe(true);
+    expect(tools.get('diagram_catalog')!.annotations?.readOnlyHint).toBe(true);
     expect(tools.get('validate_diagram')!.annotations?.readOnlyHint).toBe(true);
-    expect(tools.get('render_batch')!.annotations).toMatchObject({
+    expect(tools.get('render_graph')!.annotations).toMatchObject({
       readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
     });
   });
 
-  it('list_diagram_types gives tool and guide for supported types and a reason for the rest', async () => {
+  it('diagram_catalog gives tool and guide for supported types and a reason for the rest', async () => {
     const c = await connect();
-    const all = (await call(c, 'list_diagram_types', {})).structuredContent;
+    const all = (await call(c, 'diagram_catalog', {})).structuredContent;
     const byId = new Map(all.types.map((t: any) => [t.id, t]));
     expect(byId.get('swot')).toMatchObject({
       status: 'supported',
       tools: ['render_diagram'],
-      guide: 'swot',
     });
     expect(byId.get('bar')).toMatchObject({
       status: 'planned',
@@ -72,14 +71,14 @@ describe('M9 tools over stdio', () => {
       plannedFor: expect.any(String),
     });
     expect(byId.get('org-chart')).toMatchObject({ status: 'supported', tools: ['render_graph'] });
-    const filtered = (await call(c, 'list_diagram_types', { tool: 'analyze_imports' }))
+    const filtered = (await call(c, 'diagram_catalog', { tool: 'analyze_imports' }))
       .structuredContent;
     expect(filtered.types.map((t: any) => t.id)).toEqual(['import-graph']);
   });
 
-  it('get_syntax_guide returns the guide, example and validate kind; planned and unknown types are structured errors', async () => {
+  it('diagram_catalog returns the guide, example and validate kind; planned and unknown types are structured errors', async () => {
     const c = await connect();
-    const g = await call(c, 'get_syntax_guide', { type: 'swot' });
+    const g = await call(c, 'diagram_catalog', { type: 'swot' });
     expect(g.isError).toBeFalsy();
     expect(g.structuredContent).toMatchObject({
       type: 'swot',
@@ -91,12 +90,12 @@ describe('M9 tools over stdio', () => {
       source: g.structuredContent.example,
     });
     expect(v.structuredContent).toEqual({ valid: true, kind: 'swot' });
-    const idx = await call(c, 'get_syntax_guide', {});
-    expect(idx.structuredContent.guides.length).toBeGreaterThan(10);
-    const planned = await call(c, 'get_syntax_guide', { type: 'sankey' });
+    const idx = await call(c, 'diagram_catalog', {});
+    expect(idx.structuredContent.count).toBeGreaterThan(100);
+    const planned = await call(c, 'diagram_catalog', { type: 'sankey' });
     expect(planned.isError).toBe(true);
     expect(planned.structuredContent.error.code).toBe('NOT_IMPLEMENTED');
-    const bad = await call(c, 'get_syntax_guide', { type: '../../etc/passwd' });
+    const bad = await call(c, 'diagram_catalog', { type: '../../etc/passwd' });
     expect(bad.structuredContent.error.code).toBe('INVALID_INPUT');
     expect(JSON.stringify(bad)).not.toContain('root:');
   });
@@ -119,14 +118,14 @@ describe('M9 tools over stdio', () => {
     expect(second.structuredContent.valid).toBe(true);
   });
 
-  it('render_batch renders good items, reports bad ones on their own, and is deterministic', async () => {
+  it('render_graph items renders good items, reports bad ones on their own, and is deterministic', async () => {
     const c = await connect();
     const items = [
       { graph: graph(3), name: 'one', format: 'svg' },
       { graph: { version: 1, nodes: [{ id: 'a' }], edges: [{ source: 'a', target: 'ghost' }] } },
       { graph: graph(4), name: 'two', format: 'svg', engine: 'elk' },
     ];
-    const r1 = await call(c, 'render_batch', { items });
+    const r1 = await call(c, 'render_graph', { items });
     expect(r1.isError).toBeFalsy();
     const sc = r1.structuredContent;
     expect(sc).toMatchObject({ count: 3, succeeded: 2 });
@@ -136,18 +135,18 @@ describe('M9 tools over stdio', () => {
       for (const f of sc.results[i].files) expect(existsSync(f.path)).toBe(true);
     }
     expect(r1.content.some((x: any) => x.type === 'image')).toBe(false);
-    const r2 = await call(c, 'render_batch', { items });
+    const r2 = await call(c, 'render_graph', { items });
     expect(r2.structuredContent.results[0].files.map((f: any) => f.path)).toEqual(
       sc.results[0].files.map((f: any) => f.path),
     );
   });
 
-  it('render_batch rejects unknown item keys, shares one budget, and keeps same-name items apart', async () => {
+  it('render_graph items rejects unknown item keys, shares one budget, and keeps same-name items apart', async () => {
     const c = await connect();
-    const typo = await call(c, 'render_batch', { items: [{ graph: graph(2), fromat: 'svg' }] });
+    const typo = await call(c, 'render_graph', { items: [{ graph: graph(2), fromat: 'svg' }] });
     expect(typo.isError).toBe(true);
     expect(JSON.stringify(typo.content)).toMatch(/Invalid arguments/);
-    const same = await call(c, 'render_batch', {
+    const same = await call(c, 'render_graph', {
       items: [
         { graph: graph(2), name: 'same', format: 'svg' },
         { graph: graph(2), name: 'same', format: 'png' },
@@ -163,10 +162,10 @@ describe('M9 tools over stdio', () => {
     expect(same.structuredContent.succeeded).toBe(2);
   });
 
-  it('render_batch refuses empty and oversized batches before doing any work', async () => {
+  it('render_graph items refuses empty and oversized batches before doing any work', async () => {
     const c = await connect();
     for (const items of [[], Array.from({ length: 13 }, () => ({ graph: graph(2) }))]) {
-      const r = await call(c, 'render_batch', { items });
+      const r = await call(c, 'render_graph', { items });
       expect(r.isError).toBe(true);
       expect(JSON.stringify(r.content)).toMatch(/Invalid arguments/);
     }

@@ -1,6 +1,6 @@
 // Diagram catalog (brief §5). Engines: G Graphviz/ELK, C custom SVG kit, V Vega-Lite, M Mermaid text export.
 import { SUPPORTED } from './catalog-status/index.ts';
-// Status is `planned` until the owning milestone ships a renderer; list_diagram_types reports it honestly.
+// Status is `planned` until the owning milestone ships a renderer; diagram_catalog reports it honestly.
 export type Engine = 'G' | 'C' | 'V' | 'M';
 export type Status = 'planned' | 'supported';
 

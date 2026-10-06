@@ -98,7 +98,7 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
   }
   throw new DiagramError('INVALID_INPUT', `unknown kind "${kind.slice(0, 80)}"`, {
     path: 'kind',
-    expected: `one of: ${AUTHORING_KINDS.slice(0, 12).join(', ')}, ... (get_syntax_guide lists them per diagram type)`,
+    expected: `one of: ${AUTHORING_KINDS.slice(0, 12).join(', ')}, ... (diagram_catalog lists them per diagram type)`,
   });
 }
 

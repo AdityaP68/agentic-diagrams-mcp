@@ -39,20 +39,6 @@ export function invalidSpec(kind: string, issues: Issue[]): DiagramError {
   );
 }
 
-const SHAPES = [
-  'sequence {title?, participants:[{id,label?}], messages:[{from,to,text,kind?:sync|async|reply}], notes?:[{over:id|[id,id],text,after?}]}',
-  'timeline {title?, events:[{label,text}]}',
-  'gantt {title?, sections:[{name, tasks:[{id,label,start:YYYY-MM-DD,end?(exclusive),days?}]}]}',
-  'fishbone {title?, effect, categories:[{name, causes:[{text, subcauses?:[text]}]}]}',
-  'swot {title?, strengths[], weaknesses[], opportunities[], threats[]}',
-  'two-by-two {title?, xAxis:{name?,low,high}, yAxis:{name?,low,high}, topLeft|topRight|bottomLeft|bottomRight:{title,items[]}}',
-  'comparison-matrix {title?, corner?, columns[], rows:[{label, cells[] (one per column)}]}',
-  'pyramid {title?, levels:[{label,text?}] (top first)}',
-  'cycle {title?, steps:[{label,text?}] (3..12)}',
-  'venn {title?, mode?:venn|nested, sets:[{id,label,items?}] (2..3), overlaps?:[{sets:[id,id(,id)],label?,items?}]}',
-  'railroad {title?, rules:[{name, body:node}]}, node = {type:terminal|nonterminal,text} | {type:sequence|choice,items[]} | {type:optional,item} | {type:repeat,item,min?:0|1,separator?}',
-];
-
 export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
 
@@ -61,12 +47,12 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Render a custom diagram',
       description:
-        'Draw a diagram from a structured spec with the built-in SVG kit (no external engine) and save SVG and/or PNG plus the spec as JSON in the output directory; returns file paths, stats and a small PNG preview. Kinds and spec shapes: ' +
-        SHAPES.join('; ') +
-        '. Specs are strict (unknown keys are rejected) and bounded; errors list path, expected and got. Labels must not contain control, bidi or zero-width characters. Long labels are wrapped or shortened with an ellipsis (counted in stats.truncatedLabels, full text kept in the SVG tooltips).',
+        'Draw a diagram from a structured spec with the built-in SVG kit and save SVG and/or PNG plus the spec as JSON; returns file paths, stats and a small PNG preview. Kinds: ' +
+        KIND_IDS.join(', ') +
+        '. Call diagram_catalog with the kind for its spec format and a valid example; specs are strict and bounded, errors give path, expected and got.',
       inputSchema: {
         kind: z.enum(KIND_IDS).describe('Diagram kind (catalog id)'),
-        spec: z.unknown().describe('Kind-specific spec object (see the tool description)'),
+        spec: z.unknown().describe('Kind-specific spec object (see diagram_catalog)'),
         theme: z.enum(['light', 'dark']).default('light'),
         format: z.enum(['svg', 'png', 'both']).default('both'),
         name: z

@@ -51,7 +51,7 @@ describe('stdio server', () => {
     expect(tools.tools.map((t) => t.name)).toEqual(
       expect.arrayContaining([
         'analyze_filesystem',
-        'list_diagram_types',
+        'diagram_catalog',
         'render_graph',
         'validate_diagram',
       ]),
@@ -72,7 +72,6 @@ describe('stdio server', () => {
       'analyze_git',
       'analyze_calls',
       'analyze_types',
-      'render_batch',
     ];
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));
@@ -82,10 +81,10 @@ describe('stdio server', () => {
     await client.close();
   });
 
-  it('list_diagram_types filters and reports not-supported items', async () => {
+  it('diagram_catalog filters and reports not-supported items', async () => {
     const { client } = await connect();
     const r = (await client.callTool({
-      name: 'list_diagram_types',
+      name: 'diagram_catalog',
       arguments: { category: 'data-structure' },
     })) as Result;
     expect(r.isError).toBeFalsy();
@@ -98,7 +97,7 @@ describe('stdio server', () => {
     ).toBe(true);
     expect(sc.notSupported.length).toBeGreaterThan(5);
     const supported = (await client.callTool({
-      name: 'list_diagram_types',
+      name: 'diagram_catalog',
       arguments: { status: 'supported' },
     })) as Result;
     expect(supported.structuredContent!.types.map((t: any) => t.id)).toEqual(
@@ -206,7 +205,7 @@ describe('zero-egress enforcement', () => {
       env: { DIAGRAM_MCP_MODULE_LOG: log },
     });
     await client.listTools();
-    await client.callTool({ name: 'list_diagram_types', arguments: {} });
+    await client.callTool({ name: 'diagram_catalog', arguments: {} });
     await client.close();
     expect(existsSync(log)).toBe(true);
     const lines = readFileSync(log, 'utf8')
@@ -270,7 +269,7 @@ describe('zero-egress enforcement', () => {
       });
       const tools = await client.listTools();
       expect(tools.tools.length).toBeGreaterThanOrEqual(4);
-      const r = (await client.callTool({ name: 'list_diagram_types', arguments: {} })) as Result;
+      const r = (await client.callTool({ name: 'diagram_catalog', arguments: {} })) as Result;
       expect(r.isError).toBeFalsy();
       await client.close();
     },

@@ -1,5 +1,7 @@
 # Tool surface review (MCP design perspective)
 
+**Update after the first round of fixes (done):** `list_diagram_types` and `get_syntax_guide` became `diagram_catalog`; `render_batch` became `render_graph` with `items` (and `render_graph` now also takes `graphFile`); the descriptions of the three spec-render tools, `analyze_calls`, `analyze_types`, `analyze_imports` and `validate_diagram` were cut to the essentials. Result: **18 tools, about 36,800 characters, about 9,200 tokens (from 20 tools and 10,500 tokens, -12%)**. The measurements below are the baseline before that round. What is left is structure, not words: about 26,000 characters of input schemas, mostly render options repeated in nine analyzers plus `query_graph` and `transform_graph`. The next saving needs a behavior change (analyzers write IR files only, drawing goes through `render_graph` with `graphFile`; cycle highlighting and folder collapsing would have to move into `render_graph`), which should be decided with eval numbers from `npm run evals`.
+
 Measured with `npm run tools:cost` (what `tools/list` puts in a client's context: name, description, input schema, annotations; about 4 characters per token). State at M9: **20 tools, about 42,000 characters, about 10,500 tokens, 170 parameters.**
 
 ## What the numbers say
