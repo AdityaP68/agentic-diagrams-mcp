@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M7a",
+    "milestone": "M7a",
+    "title": "Schema, infra, BPMN, OpenAPI, git analyzers (worktree agent)",
+    "estimate_fresh_tokens": 380000,
+    "baseline_est_fresh_tokens": 1000000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

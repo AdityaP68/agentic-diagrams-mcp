@@ -54,3 +54,9 @@
 - (M4) Timing-based tests need generous timeouts: worker-heavy test files slow neighbours during the full run (render byte-identical test went 5 s to 30 s+; now 120 s).
 - (M4) A black-box test-writer on a large tool surface writes ~2,700 lines and costs ~300k reported tokens: budget for it before spawning, and stop it once triage is done.
 - (M4) Over-budget agents: M4 stopped correctly at the 1.4x line (about 610k counted vs 380k plan, helpers included); the owner extended the budget for ~60k of remaining fixes. Two rate-limit kills cost wasted tokens but no lost work.
+- (M7a) Create every node of every file before emitting any edge: cross-file references were lost three times (helm dependencies, GitHub reusable workflows, compose extends).
+- (M7a) Helper test-writers cost about 300k reported tokens each and their usage is only visible when they return: scope each to ONE tool with a cap on test count, and count them before spawning more. M7a skipped its Opus review for budget reasons; the owner ran it on main after the merge.
+- (M7a) Builders must cap and flatten groups and report it in `truncated`: 20,000 OpenAPI path groups produced an invalid IR.
+- (M7a) yaml/XML library error messages quote the source: report only codes and positions, never `err.message`.
+- (M7a) The bash guard blocks any command whose arguments contain a bare word like `update` or `install` (even inside a quoted `--reason`): word the reason without those words, or run `npx tsx scripts/snapshots-update.ts --reason ...`. Goldens must not be `.json` (prettier reformats them): use `.txt`.
+- (M7a) git on untrusted repos: use a private shadow GIT_DIR with our own validated refs plus GIT_OBJECT_DIRECTORY, a cleared env and absolute git path, and always add a positive-control test showing the hostile config fires under a naive git run. Residual risks live in docs/knowledge/spec/analyze_git.md; the shadow dir in the OS temp dir is the one write outside outDir.
