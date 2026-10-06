@@ -65,12 +65,19 @@ function uniqueIds(base: string[], disambiguator: (i: number) => string): string
       used.add(q);
     }
   }
+  // `#n` suffixes resume where the last duplicate of the same id stopped (thousands of duplicates stay linear)
+  const next = new Map<string, number>();
   for (const [q, idxs] of groups) {
     if (idxs.length === 1) continue;
     for (const i of idxs) {
-      let id = `${q}${disambiguator(i)}`;
-      let n = 2;
-      while (used.has(id)) id = `${q}${disambiguator(i)}#${n++}`;
+      const base0 = `${q}${disambiguator(i)}`;
+      let id = base0;
+      if (used.has(id)) {
+        let n = next.get(base0) ?? 2;
+        id = `${base0}#${n}`;
+        while (used.has(id)) id = `${base0}#${++n}`;
+        next.set(base0, n + 1);
+      }
       used.add(id);
       out[i] = id;
     }
@@ -457,18 +464,26 @@ export class SymbolIndex {
       }
     }
     // same package, then wildcard imports
-    const pkgs = [f.syms.pkg ?? '', ...f.wildcards.filter((w) => !w.isStatic).map((w) => w.spec)];
-    for (const p of pkgs) {
-      const list = this.javaByPkg.get(p)?.get(head);
-      if (list && list.length > 0) {
-        const top = list.filter((e) => this.typeOf(e.f, e.t).outer === undefined);
-        const pick = top.length > 0 ? top : list;
-        if (pick.length === 1)
-          return this.descendJava({ k: 'type', f: pick[0]!.f, t: pick[0]!.t }, segs.slice(1));
-        return { k: 'amb', n: pick.length };
-      }
+    const inPackage = this.javaTopLevel(f.syms.pkg ?? '', head);
+    if (inPackage.length > 0) {
+      if (inPackage.length === 1)
+        return this.descendJava({ k: 'type', ...inPackage[0]! }, segs.slice(1));
+      return { k: 'amb', n: inPackage.length };
     }
+    // wildcard imports: the same simple name in two imported packages is ambiguous
+    const wild: { f: number; t: number }[] = [];
+    for (const w of f.wildcards.filter((x) => !x.isStatic).slice(0, MAX_WILDCARDS))
+      wild.push(...this.javaTopLevel(w.spec, head));
+    if (wild.length === 1) return this.descendJava({ k: 'type', ...wild[0]! }, segs.slice(1));
+    if (wild.length > 1) return { k: 'amb', n: wild.length };
     return undefined;
+  }
+
+  /** Top-level types named `name` in a package (any type when only nested ones match). */
+  private javaTopLevel(pkg: string, name: string): { f: number; t: number }[] {
+    const list = this.javaByPkg.get(pkg)?.get(name) ?? [];
+    const top = list.filter((e) => this.typeOf(e.f, e.t).outer === undefined);
+    return top.length > 0 ? top : list;
   }
 
   private descendJava(ent: Ent, rest: string[]): Ent | undefined {
@@ -500,16 +515,22 @@ export class SymbolIndex {
   // ---- hierarchy ---------------------------------------------------------------------------------------------
 
   /** Base types (`extends` then `implements`) of a type that resolve to analyzed types; externals are reported. */
-  basesOf(f: number, t: number): { types: { f: number; t: number }[]; externals: string[] } {
+  basesOf(
+    f: number,
+    t: number,
+    withImpls = true,
+  ): { types: { f: number; t: number }[]; externals: string[] } {
     const info = this.files[f]!;
     const ty = info.syms.types[t]!;
     const types: { f: number; t: number }[] = [];
     const externals: string[] = [];
-    for (const ref of [...ty.bases, ...ty.impls]) {
-      const e = this.resolveName(info, ref, 'type');
-      if (e?.k === 'type') types.push({ f: e.f, t: e.t });
-      else if (e?.k === 'ext') externals.push(e.name);
-      else externals.push(`?${ref}`);
+    for (const refs of withImpls ? [ty.bases, ty.impls] : [ty.bases]) {
+      for (const ref of refs) {
+        const e = this.resolveName(info, ref, 'type');
+        if (e?.k === 'type') types.push({ f: e.f, t: e.t });
+        else if (e?.k === 'ext') externals.push(e.name);
+        else externals.push(`?${ref}`);
+      }
     }
     return { types, externals };
   }
@@ -532,15 +553,15 @@ export class SymbolIndex {
     const externals: string[] = [];
     const seen = new Set<string>();
     const queue = [{ f, t }];
-    while (queue.length > 0 && out.length < MAX_HIERARCHY) {
-      const cur = queue.shift()!;
+    for (let head = 0; head < queue.length && out.length < MAX_HIERARCHY; head++) {
+      const cur = queue[head]!;
       const key = `${cur.f}:${cur.t}`;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(cur);
       const b = this.basesOf(cur.f, cur.t);
-      queue.push(...b.types);
-      externals.push(...b.externals);
+      for (const x of b.types) queue.push(x);
+      for (const x of b.externals) externals.push(x);
     }
     return { types: out, externals };
   }

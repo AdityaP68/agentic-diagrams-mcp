@@ -1,16 +1,12 @@
 # STATE
 
-**Done and tagged:** M0, M1, M2, M3, M4, M5, M6, M7a (parser-free half of M7), M8. **Remaining:** M7b (calls and types analyzers), M9, M10, plus the undecided chart types.
-**Status:** `main` has 16 tools: `list_diagram_types`, `validate_diagram`, `render_graph`, `analyze_filesystem`, `render_data_structure`, `render_algorithm_trace`, `render_diagram`, `export_mermaid`, `analyze_imports`, `query_graph`, `transform_graph`, `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`, `analyze_git`. 2,293 tests green (one Linux-only test skipped on macOS).
-
-## M7b in progress (stopped at the 1.4x budget line, awaiting owner decision)
-
-`analyze_calls` and `analyze_types` are built and committed on `main` (18 tools), but NOT tagged: the independent review found 6 HIGH issues and the black-box writers found more. Full list and fix plan: `docs/plans/m7b-fixes.md`. `test/m7b/bb-*.test.ts` still has failing tests that map to that list, so `npm run check` is red until the fixes land. Budget: about 610k counted (output + helper reports) against a 420k estimate; about 120k more needed. Next step after approval: fix HIGH, then MEDIUM, re-run the gate, short re-review of the diff, tag `m7b`.
+**Done and tagged:** M0, M1, M2, M3, M4, M5, M6, M7a, M7b, M8. **Remaining:** M9, M10; charts are v1.1.
+**Status:** `main` has 18 tools (M7b added `analyze_calls`, `analyze_types`): `list_diagram_types`, `validate_diagram`, `render_graph`, `analyze_filesystem`, `render_data_structure`, `render_algorithm_trace`, `render_diagram`, `export_mermaid`, `analyze_imports`, `query_graph`, `transform_graph`, `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`, `analyze_git`. 2,452 tests green (one Linux-only test skipped on macOS).
 
 ## Next steps
 
-1. **M7b**: `analyze_calls` and `analyze_types` (call graph forward/reverse, class and interface diagram, React component tree if cheap) reusing M4's tree-sitter worker infrastructure (`src/parse/`). Seams exist (`src/tools/m7b.ts`, `src/catalog-status/m7b.ts`). Ground-truth fixtures per language; unresolved calls reported.
-2. **Charts: decided 2026-10-06, after M10 (v1.1).** The 16 chart catalog types stay `planned` in v1; v1 ships as M7b, M9, M10. Plan for v1.1: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap/chart-sunburst; sankey and chord either custom or vetted `d3-sankey`/`d3-chord` (owner picks then). `list_diagram_types` must report charts as not supported in v1 (M9 check).
+1. **Process task before M9 (proposed, not started)**: shared hostile-input harness for all analyzers (no-file-text-in-output fuzz, determinism at caps, id uniqueness), a short top-rules file replacing the always-loaded `lessons.md`, one black-box writer per milestone. See the owner discussion after M7b.
+2. **Charts: decided 2026-10-06, after M10 (v1.1).** The 16 chart catalog types stay `planned` in v1; v1 ships as M9, M10 after M7b. Plan for v1.1: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap/chart-sunburst; sankey and chord either custom or vetted `d3-sankey`/`d3-chord` (owner picks then). `list_diagram_types` must report charts as not supported in v1 (M9 check).
 3. **M9**: shipped skill, slash commands, plugin packaging from a local path; `get_syntax_guide`; hook `validateCustomDiagram()` (M6) into `validate_diagram`; extend `list_diagram_types`; fill `docs/knowledge/diagram-catalog.md`.
 4. **M10**: Linux `unshare -n` run, performance budgets, LLM evals, mutation tests, coverage targets, evidence pack (SBOM, licenses, static network grep, threat model); fold per-milestone docs under `docs/knowledge/spec/`, `engine-notes/`, `syntax/` into the main docs.
 

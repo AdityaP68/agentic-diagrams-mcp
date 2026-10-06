@@ -57,7 +57,7 @@ interface Totals {
   types: number;
 }
 
-function capTotals(parse: FileParse, t: Totals, truncated: Set<string>): void {
+export function capTotals(parse: FileParse, t: Totals, truncated: Set<string>): void {
   const s = parse.symbols;
   if (!s) return;
   if (t.calls + s.calls.length > TOTAL_CAPS.calls) {
@@ -81,6 +81,36 @@ function capTotals(parse: FileParse, t: Totals, truncated: Set<string>): void {
     truncated.add('declarationCap');
     return;
   }
+  t.fns += s.fns.length;
+  t.types += s.types.length;
+}
+
+/**
+ * Backstop while results arrive (their order depends on worker timing): at 4 times the whole-run budgets the file's
+ * symbols are dropped at once, so a repository of huge files cannot exhaust memory before the deterministic caps run.
+ * Reported as `memoryGuard`; the deterministic caps normally act long before.
+ */
+function guardMemory(parse: FileParse, t: Totals, truncated: Set<string>): void {
+  const s = parse.symbols;
+  if (!s) return;
+  if (
+    t.calls + s.calls.length > 4 * TOTAL_CAPS.calls ||
+    t.fns + s.fns.length > 4 * TOTAL_CAPS.fns ||
+    t.types + s.types.length > 4 * TOTAL_CAPS.types
+  ) {
+    s.dropped.fns += s.fns.length;
+    s.dropped.types += s.types.length;
+    s.dropped.calls += s.calls.length;
+    s.fns = [];
+    s.types = [];
+    s.calls = [];
+    s.jsx = [];
+    s.bindings = [];
+    s.reexports = [];
+    truncated.add('memoryGuard');
+    return;
+  }
+  t.calls += s.calls.length;
   t.fns += s.fns.length;
   t.types += s.types.length;
 }
@@ -125,6 +155,7 @@ export async function loadSources(
   const truncated = new Set<string>(discovery.truncated);
   const results = new Map<number, FileParse>();
   const totals: Totals = { calls: 0, fns: 0, types: 0 };
+  const arrived: Totals = { calls: 0, fns: 0, types: 0 };
   const pool = await ParsePool.open({ deadlineAt: o.parseDeadlineAt });
   const poolStats = pool.stats;
   try {
@@ -139,7 +170,7 @@ export async function loadSources(
       batchBytes = 0;
       const p: Promise<void> = pool.submit(b).then((outcomes) => {
         for (const x of outcomes) {
-          capTotals(x.parse, totals, truncated);
+          guardMemory(x.parse, arrived, truncated);
           results.set(x.index, x.parse);
         }
         inflight.delete(p);
@@ -179,6 +210,12 @@ export async function loadSources(
   }
   if (poolStats.deadlineHit) truncated.add('timeout');
   if (poolStats.watchdogKills > 0) truncated.add('parseTimeout');
+  // whole-run budgets are applied in sorted file order after all parses: which files lose their symbols must not
+  // depend on the order in which workers finish
+  for (let i = 0; i < sources.length; i++) {
+    const r = results.get(i);
+    if (r) capTotals(r, totals, truncated);
+  }
   sources.forEach((s, i) => {
     const r = results.get(i);
     if (r) {

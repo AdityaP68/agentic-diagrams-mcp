@@ -28,11 +28,11 @@ describe.each(cases)('%s call graph ground truth', (_name, gt) => {
     expect(short(edgeKeys(graph))).toEqual(gt.edges);
     const flagged = graph.edges
       .filter((e) => e.unresolved)
-      .map((e) => `${e.source}>${e.target}`.replaceAll('fn:', ''))
+      .map((e) => `${e.source}>${e.target}`.replaceAll('fn:', '').replaceAll('ctor:', ''))
       .sort();
     expect(flagged).toEqual([...gt.unresolved].sort());
     for (const e of graph.edges) {
-      const key = `${e.source}>${e.target}`.replaceAll('fn:', '');
+      const key = `${e.source}>${e.target}`.replaceAll('fn:', '').replaceAll('ctor:', '');
       expect(e.attrs.count, key).toBe(gt.counts?.[key] ?? 1);
       expect(e.kind).toBe('call');
     }

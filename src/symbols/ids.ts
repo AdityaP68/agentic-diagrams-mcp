@@ -8,7 +8,11 @@ export const MAX_ID = 500;
 export function fitId(id: string): string {
   if (id.length <= MAX_ID) return id;
   const h = createHash('sha256').update(id).digest('hex').slice(0, 8);
-  return `${id.slice(0, MAX_ID - 9)}~${h}`;
+  // cut on a code point boundary (never inside a surrogate pair)
+  let cut = MAX_ID - 9;
+  const c = id.charCodeAt(cut - 1);
+  if (c >= 0xd800 && c <= 0xdbff) cut--;
+  return `${id.slice(0, cut)}~${h}`;
 }
 
 /** Text from analyzed files that reaches an id or label. */

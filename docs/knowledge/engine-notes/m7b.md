@@ -21,6 +21,14 @@
 - Field initializers and static blocks run in the class constructor (a synthetic constructor node is created lazily when the class declares none; real constructors declared later in the file take their place because synthetic resolution happens when the file is finished).
 - `export * from`, `export { a as b } from` and Python `from m import a` re-imports are followed up to 8 hops with a seen-set (cycles end).
 
+## Review hardening (independent review)
+
+- Names that reach ids, labels or attrs are rebuilt from identifier tokens (`dotted()` in `src/parse/symbols.ts`): comments and expressions inside member expressions, decorators or scoped types are never copied. Type texts allow a space only next to punctuation or a type keyword; Python string annotations must be one dotted name; `Annotated[T, ...]` keeps `T`; `Literal[...]` is complex.
+- Whole-run caps are applied in sorted file order after all parses (worker completion order must not change output); `memoryGuard` is the arrival-time backstop.
+- Locals of every kind are recorded (typed or not) so untyped names shadow module-level typed ones; a bare call to a local is `computed-callee`.
+- Class nodes use the `ctor:` id prefix; node ids are made unique at the end (`~n`); more than 20,000 groups flatten.
+- Local and anonymous classes are not nodes (Java anonymous bodies record their method names as nested; `this` inside them is a dynamic receiver).
+
 ## Measurements (M1 MacBook, generated repos)
 
 - 500 TypeScript files, 12,500 functions, 225,000 call sites: analyze_calls 2.0 s; analyze_types 1.3 s. 2,500 files / 1.1M call sites: 6.2 s (node cap applies). One class with 6,000 methods: well under 5 s. 3,000-deep nested calls and 500-segment receiver chains: no stack problems (explicit stack, chains over 5 segments are `dynamic-receiver`).

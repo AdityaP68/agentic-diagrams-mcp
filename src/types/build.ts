@@ -6,9 +6,9 @@ import type { Graph, GraphEdge, GraphNode } from '../ir/schema.ts';
 import { MAX_EDGES, MAX_NODES } from '../ir/schema.ts';
 import { cmp } from '../imports/paths.ts';
 import { languageName } from '../parse/langs.ts';
-import { receiverType } from '../parse/symbols.ts';
 import type { SymFn, SymMember, SymType } from '../parse/types.ts';
 import { fitId, text } from '../symbols/ids.ts';
+import { isBuiltinName } from '../calls/resolve.ts';
 import type { Ent, FileInfo, SymbolIndex } from '../symbols/index.ts';
 
 export interface TypesBuildOptions {
@@ -96,6 +96,19 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
     return id;
   };
 
+  // functions grouped by owning type once per file (not a scan of every function per type)
+  const fnsByOwner = new Map<number, Map<number, SymFn[]>>();
+  for (const f of idx.files) {
+    const m = new Map<number, SymFn[]>();
+    for (const fn of f.syms.fns) {
+      if (fn.owner === undefined) continue;
+      const l = m.get(fn.owner);
+      if (l) l.push(fn);
+      else m.set(fn.owner, [fn]);
+    }
+    fnsByOwner.set(f.idx, m);
+  }
+
   // ---- type nodes -----------------------------------------------------------------------------------
   for (const f of idx.files) {
     f.syms.types.forEach((t, ti) => {
@@ -108,7 +121,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
       if (t.outer !== undefined) attrs.outer = text(f.typeQ[t.outer]!);
       if (t.marks.length > 0) attrs.marks = text([...new Set(t.marks)].sort(cmp).join(','));
       // members: fields first, then methods, in declaration order, capped
-      const fns = f.syms.fns.filter((fn) => fn.owner === ti && !fn.synthetic);
+      const fns = (fnsByOwner.get(f.idx)?.get(ti) ?? []).filter((fn) => !fn.synthetic);
       const fieldList = t.members.filter(
         (m: SymMember) => m.kind === 'field' || m.kind === 'constant',
       );
@@ -203,7 +216,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
       };
     if (ent?.k === 'amb') return { id: sink('unresolved', ref, 'ambiguous'), reason: 'ambiguous' };
     // java.lang types are never imported: they are part of the platform, not an unresolved name
-    if (f.family === 'java' && !ent && !ref.includes('.') && /^[A-Z]/.test(ref))
+    if (f.family === 'java' && !ent && !ref.includes('.') && isBuiltinName(f, ref))
       return {
         id: sink('external', ref, 'external-package', 'jdk'),
         reason: 'external-package',
@@ -232,16 +245,16 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
       // field associations to analyzed types
       for (const m of t.members) {
         if (m.kind !== 'field' || !m.type) continue;
-        const rt = receiverType(m.type);
-        for (const name of rt ? [rt] : collectTypeNames(m.type)) {
+        // every type named in the field type: `Repo`, `Repo | null`, `List<Repo>`, `Optional[Repo]`, `Repo[]`
+        for (const name of collectTypeNames(m.type)) {
           const ent = idx.resolveName(f, name, 'type');
           if (ent?.k === 'type' && !(ent.f === f.idx && ent.t === ti))
             addEdge(src, idOfType(ent.f, ent.t), 'association', m.name);
         }
       }
       if (o.includeSignatureTypes) {
-        for (const fn of f.syms.fns) {
-          if (fn.owner !== ti || fn.synthetic) continue;
+        for (const fn of fnsByOwner.get(f.idx)?.get(ti) ?? []) {
+          if (fn.synthetic) continue;
           for (const typeText of [...fn.params.map((p) => p.type), fn.ret]) {
             for (const name of collectTypeNames(typeText)) {
               const ent = idx.resolveName(f, name, 'type');

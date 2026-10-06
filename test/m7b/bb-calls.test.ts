@@ -173,7 +173,7 @@ describe('TypeScript resolution', () => {
       label: 'WithCtor.constructor',
       attrs: { line: 2, file: 'k.ts', language: 'TypeScript' },
     });
-    expect(node(graph, 'fn:k.ts#NoCtor')?.kind).toBe('class');
+    expect(node(graph, 'ctor:k.ts#NoCtor')?.kind).toBe('class');
     expect(node(graph, 'fn:k.ts#U.h')).toMatchObject({
       kind: 'method',
       attrs: { static: true, line: 6, file: 'k.ts', language: 'TypeScript' },
@@ -596,7 +596,7 @@ describe('Python resolution', () => {
       ]),
     );
     expect(edge(graph, 'fn:app/svc.py#S.go', 'fn:app/repo.py#Repo.save')?.attrs.count).toBe(4);
-    expect(node(graph, 'fn:app/repo.py#Repo')?.kind).toBe('class');
+    expect(node(graph, 'ctor:app/repo.py#Repo')?.kind).toBe('class');
     expect(node(graph, 'fn:app/repo.py#Conn.__init__')?.kind).toBe('constructor');
   });
 
@@ -947,7 +947,7 @@ describe('Java resolution', () => {
       ]),
     );
     expect(edge(graph, 'fn:p/Use.java#Use.f', 'fn:p/Box.java#Box.get')?.attrs.count).toBe(2);
-    expect(node(graph, 'fn:p/Repo.java#Repo')?.kind).toBe('class');
+    expect(node(graph, 'ctor:p/Repo.java#Repo')?.kind).toBe('class');
   });
 
   it('resolves this/super/bare calls through inherited methods across files', async () => {
@@ -1127,10 +1127,10 @@ describe('Java resolution', () => {
     expect(
       edges.every((e) => e.src.kind === 'constructor' && (e.src.label ?? '').startsWith('B.')),
     ).toBe(true);
-    expect(edges.map((e) => e.tgt.replace('fn:', '')).sort()).toEqual(
+    expect(edges.map((e) => e.tgt.replace('fn:', '').replace('ctor:', '')).sort()).toEqual(
       S(['A.java#A', 'A.java#A.h']),
     );
-    expect(node(graph, 'fn:A.java#A')?.kind).toBe('class');
+    expect(node(graph, 'ctor:A.java#A')?.kind).toBe('class');
     expect(result.summary.callSites.total).toBe(3);
     expect(result.summary.callSites.skipped.selfCtor).toBe(1);
   });
@@ -1270,7 +1270,7 @@ describe('entry matching', () => {
       { mode: 'forward', entry: 'N' },
     );
     expect(cls.result.summary.entry?.count).toBe(1);
-    expect(nodeIds(cls.graph)).toEqual(['n.ts#N']);
+    expect(nodeIds(cls.graph)).toEqual(['ctor:n.ts#N']);
     // SPEC-GAP: "a class name means its constructors" (plural) vs "more than one match is INVALID_INPUT": a class with
     // two constructors is assumed to be accepted with summary.entry.count 2
     const multi = await run(

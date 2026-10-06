@@ -79,7 +79,7 @@ export const edgeKeys = (g: Graph): string[] =>
 
 /** Edge keys with the `fn:` / `type:` prefix stripped: shorter expectations. */
 export const short = (keys: string[]): string[] =>
-  keys.map((k) => k.replaceAll('fn:', '').replaceAll('type:', '')).sort();
+  keys.map((k) => k.replaceAll('fn:', '').replaceAll('ctor:', '').replaceAll('type:', '')).sort();
 
 export interface CallGround {
   files: Record<string, string>;

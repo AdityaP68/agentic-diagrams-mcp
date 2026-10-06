@@ -60,7 +60,7 @@ const JAVA_LANG = new Set(
   ).split(','),
 );
 
-function isBuiltinName(f: FileInfo, name: string): boolean {
+export function isBuiltinName(f: FileInfo, name: string): boolean {
   if (f.family === 'python') {
     return PY_BUILTINS.has(name) || /(?:Error|Exception|Warning)$/.test(name);
   }
@@ -80,19 +80,28 @@ function pickByArity(
 }
 
 export class CallResolver {
-  private readonly localCache = new Map<SymFn | null, Map<string, string>>();
+  private readonly localCache = new Map<SymFn | number, Map<string, string>>();
+  private readonly nestedCache = new Map<SymFn, Set<string>>();
   constructor(private readonly idx: SymbolIndex) {}
 
   private localsOf(f: FileInfo, fn: SymFn | undefined): Map<string, string> {
-    const key = fn ?? null;
+    // module level code has one scope per file
+    const key = fn ?? f.idx;
     let m = this.localCache.get(key);
     if (m) return m;
     m = new Map<string, string>();
     // module level typed locals are visible everywhere; function locals shadow them
-    for (const p of f.syms.locals) if (p.type) m.set(p.name, p.type);
-    if (fn) for (const p of fn.locals) if (p.type) m.set(p.name, p.type);
+    // untyped names are kept (as empty text): they shadow outer typed names and are never receivers
+    for (const p of f.syms.locals) m.set(p.name, p.type ?? '');
+    if (fn) for (const p of fn.locals) m.set(p.name, p.type ?? '');
     this.localCache.set(key, m);
     return m;
+  }
+
+  private nestedOf(fn: SymFn): Set<string> {
+    let s = this.nestedCache.get(fn);
+    if (!s) this.nestedCache.set(fn, (s = new Set(fn.nested)));
+    return s;
   }
 
   private pick(cands: { f: number; i: number }[], argc: number, name: string): Target {
@@ -135,7 +144,7 @@ export class CallResolver {
         return { k: 'unres', reason: 'computed-callee', name: c.name };
       case 'super': {
         if (owner === undefined) return { k: 'unres', reason: 'not-found', name: 'super' };
-        const b = idx.basesOf(f.idx, owner);
+        const b = idx.basesOf(f.idx, owner, false);
         const first = b.types[0];
         if (first) return this.construct({ k: 'type', f: first.f, t: first.t }, c.argc, 'super');
         const ext = b.externals.find((e) => !e.startsWith('?'));
@@ -158,7 +167,10 @@ export class CallResolver {
 
   private bare(f: FileInfo, fn: SymFn | undefined, c: SymCall): Target {
     const idx = this.idx;
-    if (fn?.nested.includes(c.name)) return { k: 'skip', why: 'nested' };
+    if (fn && this.nestedOf(fn).has(c.name)) return { k: 'skip', why: 'nested' };
+    // a parameter or variable shadows every outer name: calling it is a computed callee
+    if (this.localsOf(f, fn).has(c.name))
+      return { k: 'unres', reason: 'computed-callee', name: c.name };
     let externalBase: string | undefined;
     if (f.family === 'java') {
       // methods of the enclosing class (and its outer classes), then inherited ones
@@ -206,7 +218,7 @@ export class CallResolver {
 
     if (recv[0] === 'super') {
       if (owner === undefined) return { k: 'unres', reason: 'not-found', name };
-      const b = idx.basesOf(f.idx, owner);
+      const b = idx.basesOf(f.idx, owner, false);
       for (const t of b.types) {
         const found = idx.findMethods(t.f, t.t, name);
         if (found.fns.length > 0) return this.pick(found.fns, c.argc, name);

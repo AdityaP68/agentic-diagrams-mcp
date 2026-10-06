@@ -25,6 +25,10 @@ import {
 
 const MAX_STEPS = 3_000_000;
 const NAME_MAX = 200;
+/** Per type: bases, implemented interfaces and marks kept (a hostile class can name hundreds of thousands). */
+const MAX_BASES = 64;
+const MAX_MARKS = 32;
+const MAX_NESTED = 5_000;
 const TYPE_MAX = 120;
 const CHAIN_MAX = 5;
 /** Sentinel for "inside a declaration that was dropped by a cap": nothing in it is recorded. */
@@ -47,6 +51,42 @@ const span = (n: Node): number => n.endIndex - n.startIndex;
 const line = (n: Node): number => n.startPosition.row + 1;
 const nameOf = (n: Node | null | undefined): string | undefined =>
   n && span(n) <= NAME_MAX ? n.text : undefined;
+const IDENT_TYPES = new Set([
+  'identifier',
+  'type_identifier',
+  'property_identifier',
+  'shorthand_property_identifier',
+]);
+const DOTTED_TYPES = new Set([
+  'member_expression',
+  'attribute',
+  'scoped_type_identifier',
+  'nested_type_identifier',
+  'scoped_identifier',
+  'nested_identifier',
+  'dotted_name',
+]);
+const NOISE_TYPES = new Set(['comment', 'optional_chain']);
+
+/**
+ * A name rebuilt from identifier tokens only (`a.b.C`): comments, whitespace and any other syntax inside the node
+ * are never copied, so file text cannot reach an id or label through a name. Anything else is undefined.
+ */
+export function dotted(n: Node | null | undefined, depth = 0): string | undefined {
+  if (!n) return undefined;
+  if (IDENT_TYPES.has(n.type)) return span(n) <= NAME_MAX ? n.text : undefined;
+  if (!DOTTED_TYPES.has(n.type) || depth > 8) return undefined;
+  const parts: string[] = [];
+  for (const c of n.namedChildren) {
+    if (!c || NOISE_TYPES.has(c.type)) continue;
+    const d = dotted(c, depth + 1);
+    if (d === undefined) return undefined;
+    parts.push(d);
+  }
+  const out = parts.join('.');
+  return parts.length > 0 && out.length <= NAME_MAX ? out : undefined;
+}
+
 const tokens = (n: Node): Set<string> => {
   const s = new Set<string>();
   for (const c of n.children) if (c && !c.isNamed) s.add(c.type);
@@ -62,8 +102,36 @@ export function cleanType(raw: string | undefined): string | undefined {
   if (raw === undefined) return undefined;
   const t = raw.replace(/\s+/g, ' ').trim();
   if (t === '') return undefined;
-  if (t.length > TYPE_MAX || !TYPE_OK.test(t)) return '(complex)';
+  if (t.length > TYPE_MAX || !TYPE_OK.test(t) || !spacingOk(t)) return '(complex)';
   return t;
+}
+
+const TYPE_KEYWORDS = new Set([
+  'keyof',
+  'typeof',
+  'extends',
+  'readonly',
+  'infer',
+  'new',
+  'unique',
+  'is',
+  'asserts',
+  'in',
+  'out',
+  'const',
+  'abstract',
+]);
+
+/** Free text is not a type: two words may be separated by a space only when one of them is a type keyword. */
+function spacingOk(t: string): boolean {
+  const parts = t.split(' ');
+  for (let i = 0; i + 1 < parts.length; i++) {
+    const a = parts[i]!;
+    const b = parts[i + 1]!;
+    if (/[\w$]$/.test(a) && /^[\w$]/.test(b) && !TYPE_KEYWORDS.has(a) && !TYPE_KEYWORDS.has(b))
+      return false;
+  }
+  return true;
 }
 
 /** The class a receiver of this declared type belongs to: strips generics, `| null`, `Optional[...]`; arrays have none. */
@@ -135,11 +203,11 @@ const OPAQUE = new Set([
 class State {
   readonly types: SymType[] = [];
   readonly fns: SymFn[] = [];
-  readonly calls: FileSymbols['calls'] = [];
+  calls: FileSymbols['calls'] = [];
   readonly bindings: FileSymbols['bindings'] = [];
   readonly reexports: FileSymbols['reexports'] = [];
   readonly jsx: FileSymbols['jsx'] = [];
-  readonly dropped = { types: 0, fns: 0, calls: 0, bindings: 0, jsx: 0 };
+  readonly dropped = { types: 0, fns: 0, calls: 0, bindings: 0, jsx: 0, names: 0 };
   readonly localMap = new Map<number, Map<string, string | null>>();
   readonly syntheticCtor = new Map<number, number>();
   readonly marks = new Map<number, string[]>();
@@ -203,13 +271,32 @@ class State {
     return idx;
   }
 
+  /**
+   * Record a name declared in a function (or module): typed or not. Untyped declarations still shadow outer
+   * names; two different types, or a later type over an untyped declaration of the same name, keep the first
+   * typed one unless they conflict (then the name is unusable).
+   */
   setLocal(fn: number, name: string, type: string | undefined): void {
-    if (!type || fn === DROPPED || name === '' || name.length > NAME_MAX) return;
+    if (fn === DROPPED || name === '' || name.length > NAME_MAX) return;
+    const t = type ?? '';
     let m = this.localMap.get(fn);
     if (!m) this.localMap.set(fn, (m = new Map()));
     const prev = m.get(name);
-    if (prev === undefined) m.set(name, type);
-    else if (prev !== type) m.set(name, null); // conflicting declarations: unusable
+    if (prev === undefined) m.set(name, t);
+    else if (t === '')
+      return; // an untyped re-assignment does not erase a declared type
+    else if (prev === '') m.set(name, t);
+    else if (prev !== t) m.set(name, null); // conflicting declarations: unusable
+  }
+
+  /** A declaration name; names over the cap are cut (and counted) instead of dropping the declaration. */
+  declName(n: Node | null | undefined): string | undefined {
+    if (!n) return undefined;
+    if (span(n) <= NAME_MAX) return n.text;
+    this.dropped.names++;
+    return `${Array.from(n.text.slice(0, NAME_MAX))
+      .slice(0, NAME_MAX - 1)
+      .join('')}…`;
   }
 
   addCall(c: {
@@ -235,15 +322,28 @@ class State {
     const resolve = (fn: number): number => (fn <= PENDING ? this.realCtorOf(PENDING - fn) : fn);
     for (const c of this.calls) c.fn = resolve(c.fn);
     for (const j of this.jsx) j.fn = resolve(j.fn);
+    // calls owned by a constructor that the function cap dropped are dropped too (never moved to the module)
+    const kept = this.calls.filter((c) => c.fn !== DROPPED);
+    this.dropped.calls += this.calls.length - kept.length;
+    this.calls = kept;
+    const asParam = (name: string, type: string | null): SymParam =>
+      type ? { name, type } : { name };
     for (const [fn, m] of this.localMap) {
       if (fn < 0) continue;
       const f = this.fns[fn];
       if (!f) continue;
-      for (const [name, type] of m) if (type !== null) f.locals.push({ name, type });
+      for (const [name, type] of m) f.locals.push(asParam(name, type));
     }
     const mod = this.localMap.get(-1);
     const locals: SymParam[] = [];
-    if (mod) for (const [name, type] of mod) if (type !== null) locals.push({ name, type });
+    if (mod) for (const [name, type] of mod) locals.push(asParam(name, type));
+    for (const t of this.types) {
+      if (t.bases.length > MAX_BASES) t.bases.length = MAX_BASES;
+      if (t.impls.length > MAX_BASES) t.impls.length = MAX_BASES;
+      t.marks = [...new Set(t.marks)].slice(0, MAX_MARKS);
+    }
+    for (const f of this.fns) if (f.nested.length > MAX_NESTED) f.nested.length = MAX_NESTED;
+    if (this.reexports.length > MAX_SYM_BINDINGS) this.reexports.length = MAX_SYM_BINDINGS;
     return {
       ...(this.pkg !== undefined ? { pkg: this.pkg } : {}),
       types: this.types,
@@ -405,7 +505,7 @@ function jsParams(
       continue;
     }
     list.push({ name, ...(type ? { type } : {}) });
-    if (type && name !== '(pattern)') st.setLocal(fn, name, type);
+    if (name !== '(pattern)' && name !== '(rest)') st.setLocal(fn, name, type);
   }
   return { list, dropped };
 }
@@ -438,7 +538,7 @@ function jsCallee(
     if (o && o.type === 'new_expression') {
       const c = o.childForFieldName('constructor');
       if (c && (c.type === 'identifier' || c.type === 'member_expression') && span(c) <= NAME_MAX)
-        return { form: 'member', name, recvType: c.text };
+        return { form: 'member', name, recvType: dotted(c) };
     }
     return { form: 'member', name };
   }
@@ -534,19 +634,18 @@ function jsHeritage(n: Node, td: SymType): void {
     for (const c of h.namedChildren) {
       if (!c) continue;
       if (c.type === 'extends_clause') {
-        const v = c.childForFieldName('value');
-        const t = nameOf(v);
-        if (t && v && (v.type === 'identifier' || v.type === 'member_expression')) td.bases.push(t);
+        const t = dotted(c.childForFieldName('value'));
+        if (t && td.bases.length < MAX_BASES) td.bases.push(t);
       } else if (c.type === 'implements_clause') {
         for (const i of c.namedChildren) {
           const base = i?.type === 'generic_type' ? i.childForFieldName('name') : i;
-          const t = nameOf(base);
-          if (t && base) td.impls.push(t);
+          const t = dotted(base);
+          if (t && td.impls.length < MAX_BASES) td.impls.push(t);
         }
       } else if (c.type === 'identifier' || c.type === 'member_expression') {
         // plain JavaScript: class_heritage holds the expression
-        const t = nameOf(c);
-        if (t) td.bases.push(t);
+        const t = dotted(c);
+        if (t && td.bases.length < MAX_BASES) td.bases.push(t);
       }
     }
   }
@@ -555,7 +654,7 @@ function jsHeritage(n: Node, td: SymType): void {
 function jsTypeRefs(n: Node | null | undefined): string | undefined {
   if (!n) return undefined;
   const base = n.type === 'generic_type' ? n.childForFieldName('name') : n;
-  return base ? nameOf(base) : undefined;
+  return dotted(base);
 }
 
 function jsSignatureMembers(body: Node, ty: number, st: State, isInterface: boolean): void {
@@ -603,8 +702,10 @@ function jsClassMember(m: Node, ty: number, st: State, push: Push): void {
   if (t === 'method_definition' || t === 'abstract_method_signature') {
     const nm = jsPropName(m.childForFieldName('name'));
     if (!nm) {
-      // computed or literal names: the body is still analyzed as part of the constructor-less class scope
-      push(m.childForFieldName('body'), { fn: st.ctorOf(ty), ty });
+      // computed or literal names are not names: a method called `[computed]` owns the calls in the body
+      const fn = st.addFn({ name: '[computed]', owner: ty, kind: 'method', line: line(m) });
+      applyParams(st, fn, jsParams(m.childForFieldName('parameters'), st, fn, ty, false));
+      push(m.childForFieldName('body'), { fn, ty });
       return;
     }
     const isCtor = nm === 'constructor';
@@ -646,7 +747,7 @@ function jsClassMember(m: Node, ty: number, st: State, push: Push): void {
       if (!type && value?.type === 'new_expression') {
         const c = value.childForFieldName('constructor');
         if (c && (c.type === 'identifier' || c.type === 'member_expression') && span(c) <= NAME_MAX)
-          type = c.text;
+          type = dotted(c);
       }
       st.addMember(ty, {
         name: nm,
@@ -687,20 +788,26 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
           st.defaultName = 'default';
         } else push(value, ctx);
       }
-      if (decl) push(decl, ctx);
+      if (decl) {
+        // decorators of `@D() export class C` hang on the export statement
+        const names = n.children.flatMap((c) => (c?.type === 'decorator' ? decoratorNames(c) : []));
+        if (names.length > 0) st.marks.set(nodeKey(decl), names);
+        push(decl, ctx);
+      }
       return;
     }
     case 'class_declaration':
     case 'abstract_class_declaration':
     case 'class': {
-      if (n.type === 'class' && !(n.parent?.type === 'export_statement')) {
+      if ((n.type === 'class' && !(n.parent?.type === 'export_statement')) || ctx.fn !== -1) {
+        // class expressions and classes declared inside functions are not nodes: their code belongs to the function
         descend(n, ctx, push, JS_SKIP);
         return;
       }
       const isDefault =
         n.parent?.type === 'export_statement' &&
         n.parent.children.some((c) => c && !c.isNamed && c.type === 'default');
-      const name = nameOf(n.childForFieldName('name')) ?? (isDefault ? 'default' : undefined);
+      const name = st.declName(n.childForFieldName('name')) ?? (isDefault ? 'default' : undefined);
       if (!name) {
         descend(n, ctx, push, JS_SKIP);
         return;
@@ -717,12 +824,13 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
       jsHeritage(n, st.types[ty]!);
       for (const dec of n.children)
         if (dec?.type === 'decorator') st.types[ty]!.marks.push(...decoratorNames(dec));
+      st.types[ty]!.marks.push(...(st.marks.get(nodeKey(n)) ?? []));
       const body = n.childForFieldName('body');
       for (const m of body?.namedChildren ?? []) if (m) jsClassMember(m, ty, st, push);
       return;
     }
     case 'interface_declaration': {
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name) return;
       const ty = st.addType({
         name,
@@ -744,7 +852,7 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
       return;
     }
     case 'enum_declaration': {
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name) return;
       const ty = st.addType({ name, kind: 'enum', line: line(n) });
       if (ty === DROPPED) return;
@@ -759,8 +867,12 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
     }
     case 'type_alias_declaration': {
       const value = n.childForFieldName('value');
-      const name = nameOf(n.childForFieldName('name'));
-      if (name && value?.type === 'object_type') {
+      const name = st.declName(n.childForFieldName('name'));
+      // mapped types (`{ [K in U]: T }`) are not object shapes we can list
+      const mapped = value?.namedChildren.some((c) =>
+        c?.namedChildren.some((d) => d?.type === 'mapped_type_clause'),
+      );
+      if (name && value?.type === 'object_type' && !mapped) {
         const ty = st.addType({ name, kind: 'type', line: line(n) });
         if (ty !== DROPPED) jsSignatureMembers(value, ty, st, false);
       }
@@ -768,7 +880,7 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
     }
     case 'function_declaration':
     case 'generator_function_declaration': {
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name) return;
       if (ctx.fn !== -1 || ctx.ty >= 0) {
         // nested function: its calls belong to the enclosing function
@@ -833,9 +945,9 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
               (c.type === 'identifier' || c.type === 'member_expression') &&
               span(c) <= NAME_MAX
             )
-              type = c.text;
+              type = dotted(c);
           }
-          if (type) st.setLocal(ctx.fn, name, type);
+          st.setLocal(ctx.fn, name, type);
         }
         push(value, ctx);
       }
@@ -861,7 +973,7 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
     case 'new_expression': {
       const c = n.childForFieldName('constructor');
       const nm =
-        c && (c.type === 'identifier' || c.type === 'member_expression') ? nameOf(c) : undefined;
+        c && (c.type === 'identifier' || c.type === 'member_expression') ? dotted(c) : undefined;
       st.addCall({
         fn: ctx.fn,
         line: line(n),
@@ -888,7 +1000,7 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
               (c.type === 'identifier' || c.type === 'member_expression') &&
               span(c) <= NAME_MAX
             )
-              type = c.text;
+              type = dotted(c);
           } else if (right.type === 'identifier') {
             type = st.localMap.get(ctx.fn)?.get(right.text) ?? undefined;
           }
@@ -923,6 +1035,21 @@ function jsVisit(n: Node, ctx: Ctx, st: State, push: Push, grammar: Grammar): vo
       if (left && left.type !== 'identifier') push(left, ctx);
       return;
     }
+    case 'for_in_statement': {
+      // `for (const x of xs)`: x is a local (untyped) that shadows outer names
+      const left = n.childForFieldName('left');
+      if (left?.type === 'identifier') {
+        const nm = nameOf(left);
+        if (nm) st.setLocal(ctx.fn, nm, undefined);
+      }
+      break;
+    }
+    case 'catch_clause': {
+      const param = n.childForFieldName('parameter');
+      const nm = param?.type === 'identifier' ? nameOf(param) : undefined;
+      if (nm) st.setLocal(ctx.fn, nm, undefined);
+      break;
+    }
     case 'jsx_self_closing_element':
     case 'jsx_opening_element': {
       if (grammar === 'typescript') break;
@@ -947,13 +1074,31 @@ function decoratorNames(dec: Node): string[] {
   const e = dec.namedChild(0);
   if (!e) return [];
   const target = e.type === 'call_expression' ? e.childForFieldName('function') : e;
-  const t = nameOf(target);
-  return t ? [t.replace(/^@/, '')] : [];
+  const t = dotted(target);
+  return t ? [t] : [];
 }
 
 // ==== Python ==============================================================================================
 
 const PY_SKIP = new Set(['comment', 'decorator']);
+
+const PY_FORWARD_REF = /^[A-Za-z_][\w.]*(?:\[[\w.,[\] ]*\])?$/;
+
+/** `Annotated[T, x, y]` gives `T` (top-level occurrence only; nested ones make the whole type complex). */
+function annotatedFirst(text: string): string {
+  const m = /^(?:typing(?:_extensions)?\.)?Annotated\s*\[/.exec(text);
+  if (!m) return text;
+  let depth = 0;
+  for (let i = m[0].length; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '[') depth++;
+    else if (ch === ']') {
+      if (depth === 0) return text.slice(m[0].length, i);
+      depth--;
+    } else if (ch === ',' && depth === 0) return text.slice(m[0].length, i);
+  }
+  return '(complex)';
+}
 
 function pyType(n: Node | null | undefined): string | undefined {
   if (!n) return undefined;
@@ -961,13 +1106,18 @@ function pyType(n: Node | null | undefined): string | undefined {
   if (!inner) return undefined;
   if (inner.type === 'string') {
     const content = inner.namedChildren.find((c) => c?.type === 'string_content');
-    return cleanType(content ? content.text : undefined) ?? '(complex)';
+    // a string annotation is a forward reference: one (dotted, optionally subscripted) name, never free text
+    const ref = content && span(content) <= 200 ? content.text : '';
+    return PY_FORWARD_REF.test(ref) ? (cleanType(ref) ?? '(complex)') : '(complex)';
   }
   if (span(inner) > 400) return '(complex)';
   // forward references inside subscripts (`Optional["Owner"]`) are plain names
   // (string literal types are values, not names: `Literal[...]` is never shown)
   if (/\bLiteral\b/.test(inner.text)) return '(complex)';
-  return cleanType(inner.text.replace(/["']([A-Za-z_][\w.]*)["']/g, '$1'));
+  // Annotated[T, metadata...] is T: the metadata is arbitrary values
+  const text = annotatedFirst(inner.text);
+  if (/Annotated\s*\[/.test(text)) return '(complex)';
+  return cleanType(text.replace(/["']([A-Za-z_][\w.]*)["']/g, '$1'));
 }
 
 function pyDecoratorNames(d: Node): string[] {
@@ -977,8 +1127,8 @@ function pyDecoratorNames(d: Node): string[] {
     const e = c.namedChild(0);
     if (!e) continue;
     const target = e.type === 'call' ? e.childForFieldName('function') : e;
-    const t = nameOf(target);
-    if (t) out.push(t);
+    const t = dotted(target);
+    if (t && out.length < MAX_MARKS) out.push(t);
   }
   return out;
 }
@@ -1030,7 +1180,7 @@ function pyParams(
       continue;
     }
     list.push({ name, ...(type ? { type } : {}) });
-    if (type) st.setLocal(fn, name, type);
+    st.setLocal(fn, name, type);
   }
   return first !== undefined ? { list, dropped, first } : { list, dropped };
 }
@@ -1043,9 +1193,24 @@ function pyVis(name: string): Visibility {
 
 function pyRefName(n: Node | null | undefined): string | undefined {
   if (!n) return undefined;
-  if (n.type === 'identifier' || n.type === 'attribute') return nameOf(n);
+  if (n.type === 'identifier' || n.type === 'attribute') return dotted(n);
   if (n.type === 'subscript') return pyRefName(n.childForFieldName('value'));
   return undefined;
+}
+
+/** `from <module> import` names: leading dots (relative) plus a dotted name, rebuilt from tokens. */
+function pyModuleName(n: Node | null): string | undefined {
+  if (!n) return undefined;
+  if (n.type === 'dotted_name') return dotted(n);
+  if (n.type !== 'relative_import') return undefined;
+  let prefix = '';
+  let rest = '';
+  for (const c of n.namedChildren) {
+    if (!c) continue;
+    if (c.type === 'import_prefix') prefix = c.text.replace(/[^.]/g, '');
+    else if (c.type === 'dotted_name') rest = dotted(c) ?? '';
+  }
+  return prefix === '' ? undefined : `${prefix}${rest}`;
 }
 
 function pyImportBindings(n: Node, st: State): void {
@@ -1054,10 +1219,10 @@ function pyImportBindings(n: Node, st: State): void {
     for (const c of n.namedChildren) {
       if (!c) continue;
       if (c.type === 'dotted_name') {
-        const spec = nameOf(c);
+        const spec = dotted(c);
         if (spec) st.addBinding({ local: spec, spec, name: '*', line: ln });
       } else if (c.type === 'aliased_import') {
-        const spec = nameOf(c.childForFieldName('name'));
+        const spec = dotted(c.childForFieldName('name'));
         const alias = nameOf(c.childForFieldName('alias'));
         if (spec && alias) st.addBinding({ local: alias, spec, name: '*', line: ln });
       }
@@ -1065,17 +1230,17 @@ function pyImportBindings(n: Node, st: State): void {
     return;
   }
   const modNode = n.childForFieldName('module_name');
-  const spec = nameOf(modNode)?.replace(/\s+/g, '');
+  const spec = pyModuleName(modNode);
   if (!spec) return;
   for (const c of n.namedChildren) {
     if (!c || (modNode && c.id === modNode.id)) continue;
     if (c.type === 'wildcard_import')
       st.addBinding({ local: '*', spec, name: '*', wildcard: true, line: ln });
     else if (c.type === 'dotted_name') {
-      const nm = nameOf(c);
+      const nm = dotted(c);
       if (nm) st.addBinding({ local: nm, spec, name: nm, line: ln });
     } else if (c.type === 'aliased_import') {
-      const nm = nameOf(c.childForFieldName('name'));
+      const nm = dotted(c.childForFieldName('name'));
       const alias = nameOf(c.childForFieldName('alias'));
       if (nm && alias) st.addBinding({ local: alias, spec, name: nm, line: ln });
     }
@@ -1098,6 +1263,23 @@ function pyKind(bases: string[]): TypeKind {
   return 'class';
 }
 
+/** Names bound by a loop or comprehension target (`x`, `a, b`, `(a, b)`). */
+function pyTargets(n: Node | null | undefined): string[] {
+  if (!n) return [];
+  if (n.type === 'identifier') {
+    const nm = nameOf(n);
+    return nm ? [nm] : [];
+  }
+  if (n.type !== 'pattern_list' && n.type !== 'tuple_pattern' && n.type !== 'list_pattern')
+    return [];
+  const out: string[] = [];
+  for (const c of n.namedChildren) {
+    const nm = c?.type === 'identifier' ? nameOf(c) : undefined;
+    if (nm) out.push(nm);
+  }
+  return out;
+}
+
 function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
   switch (n.type) {
     case 'import_statement':
@@ -1113,7 +1295,7 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       return;
     }
     case 'class_definition': {
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name || ctx.fn !== -1) {
         // a class declared inside a function: its body runs as part of that function
         push(n.childForFieldName('body'), ctx);
@@ -1143,7 +1325,7 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       return;
     }
     case 'function_definition': {
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name) return;
       if (ctx.fn !== -1) {
         if (ctx.fn >= 0) st.fns[ctx.fn]!.nested.push(name);
@@ -1210,6 +1392,11 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       push(args, ctx);
       return;
     }
+    case 'for_statement':
+    case 'for_in_clause': {
+      for (const nm of pyTargets(n.childForFieldName('left'))) st.setLocal(ctx.fn, nm, undefined);
+      break;
+    }
     case 'assignment': {
       const left = n.childForFieldName('left');
       const right = n.childForFieldName('right');
@@ -1218,7 +1405,7 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       if (!type && right?.type === 'call') {
         const f = right.childForFieldName('function');
         if (f && (f.type === 'identifier' || f.type === 'attribute') && span(f) <= NAME_MAX)
-          type = f.text;
+          type = dotted(f);
       } else if (!type && right?.type === 'identifier' && ctx.fn >= 0) {
         type = st.localMap.get(ctx.fn)?.get(right.text) ?? undefined;
       }
@@ -1233,7 +1420,7 @@ function pyVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
             ...optType(declared ?? (right?.type === 'call' ? type : undefined)),
             line: line(n),
           });
-        } else if (nm && type) st.setLocal(ctx.fn, nm, type);
+        } else if (nm) st.setLocal(ctx.fn, nm, type);
       } else if (left?.type === 'attribute' && ctx.ty >= 0 && ctx.fn >= 0 && ctx.self) {
         const obj = left.childForFieldName('object');
         const attr = nameOf(left.childForFieldName('attribute'));
@@ -1302,7 +1489,8 @@ function javaParams(
       continue;
     }
     list.push({ name, ...(type ? { type } : {}) });
-    if (type && p.type === 'formal_parameter') st.setLocal(fn, name, type);
+    if (p.type === 'formal_parameter') st.setLocal(fn, name, type);
+    else st.setLocal(fn, name, undefined);
   }
   return { list, dropped };
 }
@@ -1310,11 +1498,36 @@ function javaParams(
 function javaTypeName(n: Node | null | undefined): string | undefined {
   if (!n) return undefined;
   const base = n.type === 'generic_type' ? (n.namedChild(0) ?? n) : n;
-  return nameOf(base);
+  return dotted(base);
+}
+
+/**
+ * The body of an anonymous or local class: its methods are not declarations of anything we analyze, so their names
+ * are recorded as nested functions of the enclosing function (calls to them are internal) and their code belongs
+ * to the enclosing function.
+ */
+function anonBody(body: Node | null, ctx: Ctx, st: State, push: Push): void {
+  const items = body?.namedChildren ?? [];
+  if (ctx.fn >= 0) {
+    const nested = st.fns[ctx.fn]!.nested;
+    for (const m of items) {
+      const nm = m?.type === 'method_declaration' ? nameOf(m.childForFieldName('name')) : undefined;
+      if (nm && nested.length < MAX_NESTED) nested.push(nm);
+    }
+  }
+  for (let j = items.length - 1; j >= 0; j--) {
+    const m = items[j];
+    if (m) push(m, { fn: ctx.fn, ty: ctx.ty, anon: true });
+  }
 }
 
 function javaTypeDecl(n: Node, ctx: Ctx, st: State, push: Push): void {
-  const name = nameOf(n.childForFieldName('name'));
+  if (ctx.fn !== -1 || ctx.anon) {
+    // local classes (and types inside anonymous classes) are not nodes
+    anonBody(n.childForFieldName('body'), ctx, st, push);
+    return;
+  }
+  const name = st.declName(n.childForFieldName('name'));
   if (!name) return;
   const kind: TypeKind =
     n.type === 'interface_declaration' || n.type === 'annotation_type_declaration'
@@ -1353,8 +1566,8 @@ function javaTypeDecl(n: Node, ctx: Ctx, st: State, push: Push): void {
     } else if (c.type === 'modifiers') {
       for (const a of c.namedChildren) {
         if (a?.type === 'marker_annotation' || a?.type === 'annotation') {
-          const nm = nameOf(a.childForFieldName('name'));
-          if (nm) td.marks.push(nm);
+          const nm = dotted(a.childForFieldName('name'));
+          if (nm && td.marks.length < MAX_MARKS) td.marks.push(nm);
         }
       }
     }
@@ -1385,7 +1598,15 @@ function javaMember(n: Node, ctx: Ctx, st: State, push: Push): boolean {
   const ty = ctx.ty;
   const inInterface = ty >= 0 && st.types[ty]?.kind === 'interface';
   switch (n.type) {
+    case 'constant_declaration': // interface constants
     case 'field_declaration': {
+      if (ctx.anon) {
+        // fields of an anonymous class are not members of the enclosing type; initializers run in the enclosing code
+        for (const d of n.namedChildren)
+          if (d?.type === 'variable_declarator')
+            push(d.childForFieldName('value'), { fn: ctx.fn, ty: ctx.ty, anon: true });
+        return true;
+      }
       const { toks, vis } = javaMods(n);
       const type = javaType(n.childForFieldName('type'));
       for (const d of n.namedChildren) {
@@ -1415,7 +1636,7 @@ function javaMember(n: Node, ctx: Ctx, st: State, push: Push): boolean {
         push(n.childForFieldName('body'), { fn: ctx.fn, ty: ctx.ty, anon: true });
         return true;
       }
-      const name = nameOf(n.childForFieldName('name'));
+      const name = st.declName(n.childForFieldName('name'));
       if (!name) return true;
       const { toks, vis } = javaMods(n);
       const body = n.childForFieldName('body');
@@ -1453,13 +1674,18 @@ function javaMember(n: Node, ctx: Ctx, st: State, push: Push): boolean {
   }
 }
 
-function javaCallee(n: Node): { form: CallForm; name: string; recv?: string[]; recvType?: string } {
+function javaCallee(
+  n: Node,
+  anon: boolean,
+): { form: CallForm; name: string; recv?: string[]; recvType?: string } {
   const name = nameOf(n.childForFieldName('name'));
   if (!name) return { form: 'dynamic', name: '' };
   const obj = n.childForFieldName('object');
   if (!obj) return { form: 'bare', name };
   if (obj.type === 'super') return { form: 'member', name, recv: ['super'] };
   const recv = chainOf(obj, undefined, JAVA_MEMBER);
+  // inside an anonymous class `this` is that class, which is not analyzed
+  if (recv && anon && recv[0] === 'this') return { form: 'member', name };
   if (recv) {
     if (recv.includes('this') && recv[0] !== 'this') return { form: 'member', name };
     return { form: 'member', name, recv };
@@ -1491,7 +1717,7 @@ function javaVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       const id = n.namedChildren.find(
         (c) => c?.type === 'scoped_identifier' || c?.type === 'identifier',
       );
-      const spec = nameOf(id);
+      const spec = dotted(id);
       if (!spec) return;
       if (wildcard)
         st.addBinding({
@@ -1538,18 +1764,13 @@ function javaVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
       for (let i = kids.length - 1; i >= 0; i--) {
         const c = kids[i];
         if (!c || c === n.childForFieldName('type')) continue;
-        if (c.type === 'class_body') {
-          const items = c.namedChildren;
-          for (let j = items.length - 1; j >= 0; j--) {
-            const m = items[j];
-            if (m) push(m, { fn: ctx.fn, ty: ctx.ty, anon: true });
-          }
-        } else push(c, ctx);
+        if (c.type === 'class_body') anonBody(c, ctx, st, push);
+        else push(c, ctx);
       }
       return;
     }
     case 'method_invocation': {
-      const callee = javaCallee(n);
+      const callee = javaCallee(n, ctx.anon === true);
       st.addCall({
         fn: ctx.fn,
         line: line(n),
@@ -1586,15 +1807,35 @@ function javaVisit(n: Node, ctx: Ctx, st: State, push: Push): void {
             value?.type === 'object_creation_expression'
               ? javaTypeName(value.childForFieldName('type'))
               : undefined;
-        if (nm && t) st.setLocal(ctx.fn, nm, t);
+        if (nm) st.setLocal(ctx.fn, nm, t);
         push(value, ctx);
       }
       return;
     }
+    case 'lambda_expression': {
+      const params = n.childForFieldName('parameters');
+      const names =
+        params?.type === 'identifier'
+          ? [params]
+          : (params?.namedChildren ?? []).map((c) =>
+              c?.type === 'formal_parameter' ? c.childForFieldName('name') : c,
+            );
+      for (const c of names) {
+        const nm = c?.type === 'identifier' ? nameOf(c) : undefined;
+        if (nm) st.setLocal(ctx.fn, nm, undefined);
+      }
+      break;
+    }
+    case 'catch_clause': {
+      const p = n.namedChildren.find((c) => c?.type === 'catch_formal_parameter');
+      const nm = nameOf(p?.childForFieldName('name'));
+      if (nm) st.setLocal(ctx.fn, nm, undefined);
+      break;
+    }
     case 'enhanced_for_statement': {
       const nm = nameOf(n.childForFieldName('name'));
       const t = javaType(n.childForFieldName('type'));
-      if (nm && t && t !== 'var') st.setLocal(ctx.fn, nm, t);
+      if (nm) st.setLocal(ctx.fn, nm, t && t !== 'var' ? t : undefined);
       push(n.childForFieldName('body'), ctx);
       push(n.childForFieldName('value'), ctx);
       return;

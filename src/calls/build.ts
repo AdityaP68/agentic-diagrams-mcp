@@ -109,9 +109,9 @@ export function findEntries(idx: SymbolIndex, entry: string): string[] {
     });
   const cands = pick
     .map((k) => {
-      const [, f, i] = k.split(':').map(Number) as [string, number, number];
-      const file = idx.files[f!]!;
-      return `${file.rel}#${file.fnId[i!]}`;
+      const [kind, f, i] = k.split(':') as [string, string, string];
+      const file = idx.files[Number(f)]!;
+      return `${file.rel}#${kind === 'c' ? file.typeId[Number(i)] : file.fnId[Number(i)]}`;
     })
     .sort(cmp);
   throw new DiagramError('INVALID_INPUT', `entry is ambiguous: ${pick.length} functions match`, {
@@ -278,6 +278,14 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
 
   const nodes: GraphNode[] = [];
   const idOf = new Map<string, string>();
+  // ids are unique by construction except where cutting or escaping makes two names equal: never emit a duplicate
+  const usedNodeIds = new Set<string>();
+  const uniq = (id: string): string => {
+    let x = id;
+    for (let n = 2; usedNodeIds.has(x); n++) x = fitId(`${id}~${n}`);
+    usedNodeIds.add(x);
+    return x;
+  };
   const classGroupsNeeded = new Map<string, { f: number; t: number }>();
   const fileGroups = new Set<number>();
   const byLanguage: Record<string, number> = {};
@@ -307,7 +315,7 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
         functions++;
       } else if (kind === 'c') {
         const t = Number(b);
-        id = fitId(`fn:${f.rel}#${f.typeId[t]!}`);
+        id = fitId(`ctor:${f.rel}#${f.typeId[t]!}`);
         label = text(f.typeQ[t]!);
         nk = 'class';
         line = f.syms.types[t]!.line;
@@ -329,6 +337,7 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
       }
       const lang = languageName(f.grammar);
       byLanguage[lang] = (byLanguage[lang] ?? 0) + 1;
+      id = uniq(id);
       idOf.set(k, id);
       const fnNode = kind === 'f' ? f.syms.fns[Number(b)]! : undefined;
       nodes.push({
@@ -347,7 +356,7 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
       });
     } else if (kind === 'x') {
       const name = k.slice(2);
-      const id = fitId(`ext:${text(name)}`);
+      const id = uniq(fitId(`ext:${text(name)}`));
       idOf.set(k, id);
       externals++;
       unresolvedNodes++;
@@ -364,7 +373,7 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
       const sep = rest.indexOf(':');
       const reason = rest.slice(0, sep);
       const name = rest.slice(sep + 1);
-      const id = fitId(`unresolved:${reason}:${text(name)}`);
+      const id = uniq(fitId(`unresolved:${reason}:${text(name)}`));
       idOf.set(k, id);
       unresolvedNodes++;
       nodes.push({
@@ -430,8 +439,28 @@ export function buildCallGraph(idx: SymbolIndex, o: BuildOptions): BuildResult {
   };
   groups.sort((a, b) => gdepth(a.id) - gdepth(b.id) || cmp(a.id, b.id));
   if (groups.length > MAX_GROUPS) {
+    // flatten: class groups go first (their nodes join the file group); if even the file groups are too many, no groups
     truncated.add('groups');
-    groups.length = MAX_GROUPS;
+    const toFile = (gid: string | undefined): string | undefined => {
+      let cur = gid;
+      for (
+        let hop = 0;
+        cur !== undefined && !cur.startsWith('file:') && hop < MAX_GROUP_DEPTH + 2;
+        hop++
+      )
+        cur = parentOf.get(cur);
+      return cur;
+    };
+    const fileGroupsOnly = groups.filter((g) => g.id.startsWith('file:'));
+    const keepFiles = fileGroupsOnly.length <= MAX_GROUPS;
+    for (const n of nodes) {
+      if (n.group === undefined) continue;
+      const fg = keepFiles ? toFile(n.group) : undefined;
+      if (fg === undefined) delete n.group;
+      else n.group = fg;
+    }
+    groups.length = 0;
+    if (keepFiles) groups.push(...fileGroupsOnly);
   }
 
   const irEdges: GraphEdge[] = [];
