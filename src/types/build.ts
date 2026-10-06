@@ -1,0 +1,349 @@
+// Builds the type-diagram IR: one node per class/interface/enum/record/object-shape alias (members in attrs in the
+// shape export_mermaid's class-diagram reads), `extends`/`implements` edges, field `association` edges to analyzed
+// types, optional `uses` edges for signature types. Unresolvable references become unresolved nodes, never dropped.
+// Pure given its inputs; deterministic (everything sorted by code unit).
+import type { Graph, GraphEdge, GraphNode } from '../ir/schema.ts';
+import { MAX_EDGES, MAX_NODES } from '../ir/schema.ts';
+import { cmp } from '../imports/paths.ts';
+import { languageName } from '../parse/langs.ts';
+import { receiverType } from '../parse/symbols.ts';
+import type { SymFn, SymMember, SymType } from '../parse/types.ts';
+import { fitId, text } from '../symbols/ids.ts';
+import type { Ent, FileInfo, SymbolIndex } from '../symbols/index.ts';
+
+export interface TypesBuildOptions {
+  memberLimit: number;
+  includeSignatureTypes: boolean;
+  includeExternals: boolean;
+  includeUnresolved: boolean;
+  maxNodes: number;
+  deadlineAt: number;
+}
+
+export interface TypesSummary {
+  nodes: number;
+  edges: number;
+  types: number;
+  files: number;
+  byKind: Record<string, number>;
+  byLanguage: Record<string, number>;
+  edgesByKind: Record<string, number>;
+  members: { fields: number; methods: number; dropped: number };
+  unresolved: { nodes: number; edges: number; byReason: Record<string, number> };
+  externals: number;
+}
+
+export interface TypesBuildResult {
+  graph: Graph;
+  summary: TypesSummary;
+  truncated: string[];
+}
+
+const VIS: Record<string, string> = { public: '+', private: '-', protected: '#', package: '~' };
+
+function nodeKind(t: SymType): string {
+  if (t.kind === 'class') return t.abstract ? 'abstract' : 'class';
+  if (t.kind === 'record') return 'class';
+  if (t.kind === 'protocol' || t.kind === 'type') return 'interface';
+  return t.kind;
+}
+
+function paramText(fn: SymFn): string {
+  const parts = fn.params.slice(0, 6).map((p) => {
+    const ty = p.type && p.type !== '(complex)' ? `: ${p.type}` : '';
+    return `${p.name}${ty}`;
+  });
+  const more = fn.params.length > 6 || (fn.paramsDropped ?? 0) > 0 ? ', …' : '';
+  return `(${parts.join(', ')}${more})`;
+}
+
+interface EdgeAcc {
+  src: string;
+  dst: string;
+  kind: string;
+  count: number;
+  field?: string;
+  reason?: string;
+}
+
+/** Identifier chains inside a type text (`Map<string, Repo>` gives `Map`, `Repo`, `string`), without duplicates. */
+function collectTypeNames(typeText: string | undefined): string[] {
+  if (!typeText || typeText === '(complex)') return [];
+  const out = new Set<string>();
+  for (const m of typeText.matchAll(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g)) out.add(m[0]);
+  return [...out].sort(cmp);
+}
+
+export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBuildResult {
+  const truncated = new Set<string>();
+  const nodes = new Map<string, GraphNode>();
+  const edges = new Map<string, EdgeAcc>();
+  const typeIds = new Map<string, string>(); // `${f}:${t}` -> id
+  const byKind: Record<string, number> = {};
+  const byLanguage: Record<string, number> = {};
+  const edgesByKind: Record<string, number> = {};
+  const unresolvedByReason: Record<string, number> = {};
+  const members = { fields: 0, methods: 0, dropped: 0 };
+
+  const idOfType = (f: number, t: number): string => {
+    const key = `${f}:${t}`;
+    let id = typeIds.get(key);
+    if (!id) {
+      const file = idx.files[f]!;
+      id = fitId(`type:${file.rel}#${file.typeId[t]!}`);
+      typeIds.set(key, id);
+    }
+    return id;
+  };
+
+  // ---- type nodes -----------------------------------------------------------------------------------
+  for (const f of idx.files) {
+    f.syms.types.forEach((t, ti) => {
+      const attrs: Record<string, string | number | boolean | null> = {
+        file: text(f.rel, 480),
+        line: t.line,
+        language: languageName(f.grammar),
+        declaredKind: t.kind,
+      };
+      if (t.outer !== undefined) attrs.outer = text(f.typeQ[t.outer]!);
+      if (t.marks.length > 0) attrs.marks = text([...new Set(t.marks)].sort(cmp).join(','));
+      // members: fields first, then methods, in declaration order, capped
+      const fns = f.syms.fns.filter((fn) => fn.owner === ti && !fn.synthetic);
+      const fieldList = t.members.filter(
+        (m: SymMember) => m.kind === 'field' || m.kind === 'constant',
+      );
+      let budget = o.memberLimit;
+      let dropped = t.membersDropped;
+      for (const m of fieldList) {
+        if (budget <= 0) {
+          dropped++;
+          continue;
+        }
+        budget--;
+        members.fields++;
+        const vis = m.kind === 'constant' ? '+' : (VIS[m.vis ?? 'public'] ?? '+');
+        const ty = m.type && m.type !== '(complex)' ? m.type : '';
+        attrs[text(`field:${vis}${m.name}`, 120)] = text(ty, 200);
+      }
+      for (const fn of fns) {
+        if (budget <= 0) {
+          dropped++;
+          continue;
+        }
+        budget--;
+        members.methods++;
+        const vis = VIS[fn.vis ?? 'public'] ?? '+';
+        const ret = fn.ret && fn.ret !== '(complex)' ? fn.ret : '';
+        const key = text(`method:${vis}${fn.name}${paramText(fn)}`, 120);
+        if (!(key in attrs)) attrs[key] = text(ret, 200);
+      }
+      if (dropped > 0) {
+        attrs.membersTruncated = dropped;
+        members.dropped += dropped;
+        truncated.add('members');
+      }
+      const id = idOfType(f.idx, ti);
+      byKind[t.kind] = (byKind[t.kind] ?? 0) + 1;
+      const lang = languageName(f.grammar);
+      byLanguage[lang] = (byLanguage[lang] ?? 0) + 1;
+      nodes.set(id, {
+        id,
+        label: text(f.typeQ[ti]!),
+        kind: nodeKind(t),
+        group: fitId(`file:${f.rel}`),
+        attrs,
+      });
+    });
+  }
+
+  // ---- edges ------------------------------------------------------------------------------------------
+  const addEdge = (
+    src: string,
+    dst: string,
+    kind: string,
+    field?: string,
+    reason?: string,
+  ): void => {
+    const key = `${src}\u0000${dst}\u0000${kind}`;
+    const e = edges.get(key);
+    if (e) {
+      e.count++;
+      if (field !== undefined && (e.field === undefined || field < e.field)) e.field = field;
+    } else
+      edges.set(key, {
+        src,
+        dst,
+        kind,
+        count: 1,
+        ...(field !== undefined ? { field } : {}),
+        ...(reason ? { reason } : {}),
+      });
+  };
+  const sink = (
+    kind: 'external' | 'unresolved',
+    name: string,
+    reason: string,
+    scope = '',
+  ): string => {
+    const id =
+      kind === 'external'
+        ? fitId(`ext:${text(scope)}#${text(name)}`)
+        : fitId(`unresolved:${reason}:${text(name)}`);
+    if (!nodes.has(id))
+      nodes.set(id, { id, label: text(name), kind, attrs: {}, unresolved: true, reason });
+    return id;
+  };
+  const refTarget = (f: FileInfo, ref: string): { id: string; reason?: string } => {
+    const ent: Ent | undefined = idx.resolveName(f, ref, 'type');
+    if (ent?.k === 'type') return { id: idOfType(ent.f, ent.t) };
+    if (ent?.k === 'ext')
+      return {
+        id: sink('external', ref, 'external-package', ent.name),
+        reason: 'external-package',
+      };
+    if (ent?.k === 'amb') return { id: sink('unresolved', ref, 'ambiguous'), reason: 'ambiguous' };
+    // java.lang types are never imported: they are part of the platform, not an unresolved name
+    if (f.family === 'java' && !ent && !ref.includes('.') && /^[A-Z]/.test(ref))
+      return {
+        id: sink('external', ref, 'external-package', 'jdk'),
+        reason: 'external-package',
+      };
+    return { id: sink('unresolved', ref, 'not-found'), reason: 'not-found' };
+  };
+
+  let steps = 0;
+  outer: for (const f of idx.files) {
+    for (let ti = 0; ti < f.syms.types.length; ti++) {
+      if ((++steps & 255) === 0 && Date.now() > o.deadlineAt) {
+        truncated.add('resolveTimeout');
+        break outer;
+      }
+      const t = f.syms.types[ti]!;
+      const src = idOfType(f.idx, ti);
+      for (const [refs, kind] of [
+        [t.bases, 'extends'],
+        [t.impls, 'implements'],
+      ] as const) {
+        for (const ref of refs) {
+          const r = refTarget(f, ref);
+          addEdge(src, r.id, kind, undefined, r.reason);
+        }
+      }
+      // field associations to analyzed types
+      for (const m of t.members) {
+        if (m.kind !== 'field' || !m.type) continue;
+        const rt = receiverType(m.type);
+        for (const name of rt ? [rt] : collectTypeNames(m.type)) {
+          const ent = idx.resolveName(f, name, 'type');
+          if (ent?.k === 'type' && !(ent.f === f.idx && ent.t === ti))
+            addEdge(src, idOfType(ent.f, ent.t), 'association', m.name);
+        }
+      }
+      if (o.includeSignatureTypes) {
+        for (const fn of f.syms.fns) {
+          if (fn.owner !== ti || fn.synthetic) continue;
+          for (const typeText of [...fn.params.map((p) => p.type), fn.ret]) {
+            for (const name of collectTypeNames(typeText)) {
+              const ent = idx.resolveName(f, name, 'type');
+              if (ent?.k === 'type' && !(ent.f === f.idx && ent.t === ti))
+                addEdge(src, idOfType(ent.f, ent.t), 'uses', fn.name);
+            }
+          }
+        }
+      }
+    }
+  }
+  if (idx.timedOut) truncated.add('resolveTimeout');
+
+  // ---- filter, caps ---------------------------------------------------------------------------------------
+  let edgeList = [...edges.values()].sort(
+    (a, b) => cmp(a.src, b.src) || cmp(a.dst, b.dst) || cmp(a.kind, b.kind),
+  );
+  const sinkKind = (id: string): string | undefined => {
+    const n = nodes.get(id);
+    return n && (n.kind === 'external' || n.kind === 'unresolved') ? n.kind : undefined;
+  };
+  if (!o.includeExternals) edgeList = edgeList.filter((e) => sinkKind(e.dst) !== 'external');
+  if (!o.includeUnresolved) edgeList = edgeList.filter((e) => sinkKind(e.dst) !== 'unresolved');
+  const used = new Set<string>();
+  for (const e of edgeList) {
+    used.add(e.src);
+    used.add(e.dst);
+  }
+  let nodeList = [...nodes.values()]
+    .filter((n) => !(n.kind === 'external' || n.kind === 'unresolved') || used.has(n.id))
+    .sort((a, b) => cmp(a.id, b.id));
+  const cap = Math.min(o.maxNodes, MAX_NODES);
+  if (nodeList.length > cap) {
+    const degree = new Map<string, number>();
+    for (const e of edgeList) {
+      degree.set(e.src, (degree.get(e.src) ?? 0) + 1);
+      degree.set(e.dst, (degree.get(e.dst) ?? 0) + 1);
+    }
+    const rank = (n: GraphNode): number =>
+      (n.kind === 'external' || n.kind === 'unresolved' ? 0 : 1_000_000) + (degree.get(n.id) ?? 0);
+    nodeList = [...nodeList].sort((a, b) => rank(b) - rank(a) || cmp(a.id, b.id)).slice(0, cap);
+    nodeList.sort((a, b) => cmp(a.id, b.id));
+    truncated.add('nodes');
+  }
+  const keep = new Set(nodeList.map((n) => n.id));
+  const before = edgeList.length;
+  edgeList = edgeList.filter((e) => keep.has(e.src) && keep.has(e.dst)).slice(0, MAX_EDGES);
+  if (edgeList.length < before) truncated.add('edges');
+
+  const irEdges: GraphEdge[] = edgeList.map((e) => {
+    edgesByKind[e.kind] = (edgesByKind[e.kind] ?? 0) + 1;
+    if (e.reason) unresolvedByReason[e.reason] = (unresolvedByReason[e.reason] ?? 0) + 1;
+    return {
+      source: e.src,
+      target: e.dst,
+      kind: e.kind,
+      attrs: {
+        ...(e.count > 1 ? { count: e.count } : {}),
+        ...(e.field !== undefined ? { via: text(e.field) } : {}),
+      },
+      ...(e.reason ? { unresolved: true, reason: e.reason } : {}),
+    };
+  });
+  const sinks = nodeList.filter((n) => n.kind === 'external' || n.kind === 'unresolved');
+  const fileGroups = new Set(nodeList.flatMap((n) => (n.group !== undefined ? [n.group] : [])));
+  const groups = idx.files
+    .map((f) => ({ id: fitId(`file:${f.rel}`), label: text(f.rel, 480), attrs: {} }))
+    .filter((g) => fileGroups.has(g.id))
+    .sort((a, b) => cmp(a.id, b.id));
+  const graph: Graph = {
+    version: 1,
+    directed: true,
+    nodes: nodeList,
+    edges: irEdges,
+    groups,
+    meta: {},
+    provenance: { analyzer: 'types', version: '0.1.0' },
+  };
+  const sortRec = (r: Record<string, number>): Record<string, number> =>
+    Object.fromEntries(
+      Object.keys(r)
+        .sort(cmp)
+        .map((k) => [k, r[k]!]),
+    );
+  return {
+    graph,
+    summary: {
+      nodes: nodeList.length,
+      edges: irEdges.length,
+      types: nodeList.length - sinks.length,
+      files: idx.files.length,
+      byKind: sortRec(byKind),
+      byLanguage: sortRec(byLanguage),
+      edgesByKind: sortRec(edgesByKind),
+      members,
+      unresolved: {
+        nodes: sinks.length,
+        edges: irEdges.filter((e) => e.unresolved).length,
+        byReason: sortRec(unresolvedByReason),
+      },
+      externals: sinks.filter((n) => n.kind === 'external').length,
+    },
+    truncated: [...truncated].sort(cmp),
+  };
+}

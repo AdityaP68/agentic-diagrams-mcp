@@ -11,7 +11,9 @@ import {
   PER_FILE_PARSE_MS,
   type FileParse,
   type RawImport,
+  type SymbolMode,
 } from './types.ts';
+import { extractSymbols } from './symbols.ts';
 
 const SNIFF = 8192;
 const MAX_NAMES = 500;
@@ -313,7 +315,12 @@ function javaInfo(root: Node, out: Collector): Pick<FileParse, 'pkg' | 'types' |
 }
 
 /** Parse one file and extract its imports. Never throws for bad input: failures become a status. */
-export function parseFile(parser: Parser, grammar: Grammar, bytes: Uint8Array): FileParse {
+export function parseFile(
+  parser: Parser,
+  grammar: Grammar,
+  bytes: Uint8Array,
+  mode: SymbolMode = 'imports',
+): FileParse {
   const head = bytes.subarray(0, SNIFF);
   if (head.includes(0)) return { status: 'binary', imports: [], loc: 0 };
   const loc = countLines(bytes);
@@ -345,6 +352,7 @@ export function parseFile(parser: Parser, grammar: Grammar, bytes: Uint8Array): 
       loc,
       ...(out.truncated ? { importsTruncated: true } : {}),
       ...extra,
+      ...(mode === 'symbols' ? { symbols: extractSymbols(root, grammar) } : {}),
     };
   } catch {
     return { status: 'failed', imports: [], loc };

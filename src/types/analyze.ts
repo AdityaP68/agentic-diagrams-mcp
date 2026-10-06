@@ -1,0 +1,156 @@
+// analyze_types: discover (Sandbox walker) -> parse symbols in killable workers -> index -> type diagram IR ->
+// save (+ optional Mermaid classDiagram source) -> optional render. See docs/knowledge/spec/analyze_types.md.
+import type { Config } from '../config.ts';
+import { DiagramError } from '../errors.ts';
+import { graphFileName, INLINE_LIMIT, saveGraph, type SavedGraph } from '../graph/io.ts';
+import type { RenderOutcome } from '../graph/render.ts';
+import { cmp } from '../imports/paths.ts';
+import { GraphSchema, type Graph } from '../ir/schema.ts';
+import { exportMermaid } from '../mermaid/index.ts';
+import type { Sandbox } from '../sandbox.ts';
+import { SymbolIndex } from '../symbols/index.ts';
+import { loadSources } from '../symbols/load.ts';
+import { renderSymbolGraph, type SymbolRenderOptions } from '../symbols/render.ts';
+import { buildTypeGraph, type TypesSummary } from './build.ts';
+
+export interface TypesInput {
+  path: string;
+  maxDepth: number;
+  respectGitignore: boolean;
+  memberLimit: number;
+  includeSignatureTypes: boolean;
+  externals: boolean;
+  unresolved: boolean;
+  maxNodes: number;
+  mermaid: boolean;
+  name?: string;
+  inline: boolean;
+  render?: Omit<SymbolRenderOptions, 'timeoutMs' | 'name'>;
+}
+
+export interface TypesResult {
+  root: string;
+  summary: TypesSummary;
+  files: {
+    discovered: number;
+    sources: number;
+    analyzed: number;
+    syntaxErrors: number;
+    skipped: Record<string, number>;
+  };
+  graphFile: SavedGraph;
+  mermaid?: {
+    path: string;
+    bytes: number;
+    validate: { ok: boolean };
+    warnings: string[];
+    truncated: string[];
+  };
+  graph?: Graph;
+  truncated: string[];
+  render?: RenderOutcome;
+  durationMs: number;
+}
+
+export async function analyzeTypes(
+  input: TypesInput,
+  sandbox: Sandbox,
+  config: Config,
+): Promise<TypesResult> {
+  const t0 = Date.now();
+  const T = config.limits.timeoutMs;
+  sandbox.resolveOutPath(graphFileName('{}', 'types', input.name));
+
+  const loaded = await loadSources(
+    {
+      path: input.path,
+      maxDepth: input.maxDepth,
+      respectGitignore: input.respectGitignore,
+      discoverMs: Math.floor(T * 0.15),
+      parseDeadlineAt: t0 + Math.floor(T * (input.render ? 0.55 : 0.8)),
+    },
+    sandbox,
+    config,
+  );
+  const truncated = new Set(loaded.truncated);
+  const idx = new SymbolIndex(
+    loaded.sources,
+    loaded.discovery,
+    loaded.discovery.files.map((f) => f.rel),
+    { deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)) },
+  );
+  const built = buildTypeGraph(idx, {
+    memberLimit: input.memberLimit,
+    includeSignatureTypes: input.includeSignatureTypes,
+    includeExternals: input.externals,
+    includeUnresolved: input.unresolved,
+    maxNodes: input.maxNodes,
+    deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)),
+  });
+  for (const x of built.truncated) truncated.add(x);
+  if (idx.files.some((f) => f.syms.incomplete)) truncated.add('fileWalkLimit');
+  if (idx.files.some((f) => Object.values(f.syms.dropped).some((n) => n > 0)))
+    truncated.add('perFileCaps');
+
+  const check = GraphSchema.safeParse(built.graph);
+  if (!check.success) {
+    process.stderr.write(
+      `[diagram-mcp] analyze_types produced an invalid IR: ${check.error.message.slice(0, 2000)}\n`,
+    );
+    throw new DiagramError('INTERNAL', 'analyzer produced an invalid graph; see server stderr');
+  }
+  const graph = check.data;
+  const saved = saveGraph(graph, 'types', sandbox, input.name);
+
+  let mermaid: TypesResult['mermaid'];
+  if (input.mermaid) {
+    const r = exportMermaid({ type: 'class-diagram', spec: graph, direction: 'TB', config });
+    const file = `${input.name ? `${input.name}-` : ''}types-${r.hash}.mmd`;
+    sandbox.resolveOutPath(file);
+    mermaid = {
+      path: sandbox.writeOutFile(file, r.text),
+      bytes: Buffer.byteLength(r.text),
+      validate: { ok: r.validate.ok },
+      warnings: r.warnings,
+      truncated: r.truncated,
+    };
+  }
+
+  let render: RenderOutcome | undefined;
+  if (input.render) {
+    const remaining = T - (Date.now() - t0);
+    if (remaining <= 0) truncated.add('renderTimeout');
+    else {
+      render = await renderSymbolGraph(
+        graph,
+        {
+          ...input.render,
+          highlightCycles: false,
+          ...(input.name ? { name: input.name } : {}),
+          timeoutMs: remaining,
+        },
+        sandbox,
+      );
+      if (render.status === 'skipped' && render.reason?.startsWith('TIMEOUT'))
+        truncated.add('renderTimeout');
+    }
+  }
+
+  return {
+    root: loaded.discovery.rootName,
+    summary: built.summary,
+    files: {
+      discovered: loaded.discovery.counts.files,
+      sources: loaded.sources.length,
+      analyzed: idx.files.length,
+      syntaxErrors: idx.files.filter((f) => f.syntaxError).length,
+      skipped: { ...loaded.discovery.skipped, ...loaded.skipped },
+    },
+    graphFile: saved,
+    ...(mermaid ? { mermaid } : {}),
+    ...(graph.nodes.length + graph.edges.length <= INLINE_LIMIT && input.inline ? { graph } : {}),
+    truncated: [...truncated].sort(cmp),
+    ...(render ? { render } : {}),
+    durationMs: Date.now() - t0,
+  };
+}

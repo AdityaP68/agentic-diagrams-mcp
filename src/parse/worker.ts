@@ -20,7 +20,7 @@ parentPort!.on('message', async (m: BatchMessage) => {
     const outcomes: ParseOutcome[] = [];
     for (const item of m.items) {
       const parser = await parserFor(item.grammar);
-      outcomes.push({ index: item.index, parse: parseFile(parser, item.grammar, item.bytes) });
+      outcomes.push({ index: item.index, parse: parseFile(parser, item.grammar, item.bytes, item.mode) });
     }
     parentPort!.postMessage({ id: m.id, outcomes });
   } catch (e) {
