@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M7b",
+    "milestone": "M7b",
+    "title": "Call-graph and type analyzers (analyze_calls, analyze_types)",
+    "estimate_fresh_tokens": 420000,
+    "baseline_est_fresh_tokens": 900000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

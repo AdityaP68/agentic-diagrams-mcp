@@ -66,3 +66,4 @@
 - (M7a review) Pseudonyms derived from emails must be salted (here by repository ref state, so they change as refs change) and omitted when authors are "none"; an unsalted short hash can be confirmed offline.
 - (M7a review) JSON-pointer array indices must reject leading zeros (RFC 6901), otherwise every spelling is a distinct cache key for the same node; cache by node identity, put a deadline check inside any ref walker, and report cycles as unresolved placeholders instead of dropping them.
 - (M7a review) The review caught what the agent's own self-review and 2,000 generated tests did not: an independent adversarial pass on the highest-risk component (the git subprocess) is not optional.
+- (M7b) test files run in parallel: a test that lists the shared temp dir for its own scratch leftovers must poll until other files' scratch dirs are gone (analyze_git leak test flaked in the stop-hook check).

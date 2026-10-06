@@ -208,9 +208,15 @@ gitSuite('analyze_git: object store and clone shapes', () => {
       const c = await connect({ outDir: fx.newOut(), roots: fx.base });
       for (let i = 0; i < 3; i++) await call(c, 'analyze_git', { path: fx.root });
       await call(c, 'analyze_git', { path: join(fx.base, 'nope') });
-      const after = readdirSync(tmp).filter(
-        (n) => n.startsWith('diagram-mcp-git-') && !before.has(n),
-      );
+      // other test files run analyze_git in parallel and own scratch directories while they run: wait for those
+      // to finish (a real leak never disappears)
+      const leftovers = () =>
+        readdirSync(tmp).filter((n) => n.startsWith('diagram-mcp-git-') && !before.has(n));
+      let after = leftovers();
+      for (let i = 0; i < 40 && after.length > 0; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        after = leftovers();
+      }
       expect(after).toEqual([]);
     } finally {
       fx.cleanup();
