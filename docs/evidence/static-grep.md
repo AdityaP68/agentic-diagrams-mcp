@@ -37,3 +37,5 @@ Pattern scan (not a proof) of JavaScript in the production dependency tree and i
 - **net/tls/dgram/dns in express**: 1 file(s); first: `node_modules/express/lib/request.js`
 
 - **net/tls/dgram/dns in express-rate-limit**: 2 file(s); first: `node_modules/express-rate-limit/dist/index.cjs`, `node_modules/express-rate-limit/dist/index.mjs`
+
+Files over 3 MB are not scanned: `node_modules/elkjs/lib/elk-worker.js`.

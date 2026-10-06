@@ -12,10 +12,12 @@ import { performance } from 'node:perf_hooks';
 import { clearInterval, setInterval } from 'node:timers';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureBuilt } from './lib-built.mjs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+ensureBuilt(root);
 const work = join(root, 'diagram-out', 'perf');
 const baselineFile = join(root, 'docs', 'evidence', 'perf-baseline.json');
 const update = process.argv.includes('--update-baseline');
@@ -103,6 +105,11 @@ async function session(env, fn) {
   }
 }
 
+const medianOf = async (n, fn) => {
+  const xs = [];
+  for (let i = 0; i < n; i++) xs.push(await fn());
+  return median(xs);
+};
 const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 const call = (c, name, args) =>
   c.callTool({ name, arguments: args }, undefined, { timeout: 300_000 });
@@ -150,36 +157,40 @@ results.graphviz500Ms = median(gv);
 
 const impDir = join(work, 'imports5000');
 genImportsRepo(impDir);
-results.imports5000Ms = await session(env, async (c, _t0, rss) => {
-  const t = performance.now();
-  const r = await call(c, 'analyze_imports', { path: impDir });
-  if (r.isError) throw new Error(`imports failed: ${JSON.stringify(r.structuredContent)}`);
-  // the work must be the work the budget names: all 5,000 files analyzed, nothing cut
-  const sc = r.structuredContent;
-  if (sc.files.sources !== 5000 || sc.truncated.length)
-    throw new Error(
-      `imports run did not analyze 5,000 files: ${JSON.stringify([sc.files, sc.truncated])}`,
-    );
-  peak = Math.max(peak, rss());
-  return performance.now() - t;
-});
+results.imports5000Ms = await medianOf(runs, () =>
+  session(env, async (c, _t0, rss) => {
+    const t = performance.now();
+    const r = await call(c, 'analyze_imports', { path: impDir });
+    if (r.isError) throw new Error(`imports failed: ${JSON.stringify(r.structuredContent)}`);
+    // the work must be the work the budget names: all 5,000 files analyzed, nothing cut
+    const sc = r.structuredContent;
+    if (sc.files.sources !== 5000 || sc.truncated.length)
+      throw new Error(
+        `imports run did not analyze 5,000 files: ${JSON.stringify([sc.files, sc.truncated])}`,
+      );
+    peak = Math.max(peak, rss());
+    return performance.now() - t;
+  }),
+);
 
 const treeDir = join(work, 'tree50000');
 genTreeRepo(treeDir);
-results.tree50000Ms = await session(env, async (c, _t0, rss) => {
-  const t = performance.now();
-  const r = await call(c, 'analyze_filesystem', {
-    path: treeDir,
-    render: 'tree',
-    format: 'svg',
-    preview: false,
-  });
-  if (r.isError) throw new Error(`tree failed: ${JSON.stringify(r.structuredContent)}`);
-  if (r.structuredContent.counts.files < 30_000 || r.structuredContent.truncated.length)
-    throw new Error('tree run did not walk the generated 50,000-file tree');
-  peak = Math.max(peak, rss());
-  return performance.now() - t;
-});
+results.tree50000Ms = await medianOf(runs, () =>
+  session(env, async (c, _t0, rss) => {
+    const t = performance.now();
+    const r = await call(c, 'analyze_filesystem', {
+      path: treeDir,
+      render: 'tree',
+      format: 'svg',
+      preview: false,
+    });
+    if (r.isError) throw new Error(`tree failed: ${JSON.stringify(r.structuredContent)}`);
+    if (r.structuredContent.counts.files < 30_000 || r.structuredContent.truncated.length)
+      throw new Error('tree run did not walk the generated 50,000-file tree');
+    peak = Math.max(peak, rss());
+    return performance.now() - t;
+  }),
+);
 results.peakRssMb = Math.round(peak);
 for (const k of Object.keys(results)) results[k] = Math.round(results[k]);
 rmSync(impDir, { recursive: true, force: true });
@@ -200,6 +211,10 @@ for (const [k, v] of Object.entries(results)) {
   );
 }
 mkdirSync(dirname(baselineFile), { recursive: true });
+if (update && failed > 0) {
+  process.stderr.write('refusing to record a baseline: a budget is exceeded\n');
+  process.exit(1);
+}
 if (update) {
   baselines[machine] = results;
   writeFileSync(
@@ -209,4 +224,4 @@ if (update) {
   process.stdout.write(`baseline for this machine written to ${baselineFile}\n`);
 }
 writeFileSync(join(work, 'result.json'), `${JSON.stringify({ machine, results }, null, 2)}\n`);
-if (!update && failed > 0) process.exit(1);
+if (failed > 0) process.exit(1);

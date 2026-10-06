@@ -30,3 +30,4 @@ process.stdout.write(`cloned ${head}\n`);
 run('npm', ['ci', '--ignore-scripts', ...(offline ? ['--offline'] : [])], dest);
 run('npm', ['run', 'test:full'], dest);
 process.stdout.write(`clean clone ${head}: install and full gate passed\n`);
+if (!process.argv.includes('--keep')) rmSync(dest, { recursive: true, force: true });

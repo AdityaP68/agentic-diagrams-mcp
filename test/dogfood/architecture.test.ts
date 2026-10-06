@@ -141,10 +141,13 @@ describe('forbidden builtins in src/ (static)', () => {
   walk(join(repo, 'src'));
   const importsOf = (builtin: string) =>
     files
-      .filter((f) =>
-        new RegExp(
-          `from\\s+['"](?:node:)?${builtin}(?:/[^'"]*)?['"]|import\\(\\s*['"](?:node:)?${builtin}['"]`,
-        ).test(readFileSync(f, 'utf8')),
+      .filter(
+        (f) =>
+          // every static and dynamic form: `from 'x'`, side-effect `import 'x'`, `import('x')`, `require('x')`,
+          // `import x = require('x')` and any call whose first argument is the builtin name
+          new RegExp(
+            `(?:from|import)\\s*['"](?:node:)?${builtin}(?:/[^'"]*)?['"]|(?:import|require)\\s*\\(\\s*['"](?:node:)?${builtin}['"]|\\)\\s*\\(\\s*['"](?:node:)?${builtin}['"]`,
+          ).test(readFileSync(f, 'utf8')) || /process\.binding\s*\(/.test(readFileSync(f, 'utf8')),
       )
       .map((f) => relative(repo, f));
 

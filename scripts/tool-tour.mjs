@@ -102,6 +102,12 @@ export async function runTour(client, work) {
   await call('export_mermaid', { type: 'flowchart', spec: graph });
   const imports = await call('analyze_imports', { path: join(work, 'src'), render: true });
   const file = imports?.structuredContent?.graphFile?.name;
+  if (!file)
+    results.push({
+      tool: 'query_graph',
+      ok: false,
+      error: 'tour: analyze_imports saved no graph file',
+    });
   if (file) {
     await call('query_graph', { graphFile: file, query: { type: 'cycles' } });
     await call('transform_graph', { graphFile: file, operations: [{ op: 'reduce' }] });

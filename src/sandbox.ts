@@ -128,7 +128,6 @@ export class Sandbox {
       real = realpathSync.native(abs);
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code;
-      if (code === 'ELOOP') throw denied('symlink loop');
       if (code === 'ENOENT' || code === 'ENOTDIR') {
         // a missing path under an escaping symlink must not reveal existence outside the roots
         let probe: string;
@@ -157,7 +156,8 @@ export class Sandbox {
     const max = this.cfg.maxFileBytes ?? 2_000_000;
     let fd: number;
     try {
-      fd = openSync(real, constants.O_RDONLY | constants.O_NOFOLLOW);
+      // O_NONBLOCK: opening a FIFO for reading would otherwise block the whole event loop until a writer appears
+      fd = openSync(real, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
     } catch {
       throw denied('file cannot be opened (symlink swapped or unreadable)');
     }

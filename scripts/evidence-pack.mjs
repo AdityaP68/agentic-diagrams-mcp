@@ -6,7 +6,6 @@
 // The threat model, known limits, review log and exit criteria are written by hand (docs/evidence/*.md).
 // Usage: npm run evidence   (needs the build: npm run build); --check regenerates into diagram-out/ and fails when
 // the committed docs/evidence files are stale.
-import { execFileSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -19,9 +18,12 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { ensureBuilt } from './lib-built.mjs';
+import { buildWorkspace, runTour } from './tool-tour.mjs';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+ensureBuilt(root);
 const check = process.argv.includes('--check');
 const committed = join(root, 'docs', 'evidence');
 const out = check ? join(root, 'diagram-out', 'evidence-check') : committed;
@@ -91,21 +93,55 @@ writeFileSync(
 );
 
 // ---- SBOM -------------------------------------------------------------------------------------------------------------
-try {
-  const sbom = JSON.parse(
-    execFileSync('npm', ['sbom', '--sbom-format', 'cyclonedx', '--omit', 'dev', '--offline'], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }),
-  );
-  delete sbom.serialNumber;
-  delete sbom.metadata.timestamp;
-  sbom.metadata.component.name = 'diagram-mcp';
-  writeFileSync(join(out, 'sbom.cdx.json'), `${JSON.stringify(sbom, null, 2)}\n`);
-} catch (e) {
-  process.stderr.write(`npm sbom failed (${e.status ?? e.message}); sbom.cdx.json not written\n`);
-}
+// Built from the lockfile's production set (everything not marked dev). `npm sbom --omit dev` is not used: it leaves
+// out packages that development tools also use, although they ship at runtime (yaml, ignore, cross-spawn, ...).
+const purl = (name, version) =>
+  `pkg:npm/${name.startsWith('@') ? `%40${name.slice(1)}` : name}@${version}`;
+const hashOf = (integrity) => {
+  const m = /^(sha512|sha256|sha1)-(.+)$/.exec(integrity ?? '');
+  if (!m) return [];
+  const alg = { sha512: 'SHA-512', sha256: 'SHA-256', sha1: 'SHA-1' }[m[1]];
+  return [{ alg, content: Buffer.from(m[2], 'base64').toString('hex') }];
+};
+const rootPkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const sbom = {
+  $schema: 'http://cyclonedx.org/schema/bom-1.5.schema.json',
+  bomFormat: 'CycloneDX',
+  specVersion: '1.5',
+  version: 1,
+  metadata: {
+    tools: [{ vendor: 'diagram-mcp', name: 'scripts/evidence-pack.mjs' }],
+    component: {
+      'bom-ref': 'diagram-mcp',
+      type: 'application',
+      name: 'diagram-mcp',
+      version: rootPkg.version,
+    },
+  },
+  components: withLicense.map((p) => ({
+    'bom-ref': `${p.path.replace(/^node_modules\//, '')}@${p.version}`,
+    type: 'library',
+    name: p.name,
+    version: p.version,
+    scope: 'required',
+    purl: purl(p.name, p.version),
+    ...(p.integrity ? { hashes: hashOf(p.integrity) } : {}),
+    licenses: [
+      /^[A-Za-z0-9.+-]+$/.test(p.license)
+        ? { license: { id: p.license } }
+        : { expression: p.license },
+    ],
+  })),
+  dependencies: [
+    {
+      ref: 'diagram-mcp',
+      dependsOn: Object.keys(rootPkg.dependencies ?? {})
+        .sort(cmp)
+        .map((n) => `${n}@${lock.packages[`node_modules/${n}`]?.version}`),
+    },
+  ],
+};
+writeFileSync(join(out, 'sbom.cdx.json'), `${JSON.stringify(sbom, null, 2)}\n`);
 
 // ---- static scan ---------------------------------------------------------------------------------------------------------
 const PATTERNS = [
@@ -130,11 +166,15 @@ function* files(dir, exts) {
     } else if (exts.some((x) => e.name.endsWith(x))) yield p;
   }
 }
+const skippedBig = [];
 function scan(dirs, exts) {
   const hits = new Map();
   for (const d of dirs)
     for (const f of files(d, exts)) {
-      if (statSync(f).size > 3_000_000) continue;
+      if (statSync(f).size > 3_000_000) {
+        skippedBig.push(relative(root, f));
+        continue;
+      }
       let text = readFileSync(f, 'utf8');
       // our TypeScript comments may name the APIs they forbid: scan code only (other files are scanned as is)
       if (f.endsWith('.ts')) text = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
@@ -186,6 +226,15 @@ writeFileSync(
       scan([join(root, 'src'), join(root, 'bin')], ['.ts', '.mjs']),
     ),
     ...section(`Production packages (${prodDirs.length} scanned)`, prodHits),
+    `Files over 3 MB are not scanned: ${
+      skippedBig.length === 0
+        ? 'none'
+        : skippedBig
+            .sort(cmp)
+            .map((f) => `\`${f}\``)
+            .join(', ')
+    }.`,
+    '',
   ].join('\n'),
 );
 
@@ -196,9 +245,8 @@ const env = {};
 for (const [k, v] of Object.entries(process.env))
   if (v !== undefined && k !== 'NODE_OPTIONS') env[k] = v;
 const work = join(root, 'diagram-out', `evidence-work-${process.pid}`);
-mkdirSync(join(work, 'src'), { recursive: true });
-writeFileSync(join(work, 'src', 'a.ts'), "import { b } from './b';\nexport const a = b;\n");
-writeFileSync(join(work, 'src', 'b.ts'), 'export const b = 1;\n');
+mkdirSync(work, { recursive: true });
+buildWorkspace(work);
 const client = new Client({ name: 'evidence', version: '0.0.0' });
 await client.connect(
   new StdioClientTransport({
@@ -218,31 +266,30 @@ await client.connect(
     stderr: 'pipe',
   }),
 );
-const call = (name, args) =>
-  client.callTool({ name, arguments: args }, undefined, { timeout: 120_000 });
-await client.listTools();
-await call('diagram_catalog', {});
-await call('analyze_imports', { path: join(work, 'src') });
-await call('analyze_calls', { path: join(work, 'src') });
-await call('render_graph', {
-  graph: { version: 1, nodes: [{ id: 'a' }, { id: 'b' }], edges: [{ source: 'a', target: 'b' }] },
-});
-await call('render_diagram', {
-  kind: 'swot',
-  spec: { title: 't', strengths: ['a'], weaknesses: [], opportunities: [], threats: [] },
-});
-await call('export_mermaid', {
-  type: 'flowchart',
-  spec: { version: 1, nodes: [{ id: 'a' }], edges: [] },
-});
+const listed = (await client.listTools()).tools.map((t) => t.name);
+const tour = await runTour(client, work);
+const driven = new Set(tour.map((t) => t.tool));
+const undriven = listed.filter((n) => !driven.has(n));
+const failedCalls = tour.filter((t) => !t.ok);
+if (undriven.length || failedCalls.length) {
+  process.stderr.write(
+    `tour incomplete: undriven ${undriven.join(', ') || '-'}; failed ${failedCalls.map((f) => f.tool).join(', ') || '-'}\n`,
+  );
+  process.exit(1);
+}
 await client.close();
+const lines = readFileSync(log, 'utf8')
+  .split('\n')
+  .filter(Boolean)
+  .map((l) => l.split('\t'));
+const norm = (x) => x.replace(/^node:/, '');
+// modules loaded by the guard itself (it requires the builtins it replaces) are listed separately: they are not
+// used for I/O, they are patched
+const byGuard = new Set(
+  lines.filter(([parent]) => parent.endsWith('/no-network.cjs')).map(([, x]) => norm(x)),
+);
 const specs = new Set(
-  readFileSync(log, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((l) => l.split('\t'))
-    .filter(([parent]) => !parent.endsWith('/no-network.cjs'))
-    .map(([, s]) => s.replace(/^node:/, '')),
+  lines.filter(([parent]) => !parent.endsWith('/no-network.cjs')).map(([, x]) => norm(x)),
 );
 rmSync(log, { force: true });
 rmSync(work, { recursive: true, force: true });
@@ -280,9 +327,16 @@ writeFileSync(
     '1. **In-process guard** (scripts/no-network.cjs): installed by bin/diagram-mcp.mjs before any dependency loads, and by every worker; makes net, tls, dgram, dns, http(s), fetch, WebSocket and EventSource fail with ENETBLOCKED. Tests: test/harness/no-network.test.ts (including loopback, dns Resolver, unix sockets handled).',
     '2. **OS level, macOS**: the e2e suites run the real server under `sandbox-exec -p "(version 1)(allow default)(deny network*)"` (test/e2e/server.e2e.test.ts, m4, m7b, plugin). Linux: the same under `unshare -n` (test is skipped on macOS; run `npm run net:linux` on Linux, see docs/evidence/exit-criteria.md).',
     '3. **Empirical capture**: `npm run net:capture` drives every tool while sampling the server process for open internet sockets (lsof) and fails on any.',
-    '4. **Module-load trace** (this file, generated): the packages and builtins loaded after starting the server and calling the main tool families.',
+    '4. **Module-load trace** (this file, generated): every module resolved in the server process and its workers while a tour calls ALL tools (scripts/tool-tour.mjs; the generator fails if a listed tool is not driven or a call fails). Not covered: anything loaded after the server closes, and native bindings reached without a module specifier.',
     '',
-    `Banned modules loaded on the stdio path: ${loadedBanned.length === 0 ? '**none**' : `**${loadedBanned.join(', ')}**`} (checked: ${BANNED.join(', ')}).`,
+    `Banned modules loaded by anything other than the guard: ${loadedBanned.length === 0 ? '**none**' : `**${loadedBanned.join(', ')}**`} (checked: ${BANNED.join(', ')}).`,
+    '',
+    `The guard itself (scripts/no-network.cjs) requires ${[...byGuard]
+      .filter((m) => BANNED.includes(m))
+      .sort(cmp)
+      .join(
+        ', ',
+      )} in the main thread and in every worker, in order to replace their entry points; that is why they are excluded above.`,
     '',
     `Packages loaded (${loadedPkgs.length}): ${loadedPkgs.join(', ')}.`,
     '',

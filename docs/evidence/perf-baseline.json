@@ -1,9 +1,9 @@
 {
   "darwin-arm64-Apple M1-8c": {
-    "coldStartMs": 180,
-    "graphviz500Ms": 540,
-    "imports5000Ms": 1063,
-    "tree50000Ms": 523,
-    "peakRssMb": 239
+    "coldStartMs": 175,
+    "graphviz500Ms": 510,
+    "imports5000Ms": 592,
+    "tree50000Ms": 473,
+    "peakRssMb": 248
   }
 }

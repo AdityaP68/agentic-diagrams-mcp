@@ -3,7 +3,8 @@
 // JSON Schema (plus raw JSON noise); the only acceptable outcomes are a valid result or a structured error that
 // is not INTERNAL, without stack frames, and a server that is still alive afterwards. Findings become regression
 // tests. Seeded, so a failure reproduces.
-import { mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -23,6 +24,73 @@ const ALLOWED = new Set([
   'NOT_IMPLEMENTED',
 ]);
 
+/** A V8 stack frame: `at fn (/path/file.js:1:2)`, `at /path/file.cjs:1:2`, `at node:internal/x:1:2`, `at file:///x.mjs:1:2`. */
+export function hasStackFrame(s: string): boolean {
+  return (
+    // `at fn (<location>)`: the location may contain spaces (this repository's path does)
+    /\bat\s+[^\n(]*\((?:file:\/\/|node:|\/)[^)\n]*:\d+:\d+\)/.test(s) ||
+    // `at <location>` without a function name
+    /\bat\s+(?:file:\/\/|node:|\/)[^\s)]*:\d+:\d+/.test(s)
+  );
+}
+
+const SAVED_IR = 'fuzz-ir.json';
+/** Known-valid inputs per tool: schema-shaped generation rarely satisfies "exactly one of graph, graphFile, items". */
+const SEEDS: Record<string, unknown[]> = {
+  validate_diagram: [
+    { kind: 'graph', source: { version: 1, nodes: [{ id: 'a' }], edges: [] } },
+    {
+      kind: 'swot',
+      source: { title: 't', strengths: ['a'], weaknesses: [], opportunities: [], threats: [] },
+    },
+    { kind: 'bst', source: { keys: [2, 1, 3] } },
+    { kind: 'mermaid:flowchart', source: { version: 1, nodes: [{ id: 'a' }], edges: [] } },
+  ],
+  render_graph: [
+    {
+      graph: {
+        version: 1,
+        nodes: [{ id: 'a' }, { id: 'b' }],
+        edges: [{ source: 'a', target: 'b' }],
+      },
+      format: 'svg',
+    },
+    { graphFile: 'fuzz-ir.json', format: 'svg' },
+    { items: [{ graph: { version: 1, nodes: [{ id: 'a' }], edges: [] }, format: 'svg' }] },
+  ],
+  render_algorithm_trace: [
+    { kind: 'sorting-frames', params: { algorithm: 'bubble', values: [3, 1, 2] }, format: 'svg' },
+  ],
+  render_diagram: [
+    {
+      kind: 'swot',
+      spec: { title: 't', strengths: ['a'], weaknesses: [], opportunities: [], threats: [] },
+      format: 'svg',
+    },
+  ],
+  export_mermaid: [{ type: 'flowchart', spec: { version: 1, nodes: [{ id: 'a' }], edges: [] } }],
+  transform_graph: [
+    { graphFile: 'fuzz-ir.json', operations: [{ op: 'reduce' }] },
+    {
+      graph: {
+        version: 1,
+        nodes: [{ id: 'a' }, { id: 'b' }],
+        edges: [{ source: 'a', target: 'b' }],
+      },
+      operations: [{ op: 'focus', node: 'a' }],
+    },
+  ],
+};
+const VALID_GRAPH = {
+  version: 1,
+  nodes: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+  edges: [
+    { source: 'a', target: 'b' },
+    { source: 'b', target: 'c' },
+    { source: 'c', target: 'a' },
+  ],
+};
+
 let client: Client;
 let base: string;
 let work: string;
@@ -33,6 +101,15 @@ beforeAll(async () => {
   work = join(base, 'work');
   mkdirSync(work);
   buildWorkspace(work);
+  // hostile filesystem entries inside the read root: a FIFO named like a source file, symlinks out and in a loop, a
+  // secret file; and a saved IR the graph tools can load by name
+  execFileSync('mkfifo', [join(work, 'db', 'fifo.sql')]);
+  symlinkSync('/etc', join(work, 'link-out'));
+  symlinkSync(join(work, 'loop-b'), join(work, 'loop-a'));
+  symlinkSync(join(work, 'loop-a'), join(work, 'loop-b'));
+  writeFileSync(join(work, '.env'), 'TOKEN=1\n');
+  mkdirSync(join(base, 'out'), { recursive: true });
+  writeFileSync(join(base, 'out', SAVED_IR), JSON.stringify(VALID_GRAPH));
   const env: Record<string, string> = {};
   for (const [k, v] of Object.entries(process.env))
     if (v !== undefined && k !== 'NODE_OPTIONS') env[k] = v;
@@ -90,6 +167,12 @@ function arbitrary(schema: any, key: string, depth = 0): fc.Arbitrary<unknown> {
     );
   const alt = schema.anyOf ?? schema.oneOf;
   if (alt) return fc.oneof(...alt.map((s: any) => arbitrary(s, key, depth + 1)));
+  // an untyped `graph` is a Graph IR: mostly a valid one, sometimes noise
+  if (key === 'graph' && !schema.type)
+    return fc.oneof(
+      { weight: 4, arbitrary: fc.constant(VALID_GRAPH) },
+      { weight: 1, arbitrary: fc.jsonValue({ maxDepth: 3 }) },
+    );
   switch (schema.type) {
     case 'string': {
       const max = Math.min(schema.maxLength ?? 60, 200);
@@ -104,8 +187,29 @@ function arbitrary(schema: any, key: string, depth = 0): fc.Arbitrary<unknown> {
             { weight: 8, arbitrary: fc.string({ minLength, maxLength: Math.max(max, minLength) }) },
             { weight: 1, arbitrary: hostile },
           );
-      return /path|file/i.test(key)
-        ? fc.oneof(fc.constant(work), fc.constant(join(work, 'src')), fc.constant('src'), strings)
+      if (key === 'graphFile')
+        return fc.oneof(
+          { weight: 6, arbitrary: fc.constant(SAVED_IR) },
+          { weight: 1, arbitrary: strings },
+        );
+      return /path/i.test(key)
+        ? fc.oneof(
+            ...[
+              '',
+              'src',
+              'db',
+              'infra',
+              'api',
+              'flow',
+              'repo',
+              'db/fifo.sql',
+              'link-out',
+              'loop-a',
+              '.env',
+            ].map((p) => fc.constant(p === '' ? work : join(work, p))),
+            fc.constant('src'),
+            strings,
+          )
         : strings;
     }
     case 'integer':
@@ -164,7 +268,10 @@ async function check(name: string, args: unknown) {
     return;
   }
   const text = JSON.stringify(r.content ?? '');
-  expect(text, `${name}: stack frame in output`).not.toMatch(/\bat \S+\.(?:ts|js|mjs):\d+:\d+/);
+  expect(
+    hasStackFrame(text) || hasStackFrame(JSON.stringify(r.structuredContent ?? '')),
+    `${name}: stack frame in output`,
+  ).toBe(false);
   if (!r.isError) return count(name, 'ok');
   const code = r.structuredContent?.error?.code;
   if (code === undefined) {
@@ -183,6 +290,20 @@ async function check(name: string, args: unknown) {
 describe('fuzz: every tool survives schema-shaped and noisy input', () => {
   it('lists the tools', () => {
     expect(tools.length).toBeGreaterThanOrEqual(18);
+  });
+
+  it('the stack-frame detector sees real frames (it must be able to fail)', () => {
+    for (const frame of [
+      'Error: x\\n    at Sandbox.readFile (file:///repo/dist/sandbox.js:12:3)',
+      'at readFile (/Users/a b/Documents/Agentic Diagram Generation Plugin/dist/sandbox.js:12:3)',
+      'at node:internal/modules/cjs/loader:1234:14',
+      'at /home/u/dist/x.cjs:1:2',
+      'at f (/tmp/x.js:1:2)',
+      'at async Promise.all (index 0)\\n    at async run (/x/y.mjs:9:9)',
+    ])
+      expect(hasStackFrame(frame), frame).toBe(true);
+    for (const text of ['no frames here', 'looked at 3:4 on the clock', 'path /a/b.ts is fine'])
+      expect(hasStackFrame(text), text).toBe(false);
   });
 
   for (const name of [
@@ -209,13 +330,33 @@ describe('fuzz: every tool survives schema-shaped and noisy input', () => {
       const tool = tools.find((t) => t.name === name);
       expect(tool, `${name} is registered`).toBeDefined();
       const shaped = arbitrary(tool!.inputSchema, '');
+      // seeds (valid inputs) with one field replaced by a shaped value, so the success path and its neighbours are fuzzed
+      const seeds = SEEDS[name] ?? [];
+      const mutated = seeds.length
+        ? fc.tuple(fc.constantFrom(...seeds), shaped).map(([seed, other]) => {
+            const o =
+              other && typeof other === 'object' && !Array.isArray(other)
+                ? Object.entries(other)
+                : [];
+            return o.length ? { ...(seed as object), [o[0]![0]]: o[0]![1] } : seed;
+          })
+        : undefined;
       const noisy = fc.oneof(
         fc.jsonValue({ maxDepth: 3 }),
         fc.dictionary(fc.string({ maxLength: 12 }), fc.jsonValue({ maxDepth: 2 }), { maxKeys: 5 }),
       );
       await fc.assert(
         fc.asyncProperty(
-          fc.oneof({ weight: 4, arbitrary: shaped }, { weight: 1, arbitrary: noisy }),
+          fc.oneof(
+            { weight: 4, arbitrary: shaped },
+            { weight: 1, arbitrary: noisy },
+            ...(seeds.length
+              ? [
+                  { weight: 3, arbitrary: fc.constantFrom(...seeds) as fc.Arbitrary<unknown> },
+                  { weight: 3, arbitrary: mutated as fc.Arbitrary<unknown> },
+                ]
+              : []),
+          ),
           async (args) => {
             await check(name, args);
           },
@@ -228,6 +369,11 @@ describe('fuzz: every tool survives schema-shaped and noisy input', () => {
         t.ok + t.toolError,
         `${name}: only ${t.rejected} of 60 inputs got past argument validation`,
       ).toBeGreaterThanOrEqual(10);
+      // and the success path of every tool is exercised too, not only its error paths
+      expect(
+        t.ok,
+        `${name}: no input ever succeeded (${t.toolError} tool errors)`,
+      ).toBeGreaterThanOrEqual(1);
       // still alive and answering
       expect((await client.listTools()).tools.length).toBe(tools.length);
     }, 300_000);
