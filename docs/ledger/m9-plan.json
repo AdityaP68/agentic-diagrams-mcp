@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M9",
+    "milestone": "M9",
+    "title": "Authoring tools, shipped plugin, skill and commands",
+    "estimate_fresh_tokens": 260000,
+    "baseline_est_fresh_tokens": 500000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

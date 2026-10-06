@@ -1,0 +1,14 @@
+{
+  "name": "diagram-mcp-local",
+  "owner": {
+    "name": "diagram-mcp"
+  },
+  "plugins": [
+    {
+      "name": "diagram-mcp",
+      "source": "./plugin",
+      "description": "Local diagram generation for code and ideas (offline)."
+    }
+  ],
+  "description": "Local marketplace for the diagram-mcp plugin (installs from this checkout, works offline)."
+}

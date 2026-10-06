@@ -72,6 +72,7 @@ describe('stdio server', () => {
       'analyze_git',
       'analyze_calls',
       'analyze_types',
+      'render_batch',
     ];
     for (const t of tools.tools) {
       expect(t.annotations?.readOnlyHint).toBe(!writers.includes(t.name));

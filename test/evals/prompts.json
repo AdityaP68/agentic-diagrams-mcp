@@ -1,0 +1,242 @@
+[
+  {
+    "id": "imp-cycles",
+    "category": "code",
+    "prompt": "Show me the import cycles in this repo",
+    "expect": ["analyze_imports"]
+  },
+  {
+    "id": "imp-deps",
+    "category": "code",
+    "prompt": "Draw a dependency graph of the src folder",
+    "expect": ["analyze_imports"]
+  },
+  {
+    "id": "call-who",
+    "category": "code",
+    "prompt": "Who calls parseConfig? Draw it.",
+    "expect": ["analyze_calls"]
+  },
+  {
+    "id": "call-from",
+    "category": "code",
+    "prompt": "Draw the call graph starting at main",
+    "expect": ["analyze_calls"]
+  },
+  {
+    "id": "types-class",
+    "category": "code",
+    "prompt": "Make a class diagram of the models folder",
+    "expect": ["analyze_types"]
+  },
+  {
+    "id": "fs-treemap",
+    "category": "code",
+    "prompt": "Show a treemap of what takes up space in this project",
+    "expect": ["analyze_filesystem"]
+  },
+  {
+    "id": "fs-tree",
+    "category": "code",
+    "prompt": "Draw the folder structure of this repository",
+    "expect": ["analyze_filesystem"]
+  },
+  {
+    "id": "schema-er",
+    "category": "data",
+    "prompt": "Draw an ER diagram from schema.sql",
+    "expect": ["analyze_schema"]
+  },
+  {
+    "id": "infra-compose",
+    "category": "infra",
+    "prompt": "Visualize the services in docker-compose.yml and how they depend on each other",
+    "expect": ["analyze_infra"]
+  },
+  {
+    "id": "infra-k8s",
+    "category": "infra",
+    "prompt": "Map out our kubernetes manifests as a diagram",
+    "expect": ["analyze_infra"]
+  },
+  {
+    "id": "infra-tf",
+    "category": "infra",
+    "prompt": "Draw the Terraform resource graph for the infra directory",
+    "expect": ["analyze_infra"]
+  },
+  {
+    "id": "infra-ci",
+    "category": "infra",
+    "prompt": "Show the job dependencies of our GitHub Actions workflows as a diagram",
+    "expect": ["analyze_infra"]
+  },
+  {
+    "id": "openapi-tree",
+    "category": "data",
+    "prompt": "Draw the endpoints in openapi.yaml as a tree",
+    "expect": ["analyze_openapi"]
+  },
+  {
+    "id": "bpmn",
+    "category": "behavior",
+    "prompt": "Render the BPMN file process.bpmn as a diagram",
+    "expect": ["analyze_bpmn"]
+  },
+  {
+    "id": "git-churn",
+    "category": "code",
+    "prompt": "Visualize the last 100 commits and which files change the most",
+    "expect": ["analyze_git"]
+  },
+  {
+    "id": "ds-rbt",
+    "category": "data-structure",
+    "prompt": "Draw a red-black tree after inserting 5, 3, 8, 1, 4",
+    "expect": ["render_data_structure", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "ds-lru",
+    "category": "data-structure",
+    "prompt": "Show an LRU cache of capacity 2 after put a, put b, get a, put c",
+    "expect": ["render_data_structure", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "trace-bfs",
+    "category": "algorithm-trace",
+    "prompt": "Trace BFS on a small graph step by step as frames",
+    "expect": ["render_algorithm_trace", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "swot",
+    "category": "thinking",
+    "prompt": "Make a SWOT diagram for opening a coffee shop",
+    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "sequence",
+    "category": "behavior",
+    "prompt": "Draw a sequence diagram of a login flow with OAuth",
+    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+  },
+  {
+    "id": "gantt",
+    "category": "other",
+    "prompt": "Create a Gantt chart for a 3 month website project",
+    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+  },
+  {
+    "id": "fishbone",
+    "category": "thinking",
+    "prompt": "Draw a fishbone diagram for why our deploys are slow",
+    "expect": ["render_diagram", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "arch",
+    "category": "architecture",
+    "prompt": "Draw our architecture: a web app calls an API which reads a Postgres database",
+    "expect": ["render_graph", "get_syntax_guide", "validate_diagram", "render_batch"]
+  },
+  {
+    "id": "flow",
+    "category": "behavior",
+    "prompt": "Make a flowchart of the refund approval process",
+    "expect": ["render_graph", "get_syntax_guide", "validate_diagram", "export_mermaid"]
+  },
+  {
+    "id": "org",
+    "category": "business",
+    "prompt": "Draw an org chart with a CEO, two directors and four managers",
+    "expect": ["render_graph", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "mermaid",
+    "category": "other",
+    "prompt": "Give me Mermaid source for a state machine of an order: new, paid, shipped, delivered",
+    "expect": ["export_mermaid", "get_syntax_guide", "validate_diagram"]
+  },
+  {
+    "id": "discover",
+    "category": "meta",
+    "prompt": "What kinds of diagrams can you make?",
+    "expect": ["list_diagram_types"]
+  },
+  {
+    "id": "chart-unsupported",
+    "category": "meta",
+    "prompt": "Make a bar chart of monthly sales: Jan 10, Feb 14, Mar 9",
+    "expect": ["list_diagram_types", "get_syntax_guide"]
+  },
+  {
+    "id": "neg-test",
+    "category": "negative",
+    "prompt": "Fix the failing unit test in utils.test.ts",
+    "expect": []
+  },
+  {
+    "id": "neg-explain",
+    "category": "negative",
+    "prompt": "Explain what a closure is in JavaScript",
+    "expect": []
+  },
+  {
+    "id": "neg-rename",
+    "category": "negative",
+    "prompt": "Rename the variable foo to count in src/index.ts",
+    "expect": []
+  },
+  {
+    "id": "neg-sql",
+    "category": "negative",
+    "prompt": "Write a SQL query that returns the five customers with the highest total orders",
+    "expect": []
+  },
+  {
+    "id": "neg-readme",
+    "category": "negative",
+    "prompt": "Summarize the README in three bullet points",
+    "expect": []
+  },
+  {
+    "id": "neg-git",
+    "category": "negative",
+    "prompt": "What does git rebase do, in one paragraph?",
+    "expect": []
+  },
+  {
+    "id": "neg-validate",
+    "category": "negative",
+    "prompt": "Add input validation to the signup function",
+    "expect": []
+  },
+  {
+    "id": "neg-docker",
+    "category": "negative",
+    "prompt": "Why is my Docker build slow? Explain how layers and caching work",
+    "expect": []
+  },
+  {
+    "id": "neg-async",
+    "category": "negative",
+    "prompt": "Refactor this function to use async await instead of callbacks",
+    "expect": []
+  },
+  {
+    "id": "neg-commit",
+    "category": "negative",
+    "prompt": "Write a commit message for my staged changes",
+    "expect": []
+  },
+  {
+    "id": "neg-regex",
+    "category": "negative",
+    "prompt": "Write a regex that matches ISO 8601 dates",
+    "expect": []
+  },
+  {
+    "id": "neg-types",
+    "category": "negative",
+    "prompt": "What is the difference between an interface and a type alias in TypeScript?",
+    "expect": []
+  }
+]

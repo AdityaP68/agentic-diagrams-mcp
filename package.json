@@ -20,7 +20,12 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node bin/diagram-mcp.mjs",
     "schema:export": "tsx scripts/export-schema.ts",
-    "schema:check": "tsx scripts/export-schema.ts --check"
+    "schema:check": "tsx scripts/export-schema.ts --check",
+    "catalog:matrix": "tsx scripts/catalog-matrix.ts",
+    "evals": "node scripts/run-evals.mjs",
+    "tools:cost": "node scripts/tool-cost.mjs",
+    "plugin:pack": "node scripts/plugin-pack.mjs",
+    "plugin:validate": "claude plugin validate plugin && claude plugin validate ."
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

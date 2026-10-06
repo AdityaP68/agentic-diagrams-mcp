@@ -1,0 +1,8 @@
+{
+  "name": "diagram-mcp",
+  "version": "0.1.0",
+  "description": "Local diagram generation for code and ideas: import and call graphs, class and ER diagrams, folder trees, infra topology, data structures and 40+ other diagram types. Fully offline.",
+  "author": { "name": "diagram-mcp" },
+  "license": "UNLICENSED",
+  "keywords": ["diagrams", "mcp", "graphviz", "architecture", "offline"]
+}

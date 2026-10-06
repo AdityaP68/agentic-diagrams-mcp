@@ -8,6 +8,7 @@ export default tseslint.config(
       'node_modules/',
       'out/',
       'diagram-out/',
+      'plugin/runtime/',
       'coverage/',
       'dist/',
       'scripts/**/*.cjs',
