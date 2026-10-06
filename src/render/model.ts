@@ -31,6 +31,8 @@ export interface MNode {
   fill: string;
   stroke: string;
   unresolved: boolean;
+  /** attrs.highlight is set: highlight color, thicker line and a second outline (never color alone). */
+  highlight: boolean;
   group?: string;
 }
 export interface MEdge {
@@ -39,6 +41,8 @@ export interface MEdge {
   target: number;
   label?: LabelBox;
   unresolved: boolean;
+  /** attrs.highlight is set: highlight color and a thick dotted stroke. */
+  highlight: boolean;
 }
 export interface MGroup {
   id: string;
@@ -48,6 +52,8 @@ export interface MGroup {
 }
 export interface Model {
   theme: Theme;
+  /** Color of highlighted nodes and edges (cycles, for example). */
+  highlight: string;
   directed: boolean;
   nodes: MNode[];
   edges: MEdge[];
@@ -58,6 +64,14 @@ export interface Model {
 export const LARGE_GRAPH = 400;
 export const isLarge = (m: Pick<Model, 'nodes' | 'edges'>) =>
   m.nodes.length + m.edges.length > LARGE_GRAPH;
+
+/** Highlight colors per theme (contrast >= 3:1 on the background); highlighted items also change line style. */
+export const HIGHLIGHT: Record<ThemeName, string> = { light: '#c62828', dark: '#ff7b7b' };
+export const HIGHLIGHT_WIDTH = 2.4;
+
+/** `attrs.highlight` on a node or edge: true (or any non-empty string) marks it. */
+const isHighlighted = (attrs: Record<string, unknown>): boolean =>
+  attrs.highlight === true || (typeof attrs.highlight === 'string' && attrs.highlight !== '');
 
 export const EDGE_FONT_SIZE = 11;
 export const GROUP_FONT_SIZE = 12;
@@ -83,6 +97,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       fill: unresolved ? theme.unresolvedFill : fillFor(theme, n.kind, kinds),
       stroke: unresolved ? theme.unresolvedStroke : theme.nodeStroke,
       unresolved,
+      highlight: isHighlighted(n.attrs),
       group: n.group,
     };
   });
@@ -94,6 +109,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ? layoutLabel(e.label, { fontSize: EDGE_FONT_SIZE, maxWidth: 160, maxLines: 2 })
       : undefined,
     unresolved: e.unresolved === true,
+    highlight: isHighlighted(e.attrs),
   }));
   const groups: MGroup[] = g.groups.map((gr, i) => ({
     id: gr.id,
@@ -105,5 +121,5 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     }),
     parent: gr.parent,
   }));
-  return { theme, directed: g.directed, nodes, edges, groups };
+  return { theme, highlight: HIGHLIGHT[o.theme], directed: g.directed, nodes, edges, groups };
 }
