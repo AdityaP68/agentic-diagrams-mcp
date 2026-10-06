@@ -157,7 +157,7 @@ describe('renderGraph', () => {
         expect(new Set(runs).size).toBe(1);
       }
     }
-  });
+  }, 120_000); // 5 s alone; the full suite runs many worker-heavy files in parallel
 
   it('file names change with the content, engine, theme and direction', async () => {
     const names = new Set<string>();

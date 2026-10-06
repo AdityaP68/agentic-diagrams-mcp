@@ -1,0 +1,48 @@
+<svg width="99pt" height="244pt"
+ viewBox="0.00 0.00 99.00 244.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 222.59)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-222.59 77.6,-222.59 77.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a">
+<path fill="#e0f2fe" stroke="#c62828" stroke-width="2.4" d="M41,-196.99C41,-196.99 15,-196.99 15,-196.99 9.5,-196.99 4,-191.49 4,-185.99 4,-185.99 4,-174.99 4,-174.99 4,-169.49 9.5,-164 15,-164 15,-164 41,-164 41,-164 46.5,-164 52,-169.49 52,-174.99 52,-174.99 52,-185.99 52,-185.99 52,-191.49 46.5,-196.99 41,-196.99"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M44,-200.99C44,-200.99 12,-200.99 12,-200.99 6,-200.99 0,-194.99 0,-188.99 0,-188.99 0,-172 0,-172 0,-166 6,-160 12,-160 12,-160 44,-160 44,-160 50,-160 56,-166 56,-172 56,-172 56,-188.99 56,-188.99 56,-194.99 50,-200.99 44,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="28" y="-176.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">a</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b">
+<path fill="#e0f2fe" stroke="#c62828" stroke-width="2.4" d="M41,-113C41,-113 15,-113 15,-113 9.5,-113 4,-107.5 4,-102 4,-102 4,-91 4,-91 4,-85.5 9.5,-80 15,-80 15,-80 41,-80 41,-80 46.5,-80 52,-85.5 52,-91 52,-91 52,-102 52,-102 52,-107.5 46.5,-113 41,-113"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M44,-117C44,-117 12,-117 12,-117 6,-117 0,-111 0,-105 0,-105 0,-88 0,-88 0,-82 6,-76 12,-76 12,-76 44,-76 44,-76 50,-76 56,-82 56,-88 56,-88 56,-105 56,-105 56,-111 50,-117 44,-117"/>
+<text xml:space="preserve" text-anchor="middle" x="28" y="-92.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">b</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M18.41,-158.8C17.19,-149.97 16.84,-139.44 17.36,-129.63"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="20.13,-130.02 18.08,-121.8 14.55,-129.51 20.13,-130.02"/>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M37.59,-118.18C38.81,-127.02 39.16,-137.54 38.65,-147.35"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="35.87,-146.96 37.92,-155.19 41.45,-147.48 35.87,-146.96"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="c">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M41,-33C41,-33 15,-33 15,-33 9.5,-33 4,-27.5 4,-22 4,-22 4,-11 4,-11 4,-5.5 9.5,0 15,0 15,0 41,0 41,0 46.5,0 52,-5.5 52,-11 52,-11 52,-22 52,-22 52,-27.5 46.5,-33 41,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="28" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">c</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M28,-75C28,-65.15 28,-53.25 28,-42.84"/>
+<polygon fill="#475569" stroke="#475569" points="30.8,-42.94 28,-34.94 25.2,-42.94 30.8,-42.94"/>
+</g>
+</g>
+</svg>

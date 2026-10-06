@@ -1,0 +1,215 @@
+<svg width="1043pt" height="734pt"
+ viewBox="0.00 0.00 1043.00 734.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 711.99)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-711.99 1021.1,-711.99 1021.1,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-8C20,-8 552,-8 552,-8 558,-8 564,-14 564,-20 564,-20 564,-670.39 564,-670.39 564,-676.39 558,-682.39 552,-682.39 552,-682.39 20,-682.39 20,-682.39 14,-682.39 8,-676.39 8,-670.39 8,-670.39 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="44.56" y="-667.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">packages</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_1</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M34,-190C34,-190 294,-190 294,-190 300,-190 306,-196 306,-202 306,-202 306,-633.99 306,-633.99 306,-639.99 300,-645.99 294,-645.99 294,-645.99 34,-645.99 34,-645.99 28,-645.99 22,-639.99 22,-633.99 22,-633.99 22,-202 22,-202 22,-196 28,-190 34,-190"/>
+<text xml:space="preserve" text-anchor="middle" x="41.29" y="-631.19" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">app</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_2</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M48,-204C48,-204 280,-204 280,-204 286,-204 292,-210 292,-216 292,-216 292,-597.59 292,-597.59 292,-603.59 286,-609.59 280,-609.59 280,-609.59 48,-609.59 48,-609.59 42,-609.59 36,-603.59 36,-597.59 36,-597.59 36,-216 36,-216 36,-210 42,-204 48,-204"/>
+<text xml:space="preserve" text-anchor="middle" x="52.89" y="-594.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">src</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_3</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M162,-481.79C162,-481.79 266,-481.79 266,-481.79 272,-481.79 278,-487.79 278,-493.79 278,-493.79 278,-561.19 278,-561.19 278,-567.19 272,-573.19 266,-573.19 266,-573.19 162,-573.19 162,-573.19 156,-573.19 150,-567.19 150,-561.19 150,-561.19 150,-493.79 150,-493.79 150,-487.79 156,-481.79 162,-481.79"/>
+<text xml:space="preserve" text-anchor="middle" x="163.47" y="-558.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">ui</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_4</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M332,-22C332,-22 538,-22 538,-22 544,-22 550,-28 550,-34 550,-34 550,-315.79 550,-315.79 550,-321.79 544,-327.79 538,-327.79 538,-327.79 332,-327.79 332,-327.79 326,-327.79 320,-321.79 320,-315.79 320,-315.79 320,-34 320,-34 320,-28 326,-22 332,-22"/>
+<text xml:space="preserve" text-anchor="middle" x="335.14" y="-312.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">lib</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_5</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M346,-36C346,-36 524,-36 524,-36 530,-36 536,-42 536,-48 536,-48 536,-279.39 536,-279.39 536,-285.39 530,-291.39 524,-291.39 524,-291.39 346,-291.39 346,-291.39 340,-291.39 334,-285.39 334,-279.39 334,-279.39 334,-48 334,-48 334,-42 340,-36 346,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="350.89" y="-276.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">src</text>
+</g>
+<g id="node1" class="node">
+<title>n4</title>
+<g id="a_node1"><a xlink:title="packages/app/src/ui/button.tsx">
+<path fill="#dcfce7" stroke="#c62828" stroke-width="2.4" d="M248.5,-532.79C248.5,-532.79 179.5,-532.79 179.5,-532.79 174,-532.79 168.5,-527.29 168.5,-521.79 168.5,-521.79 168.5,-510.79 168.5,-510.79 168.5,-505.29 174,-499.79 179.5,-499.79 179.5,-499.79 248.5,-499.79 248.5,-499.79 254,-499.79 259.5,-505.29 259.5,-510.79 259.5,-510.79 259.5,-521.79 259.5,-521.79 259.5,-527.29 254,-532.79 248.5,-532.79"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M251.5,-536.79C251.5,-536.79 176.5,-536.79 176.5,-536.79 170.5,-536.79 164.5,-530.79 164.5,-524.79 164.5,-524.79 164.5,-507.79 164.5,-507.79 164.5,-501.79 170.5,-495.79 176.5,-495.79 176.5,-495.79 251.5,-495.79 251.5,-495.79 257.5,-495.79 263.5,-501.79 263.5,-507.79 263.5,-507.79 263.5,-524.79 263.5,-524.79 263.5,-530.79 257.5,-536.79 251.5,-536.79"/>
+<text xml:space="preserve" text-anchor="middle" x="214" y="-512.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">button.tsx</text>
+</a>
+</g>
+</g>
+<g id="node4" class="node">
+<title>n2</title>
+<g id="a_node4"><a xlink:title="packages/app/src/main.ts">
+<path fill="#dcfce7" stroke="#c62828" stroke-width="2.4" d="M262.5,-448.79C262.5,-448.79 211.5,-448.79 211.5,-448.79 206,-448.79 200.5,-443.29 200.5,-437.79 200.5,-437.79 200.5,-426.79 200.5,-426.79 200.5,-421.29 206,-415.79 211.5,-415.79 211.5,-415.79 262.5,-415.79 262.5,-415.79 268,-415.79 273.5,-421.29 273.5,-426.79 273.5,-426.79 273.5,-437.79 273.5,-437.79 273.5,-443.29 268,-448.79 262.5,-448.79"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M265.5,-452.79C265.5,-452.79 208.5,-452.79 208.5,-452.79 202.5,-452.79 196.5,-446.79 196.5,-440.79 196.5,-440.79 196.5,-423.79 196.5,-423.79 196.5,-417.79 202.5,-411.79 208.5,-411.79 208.5,-411.79 265.5,-411.79 265.5,-411.79 271.5,-411.79 277.5,-417.79 277.5,-423.79 277.5,-423.79 277.5,-440.79 277.5,-440.79 277.5,-446.79 271.5,-452.79 265.5,-452.79"/>
+<text xml:space="preserve" text-anchor="middle" x="237" y="-428.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">main.ts</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M210.21,-494.6C211.5,-485.56 214.19,-474.77 217.56,-464.78"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="220.15,-465.85 220.33,-457.38 214.9,-463.88 220.15,-465.85"/>
+</g>
+<g id="node2" class="node">
+<title>n0</title>
+<g id="a_node2"><a xlink:title="packages/app/src/lazy.ts">
+<path fill="#dcfce7" stroke="#c62828" stroke-width="2.4" d="M262.5,-254.99C262.5,-254.99 217.5,-254.99 217.5,-254.99 212,-254.99 206.5,-249.49 206.5,-243.99 206.5,-243.99 206.5,-232.99 206.5,-232.99 206.5,-227.49 212,-222 217.5,-222 217.5,-222 262.5,-222 262.5,-222 268,-222 273.5,-227.49 273.5,-232.99 273.5,-232.99 273.5,-243.99 273.5,-243.99 273.5,-249.49 268,-254.99 262.5,-254.99"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M265.5,-258.99C265.5,-258.99 214.5,-258.99 214.5,-258.99 208.5,-258.99 202.5,-252.99 202.5,-246.99 202.5,-246.99 202.5,-230 202.5,-230 202.5,-224 208.5,-218 214.5,-218 214.5,-218 265.5,-218 265.5,-218 271.5,-218 277.5,-224 277.5,-230 277.5,-230 277.5,-246.99 277.5,-246.99 277.5,-252.99 271.5,-258.99 265.5,-258.99"/>
+<text xml:space="preserve" text-anchor="middle" x="240" y="-234.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">lazy.ts</text>
+</a>
+</g>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="packages/lib/src/core.ts">
+<path fill="#dcfce7" stroke="#c62828" stroke-width="2.4" d="M409.5,-171C409.5,-171 362.5,-171 362.5,-171 357,-171 351.5,-165.5 351.5,-160 351.5,-160 351.5,-149 351.5,-149 351.5,-143.5 357,-138 362.5,-138 362.5,-138 409.5,-138 409.5,-138 415,-138 420.5,-143.5 420.5,-149 420.5,-149 420.5,-160 420.5,-160 420.5,-165.5 415,-171 409.5,-171"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M412.5,-175C412.5,-175 359.5,-175 359.5,-175 353.5,-175 347.5,-169 347.5,-163 347.5,-163 347.5,-146 347.5,-146 347.5,-140 353.5,-134 359.5,-134 359.5,-134 412.5,-134 412.5,-134 418.5,-134 424.5,-140 424.5,-146 424.5,-146 424.5,-163 424.5,-163 424.5,-169 418.5,-175 412.5,-175"/>
+<text xml:space="preserve" text-anchor="middle" x="386" y="-150.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">core.ts</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n5</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M276.84,-216.8C295.78,-206.17 319.05,-193.1 339.24,-181.76"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="340.4,-184.32 346,-177.96 337.66,-179.44 340.4,-184.32"/>
+</g>
+<g id="node3" class="node">
+<title>n1</title>
+<g id="a_node3"><a xlink:title="packages/app/src/legacy.cjs">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M236.5,-368.79C236.5,-368.79 169.5,-368.79 169.5,-368.79 164,-368.79 158.5,-363.29 158.5,-357.79 158.5,-357.79 158.5,-346.79 158.5,-346.79 158.5,-341.29 164,-335.79 169.5,-335.79 169.5,-335.79 236.5,-335.79 236.5,-335.79 242,-335.79 247.5,-341.29 247.5,-346.79 247.5,-346.79 247.5,-357.79 247.5,-357.79 247.5,-363.29 242,-368.79 236.5,-368.79"/>
+<text xml:space="preserve" text-anchor="middle" x="203" y="-348.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">legacy.cjs</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n0</title>
+<path fill="none" stroke="#475569" d="M208.3,-335.27C214.01,-318.02 223.22,-290.2 230.24,-268.97"/>
+<polygon fill="#475569" stroke="#475569" points="232.87,-269.95 232.72,-261.48 227.55,-268.19 232.87,-269.95"/>
+</g>
+<g id="edge6" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M240.79,-453.97C239.5,-463 236.81,-473.79 233.45,-483.79"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="230.86,-482.72 230.67,-491.19 236.1,-484.69 230.86,-482.72"/>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#475569" d="M247.51,-410.78C253.02,-398.86 259.19,-383.36 262,-368.79 268.59,-334.59 259.45,-295.1 251.02,-268.85"/>
+<polygon fill="#475569" stroke="#475569" points="253.78,-268.27 248.58,-261.58 248.48,-270.06 253.78,-268.27"/>
+</g>
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#475569" d="M228.07,-410.8C223.64,-400.64 218.26,-388.31 213.63,-377.67"/>
+<polygon fill="#475569" stroke="#475569" points="216.31,-376.82 210.55,-370.6 211.18,-379.06 216.31,-376.82"/>
+</g>
+<g id="node5" class="node">
+<title>n3</title>
+<g id="a_node5"><a xlink:title="packages/app/src/style.css">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M119,-368.79C119,-368.79 61,-368.79 61,-368.79 55.5,-368.79 50,-363.29 50,-357.79 50,-357.79 50,-346.79 50,-346.79 50,-341.29 55.5,-335.79 61,-335.79 61,-335.79 119,-335.79 119,-335.79 124.5,-335.79 130,-341.29 130,-346.79 130,-346.79 130,-357.79 130,-357.79 130,-363.29 124.5,-368.79 119,-368.79"/>
+<text xml:space="preserve" text-anchor="middle" x="90" y="-348.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">style.css</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M197.99,-410.59C176.52,-399.2 149.96,-385.11 128.56,-373.75"/>
+<polygon fill="#475569" stroke="#475569" points="130.05,-371.37 121.67,-370.09 127.42,-376.32 130.05,-371.37"/>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="packages/lib/src/index.ts">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M413,-254.99C413,-254.99 359,-254.99 359,-254.99 353.5,-254.99 348,-249.49 348,-243.99 348,-243.99 348,-232.99 348,-232.99 348,-227.49 353.5,-222 359,-222 359,-222 413,-222 413,-222 418.5,-222 424,-227.49 424,-232.99 424,-232.99 424,-243.99 424,-243.99 424,-249.49 418.5,-254.99 413,-254.99"/>
+<text xml:space="preserve" text-anchor="middle" x="386" y="-234.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">index.ts</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M252.95,-410.76C280.84,-374.86 338.32,-300.86 367.76,-262.98"/>
+<polygon fill="#475569" stroke="#475569" points="369.97,-264.7 372.66,-256.66 365.54,-261.26 369.97,-264.7"/>
+</g>
+<g id="node9" class="node">
+<title>n8</title>
+<g id="a_node9"><a xlink:title="packages/lib/src/util.ts">
+<path fill="#dcfce7" stroke="#c62828" stroke-width="2.4" d="M401.5,-87C401.5,-87 362.5,-87 362.5,-87 357,-87 351.5,-81.5 351.5,-76 351.5,-76 351.5,-65 351.5,-65 351.5,-59.5 357,-54 362.5,-54 362.5,-54 401.5,-54 401.5,-54 407,-54 412.5,-59.5 412.5,-65 412.5,-65 412.5,-76 412.5,-76 412.5,-81.5 407,-87 401.5,-87"/>
+<path fill="none" stroke="#c62828" stroke-width="2.4" d="M404.5,-91C404.5,-91 359.5,-91 359.5,-91 353.5,-91 347.5,-85 347.5,-79 347.5,-79 347.5,-62 347.5,-62 347.5,-56 353.5,-50 359.5,-50 359.5,-50 404.5,-50 404.5,-50 410.5,-50 416.5,-56 416.5,-62 416.5,-62 416.5,-79 416.5,-79 416.5,-85 410.5,-91 404.5,-91"/>
+<text xml:space="preserve" text-anchor="middle" x="382" y="-66.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">util.ts</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>n2&#45;&gt;n8</title>
+<path fill="none" stroke="#475569" d="M278.67,-423.34C326.91,-411.68 404.17,-384.78 439,-327.79 483.92,-254.3 470.12,-214.31 439,-134 433.87,-120.76 424.48,-108.6 414.79,-98.6"/>
+<polygon fill="#475569" stroke="#475569" points="416.83,-96.69 409.16,-93.1 412.92,-100.69 416.83,-96.69"/>
+</g>
+<g id="node10" class="node">
+<title>n9</title>
+<g id="a_node10"><a xlink:title="unresolved:non&#45;literal&#45;dynamic&#45;import">
+<path fill="#fffbeb" stroke="#b45309" stroke-width="1.2" stroke-dasharray="5,2" d="M766.5,-368.79C766.5,-368.79 589.5,-368.79 589.5,-368.79 584,-368.79 578.5,-363.29 578.5,-357.79 578.5,-357.79 578.5,-346.79 578.5,-346.79 578.5,-341.29 584,-335.79 589.5,-335.79 589.5,-335.79 766.5,-335.79 766.5,-335.79 772,-335.79 777.5,-341.29 777.5,-346.79 777.5,-346.79 777.5,-357.79 777.5,-357.79 777.5,-363.29 772,-368.79 766.5,-368.79"/>
+<text xml:space="preserve" text-anchor="middle" x="678" y="-348.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">non&#45;literal&#45;dynamic&#45;import</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>n2&#45;&gt;n9</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M278.49,-423.95C346.45,-411.93 483.36,-387.72 577.82,-371.01"/>
+<polygon fill="#b45309" stroke="#b45309" points="578.23,-373.78 585.62,-369.63 577.25,-368.27 578.23,-373.78"/>
+</g>
+<g id="node11" class="node">
+<title>n10</title>
+<g id="a_node11"><a xlink:title="unresolved:packages/app/src/missing">
+<path fill="#fffbeb" stroke="#b45309" stroke-width="1.2" stroke-dasharray="5,2" d="M988.5,-368.79C988.5,-368.79 817.5,-368.79 817.5,-368.79 812,-368.79 806.5,-363.29 806.5,-357.79 806.5,-357.79 806.5,-346.79 806.5,-346.79 806.5,-341.29 812,-335.79 817.5,-335.79 817.5,-335.79 988.5,-335.79 988.5,-335.79 994,-335.79 999.5,-341.29 999.5,-346.79 999.5,-346.79 999.5,-357.79 999.5,-357.79 999.5,-363.29 994,-368.79 988.5,-368.79"/>
+<text xml:space="preserve" text-anchor="middle" x="903" y="-348.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">packages/app/src/missing</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>n2&#45;&gt;n10</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M278.47,-427C370.81,-417.37 600.32,-392.96 792,-368.79 793.59,-368.59 795.2,-368.39 796.81,-368.18"/>
+<polygon fill="#b45309" stroke="#b45309" points="797.08,-370.97 804.66,-367.16 796.36,-365.41 797.08,-370.97"/>
+</g>
+<g id="node8" class="node">
+<title>n7</title>
+<g id="a_node8"><a xlink:title="packages/lib/src/types.ts">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M511,-87C511,-87 457,-87 457,-87 451.5,-87 446,-81.5 446,-76 446,-76 446,-65 446,-65 446,-59.5 451.5,-54 457,-54 457,-54 511,-54 511,-54 516.5,-54 522,-59.5 522,-65 522,-65 522,-76 522,-76 522,-81.5 516.5,-87 511,-87"/>
+<text xml:space="preserve" text-anchor="middle" x="484" y="-66.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">types.ts</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>n5&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M410.73,-132.8C425.02,-120.85 443,-105.8 457.57,-93.61"/>
+<polygon fill="#475569" stroke="#475569" points="459.34,-95.78 463.68,-88.5 455.75,-91.49 459.34,-95.78"/>
+</g>
+<g id="edge13" class="edge">
+<title>n5&#45;&gt;n8</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M375.4,-132.8C373.75,-123.97 372.89,-113.45 372.92,-103.64"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="375.71,-103.93 373.26,-95.81 370.12,-103.68 375.71,-103.93"/>
+</g>
+<g id="edge14" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M386,-221.68C386,-211.4 386,-197.67 386,-185.38"/>
+<polygon fill="#475569" stroke="#475569" points="388.8,-185.44 386,-177.44 383.2,-185.44 388.8,-185.44"/>
+</g>
+<g id="edge15" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M401.82,-221.55C413.19,-209.5 428.32,-192.15 439,-175 454.78,-149.64 467.73,-117.78 475.61,-96.16"/>
+<polygon fill="#475569" stroke="#475569" points="478.22,-97.18 478.27,-88.71 472.95,-95.3 478.22,-97.18"/>
+</g>
+<g id="edge16" class="edge">
+<title>n8&#45;&gt;n0</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M364.3,-92.19C339.36,-121.34 293.74,-174.67 265.25,-207.98"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="263.13,-206.15 260.06,-214.05 267.39,-209.79 263.13,-206.15"/>
+</g>
+<g id="edge17" class="edge">
+<title>n8&#45;&gt;n5</title>
+<path fill="none" stroke="#c62828" stroke-width="2.4" stroke-dasharray="1,5" d="M392.6,-92.18C394.25,-101.02 395.11,-111.54 395.08,-121.35"/>
+<polygon fill="#c62828" stroke="#c62828" stroke-width="2.4" points="392.29,-121.06 394.74,-129.18 397.88,-121.3 392.29,-121.06"/>
+</g>
+</g>
+</svg>

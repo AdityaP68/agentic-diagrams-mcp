@@ -2,7 +2,14 @@
 import ELKModule from 'elkjs/lib/elk.bundled.js';
 import { SYSTEM_FONT_STACK } from './font.ts';
 import { cleanLabel } from './labels.ts';
-import { EDGE_FONT_SIZE, GROUP_FONT_SIZE, isLarge, type Model, type Rankdir } from './model.ts';
+import {
+  EDGE_FONT_SIZE,
+  GROUP_FONT_SIZE,
+  HIGHLIGHT_WIDTH,
+  isLarge,
+  type Model,
+  type Rankdir,
+} from './model.ts';
 import { esc, n } from './svg.ts';
 import { FONT_SIZE, NODE_PAD_Y } from './theme.ts';
 
@@ -152,9 +159,12 @@ function drawSvg(m: Model, root: ElkNode): string {
               `<text x="${n(x + w / 2)}" y="${n(top + li * LINE_H + FONT_SIZE)}" text-anchor="middle" font-size="${FONT_SIZE}" fill="${t.text}">${esc(line)}</text>`,
           )
           .join('');
-        nodes.push(
-          `<g class="node"><title>${esc(cleanLabel(nd.id))}</title><rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.2"${nd.unresolved ? ' stroke-dasharray="5 3"' : ''}/>${text}</g>`,
-        );
+        const dash = nd.unresolved ? ' stroke-dasharray="5 3"' : '';
+        const box = nd.highlight
+          ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${m.highlight}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
+            `<rect x="${n(x + 4)}" y="${n(y + 4)}" width="${n(Math.max(0, w - 8))}" height="${n(Math.max(0, h - 8))}" rx="${Math.max(0, NODE_PAD_Y - 3)}" fill="none" stroke="${m.highlight}" stroke-width="1"/>`
+          : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="1.2"${dash}/>`;
+        nodes.push(`<g class="node"><title>${esc(cleanLabel(nd.id))}</title>${box}${text}</g>`);
       }
     }
   };
@@ -167,8 +177,12 @@ function drawSvg(m: Model, root: ElkNode): string {
     if (!s) continue;
     const pts = [s.startPoint, ...(s.bendPoints ?? []), s.endPoint];
     const d = pts.map((p, i) => `${i ? 'L' : 'M'}${n(p.x)} ${n(p.y)}`).join(' ');
-    const color = me.unresolved ? t.unresolvedStroke : t.edge;
-    let g = `<g class="edge"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.2"${me.unresolved ? ' stroke-dasharray="5 3"' : ''}${m.directed ? ` marker-end="url(#arrow-${me.unresolved ? 'u' : 'e'})"` : ''}/>`;
+    const color = me.highlight ? m.highlight : me.unresolved ? t.unresolvedStroke : t.edge;
+    const style = me.highlight
+      ? ` stroke-width="${HIGHLIGHT_WIDTH}" stroke-dasharray="${me.unresolved ? '5 3' : '2 4'}" stroke-linecap="round"`
+      : ` stroke-width="1.2"${me.unresolved ? ' stroke-dasharray="5 3"' : ''}`;
+    const markerId = me.highlight ? 'h' : me.unresolved ? 'u' : 'e';
+    let g = `<g class="edge"><path d="${d}" fill="none" stroke="${color}"${style}${m.directed ? ` marker-end="url(#arrow-${markerId})"` : ''}/>`;
     const lab = e.labels?.[0];
     if (lab && me.label) {
       const lx = lab.x ?? 0;
@@ -187,7 +201,9 @@ function drawSvg(m: Model, root: ElkNode): string {
     `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker>`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${esc(SYSTEM_FONT_STACK)}">` +
-    (m.directed ? `<defs>${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}</defs>` : '') +
+    (m.directed
+      ? `<defs>${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${m.edges.some((e) => e.highlight) ? marker('h', m.highlight) : ''}</defs>`
+      : '') +
     `<rect width="${w}" height="${h}" fill="${t.bg}"/>` +
     `<g transform="translate(${MARGIN} ${MARGIN})">${groups.join('')}${edges.join('')}${nodes.join('')}</g></svg>\n`
   );

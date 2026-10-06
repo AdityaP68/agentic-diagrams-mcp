@@ -2,7 +2,14 @@
 // string goes through quote(), so labels cannot inject DOT syntax. Pure; worker-safe.
 import { FONT_FAMILY } from './font.ts';
 import { cleanLabel } from './labels.ts';
-import { EDGE_FONT_SIZE, GROUP_FONT_SIZE, isLarge, type Model, type Rankdir } from './model.ts';
+import {
+  EDGE_FONT_SIZE,
+  GROUP_FONT_SIZE,
+  HIGHLIGHT_WIDTH,
+  isLarge,
+  type Model,
+  type Rankdir,
+} from './model.ts';
 import { FONT_SIZE } from './theme.ts';
 
 export function quote(s: string): string {
@@ -55,10 +62,11 @@ export function toDot(m: Model, rankdir: Rankdir): string {
       `width=${px(n.width)}`,
       `height=${px(n.height)}`,
       `fillcolor=${quote(n.fill)}`,
-      `color=${quote(n.stroke)}`,
+      `color=${quote(n.highlight ? m.highlight : n.stroke)}`,
       `tooltip=${tip(n.id)}`,
     ];
     if (n.unresolved) attrs.push('style="rounded,filled,dashed"');
+    if (n.highlight) attrs.push(`penwidth=${HIGHLIGHT_WIDTH}`, 'peripheries=2');
     return `${indent}n${i} [${attrs.join(', ')}];`;
   };
 
@@ -79,7 +87,13 @@ export function toDot(m: Model, rankdir: Rankdir): string {
   for (const e of m.edges) {
     const attrs: string[] = [];
     if (e.label) attrs.push(`label=${labelOf(e.label.lines)}`);
-    if (e.unresolved) attrs.push(`style=dashed`, `color=${quote(t.unresolvedStroke)}`);
+    if (e.highlight)
+      attrs.push(
+        `style=${e.unresolved ? 'dashed' : 'dotted'}`,
+        `color=${quote(m.highlight)}`,
+        `penwidth=${HIGHLIGHT_WIDTH}`,
+      );
+    else if (e.unresolved) attrs.push(`style=dashed`, `color=${quote(t.unresolvedStroke)}`);
     if (!m.directed) attrs.push('dir=none');
     out.push(`  n${e.source} ${op} n${e.target}${attrs.length ? ` [${attrs.join(', ')}]` : ''};`);
   }
