@@ -3,3 +3,4 @@
 - 2026-10-05T13:41:02.036Z M6: initial goldens for the custom SVG kit (11 kinds, light and dark)
 - 2026-10-05T14:00:59.000Z M8 initial goldens for Mermaid text export (16 types)
 - 2026-10-05T14:06:53.000Z M5 initial goldens for data structures and algorithm traces (27 files, m5.*)
+- 2026-10-06T00:30:04.263Z M7a add m7a goldens

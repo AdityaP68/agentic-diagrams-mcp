@@ -1,0 +1,239 @@
+{
+ "graph": {
+  "version": 1,
+  "directed": true,
+  "nodes": [
+   {
+    "id": "compose:docker-compose.yml:service:web",
+    "attrs": {
+     "image": "x",
+     "envCount": 0,
+     "file": "docker-compose.yml"
+    },
+    "label": "web",
+    "kind": "service",
+    "group": "group:compose:docker-compose.yml"
+   },
+   {
+    "id": "compose:docker-compose.yml:service:db",
+    "attrs": {
+     "image": "y",
+     "envCount": 0,
+     "file": "docker-compose.yml"
+    },
+    "label": "db",
+    "kind": "service",
+    "group": "group:compose:docker-compose.yml"
+   },
+   {
+    "id": "unresolved:compose:docker-compose.yml:service:cache",
+    "attrs": {
+     "file": "docker-compose.yml"
+    },
+    "label": "cache",
+    "kind": "service",
+    "group": "group:compose:docker-compose.yml",
+    "unresolved": true,
+    "reason": "undefined-service"
+   },
+   {
+    "id": "k8s:ns:default:Service:s",
+    "attrs": {
+     "k8sKind": "Service",
+     "apiVersion": "v1",
+     "namespace": "default",
+     "file": "k8s/app.yaml",
+     "serviceType": "ClusterIP"
+    },
+    "label": "s",
+    "kind": "service",
+    "group": "group:k8s:ns:default"
+   },
+   {
+    "id": "k8s:ns:default:Deployment:d",
+    "attrs": {
+     "k8sKind": "Deployment",
+     "apiVersion": "apps/v1",
+     "namespace": "default",
+     "file": "k8s/app.yaml"
+    },
+    "label": "d",
+    "kind": "deployment",
+    "group": "group:k8s:ns:default"
+   },
+   {
+    "id": "ci:.github/workflows/ci.yml",
+    "attrs": {
+     "on": "push",
+     "file": ".github/workflows/ci.yml",
+     "system": "github-actions"
+    },
+    "label": ".github/workflows/ci.yml",
+    "kind": "workflow",
+    "group": "group:ci:.github/workflows/ci.yml"
+   },
+   {
+    "id": "ci:.github/workflows/ci.yml:job:a",
+    "attrs": {
+     "jobKey": "a",
+     "steps": 0,
+     "file": ".github/workflows/ci.yml"
+    },
+    "label": "a",
+    "kind": "job",
+    "group": "group:ci:.github/workflows/ci.yml"
+   },
+   {
+    "id": "ci:.github/workflows/ci.yml:job:b",
+    "attrs": {
+     "jobKey": "b",
+     "steps": 0,
+     "file": ".github/workflows/ci.yml"
+    },
+    "label": "b",
+    "kind": "job",
+    "group": "group:ci:.github/workflows/ci.yml"
+   },
+   {
+    "id": "tf:.:var.v",
+    "attrs": {
+     "file": "main.tf",
+     "line": 1,
+     "address": "var.v",
+     "hasDefault": false
+    },
+    "label": "var.v",
+    "kind": "variable",
+    "group": "group:tf:."
+   },
+   {
+    "id": "tf:.:aws_a.b",
+    "attrs": {
+     "file": "main.tf",
+     "line": 2,
+     "address": "aws_a.b",
+     "type": "aws_a"
+    },
+    "label": "aws_a.b",
+    "kind": "resource",
+    "group": "group:tf:."
+   },
+   {
+    "id": "unresolved:tf:.:aws_c.d",
+    "attrs": {},
+    "label": "aws_c.d",
+    "kind": "resource",
+    "group": "group:tf:.",
+    "unresolved": true,
+    "reason": "undefined-reference"
+   }
+  ],
+  "edges": [
+   {
+    "source": "compose:docker-compose.yml:service:web",
+    "target": "compose:docker-compose.yml:service:db",
+    "attrs": {},
+    "kind": "depends_on"
+   },
+   {
+    "source": "compose:docker-compose.yml:service:web",
+    "target": "unresolved:compose:docker-compose.yml:service:cache",
+    "attrs": {},
+    "kind": "depends_on",
+    "unresolved": true,
+    "reason": "undefined-service"
+   },
+   {
+    "source": "k8s:ns:default:Service:s",
+    "target": "k8s:ns:default:Deployment:d",
+    "attrs": {},
+    "kind": "selects"
+   },
+   {
+    "source": "ci:.github/workflows/ci.yml:job:b",
+    "target": "ci:.github/workflows/ci.yml:job:a",
+    "attrs": {},
+    "kind": "needs"
+   },
+   {
+    "source": "tf:.:aws_a.b",
+    "target": "tf:.:var.v",
+    "attrs": {},
+    "kind": "reference"
+   },
+   {
+    "source": "tf:.:aws_a.b",
+    "target": "unresolved:tf:.:aws_c.d",
+    "attrs": {},
+    "kind": "reference",
+    "unresolved": true,
+    "reason": "undefined-reference"
+   }
+  ],
+  "groups": [
+   {
+    "id": "group:k8s:ns:default",
+    "label": "namespace default",
+    "attrs": {}
+   },
+   {
+    "id": "group:compose:docker-compose.yml",
+    "label": "docker-compose.yml",
+    "attrs": {}
+   },
+   {
+    "id": "group:ci:.github/workflows/ci.yml",
+    "label": ".github/workflows/ci.yml",
+    "attrs": {}
+   },
+   {
+    "id": "group:tf:.",
+    "label": ".",
+    "attrs": {}
+   }
+  ],
+  "meta": {
+   "composeServices": 2,
+   "k8sResources": 2
+  },
+  "provenance": {
+   "analyzer": "infra",
+   "version": "0.1.0"
+  }
+ },
+ "files": {
+  "analyzed": 4,
+  "unclassified": 0,
+  "byKind": {
+   "compose": 1,
+   "github-actions": 1,
+   "kubernetes": 1,
+   "terraform": 1
+  }
+ },
+ "extra": {
+  "composeServices": 2,
+  "k8sResources": 2,
+  "helm": {
+   "charts": 0,
+   "templates": {
+    "analyzed": 0,
+    "unresolved": 0,
+    "helpers": 0
+   },
+   "droppedFragments": 0
+  },
+  "ciJobs": 2,
+  "terraform": {
+   "modules": 1,
+   "resources": 1,
+   "dataSources": 0,
+   "variables": 1,
+   "outputs": 0,
+   "locals": 0,
+   "providers": 0,
+   "moduleCalls": 0,
+   "backends": []
+  }
+ }
+}

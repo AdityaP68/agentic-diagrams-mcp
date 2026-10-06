@@ -1,0 +1,116 @@
+{
+ "graph": {
+  "version": 1,
+  "directed": true,
+  "nodes": [
+   {
+    "id": "schema:api.yaml:Pet",
+    "attrs": {
+     "type": "object",
+     "properties": 1,
+     "spec": "api.yaml"
+    },
+    "label": "Pet",
+    "kind": "schema",
+    "group": "group:schemas:api.yaml"
+   },
+   {
+    "id": "op:api.yaml:GET:/pets",
+    "attrs": {
+     "method": "GET",
+     "path": "/pets",
+     "tags": "pets",
+     "responses": 2,
+     "spec": "api.yaml"
+    },
+    "label": "GET /pets",
+    "kind": "operation",
+    "group": "group:prefix:api.yaml:/pets"
+   },
+   {
+    "id": "unresolved:ref:api.yaml:https://x.example/e.yaml#/E",
+    "attrs": {
+     "spec": "api.yaml"
+    },
+    "label": "https://x.example/e.yaml#/E",
+    "kind": "ref",
+    "group": "group:spec:api.yaml",
+    "unresolved": true,
+    "reason": "remote-ref"
+   }
+  ],
+  "edges": [
+   {
+    "source": "schema:api.yaml:Pet",
+    "target": "schema:api.yaml:Pet",
+    "attrs": {},
+    "kind": "ref"
+   },
+   {
+    "source": "op:api.yaml:GET:/pets",
+    "target": "schema:api.yaml:Pet",
+    "attrs": {},
+    "kind": "response",
+    "label": "200"
+   },
+   {
+    "source": "op:api.yaml:GET:/pets",
+    "target": "unresolved:ref:api.yaml:https://x.example/e.yaml#/E",
+    "attrs": {},
+    "kind": "response",
+    "label": "404",
+    "unresolved": true,
+    "reason": "remote-ref"
+   }
+  ],
+  "groups": [
+   {
+    "id": "group:spec:api.yaml",
+    "label": "api.yaml",
+    "attrs": {}
+   },
+   {
+    "id": "group:schemas:api.yaml",
+    "label": "schemas",
+    "parent": "group:spec:api.yaml",
+    "attrs": {}
+   },
+   {
+    "id": "group:prefix:api.yaml:/pets",
+    "label": "/pets",
+    "parent": "group:spec:api.yaml",
+    "attrs": {}
+   }
+  ],
+  "meta": {
+   "paths": 1,
+   "operations": 1,
+   "schemas": 1
+  },
+  "provenance": {
+   "analyzer": "openapi",
+   "version": "0.1.0"
+  }
+ },
+ "extra": {
+  "groupBy": "prefix",
+  "specs": [
+   {
+    "file": "api.yaml",
+    "format": "openapi",
+    "version": "3.0.3"
+   }
+  ],
+  "paths": 1,
+  "operations": 1,
+  "schemas": 1,
+  "methods": {
+   "GET": 1
+  },
+  "tags": [
+   "pets"
+  ],
+  "remoteRefs": 1,
+  "missingRefs": 0
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "graph": {
+  "version": 1,
+  "directed": true,
+  "nodes": [
+   {
+    "id": "bpmn:p.bpmn:T",
+    "attrs": {
+     "bpmnId": "T",
+     "file": "p.bpmn"
+    },
+    "label": "Pay",
+    "kind": "task",
+    "group": "group:lane:p.bpmn:L1"
+   },
+   {
+    "id": "bpmn:p.bpmn:S",
+    "attrs": {
+     "bpmnId": "S",
+     "file": "p.bpmn"
+    },
+    "label": "S",
+    "kind": "startEvent",
+    "group": "group:lane:p.bpmn:L1"
+   },
+   {
+    "id": "bpmn:p.bpmn:E",
+    "attrs": {
+     "bpmnId": "E",
+     "file": "p.bpmn"
+    },
+    "label": "E",
+    "kind": "endEvent",
+    "group": "group:participant:p.bpmn:P1"
+   },
+   {
+    "id": "bpmn:p.bpmn:P2",
+    "attrs": {
+     "bpmnId": "P2",
+     "file": "p.bpmn"
+    },
+    "label": "Bank",
+    "kind": "participant"
+   },
+   {
+    "id": "unresolved:bpmn:p.bpmn:Ghost",
+    "attrs": {
+     "file": "p.bpmn"
+    },
+    "label": "Ghost",
+    "kind": "element",
+    "unresolved": true,
+    "reason": "undefined-element"
+   }
+  ],
+  "edges": [
+   {
+    "source": "bpmn:p.bpmn:S",
+    "target": "bpmn:p.bpmn:T",
+    "attrs": {
+     "bpmnId": "F1"
+    },
+    "id": "flow:p.bpmn:F1",
+    "kind": "sequence"
+   },
+   {
+    "source": "bpmn:p.bpmn:T",
+    "target": "bpmn:p.bpmn:E",
+    "attrs": {
+     "bpmnId": "F2"
+    },
+    "id": "flow:p.bpmn:F2",
+    "kind": "sequence"
+   },
+   {
+    "source": "bpmn:p.bpmn:T",
+    "target": "unresolved:bpmn:p.bpmn:Ghost",
+    "attrs": {
+     "bpmnId": "F3"
+    },
+    "id": "flow:p.bpmn:F3",
+    "kind": "sequence",
+    "unresolved": true,
+    "reason": "undefined-element"
+   },
+   {
+    "source": "bpmn:p.bpmn:T",
+    "target": "bpmn:p.bpmn:P2",
+    "attrs": {
+     "bpmnId": "M"
+    },
+    "id": "flow:p.bpmn:M",
+    "kind": "message"
+   }
+  ],
+  "groups": [
+   {
+    "id": "group:participant:p.bpmn:P1",
+    "label": "Shop",
+    "attrs": {}
+   },
+   {
+    "id": "group:lane:p.bpmn:L1",
+    "label": "Sales",
+    "parent": "group:participant:p.bpmn:P1",
+    "attrs": {}
+   }
+  ],
+  "meta": {
+   "processes": 1,
+   "lanes": 1
+  },
+  "provenance": {
+   "analyzer": "bpmn",
+   "version": "0.1.0"
+  }
+ },
+ "extra": {
+  "processes": 1,
+  "participants": 2,
+  "lanes": 1,
+  "sequenceFlows": 3,
+  "messageFlows": 1,
+  "elements": {
+   "endEvent": 1,
+   "startEvent": 1,
+   "task": 1
+  },
+  "diagramShapes": 0
+ }
+}
