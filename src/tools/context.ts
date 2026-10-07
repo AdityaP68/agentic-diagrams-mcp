@@ -3,6 +3,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { Config } from '../config.ts';
 import { invalidInput, toToolResult, type ToolResult } from '../errors.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
+import { withRequestSignal } from '../request-context.ts';
 import { Sandbox, assertWithin } from '../sandbox.ts';
 
 export interface ToolContext {
@@ -11,11 +12,19 @@ export interface ToolContext {
   sandbox: Sandbox;
 }
 
-/** Wrap a handler so thrown errors become structured tool errors. */
+/** The part of the MCP request context the tools use. */
+export interface RequestExtra {
+  signal?: AbortSignal;
+}
+
+/**
+ * Wrap a handler so thrown errors become structured tool errors, and so the request's abort signal is visible to
+ * the render pool while the handler runs (a cancelled request leaves the queue or stops its worker).
+ */
 export function safe<A>(fn: (args: A) => ToolResult | Promise<ToolResult>) {
-  return async (args: A): Promise<ToolResult> => {
+  return async (args: A, extra?: RequestExtra): Promise<ToolResult> => {
     try {
-      return await fn(args);
+      return await withRequestSignal(extra?.signal, () => fn(args));
     } catch (e) {
       return toToolResult(e);
     }
@@ -31,9 +40,14 @@ export function parseGraph(source: unknown, config: Config): Graph {
   if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, maxE);
   const parsed = GraphSchema.safeParse(source);
   if (!parsed.success) throw invalidInput(parsed.error, source, 'graph');
-  assertWithin('node count', parsed.data.nodes.length, maxN);
-  assertWithin('edge count', parsed.data.edges.length, maxE);
+  assertGraphLimits(parsed.data, config);
   return parsed.data;
+}
+
+/** The configured node and edge limits, for a graph that was loaded without them (a saved file). */
+export function assertGraphLimits(g: Graph, config: Config): void {
+  assertWithin('node count', g.nodes.length, Math.min(config.limits.maxNodes, MAX_NODES));
+  assertWithin('edge count', g.edges.length, Math.min(config.limits.maxEdges, MAX_EDGES));
 }
 
 /** Append a PNG preview as an MCP image block. */
@@ -51,6 +65,10 @@ export function createContext(server: McpServer, config: Config): ToolContext {
   return {
     server,
     config,
-    sandbox: new Sandbox({ ...config, maxFileBytes: config.limits.maxFileBytes }),
+    sandbox: new Sandbox({
+      ...config,
+      maxFileBytes: config.limits.maxFileBytes,
+      limits: config.limits,
+    }),
   };
 }

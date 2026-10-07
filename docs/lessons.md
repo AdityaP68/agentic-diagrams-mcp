@@ -81,3 +81,6 @@
 - (M11) The kit's overlap check only compares boxes of the same group: charts need a cross-group text-overlap check (`test/helpers/m11.ts`), or labels from different groups collide unseen.
 - (M11) Tests that build the expected tooltip with the formatter under test cannot fail: use literal expected strings.
 - (M11) Any loop whose bound comes from a computed angle or size needs a fixed iteration cap (a 1e-310 chord value made `sectorBBox` loop forever); first review attempt returned nothing because the reviewer's Bash was empty: tell reviewers to fall back to reading and to say so.
+- (process) When AGENTS.md is absent, use CLAUDE.md as repository guidance when directed by the owner.
+- (M12) A shared slot pool across worker kinds must live in a neutral module (the dogfood architecture test forbids analyzers importing render/*); a reviewer finds regressions that tests cannot: moving 'wait for a slot' under a deadline made two-phase renders (layout then PNG) re-queue and time out until one slot was held across both phases.
+- (M12) Full-suite flakes were oversubscription (7 parallel files each starting servers with worker threads): vitest maxWorkers 4 fixed it; raising individual timeouts only moved the failure around.

@@ -23,7 +23,7 @@ Hand-written diagrams: `render_graph` for node-and-edge diagrams (flowchart, arc
 
 ## Workflow
 
-1. If the type is unclear, call `diagram_catalog`. Types marked `planned` are not available: say so (charts and a few others are planned for a later version) and offer the closest supported one.
+1. If the type is unclear, call `diagram_catalog`. Types marked `planned` are not available (a few business and process types have no renderer yet): say so and offer the closest supported one.
 2. For anything you author, call `diagram_catalog` with the type first: it gives the exact input format, limits and a valid example. Then `validate_diagram` with the `validateKind` it names; fix the reported `path` / `expected` and retry (one retry usually suffices) before rendering.
 3. For analyzers, start with the narrowest useful `path`. Large repositories: draw a subdirectory, use `externals: false`, or reduce with `transform_graph` first. If the result says `truncated` or `render.status: "skipped"`, tell the user what was cut and offer a narrower view.
 4. Report: files written (paths), counts, `unresolved` (with reasons: these are things the analysis could not determine, not errors), and what the picture does not show. Offer next steps (zoom into a subtree, highlight cycles, switch engine or theme).

@@ -11,13 +11,17 @@
 4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (no retained review evidence; exit criterion 8 is PARTIAL), clean-room ledger calibration (criterion 9), dogfooding on the work repositories (`docs/evidence/dogfood.md`).
 5. Plugin install from the local path: `npm run build`, `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local` (`claude --plugin-dir plugin` also works).
 
-## M11 charts (v1.1): done, tagged `m11`
+## Done since v1 (details in `docs/history/m11-m12.md`, plans in `docs/plans/`)
 
-All 16 chart catalog types (bar, line, area, scatter, pie, donut, histogram, boxplot, heatmap, radar, waterfall, chart-funnel, chart-treemap, chart-sunburst, sankey, chord) are kinds of `render_diagram` on the custom SVG kit (no dependency, still 18 tools). Plan and review outcome: `docs/plans/m11-charts.md`; formats and formulas: `docs/knowledge/syntax/<kind>.md`; code in `src/diagrams/chart-*.ts`; tests in `test/m11/` (goldens `test/golden/m11.*`, properties via `FC_RUNS=400`, review regressions in `review.test.ts`) and `test/e2e/m11.e2e.test.ts`. Catalog: 94 supported, 14 planned. Dev aid: `npx tsx scripts/chart-preview.ts [prefix] [dark]` writes PNGs to `diagram-out/m11/`.
-The independent Opus review (second attempt; the first returned nothing) found a worker hang (chord with values near 1e-310), inexact tooltips, repeated tick labels, label collisions across groups and weak tests; all fixed with regression tests. Nonzero numbers in chart specs must now be at least 1e-9 in size.
-Known: the full suite has a small timing-flake rate under load (this milestone's runs failed on different wall-clock tests each time: 50,000-file walk, 500-node Graphviz budget, worker timeouts; each passes alone and the suite passed in full on rerun).
+- M11 (tag `m11`): 16 chart kinds in `render_diagram` (catalog: 94 supported, 14 planned); code `src/diagrams/chart-*.ts`, formats in `docs/knowledge/syntax/<kind>.md`.
+- M12 (tag `m12`): deadlines and limits hold on every path (shared bounded worker pool `src/worker-slots.ts`, cancellation, `publishOut`); full gate green, `maxWorkers: 4` in `vitest.config.ts` (about 8 minutes).
+- Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next steps after M11
+## Next: trial and review (decided with the owner 2026-10-07)
+
+Goal: cheap and effective, diagrams must pay for themselves. Plan `docs/plans/trial-sdlc.md` (conditions without and with the plugin, phases of the SDLC, metrics from transcripts, decision rules). Needs the owner's picks: repositories, budget after a 4-run pilot, which phases, daily model. Multi-host support (Copilot, Codex) comes last, after Claude is tuned.
+
+## Next steps after that
 
 1. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
 2. Tool-surface consolidation if the eval numbers support it.

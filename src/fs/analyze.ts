@@ -8,7 +8,7 @@ import {
   type Format,
   type RenderedFile,
 } from '../render/index.ts';
-import { runInWorker } from '../render/pool.ts';
+import { runInWorker, withRenderSlot } from '../render/pool.ts';
 import type { ThemeName } from '../render/theme.ts';
 import type { Sandbox } from '../sandbox.ts';
 import type { FsKind } from './render/index.ts';
@@ -145,32 +145,38 @@ export async function analyzeFilesystem(
       throw new DiagramError('TIMEOUT', `analysis exceeded ${timeoutMs} ms`, {
         expected: `<= ${timeoutMs} ms`,
       });
-    const svgRes = await runInWorker(
-      {
-        kind: 'fs',
-        tree: toDraw.root,
-        fsKind: input.render,
-        opts: {
-          theme: input.theme,
-          metric: input.metric,
-          annotate: input.annotate,
-          extraHidden: toDraw.merged,
+    const budgetEnd = t0 + timeoutMs;
+    const fsKind = input.render; // narrowed here; the closure below would lose the narrowing
+    const { svgRes, fin } = await withRenderSlot(budgetEnd, async () => {
+      const svgRes = await runInWorker(
+        {
+          kind: 'fs',
+          tree: toDraw.root,
+          fsKind,
+          opts: {
+            theme: input.theme,
+            metric: input.metric,
+            annotate: input.annotate,
+            extraHidden: toDraw.merged,
+          },
         },
-      },
-      remaining,
-    );
-    const fin = await finishRender(
-      {
-        svg: svgRes.svg,
-        sourceText: doc,
-        names,
-        format: input.format,
-        preview: input.preview,
-        timeoutMs,
-        budgetEnd: t0 + timeoutMs,
-      },
-      sandbox,
-    );
+        remaining,
+        t0 + timeoutMs,
+      );
+      const fin = await finishRender(
+        {
+          svg: svgRes.svg,
+          sourceText: doc,
+          names,
+          format: input.format,
+          preview: input.preview,
+          timeoutMs,
+          budgetEnd: t0 + timeoutMs,
+        },
+        sandbox,
+      );
+      return { svgRes, fin };
+    });
     return {
       ...base,
       render: {

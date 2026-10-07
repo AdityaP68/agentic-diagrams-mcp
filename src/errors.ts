@@ -7,6 +7,7 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'LIMIT_EXCEEDED'
   | 'TIMEOUT'
+  | 'CANCELLED'
   | 'NOT_IMPLEMENTED'
   | 'INTERNAL';
 

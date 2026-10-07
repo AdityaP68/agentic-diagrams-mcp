@@ -88,7 +88,7 @@ describe('charts over stdio', () => {
     } finally {
       await c.close();
     }
-  });
+  }, 180_000); // 25 renders of about 0.6 s each when idle; the full suite runs other worker-heavy files beside it
 
   it('invalid specs fail with the exact path and write nothing', async () => {
     const out = join(realpathSync(mkdtempSync(join(tmpdir(), 'm11-'))), 'out');

@@ -7,7 +7,7 @@ Source of truth for the test-writer. Extended per milestone from brief §4. All 
 - Transport: MCP over stdio (newline-delimited JSON-RPC). stdout is protocol only; logs go to stderr.
 - Success: `structuredContent` holds the result object; `content[0].text` is its JSON.
 - Failure: `isError: true`, and `structuredContent.error = { code, message, path?, line?, expected?, got?, hint?, issues? }`. `got` is bounded (long strings truncated, containers summarized). No stack traces, file contents or internal paths.
-- Error codes: `INVALID_INPUT`, `PATH_DENIED`, `NOT_FOUND`, `LIMIT_EXCEEDED`, `TIMEOUT`, `NOT_IMPLEMENTED`, `INTERNAL`.
+- Error codes: `INVALID_INPUT`, `PATH_DENIED`, `NOT_FOUND`, `LIMIT_EXCEEDED`, `TIMEOUT`, `CANCELLED`, `NOT_IMPLEMENTED`, `INTERNAL`. One deadline covers the heavy part of a call: the wait for a worker slot, layout, PNG and publication (reading and parsing the input are bounded by the size caps, not by this deadline). Render and analysis workers share one pool of 2 slots; a render holds its slot from layout to PNG; at most 4 calls wait and the next one gets `LIMIT_EXCEEDED` with a retry hint; a cancelled request leaves the queue or stops its worker. Not interrupted by cancellation: parse workers of imports, calls and types (they stop at the call's deadline) and the `analyze_git` subprocess.
 - Argument-schema violations (wrong `kind`, missing field) are rejected by the MCP layer before the handler runs.
 
 ## Configuration

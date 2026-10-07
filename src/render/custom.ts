@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { engineFingerprint, finishRender, type Finished, type Format } from './index.ts';
 import type { CustomName } from './custom/index.ts';
-import { runInWorker } from './pool.ts';
+import { runInWorker, withRenderSlot } from './pool.ts';
 import type { Sandbox } from '../sandbox.ts';
 
 export interface CustomRenderArgs {
@@ -32,21 +32,26 @@ export async function renderCustom(a: CustomRenderArgs, sandbox: Sandbox): Promi
   const base = `${a.stem}-${hash}`;
   const names = { svg: `${base}.svg`, png: `${base}.png`, source: `${base}.json` };
   for (const n of Object.values(names)) sandbox.resolveOutPath(n);
-  const svgRes = await runInWorker(
-    { kind: 'custom', name: a.name, payload: a.payload },
-    a.timeoutMs,
-  );
-  const fin = await finishRender(
-    {
-      svg: svgRes.svg,
-      sourceText: a.sourceText,
-      names,
-      format: a.format,
-      preview: a.preview,
-      timeoutMs: a.timeoutMs,
-      budgetEnd: t0 + a.timeoutMs,
-    },
-    sandbox,
-  );
+  const budgetEnd = t0 + a.timeoutMs;
+  const { svgRes, fin } = await withRenderSlot(budgetEnd, async () => {
+    const svgRes = await runInWorker(
+      { kind: 'custom', name: a.name, payload: a.payload },
+      a.timeoutMs,
+      budgetEnd,
+    );
+    const fin = await finishRender(
+      {
+        svg: svgRes.svg,
+        sourceText: a.sourceText,
+        names,
+        format: a.format,
+        preview: a.preview,
+        timeoutMs: a.timeoutMs,
+        budgetEnd,
+      },
+      sandbox,
+    );
+    return { svgRes, fin };
+  });
   return { ...fin, stats: svgRes.stats };
 }

@@ -5,11 +5,11 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { DiagramError } from '../errors.ts';
 import type { Graph } from '../ir/schema.ts';
-import type { Sandbox } from '../sandbox.ts';
+import { assertWithin, type Sandbox } from '../sandbox.ts';
 import { fontBytes } from './font.ts';
 import type { PngVariant } from './jobs.ts';
 import type { Rankdir } from './model.ts';
-import { runInWorker } from './pool.ts';
+import { runInWorker, withRenderSlot } from './pool.ts';
 import type { ThemeName } from './theme.ts';
 
 /** Bump when output bytes change on purpose (invalidates content-hash names). */
@@ -72,6 +72,14 @@ const within = (g: Graph, engine: 'graphviz' | 'elk') =>
 export function chooseEngine(g: Graph, choice: EngineChoice): 'graphviz' | 'elk' {
   if (choice !== 'auto') return choice;
   return g.groups.length > 0 && g.edges.length > 0 && within(g, 'elk') ? 'elk' : 'graphviz';
+}
+
+/** The configured node and edge limits apply to every graph that is drawn, however it was loaded. */
+function assertConfiguredLimits(g: Graph, sandbox: Sandbox): void {
+  const lim = sandbox.limits;
+  if (!lim) return;
+  assertWithin('node count', g.nodes.length, lim.maxNodes);
+  assertWithin('edge count', g.edges.length, lim.maxEdges);
 }
 
 function assertRenderable(g: Graph, engine: 'graphviz' | 'elk') {
@@ -176,8 +184,8 @@ export interface Finished {
 }
 
 /**
- * PNG rendering, validation, then writes: everything is validated before the first byte is written, so a
- * failure leaves no orphan files; the PNG step only gets the time the layout step left over.
+ * PNG rendering, validation, then writes: everything is validated before the first byte is written and a write
+ * failure removes what this call created (`publishOut`); the PNG step only gets the time the layout step left over.
  */
 export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Finished> {
   const wantPng = f.format !== 'svg';
@@ -190,7 +198,7 @@ export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Fi
       expected: `<= ${f.timeoutMs} ms`,
     });
   const pngs = variants.length
-    ? await runInWorker({ kind: 'png', svg: f.svg, variants }, remaining)
+    ? await runInWorker({ kind: 'png', svg: f.svg, variants }, f.timeoutMs, f.budgetEnd)
     : [];
   const full = wantPng ? pngs[0] : undefined;
   const prev = f.preview ? pngs[wantPng ? 1 : 0] : undefined;
@@ -199,18 +207,16 @@ export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Fi
       hint: 'use format "svg" or a smaller input',
     });
 
-  const files: RenderedFile[] = [];
-  const write = (kind: RenderedFile['kind'], name: string, data: string | Uint8Array) => {
-    const path = sandbox.writeOutFile(name, data);
-    files.push({
-      kind,
-      path,
-      bytes: typeof data === 'string' ? Buffer.byteLength(data) : data.length,
-    });
-  };
-  if (f.format !== 'png') write('svg', f.names.svg, f.svg);
-  write('source', f.names.source, f.sourceText);
-  if (full) write('png', f.names.png, full.png);
+  const out: { kind: RenderedFile['kind']; name: string; data: string | Uint8Array }[] = [];
+  if (f.format !== 'png') out.push({ kind: 'svg', name: f.names.svg, data: f.svg });
+  out.push({ kind: 'source', name: f.names.source, data: f.sourceText });
+  if (full) out.push({ kind: 'png', name: f.names.png, data: full.png });
+  const paths = sandbox.publishOut(out);
+  const files: RenderedFile[] = out.map((o, i) => ({
+    kind: o.kind,
+    path: paths[i]!,
+    bytes: typeof o.data === 'string' ? Buffer.byteLength(o.data) : o.data.length,
+  }));
   return {
     files,
     ...(full ? { pngWidth: full.width, pngHeight: full.height } : {}),
@@ -228,6 +234,7 @@ export async function renderGraph(
   const t0 = Date.now();
   const engine = chooseEngine(g, req.engine);
   assertRenderable(g, engine);
+  assertConfiguredLimits(g, sandbox);
   const budgetEnd = t0 + req.timeoutMs;
   const base = `${req.name ? `${req.name}-` : ''}graph-${contentHash(g, engine, req)}`;
   const opts = { theme: req.theme, rankdir: req.rankdir };
@@ -240,19 +247,22 @@ export async function renderGraph(
   };
   for (const nm of Object.values(names)) sandbox.resolveOutPath(nm);
 
-  const svgRes = await runInWorker({ kind: engine, graph: g, opts }, req.timeoutMs);
-  const fin = await finishRender(
-    {
-      svg: svgRes.svg,
-      sourceText: svgRes.source,
-      names,
-      format: req.format,
-      preview: req.preview,
-      timeoutMs: req.timeoutMs,
-      budgetEnd,
-    },
-    sandbox,
-  );
+  // one slot for the whole render: layout, PNG and publication (the PNG step must not queue behind newcomers)
+  const fin = await withRenderSlot(budgetEnd, async () => {
+    const svgRes = await runInWorker({ kind: engine, graph: g, opts }, req.timeoutMs, budgetEnd);
+    return finishRender(
+      {
+        svg: svgRes.svg,
+        sourceText: svgRes.source,
+        names,
+        format: req.format,
+        preview: req.preview,
+        timeoutMs: req.timeoutMs,
+        budgetEnd,
+      },
+      sandbox,
+    );
+  });
 
   return {
     engine,

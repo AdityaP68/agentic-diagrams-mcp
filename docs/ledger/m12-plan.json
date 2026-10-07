@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M12",
+    "milestone": "M12",
+    "title": "Contract hardening (deadlines, queue bound, cancellation, limits, publication)",
+    "estimate_fresh_tokens": 135000,
+    "baseline_est_fresh_tokens": 270000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

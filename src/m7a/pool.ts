@@ -2,6 +2,8 @@
 // (same pattern as src/render/pool.ts, own worker entry).
 import { Worker } from 'node:worker_threads';
 import { DiagramError } from '../errors.ts';
+import { workerSlots } from '../worker-slots.ts';
+import { currentSignal } from '../request-context.ts';
 import type { AnalysisResult } from './ir.ts';
 import type { AnalysisJob } from './jobs.ts';
 
@@ -10,28 +12,26 @@ const WORKER_URL = new URL(
   import.meta.url,
 );
 
-const MAX_WORKERS = 2;
-let active = 0;
-const waiting: (() => void)[] = [];
-
-async function withSlot<T>(fn: () => Promise<T>): Promise<T> {
-  if (active >= MAX_WORKERS) await new Promise<void>((r) => waiting.push(r));
-  else active++;
-  try {
-    return await fn();
-  } finally {
-    const next = waiting.shift();
-    if (next) next();
-    else active--;
-  }
+/**
+ * The deadline covers the wait for a worker slot as well as the run (shared bounded pool, see worker-slots.ts), and
+ * the current request's abort signal dequeues or stops the work.
+ */
+export function runAnalysis(
+  job: AnalysisJob,
+  timeoutMs: number,
+  endAt: number = Date.now() + timeoutMs,
+): Promise<AnalysisResult> {
+  const signal = currentSignal();
+  return workerSlots.hold(endAt, signal, () => spawn(job, Math.max(1, endAt - Date.now()), signal));
 }
 
-export function runAnalysis(job: AnalysisJob, timeoutMs: number): Promise<AnalysisResult> {
-  return withSlot(() => spawn(job, timeoutMs));
-}
-
-function spawn(job: AnalysisJob, timeoutMs: number): Promise<AnalysisResult> {
+function spawn(
+  job: AnalysisJob,
+  timeoutMs: number,
+  signal: AbortSignal | undefined,
+): Promise<AnalysisResult> {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new DiagramError('CANCELLED', 'the request was cancelled'));
     const worker = new Worker(WORKER_URL, {
       workerData: job,
       resourceLimits: { maxOldGenerationSizeMb: 1024, maxYoungGenerationSizeMb: 64 },
@@ -41,8 +41,8 @@ function spawn(job: AnalysisJob, timeoutMs: number): Promise<AnalysisResult> {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      void worker.terminate();
-      fn();
+      signal?.removeEventListener('abort', onAbort);
+      void worker.terminate().then(fn, fn);
     };
     const timer = setTimeout(
       () =>
@@ -56,6 +56,9 @@ function spawn(job: AnalysisJob, timeoutMs: number): Promise<AnalysisResult> {
         ),
       timeoutMs,
     );
+    const onAbort = (): void =>
+      done(() => reject(new DiagramError('CANCELLED', 'the request was cancelled')));
+    signal?.addEventListener('abort', onAbort, { once: true });
     worker.once('message', (m: { ok: boolean; result?: AnalysisResult; error?: string }) =>
       done(() => {
         if (m.ok) return resolve(m.result!);

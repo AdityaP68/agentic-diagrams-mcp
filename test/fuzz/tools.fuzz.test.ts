@@ -21,6 +21,7 @@ const ALLOWED = new Set([
   'NOT_FOUND',
   'LIMIT_EXCEEDED',
   'TIMEOUT',
+  'CANCELLED',
   'NOT_IMPLEMENTED',
 ]);
 

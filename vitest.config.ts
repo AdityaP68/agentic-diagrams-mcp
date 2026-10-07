@@ -6,6 +6,8 @@ export default defineConfig({
     environment: 'node',
     globalSetup: ['test/helpers/global-setup.ts'],
     testTimeout: 30_000,
+    // the e2e files start servers with their own worker threads: fewer files at once keeps wall-clock assertions honest
+    maxWorkers: 4,
     hookTimeout: 60_000,
     // run with `npm run coverage` once the owner has added @vitest/coverage-v8 (docs/knowledge/dependencies.md)
     coverage: {

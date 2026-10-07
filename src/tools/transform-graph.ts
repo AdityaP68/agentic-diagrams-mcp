@@ -117,6 +117,7 @@ export function register(ctx: ToolContext): void {
         const timeoutMs = config.limits.timeoutMs;
         const check = deadline(timeoutMs, 'transform');
         const input = loadGraph({ graph: args.graph, graphFile: args.graphFile }, sandbox);
+        check();
         // validate the output name before any work
         sandbox.resolveOutPath(`${args.name ? `${args.name}-` : ''}transform-000000000000.json`);
 

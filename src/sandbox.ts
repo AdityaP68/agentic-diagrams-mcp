@@ -15,10 +15,12 @@ import {
   statSync,
   writeSync,
   ftruncateSync,
+  unlinkSync,
 } from 'node:fs';
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { Config } from './config.ts';
 import { DiagramError, safeGot } from './errors.ts';
+import { throwIfCancelled } from './request-context.ts';
 
 const MAX_PATH = 4096;
 // Unicode look-alikes for "." "/" "\" that could smuggle traversal past naive checks.
@@ -94,10 +96,16 @@ export interface DirListing {
 
 export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir'> {
   maxFileBytes?: number;
+  /** The configured graph limits, for code that draws a graph it did not parse itself. */
+  limits?: Pick<Config['limits'], 'maxNodes' | 'maxEdges'>;
 }
 
 export class Sandbox {
   constructor(private readonly cfg: SandboxConfig) {}
+
+  get limits(): SandboxConfig['limits'] {
+    return this.cfg.limits;
+  }
 
   /**
    * Resolve a user-supplied path for reading. Order matters: lexical checks, lexical containment,
@@ -365,6 +373,39 @@ export class Sandbox {
     }
     return target;
   }
+  /**
+   * Write a set of output files as one unit: every name is validated before the first byte is written, and when a
+   * write fails the files THIS call created are removed again (files that existed before are kept, even if they
+   * were overwritten). All-or-nothing on error; it is not crash-atomic.
+   */
+  publishOut(files: { name: string; data: string | Uint8Array }[]): string[] {
+    const targets = files.map((f) => this.resolveOutPath(f.name));
+    const created: string[] = [];
+    const paths: string[] = [];
+    try {
+      files.forEach((f, i) => {
+        let existed = true;
+        try {
+          lstatSync(targets[i]!);
+        } catch {
+          existed = false;
+        }
+        // registered before the write: a failure after the file was created (disk full) must remove it too
+        if (!existed) created.push(targets[i]!);
+        paths.push(this.writeOutFile(f.name, f.data));
+      });
+    } catch (e) {
+      for (const p of created) {
+        try {
+          unlinkSync(p);
+        } catch {
+          // already gone
+        }
+      }
+      throw e;
+    }
+    return paths;
+  }
 }
 
 export interface Limits {
@@ -409,6 +450,7 @@ export async function withTimeout<T>(work: Promise<T>, ms: number, label: string
 export function deadline(ms: number, label: string): () => void {
   const end = Date.now() + ms;
   return () => {
+    throwIfCancelled();
     if (Date.now() > end)
       throw new DiagramError('TIMEOUT', `${label} exceeded ${ms} ms`, { expected: `<= ${ms} ms` });
   };

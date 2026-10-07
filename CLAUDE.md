@@ -1,7 +1,7 @@
 # diagram-mcp
 
 Fully local MCP server (stdio) + Claude Code plugin that generates diagrams, focused on code-derived ones
-(folder trees, import/call graphs, class/ER, data structures, infra). Full spec: @docs/PROJECT_BRIEF.md.
+(folder trees, import/call graphs, class/ER, data structures, infra). Full spec (read on demand, 28 KB, do not import): docs/PROJECT_BRIEF.md.
 Read `docs/STATE.md` first, every session.
 
 ## Hard constraints

@@ -1,12 +1,5 @@
-// Before compaction, stamp STATE.md so the next context knows a compaction happened.
-import { appendFileSync } from 'node:fs';
-import { readPayload, root } from './lib.mjs';
-
-const p = readPayload();
-appendFileSync(
-  `${root()}/docs/STATE.md`,
-  `\n> ${new Date().toISOString()} context compaction (${p.trigger ?? 'unknown'}). Agent: rewrite "Next steps" above with the current plan and open questions.\n`,
-);
+// Before compaction, remind the agent to refresh STATE.md. Nothing is written here: a stamp line per compaction
+// grew STATE.md and dirtied the tree.
 console.log(
   'Before compacting: update docs/STATE.md with current plan, open questions and next step.',
 );

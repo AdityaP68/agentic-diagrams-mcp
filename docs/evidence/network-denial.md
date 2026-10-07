@@ -9,6 +9,6 @@ Banned modules loaded by anything other than the guard: **none** (checked: http,
 
 The guard itself (scripts/no-network.cjs) requires dgram, dns, http, http2, https, net, tls in the main thread and in every worker, in order to replace their entry points; that is why they are excluded above.
 
-Packages loaded (32): @modelcontextprotocol/sdk, @nodable/entities, @resvg/resvg-wasm, @viz-js/viz, @vscode/tree-sitter-wasm, ajv, ajv-formats, anynum, buffer, child_process, crypto, elkjs, fast-deep-equal, fast-uri, fast-xml-builder, fast-xml-parser, fs, ignore, is-unsafe, json-schema-traverse, module, os, path, path-expression-matcher, process, strnum, url, worker_threads, xml-naming, yaml, zod, zod-to-json-schema.
+Packages loaded (33): @modelcontextprotocol/sdk, @nodable/entities, @resvg/resvg-wasm, @viz-js/viz, @vscode/tree-sitter-wasm, ajv, ajv-formats, anynum, async_hooks, buffer, child_process, crypto, elkjs, fast-deep-equal, fast-uri, fast-xml-builder, fast-xml-parser, fs, ignore, is-unsafe, json-schema-traverse, module, os, path, path-expression-matcher, process, strnum, url, worker_threads, xml-naming, yaml, zod, zod-to-json-schema.
 
 The MCP SDK ships HTTP, SSE and auth transports (express, hono, eventsource, jose, ...) as dependencies; they are present on disk and in the SBOM but never loaded on the stdio path, which the trace above and the test in test/e2e/server.e2e.test.ts verify.

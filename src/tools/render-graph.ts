@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import { loadGraph } from '../graph/io.ts';
 import { DiagramError, ok, toToolResult } from '../errors.ts';
+import { throwIfCancelled } from '../request-context.ts';
 import type { Graph } from '../ir/schema.ts';
 import { renderGraph, type RenderResult } from '../render/index.ts';
-import { safe, parseGraph, type ToolContext } from './context.ts';
+import { assertGraphLimits, safe, parseGraph, type ToolContext } from './context.ts';
 
 const MAX_ITEMS = 12;
 const Name = z.string().regex(/^[A-Za-z0-9._-]{1,48}$/);
@@ -16,7 +17,13 @@ export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
 
   const load = (src: { graph?: unknown; graphFile?: string }): Graph => {
-    if (src.graphFile !== undefined) return loadGraph({ graphFile: src.graphFile }, sandbox);
+    if (src.graphFile !== undefined) {
+      // a saved file obeys the configured limits too (query and transform keep the hard IR cap: reducing a big
+      // analyzer graph is their job)
+      const g = loadGraph({ graphFile: src.graphFile }, sandbox);
+      assertGraphLimits(g, config);
+      return g;
+    }
     return parseGraph(src.graph, config);
   };
 
@@ -82,6 +89,7 @@ export function register(ctx: ToolContext): void {
         const total = config.limits.timeoutMs;
         const results: Record<string, unknown>[] = [];
         for (const [i, it] of items.entries()) {
+          throwIfCancelled(); // outside the per-item catch: a cancelled batch stops, it does not report 12 failures
           try {
             if (total - (Date.now() - t0) <= 0)
               throw new DiagramError('TIMEOUT', 'the batch time budget is spent before this item', {

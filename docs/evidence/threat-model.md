@@ -19,7 +19,9 @@ Scope: the `diagram-mcp` stdio server and its plugin on a developer machine. The
 ## Residual risks (accepted, documented)
 
 - **Names reach the model.** Identifiers, file and folder names from an analyzed repository appear in labels and result summaries, escaped but otherwise verbatim. A hostile repository can name a function with instruction-like text; the model should treat tool output as data. Mitigation: skill wording, escaping; not preventable by the server.
+- **Local is not private from the model.** The server makes no network calls (guard, OS-level run and socket capture prove it), but everything a tool returns (paths, names, labels, counts, the PNG preview) enters the context of the model the host uses, which may be a cloud model. Run it on code you are willing to show that model. The `Sandbox` is a filesystem policy layer inside the process, not an operating-system sandbox.
 - **Same-user trust of `DIAGRAM_MCP_HOME` and the plugin directory:** whoever can set the user's environment or write the plugin directory can already run code as that user.
 - **`analyze_git` scratch directory** can remain in the OS temp dir if the server is killed mid-run (0700, contents are refs metadata only; no startup sweep yet).
+- **Output files are rewritten in place.** `publishOut` removes the files a failed call created but an existing file of the same (content-hash) name is overwritten in place, so a disk error mid-write can corrupt it; two server instances sharing one output directory can also remove each other's new file on a failed publication. One server per output directory is the supported setup.
 - **Mermaid output** is validated by our structural checker, not by Mermaid itself.
 - **Linux** namespace run and live LLM evals are owner-run (see exit-criteria.md).

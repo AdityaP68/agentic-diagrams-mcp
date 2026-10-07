@@ -124,7 +124,10 @@ export function register(ctx: ToolContext): void {
         limit,
         maxMembers,
       }) => {
+        // one deadline for the whole call, started before the graph is read and parsed
+        const check = deadline(config.limits.timeoutMs, 'query');
         const g = loadGraph({ graph, graphFile }, sandbox);
+        check();
         const ctxQ: QueryContext = {
           graph: g,
           filter: {
@@ -132,7 +135,7 @@ export function register(ctx: ToolContext): void {
             ignoreTypeOnly,
             ignoreUnresolved,
           },
-          check: deadline(config.limits.timeoutMs, 'query'),
+          check,
         };
         const lim: Limits = { limit, maxMembers };
         let body: Record<string, unknown>;

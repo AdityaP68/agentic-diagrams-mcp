@@ -20,6 +20,13 @@ export interface QueryContext {
   check: () => void;
 }
 
+/** The adjacency view, built under the call's deadline. */
+function view(ctx: QueryContext): View {
+  const v = buildView(ctx.graph, ctx.filter);
+  ctx.check();
+  return v;
+}
+
 const bounded = <T>(xs: T[], n: number): { items: T[]; truncated: boolean; total: number } => ({
   items: xs.slice(0, n),
   truncated: xs.length > n,
@@ -82,8 +89,9 @@ function sccReport(
 }
 
 export function queryCycles(ctx: QueryContext, lim: Limits) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const comps = stronglyConnected(v);
+  ctx.check();
   const cyclicIdx = comps.members.map((_, i) => i).filter((i) => comps.cyclic[i]);
   // largest first, ties by smallest member (id order)
   cyclicIdx.sort((a, b) => comps.members[b]!.length - comps.members[a]!.length || a - b);
@@ -111,8 +119,9 @@ export function queryCycles(ctx: QueryContext, lim: Limits) {
 }
 
 export function querySccs(ctx: QueryContext, lim: Limits, minSize: number) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const comps = stronglyConnected(v);
+  ctx.check();
   const idx = comps.members.map((_, i) => i).filter((i) => comps.members[i]!.length >= minSize);
   idx.sort((a, b) => comps.members[b]!.length - comps.members[a]!.length || a - b);
   const list = bounded(idx, lim.limit);
@@ -133,11 +142,12 @@ export function queryFan(
   lim: Limits,
   o: { top: number; node?: string; kinds?: readonly string[] },
 ) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const kindOf = new Map(ctx.graph.nodes.map((n) => [n.id, n.kind ?? '']));
   const wanted = o.kinds ? new Set(o.kinds) : undefined;
   const rows: { id: string; in: number; out: number }[] = [];
   for (let i = 0; i < v.n; i++) {
+    if ((i & 8191) === 8191) ctx.check();
     if (wanted && !wanted.has(kindOf.get(v.ids[i]!) ?? '')) continue;
     rows.push({ id: v.ids[i]!, in: inDeg(v, i), out: outDeg(v, i) });
   }
@@ -176,13 +186,14 @@ export function queryFan(
 
 // ---- shortest paths -----------------------------------------------------------------------------
 
-function bfs(v: View, start: number, forward: boolean): Int32Array {
+function bfs(v: View, start: number, forward: boolean, check: () => void): Int32Array {
   const dist = new Int32Array(v.n).fill(-1);
   const q: number[] = [start];
   dist[start] = 0;
   const s = forward ? v.outStart : v.inStart;
   const t = forward ? v.outTo : v.inFrom;
   for (let h = 0; h < q.length; h++) {
+    if ((h & 8191) === 8191) check();
     const u = q[h]!;
     for (let e = s[u]!; e < s[u + 1]!; e++) {
       const w = t[e]!;
@@ -196,13 +207,13 @@ function bfs(v: View, start: number, forward: boolean): Int32Array {
 }
 
 export function queryPath(ctx: QueryContext, o: { from: string; to: string; maxPaths: number }) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const a = node(v, o.from, 'query.from');
   const b = node(v, o.to, 'query.to');
-  const df = bfs(v, a, true);
+  const df = bfs(v, a, true, ctx.check);
   if (df[b] === -1) return { from: o.from, to: o.to, reachable: false, paths: [] as string[][] };
   const D = df[b]!;
-  const db = bfs(v, b, false);
+  const db = bfs(v, b, false, ctx.check);
   // number of shortest paths (saturating), then enumerate lexicographically with an explicit stack
   const count = new Float64Array(v.n);
   count[a] = 1;
@@ -254,11 +265,12 @@ export function queryPath(ctx: QueryContext, o: { from: string; to: string; maxP
 // ---- orphans, reachability ----------------------------------------------------------------------
 
 export function queryOrphans(ctx: QueryContext, lim: Limits, kinds?: readonly string[]) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const kindOf = new Map(ctx.graph.nodes.map((n) => [n.id, n.kind ?? '']));
   const wanted = kinds ? new Set(kinds) : undefined;
   const out: string[] = [];
   for (let i = 0; i < v.n; i++) {
+    if ((i & 8191) === 8191) ctx.check();
     if (wanted && !wanted.has(kindOf.get(v.ids[i]!) ?? '')) continue;
     if (inDeg(v, i) === 0 && outDeg(v, i) === 0 && v.selfLoop[i] === 0) out.push(v.ids[i]!);
   }
@@ -277,7 +289,7 @@ export function queryReachability(
   lim: Limits,
   o: { from: string; direction: 'out' | 'in'; maxDepth?: number },
 ) {
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const a = node(v, o.from, 'query.from');
   const s = o.direction === 'out' ? v.outStart : v.inStart;
   const t = o.direction === 'out' ? v.outTo : v.inFrom;
@@ -285,6 +297,7 @@ export function queryReachability(
   const q: number[] = [a];
   dist[a] = 0;
   for (let h = 0; h < q.length; h++) {
+    if ((h & 8191) === 8191) ctx.check();
     const u = q[h]!;
     if (o.maxDepth !== undefined && dist[u]! >= o.maxDepth) continue;
     for (let e = s[u]!; e < s[u + 1]!; e++) {
@@ -332,7 +345,7 @@ export function queryLayers(
       path: 'query.layers',
     });
   }
-  const v = buildView(ctx.graph, ctx.filter);
+  const v = view(ctx);
   const layerOf = new Int32Array(v.n).fill(-1);
   const sizes = new Array<number>(o.layers.length).fill(0);
   let unassigned = 0;

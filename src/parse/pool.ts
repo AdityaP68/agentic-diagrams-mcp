@@ -4,6 +4,7 @@
 import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import { DiagramError } from '../errors.ts';
+import { currentSignal, throwIfCancelled } from '../request-context.ts';
 import type { ParseItem, ParseOutcome } from './types.ts';
 
 const WORKER_URL = new URL(
@@ -19,17 +20,22 @@ const slotWaiters: (() => void)[] = [];
 /** Take between 1 and `want` slots, waiting until at least one is free. */
 async function acquireSlots(want: number, deadlineAt: number): Promise<number> {
   while (slotsInUse >= MAX_SLOTS) {
+    throwIfCancelled();
     const left = deadlineAt - Date.now();
     if (left <= 0)
       throw new DiagramError('TIMEOUT', 'no parse worker became free within the time budget', {
         hint: 'other analyses are running; retry',
       });
+    const signal = currentSignal();
     await new Promise<void>((resolve) => {
       const wake = () => {
         clearTimeout(timer);
+        signal?.removeEventListener('abort', wake);
         resolve();
       };
+      signal?.addEventListener('abort', wake, { once: true });
       const timer = setTimeout(() => {
+        signal?.removeEventListener('abort', wake);
         const i = slotWaiters.indexOf(wake);
         if (i >= 0) slotWaiters.splice(i, 1);
         resolve();

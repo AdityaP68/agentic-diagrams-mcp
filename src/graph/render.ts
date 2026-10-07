@@ -159,7 +159,11 @@ export async function renderGraphWithCycles(
     return { status: 'rendered', result, ...base };
   } catch (e) {
     if (e instanceof DiagramError && (e.code === 'TIMEOUT' || e.code === 'LIMIT_EXCEEDED'))
-      return { status: 'skipped', reason: `${e.code}: ${e.message}`, ...base };
+      return {
+        status: 'skipped',
+        reason: `${e.code}: ${e.message}${e.detail.hint ? ` (${e.detail.hint})` : ''}`,
+        ...base,
+      };
     throw e;
   }
 }
