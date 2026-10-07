@@ -51,6 +51,22 @@ describe('diagram_catalog', () => {
       'pyramid',
       'cycle',
       'gantt',
+      'bar',
+      'line',
+      'area',
+      'scatter',
+      'pie',
+      'donut',
+      'histogram',
+      'boxplot',
+      'heatmap',
+      'radar',
+      'waterfall',
+      'chart-funnel',
+      'chart-treemap',
+      'chart-sunburst',
+      'sankey',
+      'chord',
     ]) {
       const g = guideFor(id);
       expect(g.example, id).toBeDefined();

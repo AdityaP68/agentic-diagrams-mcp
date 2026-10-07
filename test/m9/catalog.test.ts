@@ -80,20 +80,13 @@ describe('catalog rows', () => {
 
   it('keeps charts and the other unimplemented types out of the supported set', () => {
     const planned = new Set(CATALOG.filter((c) => c.status === 'planned').map((c) => c.id));
-    for (const id of [
-      'bar',
-      'line',
-      'pie',
-      'sankey',
-      'chord',
-      'heatmap',
-      'react-component-tree',
-      'petri-net',
-    ])
+    for (const id of ['react-component-tree', 'petri-net', 'funnel'])
       expect(planned.has(id), id).toBe(true);
-    expect(CATALOG.filter((c) => c.category === 'chart').every((c) => c.status === 'planned')).toBe(
-      true,
-    );
+    // v1.1: every chart type is drawn by render_diagram
+    for (const c of CATALOG.filter((x) => x.category === 'chart')) {
+      expect(c.status, c.id).toBe('supported');
+      expect(SUPPORT[c.id]!.tools, c.id).toEqual(['render_diagram']);
+    }
   });
 
   it('generated matrix file is current', () => {

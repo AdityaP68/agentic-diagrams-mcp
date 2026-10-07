@@ -6,7 +6,7 @@
 - Animation or video (step frames only); interactive pan/zoom (static output only).
 - Editing or exporting draw.io, Visio or Lucidchart files; live database introspection (DDL files only); live profiling and flamegraphs.
 - Graphs above about 2,000 nodes drawn in full (analyzers summarize, collapse or refuse the render; the saved IR is complete up to 50,000 nodes).
-- The 16 chart types (bar, line, area, scatter, pie, donut, heatmap, histogram, boxplot, radar, treemap/sunburst charts, sankey, chord, waterfall, funnel): planned for v1.1. Also unimplemented: `react-component-tree`, `package-dependency-tree`, `microfrontend-module-map`, `churn-heatmap`, `data-lineage`, `requirements-traceability`, `petri-net`, `request-path-trace`, `packet-layout`, `raci`, `stakeholder-map`, `value-chain`, `funnel`, `storyboard`.
+- Charts (v1.1) have no Mermaid form, no horizontal bars, no missing values, no dual axes or date axes; sunburst sectors under about 0.5 degrees cannot carry a label; a spec holds at most 20,000 values in all (the generic spec limit). Also unimplemented: `react-component-tree`, `package-dependency-tree`, `microfrontend-module-map`, `churn-heatmap`, `data-lineage`, `requirements-traceability`, `petri-net`, `request-path-trace`, `packet-layout`, `raci`, `stakeholder-map`, `value-chain`, `funnel`, `storyboard`.
 
 ## Honest limits of what is supported
 

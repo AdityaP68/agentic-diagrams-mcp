@@ -65,7 +65,8 @@ describe('M9 tools over stdio', () => {
       status: 'supported',
       tools: ['render_diagram'],
     });
-    expect(byId.get('bar')).toMatchObject({
+    expect(byId.get('bar')).toMatchObject({ status: 'supported', tools: ['render_diagram'] });
+    expect(byId.get('petri-net')).toMatchObject({
       status: 'planned',
       reason: expect.any(String),
       plannedFor: expect.any(String),
@@ -92,7 +93,18 @@ describe('M9 tools over stdio', () => {
     expect(v.structuredContent).toEqual({ valid: true, kind: 'swot' });
     const idx = await call(c, 'diagram_catalog', {});
     expect(idx.structuredContent.count).toBeGreaterThan(100);
-    const planned = await call(c, 'diagram_catalog', { type: 'sankey' });
+    const chart = await call(c, 'diagram_catalog', { type: 'sankey' });
+    expect(chart.isError).toBeFalsy();
+    expect(chart.structuredContent).toMatchObject({
+      validateKind: 'sankey',
+      tools: ['render_diagram'],
+    });
+    const cv = await call(c, 'validate_diagram', {
+      kind: 'sankey',
+      source: chart.structuredContent.example,
+    });
+    expect(cv.structuredContent).toEqual({ valid: true, kind: 'sankey' });
+    const planned = await call(c, 'diagram_catalog', { type: 'petri-net' });
     expect(planned.isError).toBe(true);
     expect(planned.structuredContent.error.code).toBe('NOT_IMPLEMENTED');
     const bad = await call(c, 'diagram_catalog', { type: '../../etc/passwd' });

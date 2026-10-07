@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M11",
+    "milestone": "M11",
+    "title": "Chart types on the custom SVG kit (v1.1)",
+    "estimate_fresh_tokens": 380000,
+    "baseline_est_fresh_tokens": 800000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

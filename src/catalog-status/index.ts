@@ -1,4 +1,5 @@
 // Which catalog ids are `supported`. One file per milestone; each milestone edits only its own file.
+import { SUPPORTED_IDS as m11 } from './m11.ts';
 import { SUPPORTED_IDS as m3 } from './m3.ts';
 import { SUPPORTED_IDS as m4 } from './m4.ts';
 import { SUPPORTED_IDS as m5 } from './m5.ts';
@@ -17,4 +18,5 @@ export const SUPPORTED: ReadonlySet<string> = new Set([
   ...m7b,
   ...m8,
   ...m9,
+  ...m11,
 ]);

@@ -26,6 +26,12 @@ const custom = (id: string): Support => ({
 });
 /** Custom kinds that also have a Mermaid text form. */
 const MERMAID_ALSO = new Set(['sequence', 'gantt', 'timeline']);
+/** Charts (v1.1): custom SVG kinds of render_diagram; the golden is the evidence. */
+const chart = (id: string): Support => ({
+  tools: ['render_diagram'],
+  guide: id,
+  evidence: [`test/golden/m11.${id}.light.svg`],
+});
 const mermaidOnly = (id: string): Support => ({
   tools: ['export_mermaid'],
   guide: `mermaid-${id}`,
@@ -158,6 +164,26 @@ for (const id of [
 ])
   SUPPORT[id] = ds(id);
 for (const id of [
+  'bar',
+  'line',
+  'area',
+  'scatter',
+  'pie',
+  'donut',
+  'histogram',
+  'boxplot',
+  'heatmap',
+  'radar',
+  'waterfall',
+  'chart-funnel',
+  'chart-treemap',
+  'chart-sunburst',
+  'sankey',
+  'chord',
+])
+  SUPPORT[id] = chart(id);
+
+for (const id of [
   'bfs-dfs-trace',
   'recursion-tree',
   'dp-table',
@@ -166,33 +192,9 @@ for (const id of [
 ])
   SUPPORT[id] = trace(id);
 
-const CHARTS: Planned = {
-  reason: 'no chart renderer in v1',
-  plannedFor: 'v1.1 (custom SVG on the M6 kit; sankey and chord to be decided)',
-};
 const NO_PLAN = (reason: string): Planned => ({ reason, plannedFor: 'no plan yet' });
 
 export const PLANNED: Record<string, Planned> = {
-  ...Object.fromEntries(
-    [
-      'bar',
-      'line',
-      'area',
-      'scatter',
-      'pie',
-      'donut',
-      'heatmap',
-      'histogram',
-      'boxplot',
-      'radar',
-      'chart-treemap',
-      'chart-sunburst',
-      'sankey',
-      'chord',
-      'waterfall',
-      'chart-funnel',
-    ].map((id) => [id, CHARTS]),
-  ),
   'package-dependency-tree': NO_PLAN(
     'needs a package.json workspace analyzer; analyze_imports with externals covers imports only',
   ),
@@ -212,6 +214,8 @@ export const PLANNED: Record<string, Planned> = {
   raci: NO_PLAN('no renderer (use comparison-matrix)'),
   'stakeholder-map': NO_PLAN('no renderer (use two-by-two)'),
   'value-chain': NO_PLAN('no renderer'),
-  funnel: NO_PLAN('no renderer (use pyramid)'),
+  funnel: NO_PLAN(
+    'no renderer for the business funnel (use chart-funnel for stage counts, or pyramid)',
+  ),
   storyboard: NO_PLAN('no renderer'),
 };

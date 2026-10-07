@@ -11,11 +11,16 @@
 4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (no retained review evidence; exit criterion 8 is PARTIAL), clean-room ledger calibration (criterion 9), dogfooding on the work repositories (`docs/evidence/dogfood.md`).
 5. Plugin install from the local path: `npm run build`, `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local` (`claude --plugin-dir plugin` also works).
 
-## Next steps (v1.1)
+## M11 charts (v1.1): done, tagged `m11`
 
-1. **Charts** (decided 2026-10-06): the 16 chart catalog types stay `planned` in v1. Plan: custom SVG on the M6 kit for the 12 simple types (bar, line, area, scatter, pie, donut, histogram, waterfall, funnel, heatmap, boxplot, radar), reuse M3 for chart-treemap and chart-sunburst; sankey and chord either custom or vetted `d3-sankey` / `d3-chord` (owner picks then).
-2. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
-3. Tool-surface consolidation if the eval numbers support it.
+All 16 chart catalog types (bar, line, area, scatter, pie, donut, histogram, boxplot, heatmap, radar, waterfall, chart-funnel, chart-treemap, chart-sunburst, sankey, chord) are kinds of `render_diagram` on the custom SVG kit (no dependency, still 18 tools). Plan and review outcome: `docs/plans/m11-charts.md`; formats and formulas: `docs/knowledge/syntax/<kind>.md`; code in `src/diagrams/chart-*.ts`; tests in `test/m11/` (goldens `test/golden/m11.*`, properties via `FC_RUNS=400`, review regressions in `review.test.ts`) and `test/e2e/m11.e2e.test.ts`. Catalog: 94 supported, 14 planned. Dev aid: `npx tsx scripts/chart-preview.ts [prefix] [dark]` writes PNGs to `diagram-out/m11/`.
+The independent Opus review (second attempt; the first returned nothing) found a worker hang (chord with values near 1e-310), inexact tooltips, repeated tick labels, label collisions across groups and weak tests; all fixed with regression tests. Nonzero numbers in chart specs must now be at least 1e-9 in size.
+Known: the full suite has a small timing-flake rate under load (this milestone's runs failed on different wall-clock tests each time: 50,000-file walk, 500-node Graphviz budget, worker timeouts; each passes alone and the suite passed in full on rerun).
+
+## Next steps after M11
+
+1. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
+2. Tool-surface consolidation if the eval numbers support it.
 
 ## Process
 

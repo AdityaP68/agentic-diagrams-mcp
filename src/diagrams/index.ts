@@ -1,5 +1,13 @@
 // Registry of the custom diagram kinds (M6) and the pure validation entry point shared with validate_diagram.
 // Pure and worker-safe (the worker imports it): no fs, no value imports of errors.ts or sandbox.ts.
+import { AREA, BAR, LINE } from './chart-xy.ts';
+import { FUNNEL, WATERFALL } from './chart-flow.ts';
+import { HEATMAP, RADAR } from './chart-grid.ts';
+import { CHORD, SANKEY } from './chart-network.ts';
+import { DONUT, PIE } from './chart-pie.ts';
+import { SCATTER } from './chart-scatter.ts';
+import { BOXPLOT, HISTOGRAM } from './chart-stats.ts';
+import { SUNBURST, TREEMAP } from './chart-tree.ts';
 import { CYCLE } from './cycle.ts';
 import { FISHBONE } from './fishbone.ts';
 import { GANTT } from './gantt.ts';
@@ -28,6 +36,22 @@ export const KIND_IDS = [
   'pyramid',
   'cycle',
   'gantt',
+  'bar',
+  'line',
+  'area',
+  'scatter',
+  'pie',
+  'donut',
+  'histogram',
+  'boxplot',
+  'heatmap',
+  'radar',
+  'waterfall',
+  'chart-funnel',
+  'chart-treemap',
+  'chart-sunburst',
+  'sankey',
+  'chord',
 ] as const;
 export type KindId = (typeof KIND_IDS)[number];
 
@@ -44,6 +68,22 @@ const KINDS = new Map<string, KindDef<never>>(
     PYRAMID,
     CYCLE,
     GANTT,
+    BAR,
+    LINE,
+    AREA,
+    SCATTER,
+    PIE,
+    DONUT,
+    HISTOGRAM,
+    BOXPLOT,
+    HEATMAP,
+    RADAR,
+    WATERFALL,
+    FUNNEL,
+    TREEMAP,
+    SUNBURST,
+    SANKEY,
+    CHORD,
   ].map((k) => [k.id, k as unknown as KindDef<never>]),
 );
 

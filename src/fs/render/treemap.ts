@@ -24,7 +24,7 @@ const MIN_LABEL_W = 28;
 /** Nesting levels drawn as separate boxes; deeper directories are drawn as one block. */
 const DRAW_DEPTH = 6;
 
-interface Rect {
+export interface Rect {
   x: number;
   y: number;
   w: number;
@@ -36,7 +36,7 @@ interface Item {
 }
 
 /** Squarify `items` (sorted by value, descending) into `r`; returns one rect per item (same order). */
-export function squarify(items: Item[], r: Rect): Rect[] {
+export function squarify<T extends { value: number }>(items: T[], r: Rect): Rect[] {
   const out: Rect[] = new Array(items.length);
   const total = items.reduce((s, i) => s + i.value, 0);
   if (total <= 0 || r.w <= 0 || r.h <= 0) return items.map(() => ({ x: r.x, y: r.y, w: 0, h: 0 }));

@@ -44,7 +44,7 @@ describe('render_diagram (stdio)', () => {
     const tools = await c.listTools();
     const tool = tools.tools.find((t) => t.name === 'render_diagram')!;
     expect(tool.annotations?.readOnlyHint).toBe(false);
-    expect((tool.inputSchema as any).properties.kind.enum).toHaveLength(11);
+    expect((tool.inputSchema as any).properties.kind.enum).toEqual(expect.arrayContaining(KINDS));
     for (const kind of KINDS) {
       const r = await draw(c, { kind, spec: SPECS[kind] });
       expect(r.isError, `${kind}: ${r.content?.[0]?.text}`).toBeFalsy();

@@ -19,7 +19,7 @@ Everything runs locally and offline. Results are files in the output directory p
 
 Analyzers: `analyze_filesystem` (folder tree, treemap, sunburst), `analyze_imports` (import graph, cycles), `analyze_calls` (call graph; use `mode: "forward"` or `"reverse"` with an `entry` on big code bases), `analyze_types` (class and interface diagram, `mermaid: true` for Mermaid text), `analyze_schema` (SQL to ER or dependency order), `analyze_infra` (compose, Kubernetes, Helm, Terraform, CI), `analyze_openapi`, `analyze_bpmn`, `analyze_git`. Their output is a Graph IR file you can reduce with `transform_graph` (filter, collapse by folder, focus on a node and its neighbours) and inspect with `query_graph` (cycles, fan-in/out, paths, orphans) before drawing with `render_graph`.
 
-Hand-written diagrams: `render_graph` for node-and-edge diagrams (flowchart, architecture, org chart, network, tree), `render_diagram` for the custom kinds (sequence, fishbone, SWOT, Venn, comparison matrix, timeline, railroad, 2x2, pyramid, cycle, Gantt), `export_mermaid` when the user wants Mermaid source to paste elsewhere.
+Hand-written diagrams: `render_graph` for node-and-edge diagrams (flowchart, architecture, org chart, network, tree), `render_diagram` for the custom kinds (sequence, fishbone, SWOT, Venn, comparison matrix, timeline, railroad, 2x2, pyramid, cycle, Gantt) and for charts (bar, line, area, scatter, pie, donut, histogram, boxplot, heatmap, radar, waterfall, chart-funnel, chart-treemap, chart-sunburst, sankey, chord), `export_mermaid` when the user wants Mermaid source to paste elsewhere.
 
 ## Workflow
 

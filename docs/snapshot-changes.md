@@ -7,3 +7,6 @@
 - 2026-10-06T00:30:04.263Z M7a add m7a goldens
 - 2026-10-06T04:21:36.000Z M7b: initial goldens for analyze_calls and analyze_types (m7b.*)
 - 2026-10-06T06:15:35.000Z M7b review fixes: class nodes use the ctor prefix in call graph goldens
+- 2026-10-06T11:42:31.129Z M11 batch A: first goldens for bar, line, area, scatter, pie, donut
+- 2026-10-06T12:02:03.408Z M11 batches B and C goldens (histogram, boxplot, heatmap, radar, waterfall, funnel, treemap, sunburst, sankey, chord)
+- 2026-10-07T09:16:30.565Z M11 review fixes: histogram integer count axis and single bin, radar ring labels, number formatting
