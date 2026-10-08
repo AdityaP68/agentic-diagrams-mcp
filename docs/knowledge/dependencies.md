@@ -16,7 +16,7 @@ Vetting result (2026-10-02): 94 packages total (84 MIT, 7 ISC, 2 BSD-3-Clause, 1
 
 Vetting reports: `docs/knowledge/vet-m2-report.md` (4 packages, no transitive deps, no install scripts), `docs/knowledge/vet-fast-check.md`.
 
-Bundled asset (not an npm dependency): `assets/fonts/DejaVuSans.ttf` v2.37 with `LICENSE-DejaVu.txt` (DejaVu/Bitstream Vera license, permissive), used for text measurement and PNG output.
+Bundled assets (not npm dependencies): `assets/fonts/DejaVuSans.ttf` and `assets/fonts/DejaVuSansMono.ttf`, both v2.37 from the already vetted `dejavu-fonts-ttf@2.37.3` package (the sans is byte-identical to the one extracted earlier; the mono file was added for the line style, sha256 `b4a6c3e4...`), with `LICENSE-DejaVu.txt` (DejaVu/Bitstream Vera license, permissive), used for text measurement and PNG output.
 
 ## Development (exact-pinned)
 

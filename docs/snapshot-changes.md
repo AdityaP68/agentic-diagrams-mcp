@@ -10,3 +10,5 @@
 - 2026-10-06T11:42:31.129Z M11 batch A: first goldens for bar, line, area, scatter, pie, donut
 - 2026-10-06T12:02:03.408Z M11 batches B and C goldens (histogram, boxplot, heatmap, radar, waterfall, funnel, treemap, sunburst, sankey, chord)
 - 2026-10-07T09:16:30.565Z M11 review fixes: histogram integer count axis and single bin, radar ring labels, number formatting
+- 2026-10-08T16:16:16.474Z line style: first goldens for the graph, sequence, swot, bar and donut diagrams in the line-light and line-dark variants
+- 2026-10-08T16:43:54.134Z line style: tone patterns, derived palettes, black or white text on fills (classic pie, donut, heatmap, treemap, sunburst text color); new line-style goldens

@@ -12,16 +12,18 @@ export interface LabelOpts {
   maxWidth: number;
   maxLines: number;
   lineHeight?: number;
+  /** Measure with the monospaced face (the line style's node and edge labels). */
+  mono?: boolean;
 }
 
 const ELLIPSIS = '…';
 
-function fitWord(word: string, fontSize: number, maxWidth: number): string {
+function fitWord(word: string, fontSize: number, maxWidth: number, mono: boolean): string {
   // break an overlong single token by characters
-  if (measureText(word, fontSize) <= maxWidth) return word;
+  if (measureText(word, fontSize, mono) <= maxWidth) return word;
   let out = '';
   for (const ch of word) {
-    if (measureText(out + ch + ELLIPSIS, fontSize) > maxWidth) break;
+    if (measureText(out + ch + ELLIPSIS, fontSize, mono) > maxWidth) break;
     out += ch;
   }
   return out + ELLIPSIS;
@@ -46,15 +48,16 @@ export function cleanLabel(text: string): string {
 
 export function layoutLabel(raw: string, o: LabelOpts): LabelBox {
   const text = cleanLabel(raw);
+  const mono = o.mono === true;
   const lineHeight = o.lineHeight ?? Math.round(o.fontSize * 1.3);
   const words = text.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let cur = '';
   let truncated = false;
   for (const w of words) {
-    const word = fitWord(w, o.fontSize, o.maxWidth);
+    const word = fitWord(w, o.fontSize, o.maxWidth, mono);
     const tryLine = cur ? `${cur} ${word}` : word;
-    if (measureText(tryLine, o.fontSize) <= o.maxWidth) {
+    if (measureText(tryLine, o.fontSize, mono) <= o.maxWidth) {
       cur = tryLine;
     } else {
       if (cur) lines.push(cur);
@@ -72,10 +75,11 @@ export function layoutLabel(raw: string, o: LabelOpts): LabelBox {
   }
   if (truncated && lines.length > 0) {
     let last = lines[lines.length - 1]!;
-    while (last && measureText(last + ELLIPSIS, o.fontSize) > o.maxWidth) last = last.slice(0, -1);
+    while (last && measureText(last + ELLIPSIS, o.fontSize, mono) > o.maxWidth)
+      last = last.slice(0, -1);
     lines[lines.length - 1] = last.trimEnd() + ELLIPSIS;
   }
   if (lines.length === 0) lines.push('');
-  const width = Math.max(...lines.map((l) => measureText(l, o.fontSize)));
+  const width = Math.max(...lines.map((l) => measureText(l, o.fontSize, mono)));
   return { lines, width, height: lines.length * lineHeight };
 }

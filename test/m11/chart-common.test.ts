@@ -177,7 +177,7 @@ describe('sectors', () => {
     expect(full.w).toBeCloseTo(20);
   });
   it('onColor picks a readable text color', () => {
-    expect(onColor('#ffffff')).toBe('#111827');
+    expect(onColor('#ffffff')).toBe('#000000');
     expect(onColor('#000000')).toBe('#ffffff');
   });
 });

@@ -62,7 +62,7 @@ export function renderSunburst(root: FsNode, o: FsRenderOpts): FsRenderResult {
     const r1 = r0 + ring;
     const fill = branchFill(t, branch);
     drawn++;
-    body += `<g class="arc"><title>${esc(tipText(path, node, o.metric))}</title><path d="${arcPath(r0, r1, a0, a1)}" fill="${fill}" fill-rule="evenodd" stroke="${t.bg}" stroke-width="1"${node.collapsed ? ' stroke-dasharray="3 2"' : ''}/>`;
+    body += `<g class="arc"><title>${esc(tipText(path, node, o.metric))}</title><path d="${arcPath(r0, r1, a0, a1)}" fill="${fill}" fill-rule="evenodd" stroke="${t.line ? t.nodeStroke : t.bg}" stroke-width="1"${node.collapsed ? ' stroke-dasharray="3 2"' : ''}/>`;
     const mid = (a0 + a1) / 2;
     const rm = (r0 + r1) / 2;
     const arcLen = (a1 - a0) * rm;

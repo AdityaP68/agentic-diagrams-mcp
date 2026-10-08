@@ -8,7 +8,7 @@ export { safeText };
 import { SYSTEM_FONT_STACK, measureText } from '../font.ts';
 import { layoutLabel } from '../labels.ts';
 import { esc, n } from '../svg.ts';
-import { THEMES, type Theme, type ThemeName } from '../theme.ts';
+import { THEMES, toneDefs, type Theme, type ThemeName } from '../theme.ts';
 
 export const FONT = 13;
 export const SMALL = 11;
@@ -87,6 +87,39 @@ const EXTRA: Record<ThemeName, Omit<Pal, 't'>> = {
     muted: '#1e293b',
     head: '#334155',
     bar: '#64748b',
+  },
+  // the line style: no tinted fills; emphasis is a strong outline (the accent) and inverted black nodes
+  'line-light': {
+    hl: 'url(#tone-accent-hatch)',
+    hlStroke: '#227702',
+    dep: 'url(#tone-cross)',
+    path: 'url(#tone-accent-dots)',
+    sorted: 'url(#tone-hatch)',
+    pivot: 'url(#tone-dense)',
+    range: 'url(#tone-dots)',
+    redFill: '#ffffff',
+    redStroke: '#c62828',
+    blackFill: '#000000',
+    blackText: '#ffffff',
+    muted: '#ffffff',
+    head: 'url(#tone-dots)',
+    bar: '#000000',
+  },
+  'line-dark': {
+    hl: 'url(#tone-accent-hatch)',
+    hlStroke: '#83d670',
+    dep: 'url(#tone-cross)',
+    path: 'url(#tone-accent-dots)',
+    sorted: 'url(#tone-hatch)',
+    pivot: 'url(#tone-dense)',
+    range: 'url(#tone-dots)',
+    redFill: '#000000',
+    redStroke: '#ff7b7b',
+    blackFill: '#ffffff',
+    blackText: '#000000',
+    muted: '#000000',
+    head: 'url(#tone-dots)',
+    bar: '#ffffff',
   },
 };
 export const pal = (theme: ThemeName): Pal => ({ t: THEMES[theme], ...EXTRA[theme] });
@@ -309,7 +342,7 @@ export function rectEdge(
 export function wrapSvg(w: number, h: number, p: Pal, body: string): string {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${esc(SYSTEM_FONT_STACK)}">` +
-    `<rect width="${w}" height="${h}" fill="${p.t.bg}"/>${body}</svg>\n`
+    `${toneDefs(p.t, body)}<rect width="${w}" height="${h}" fill="${p.t.bg}"/>${body}</svg>\n`
   );
 }
 

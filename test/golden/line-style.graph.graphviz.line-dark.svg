@@ -1,0 +1,106 @@
+<svg width="798pt" height="317pt"
+ viewBox="0.00 0.00 798.00 317.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 295.6)">
+<title>G</title>
+<polygon fill="#000000" stroke="none" points="-21.6,21.6 -21.6,-295.6 776.72,-295.6 776.72,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<polygon fill="#000000" stroke="#ffffff" points="330.07,-115 330.07,-266 705.12,-266 705.12,-115 330.07,-115"/>
+<text xml:space="preserve" text-anchor="middle" x="379.6" y="-251.2" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#a8a8a8">Order domain</text>
+</g>
+<g id="node1" class="node">
+<title>n2</title>
+<g id="a_node1"><a xlink:title="orders">
+<path fill="none" stroke="#ffffff" d="M420.06,-230C420.06,-230 364.06,-230 364.06,-230 358.06,-230 352.06,-224 352.06,-218 352.06,-218 352.06,-206 352.06,-206 352.06,-200 358.06,-194 364.06,-194 364.06,-194 420.06,-194 420.06,-194 426.06,-194 432.06,-200 432.06,-206 432.06,-206 432.06,-218 432.06,-218 432.06,-224 426.06,-230 420.06,-230"/>
+<text xml:space="preserve" text-anchor="middle" x="392.06" y="-208.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Orders</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>n4</title>
+<g id="a_node3"><a xlink:title="inventory">
+<path fill="none" stroke="#ffffff" d="M679.12,-230C679.12,-230 599.13,-230 599.13,-230 593.13,-230 587.13,-224 587.13,-218 587.13,-218 587.13,-206 587.13,-206 587.13,-200 593.13,-194 599.13,-194 599.13,-194 679.12,-194 679.12,-194 685.12,-194 691.12,-200 691.12,-206 691.12,-206 691.12,-218 691.12,-218 691.12,-224 685.12,-230 679.12,-230"/>
+<text xml:space="preserve" text-anchor="middle" x="639.12" y="-208.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Inventory</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#ffffff" d="M432.44,-212C471.68,-212 532.46,-212 577.79,-212"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="585.71,-212 577.71,-215.6 582.92,-212 577.71,-212 577.71,-212 577.71,-212 582.92,-212 577.71,-208.4 585.71,-212"/>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="db">
+<path fill="none" stroke="#ffffff" d="M675.12,-101C675.12,-101 603.13,-101 603.13,-101 597.13,-101 591.13,-95 591.13,-89 591.13,-89 591.13,-77 591.13,-77 591.13,-71 597.13,-65 603.13,-65 603.13,-65 675.12,-65 675.12,-65 681.12,-65 687.12,-71 687.12,-77 687.12,-77 687.12,-89 687.12,-89 687.12,-95 681.12,-101 675.12,-101"/>
+<text xml:space="preserve" text-anchor="middle" x="639.12" y="-79.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Database</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#ffffff" d="M429.38,-193.61C451.76,-181.1 480.11,-163.03 501.13,-142 513.85,-129.27 508.32,-118.24 523.13,-108 540.25,-96.15 561.96,-89.78 581.89,-86.39"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="589.7,-85.22 582.32,-89.97 586.95,-85.63 581.79,-86.41 581.79,-86.41 581.79,-86.41 586.95,-85.63 581.25,-82.85 589.7,-85.22"/>
+</g>
+<g id="node2" class="node">
+<title>n3</title>
+<g id="a_node2"><a xlink:title="payments">
+<path fill="none" stroke="#ffffff" d="M428.06,-165C428.06,-165 356.07,-165 356.07,-165 350.07,-165 344.07,-159 344.07,-153 344.07,-153 344.07,-141 344.07,-141 344.07,-135 350.07,-129 356.07,-129 356.07,-129 428.06,-129 428.06,-129 434.06,-129 440.06,-135 440.06,-141 440.06,-141 440.06,-153 440.06,-153 440.06,-159 434.06,-165 428.06,-165"/>
+<text xml:space="preserve" text-anchor="middle" x="392.06" y="-143.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Payments</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#ffffff" d="M440.38,-131.85C464.94,-124.23 495.51,-115.13 523.13,-108 542.08,-103.11 562.96,-98.37 581.66,-94.37"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="589.46,-92.71 582.38,-97.89 586.74,-93.29 581.63,-94.37 581.63,-94.37 581.63,-94.37 586.74,-93.29 580.89,-90.85 589.46,-92.71"/>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="ext">
+<path fill="none" stroke="#ffb347" stroke-dasharray="5,2" d="M743.12,-36C743.12,-36 535.13,-36 535.13,-36 529.13,-36 523.13,-30 523.13,-24 523.13,-24 523.13,-12 523.13,-12 523.13,-6 529.13,0 535.13,0 535.13,0 743.12,0 743.12,0 749.12,0 755.12,-6 755.12,-12 755.12,-12 755.12,-24 755.12,-24 755.12,-30 749.12,-36 743.12,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="639.12" y="-14.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Card network (not analyzed)</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#ffb347" stroke-dasharray="5,2" d="M417.59,-128.53C430.75,-118.66 447.26,-106.32 462.06,-95.4 489.07,-75.49 492.97,-65.72 523.13,-51 532,-46.67 541.55,-42.8 551.22,-39.39"/>
+<polygon fill="#ffb347" stroke="#ffb347" points="558.57,-36.89 552.16,-42.87 555.94,-37.78 551,-39.46 551,-39.46 551,-39.46 555.94,-37.78 549.84,-36.05 558.57,-36.89"/>
+<text xml:space="preserve" text-anchor="middle" x="481.59" y="-98.55" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10.50" fill="#a8a8a8">authorize</text>
+</g>
+<g id="node4" class="node">
+<title>n0</title>
+<g id="a_node4"><a xlink:title="client">
+<path fill="none" stroke="#ffffff" d="M68,-197C68,-197 12,-197 12,-197 6,-197 0,-191 0,-185 0,-185 0,-173 0,-173 0,-167 6,-161 12,-161 12,-161 68,-161 68,-161 74,-161 80,-167 80,-173 80,-173 80,-185 80,-185 80,-191 74,-197 68,-197"/>
+<text xml:space="preserve" text-anchor="middle" x="40" y="-175.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">Client</text>
+</a>
+</g>
+</g>
+<g id="node5" class="node">
+<title>n1</title>
+<g id="a_node5"><a xlink:title="api">
+<path fill="none" stroke="#83d670" stroke-width="2.4" d="M260.09,-197C260.09,-197 168.09,-197 168.09,-197 162.09,-197 156.09,-191 156.09,-185 156.09,-185 156.09,-173 156.09,-173 156.09,-167 162.09,-161 168.09,-161 168.09,-161 260.09,-161 260.09,-161 266.09,-161 272.09,-167 272.09,-173 272.09,-173 272.09,-185 272.09,-185 272.09,-191 266.09,-197 260.09,-197"/>
+<text xml:space="preserve" text-anchor="middle" x="214.09" y="-175.4" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="12.00" fill="#ffffff">API gateway</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#ffffff" d="M80.48,-179C99.93,-179 123.92,-179 146.13,-179"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="153.97,-179 145.97,-182.6 151.19,-179 145.97,-179 145.97,-179 145.97,-179 151.19,-179 145.97,-175.4 153.97,-179"/>
+<text xml:space="preserve" text-anchor="middle" x="118.04" y="-182.15" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10.50" fill="#a8a8a8">HTTPS</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#ffffff" d="M273.2,-189.9C295.71,-194.12 321.18,-198.9 342.68,-202.93"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="350.43,-204.38 341.9,-206.44 347.69,-203.87 342.56,-202.9 342.56,-202.9 342.56,-202.9 347.69,-203.87 343.23,-199.37 350.43,-204.38"/>
+</g>
+<g id="edge3" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#ffffff" d="M273.2,-168.43C292.99,-164.83 315.08,-160.82 334.73,-157.24"/>
+<polygon fill="#ffffff" stroke="#ffffff" points="342.37,-155.85 335.14,-160.83 339.63,-156.35 334.5,-157.29 334.5,-157.29 334.5,-157.29 339.63,-156.35 333.86,-153.74 342.37,-155.85"/>
+<text xml:space="preserve" text-anchor="middle" x="308.08" y="-167.11" font-family="ui-monospace, SFMono-Regular, Menlo, DejaVu Sans Mono, monospace" font-size="10.50" fill="#a8a8a8">charge</text>
+</g>
+</g>
+</svg>

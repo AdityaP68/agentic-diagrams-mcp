@@ -18,6 +18,8 @@
 
 ## Process
 
+- Names say what a thing is, for readers who did not follow the build: no milestone codes (`m5`, `M11`) in new files, folders, tests, goldens, docs, tags or ids. Existing ones: `docs/plans/naming-cleanup.md`.
+
 - Plan first (`docs/plans/`), tests first from the spec, one tool per black-box writer and at most one writer per milestone; independent Opus review of the highest-risk component is never optional. Add each review finding as a regression test.
 - Run `test/harness/analyzer-invariants.test.ts` (no file text in output, valid IR, unique ids, determinism) for every new analyzer: extend its fixture instead of writing ad hoc leak tests.
 - Budget: the estimate comes from the previous similar milestone's actual (output + helper reports), not a fresh guess; helpers (writers, reviewers) are budgeted up front (about 120-150k each) and added to the running total before spawning more; stop and report at 1.4x. Rate-limit kills double helper cost.

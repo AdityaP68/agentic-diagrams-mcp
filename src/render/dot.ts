@@ -1,16 +1,8 @@
 // Deterministic IR -> Graphviz DOT. Ids are never emitted as DOT identifiers (n0, n1, ... instead), and every
 // string goes through quote(), so labels cannot inject DOT syntax. Pure; worker-safe.
-import { FONT_FAMILY } from './font.ts';
+import { FONT_FAMILY, MONO_FONT_FAMILY } from './font.ts';
 import { cleanLabel } from './labels.ts';
-import {
-  EDGE_FONT_SIZE,
-  GROUP_FONT_SIZE,
-  HIGHLIGHT_WIDTH,
-  isLarge,
-  type Model,
-  type Rankdir,
-} from './model.ts';
-import { FONT_SIZE } from './theme.ts';
+import { GROUP_FONT_SIZE, HIGHLIGHT_WIDTH, isLarge, type Model, type Rankdir } from './model.ts';
 
 export function quote(s: string): string {
   // & first: Graphviz decodes HTML entities in labels, which ELK would show literally
@@ -31,6 +23,9 @@ function labelOf(lines: string[]): string {
 
 export function toDot(m: Model, rankdir: Rankdir): string {
   const t = m.theme;
+  const line = t.line;
+  // the line style: unfilled rounded boxes in ink, open arrowheads, monospaced labels (no pills or dots in Graphviz)
+  const nodeFont = line ? MONO_FONT_FAMILY : FONT_FAMILY;
   const out: string[] = [];
   const kw = m.directed ? 'digraph' : 'graph';
   const op = m.directed ? '->' : '--';
@@ -39,10 +34,10 @@ export function toDot(m: Model, rankdir: Rankdir): string {
     `  graph [rankdir=${rankdir}, bgcolor=${quote(t.bg)}, pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true${isLarge(m) ? ', mclimit=0.2, nslimit=4, nslimit1=4, splines=line' : ''}, fontname=${quote(FONT_FAMILY)}, fontsize=${GROUP_FONT_SIZE}, fontcolor=${quote(t.mutedText)}];`,
   );
   out.push(
-    `  node [shape=box, style="rounded,filled", fixedsize=true, fontname=${quote(FONT_FAMILY)}, fontsize=${FONT_SIZE}, fontcolor=${quote(t.text)}, color=${quote(t.nodeStroke)}, penwidth=1.2];`,
+    `  node [shape=box, style=${line ? '"rounded"' : '"rounded,filled"'}, fixedsize=true, fontname=${quote(nodeFont)}, fontsize=${m.fontSize}, fontcolor=${quote(t.text)}, color=${quote(t.nodeStroke)}, penwidth=${line ? 1 : 1.2}];`,
   );
   out.push(
-    `  edge [color=${quote(t.edge)}, arrowsize=0.8, fontname=${quote(FONT_FAMILY)}, fontsize=${EDGE_FONT_SIZE}, fontcolor=${quote(t.mutedText)}];`,
+    `  edge [color=${quote(t.edge)}, arrowsize=0.8${line ? ', arrowhead=vee, penwidth=1' : ''}, fontname=${quote(nodeFont)}, fontsize=${m.edgeFontSize}, fontcolor=${quote(t.mutedText)}];`,
   );
 
   const childGroups = new Map<string | undefined, number[]>();
@@ -65,8 +60,8 @@ export function toDot(m: Model, rankdir: Rankdir): string {
       `color=${quote(n.highlight ? m.highlight : n.stroke)}`,
       `tooltip=${tip(n.id)}`,
     ];
-    if (n.unresolved) attrs.push('style="rounded,filled,dashed"');
-    if (n.highlight) attrs.push(`penwidth=${HIGHLIGHT_WIDTH}`, 'peripheries=2');
+    if (n.unresolved) attrs.push(line ? 'style="rounded,dashed"' : 'style="rounded,filled,dashed"');
+    if (n.highlight) attrs.push(`penwidth=${HIGHLIGHT_WIDTH}`, ...(line ? [] : ['peripheries=2']));
     return `${indent}n${i} [${attrs.join(', ')}];`;
   };
 
@@ -74,7 +69,7 @@ export function toDot(m: Model, rankdir: Rankdir): string {
     const gr = m.groups[gi]!;
     out.push(`${indent}subgraph ${quote(`cluster_${gi}`)} {`);
     out.push(
-      `${indent}  label=${labelOf(gr.label.lines)}; labeljust=l; style="rounded,filled"; fillcolor=${quote(t.clusterFill)}; color=${quote(t.clusterStroke)}; margin=14;`,
+      `${indent}  label=${labelOf(gr.label.lines)}; labeljust=l; style=${line ? '"solid"' : '"rounded,filled"'}; fillcolor=${quote(t.clusterFill)}; color=${quote(t.clusterStroke)}; margin=14;`,
     );
     for (const c of childGroups.get(gr.id) ?? []) emitGroup(c, `${indent}  `);
     for (const ni of groupNodes.get(gr.id) ?? []) out.push(nodeStmt(ni, `${indent}  `));

@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "line-style",
+    "milestone": "line-style",
+    "title": "Opt-in line style (monochrome, pills, dotted groups, one accent)",
+    "estimate_fresh_tokens": 215000,
+    "baseline_est_fresh_tokens": 430000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

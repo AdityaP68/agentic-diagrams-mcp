@@ -30,8 +30,8 @@ Read `docs/STATE.md` first, every session.
 - Delegate "where is X" exploration to `explorer`; milestone-end review goes to `reviewer`.
 - After any user correction, append one line to `docs/lessons.md` in the same turn; if it is a rule that should always apply, also add it to `docs/rules.md` (keep that file under 45 lines).
 - Budget: each task has an estimate in the ledger. Past 1.5x, stop and report why.
-- Git: local only, no push. One commit per milestone `M<n>: <title>` + tag `m<n>`, after criteria pass and
-  `npm run check` is green; task commits `M<n>/<id>: ...` are fine. End commits with the Co-Authored-By trailer.
+- Git: local only, no push. One commit per piece of work titled by what it is (`Charts: ...`) + a descriptive tag
+  (`charts`), after criteria pass and `npm run check` is green. End commits with the Co-Authored-By trailer.
 - Decisions (brief §10): config file `diagram-mcp.config.json` + `DIAGRAM_MCP_*` env overrides; Chromium path in v1.1;
   no Serena/code-review-graph adapters in v1 (own Tree-sitter); plugin installed from a local path.
 

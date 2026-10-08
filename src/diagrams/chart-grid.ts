@@ -65,6 +65,9 @@ export type Heatmap = z.infer<typeof HeatmapSchema>;
 const RAMP = {
   light: ['#eef4fb', '#08306b'],
   dark: ['#12263f', '#9ad1ff'],
+  // the line style: one hue, the accent, from the page color to full strength
+  'line-light': ['#ffffff', '#227702'],
+  'line-dark': ['#000000', '#83d670'],
 } as const;
 export function renderHeatmap(spec: Heatmap, theme: ThemeName): DiagramSvg {
   const c = new Canvas(theme);

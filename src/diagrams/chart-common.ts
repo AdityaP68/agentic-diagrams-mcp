@@ -43,10 +43,65 @@ export const plotHeight = (s: { height?: number | undefined }): number => s.heig
 export const PALETTE: Record<ThemeName, string[]> = {
   light: ['#0072b2', '#d55e00', '#009e73', '#cc79a7', '#e69f00', '#56b4e9', '#7a6f00', '#555555'],
   dark: ['#56b4e9', '#ff8c42', '#2ee6a8', '#f0a6d2', '#ffc24b', '#8fd3ff', '#e5d85c', '#cbd5e1'],
+  // the line style: 24 colors derived with scripts/palette.mjs (OKLCH, one lightness per page and pass, hues spread
+  // from the accent): none repeats before 24 and every one is at least 5.3:1 on its page (7.8:1 on black)
+  'line-light': [
+    '#000000',
+    '#227702',
+    '#0961bb',
+    '#ac3031',
+    '#843fa0',
+    '#815b04',
+    '#067272',
+    '#a13170',
+    '#4d4d4d',
+    '#015c41',
+    '#413aa0',
+    '#7b3702',
+    '#811968',
+    '#554f02',
+    '#01566a',
+    '#900d30',
+    '#6b6b6b',
+    '#056662',
+    '#6d389e',
+    '#774f02',
+    '#9b204c',
+    '#406503',
+    '#045c93',
+    '#973201',
+  ],
+  'line-dark': [
+    '#ffffff',
+    '#83d670',
+    '#91c1ff',
+    '#ffa098',
+    '#e19fff',
+    '#f3b01d',
+    '#06d8d9',
+    '#ff98ca',
+    '#d4d4d4',
+    '#54f8bd',
+    '#cfd4fe',
+    '#fecbaf',
+    '#ffc2e9',
+    '#e8dd4d',
+    '#95e5ff',
+    '#ffc7ca',
+    '#a8a8a8',
+    '#03bdb6',
+    '#bc88f4',
+    '#da950b',
+    '#f57597',
+    '#83b83f',
+    '#3cacff',
+    '#f67d51',
+  ],
 };
 /** Series i: the palette color, lighter on the second pass and darker on the third (colors never silently repeat). */
 export const seriesColor = (theme: ThemeName, i: number): string => {
   const p = PALETTE[theme];
+  if (theme === 'line-light' || theme === 'line-dark') return p[i % p.length]!;
   const base = p[i % p.length]!;
   const pass = Math.floor(i / p.length) % 3;
   return pass === 0 ? base : pass === 1 ? mix(base, '#ffffff', 0.5) : mix(base, '#000000', 0.45);
@@ -585,14 +640,19 @@ export function textFitsSector(
   });
 }
 
-/** Text color readable on a #rrggbb fill (WCAG relative luminance threshold). */
+/**
+ * Black or white text, whichever has the higher WCAG contrast on a #rrggbb fill. With pure black and white the worst
+ * case (the crossover at a luminance of 0.179) is still 4.58:1, so every fill gets readable text.
+ */
 export function onColor(hex: string): string {
   const v = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   const lum = 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!;
-  return lum > 0.35 ? '#111827' : '#ffffff';
+  const white = 1.05 / (lum + 0.05);
+  const dark = (lum + 0.05) / 0.05;
+  return white >= dark ? '#ffffff' : '#000000';
 }
 
 export type { Theme };

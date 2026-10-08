@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { measureText, SYSTEM_FONT_STACK } from '../render/font.ts';
 import { cleanLabel, layoutLabel } from '../render/labels.ts';
 import { esc, n } from '../render/svg.ts';
-import { THEMES, type Theme, type ThemeName } from '../render/theme.ts';
+import { THEMES, toneDefs, type Theme, type ThemeName } from '../render/theme.ts';
 
 export type { Theme, ThemeName };
 export { THEMES, esc, n, cleanLabel };
@@ -321,7 +321,7 @@ export class Canvas {
     if (o.id !== undefined) this.boxes.push({ id: o.id, group: o.group ?? 'boxes', rect: r });
     this.parts.push(
       wrapTitle(
-        `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}"${o.rx ? ` rx="${n(o.rx)}"` : ''}${attrs(o)}/>`,
+        `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}"${o.rx ? ` rx="${n(this.t.line && o.rx >= 6 && r.h <= 40 ? r.h / 2 : o.rx)}"` : ''}${attrs(o)}/>`,
         o.title,
       ),
     );
@@ -464,7 +464,7 @@ export class Canvas {
       dx === 0 && dy === 0 ? body : `<g transform="translate(${n(dx)} ${n(dy)})">${body}</g>`;
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="${esc(SYSTEM_FONT_STACK)}" role="img">` +
-      `<title>${esc(cleanLabel(name) || 'diagram')}</title>` +
+      `<title>${esc(cleanLabel(name) || 'diagram')}</title>${toneDefs(t, body)}` +
       `<rect width="${width}" height="${height}" fill="${t.bg}"/>${g}</svg>\n`;
     // attribute values only: user text lives in element content, where markup quotes are escaped
     if (/="[^"]*(?:NaN|Infinity)/.test(svg)) throw new Error('non-finite coordinate in diagram');

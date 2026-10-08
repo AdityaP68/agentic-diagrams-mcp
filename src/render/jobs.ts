@@ -11,7 +11,14 @@ import type { FsNode } from '../fs/walk.ts';
 import { CUSTOM, type CustomName } from './custom/index.ts';
 import { toDot } from './dot.ts';
 import { layoutElk } from './elk.ts';
-import { FONT_FAMILY, SYSTEM_FONT_STACK, fontBytes } from './font.ts';
+import {
+  FONT_FAMILY,
+  MONO_FONT_FAMILY,
+  MONO_FONT_STACK,
+  SYSTEM_FONT_STACK,
+  fontBytes,
+  monoFontBytes,
+} from './font.ts';
 import { buildModel, type RenderOptions } from './model.ts';
 
 export interface PngVariant {
@@ -52,6 +59,10 @@ export function normalizeSvg(svg: string): string {
       .replace(/<!DOCTYPE[^>]*>\s*/g, '')
       .replace(/<!--[\s\S]*?-->\s*/g, '')
       .replace(
+        new RegExp(`font-family="${MONO_FONT_FAMILY}"`, 'g'),
+        `font-family="${MONO_FONT_STACK}"`,
+      )
+      .replace(
         new RegExp(`font-family="${FONT_FAMILY}"`, 'g'),
         `font-family="${SYSTEM_FONT_STACK}"`,
       )
@@ -83,18 +94,31 @@ function initResvg(): Promise<void> {
   return (wasmPromise ??= initWasm(readFileSync(wasmPath)));
 }
 
-async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
-  await initResvg();
-  const font = {
-    fontBuffers: [fontBytes()],
+/**
+ * The fonts resvg gets for a drawing. The mono face is loaded only for drawings that use it: glyphs missing from the
+ * sans would otherwise fall back to the mono face and change the bytes of classic PNGs.
+ */
+export function pngFontOptions(svg: string) {
+  const usesMono = svg.includes(MONO_FONT_STACK);
+  return {
+    fontBuffers: usesMono ? [fontBytes(), monoFontBytes()] : [fontBytes()],
     loadSystemFonts: false,
     defaultFontFamily: FONT_FAMILY,
     sansSerifFamily: FONT_FAMILY,
     serifFamily: FONT_FAMILY,
-    monospaceFamily: FONT_FAMILY,
+    monospaceFamily: usesMono ? MONO_FONT_FAMILY : FONT_FAMILY,
   };
+}
+
+async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
+  await initResvg();
+  const font = pngFontOptions(svg);
   // PNG always uses the bundled font so output is identical on every machine
-  const forPng = svg.split(SYSTEM_FONT_STACK).join(FONT_FAMILY);
+  const forPng = svg
+    .split(SYSTEM_FONT_STACK)
+    .join(FONT_FAMILY)
+    .split(MONO_FONT_STACK)
+    .join(MONO_FONT_FAMILY);
   const probe = new Resvg(forPng, { font });
   const natural = { w: probe.width, h: probe.height };
   probe.free();

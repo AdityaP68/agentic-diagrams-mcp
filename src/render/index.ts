@@ -6,10 +6,11 @@ import { dirname, join } from 'node:path';
 import { DiagramError } from '../errors.ts';
 import type { Graph } from '../ir/schema.ts';
 import { assertWithin, type Sandbox } from '../sandbox.ts';
-import { fontBytes } from './font.ts';
+import { fontBytes, monoFontBytes } from './font.ts';
 import type { PngVariant } from './jobs.ts';
 import type { Rankdir } from './model.ts';
 import { runInWorker, withRenderSlot } from './pool.ts';
+import { getRenderStyle } from './style.ts';
 import type { ThemeName } from './theme.ts';
 
 /** Bump when output bytes change on purpose (invalidates content-hash names). */
@@ -71,7 +72,9 @@ const within = (g: Graph, engine: 'graphviz' | 'elk') =>
 /** Auto: ELK for small grouped graphs with edges (good compound layout), Graphviz otherwise. */
 export function chooseEngine(g: Graph, choice: EngineChoice): 'graphviz' | 'elk' {
   if (choice !== 'auto') return choice;
-  return g.groups.length > 0 && g.edges.length > 0 && within(g, 'elk') ? 'elk' : 'graphviz';
+  // the line style draws pills, dotted groups and rounded orthogonal edges only through ELK: prefer it within its caps
+  const wantsElk = g.groups.length > 0 || getRenderStyle() === 'line';
+  return wantsElk && g.edges.length > 0 && within(g, 'elk') ? 'elk' : 'graphviz';
 }
 
 /** The configured node and edge limits apply to every graph that is drawn, however it was loaded. */
@@ -117,6 +120,7 @@ function pkgVersion(name: string): string {
 }
 
 let fingerprint: string | undefined;
+let monoHash: string | undefined;
 /** Everything outside the IR that changes output bytes: engine versions, bundled font, PNG policy, our render version. */
 export function engineFingerprint(): string {
   fingerprint ??= createHash('sha256')
@@ -132,7 +136,10 @@ export function engineFingerprint(): string {
       ]),
     )
     .digest('hex');
-  return fingerprint;
+  // the style changes every drawn byte: a style switch must never reuse a file name of the other style
+  if (getRenderStyle() !== 'line') return fingerprint;
+  monoHash ??= createHash('sha256').update(monoFontBytes()).digest('hex').slice(0, 12);
+  return `${fingerprint}-line-${monoHash}`;
 }
 
 /** `attrs.highlight` changes the drawing; appended only when present so existing names stay stable. */

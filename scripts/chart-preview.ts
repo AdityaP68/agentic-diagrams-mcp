@@ -5,10 +5,15 @@ import { createRequire } from 'node:module';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 import { drawDiagram } from '../src/diagrams/index.ts';
 import { FONT_FAMILY, SYSTEM_FONT_STACK, fontBytes } from '../src/render/font.ts';
-import { SPECS } from '../test/fixtures/m11/specs.ts';
+import { SPECS as M11 } from '../test/fixtures/m11/specs.ts';
+import { SPECS as M6 } from '../test/fixtures/m6/specs.ts';
+
+const SPECS: Record<string, unknown> = { ...M6, ...M11 };
 
 const prefix = process.argv[2] ?? '';
-const theme = process.argv[3] === 'dark' ? 'dark' : 'light';
+const given = process.argv[3] ?? 'light';
+const theme = (['dark', 'line-light', 'line-dark'].includes(given) ? given : 'light') as
+  'light' | 'dark' | 'line-light' | 'line-dark';
 await initWasm(
   readFileSync(createRequire(import.meta.url).resolve('@resvg/resvg-wasm/index_bg.wasm')),
 );

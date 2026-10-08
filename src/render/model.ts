@@ -3,6 +3,8 @@ import type { Graph } from '../ir/schema.ts';
 import { layoutLabel, type LabelBox } from './labels.ts';
 import {
   FONT_SIZE,
+  LINE_EDGE_FONT_SIZE,
+  LINE_FONT_SIZE,
   MIN_NODE_H,
   MIN_NODE_W,
   NODE_MAX_LINES,
@@ -54,6 +56,9 @@ export interface Model {
   theme: Theme;
   /** Color of highlighted nodes and edges (cycles, for example). */
   highlight: string;
+  /** Node label size and edge label size (the line style uses smaller, monospaced labels). */
+  fontSize: number;
+  edgeFontSize: number;
   directed: boolean;
   nodes: MNode[];
   edges: MEdge[];
@@ -66,7 +71,12 @@ export const isLarge = (m: Pick<Model, 'nodes' | 'edges'>) =>
   m.nodes.length + m.edges.length > LARGE_GRAPH;
 
 /** Highlight colors per theme (contrast >= 3:1 on the background); highlighted items also change line style. */
-export const HIGHLIGHT: Record<ThemeName, string> = { light: '#c62828', dark: '#ff7b7b' };
+export const HIGHLIGHT: Record<ThemeName, string> = {
+  light: '#c62828',
+  dark: '#ff7b7b',
+  'line-light': '#227702',
+  'line-dark': '#83d670',
+};
 export const HIGHLIGHT_WIDTH = 2.4;
 
 /** `attrs.highlight` on a node or edge: true (or any non-empty string) marks it. */
@@ -76,24 +86,34 @@ const isHighlighted = (attrs: Record<string, unknown>): boolean =>
 export const EDGE_FONT_SIZE = 11;
 export const GROUP_FONT_SIZE = 12;
 
+/** Round a size up (to the 4 px grid in the line style, to whole pixels otherwise). */
+const GRID = 4;
+const snap = (v: number, line: boolean): number =>
+  line ? Math.ceil(v / GRID) * GRID : Math.ceil(v);
+
 export function buildModel(g: Graph, o: RenderOptions): Model {
   const theme = THEMES[o.theme];
+  const line = theme.line;
+  const fontSize = line ? LINE_FONT_SIZE : FONT_SIZE;
+  const edgeFontSize = line ? LINE_EDGE_FONT_SIZE : EDGE_FONT_SIZE;
   const idx = new Map<string, number>();
   const kinds = [...new Set(g.nodes.flatMap((n) => (n.kind ? [n.kind] : [])))].sort();
   const nodes: MNode[] = g.nodes.map((n, i) => {
     idx.set(n.id, i);
     const label = layoutLabel(n.label ?? n.id, {
-      fontSize: FONT_SIZE,
+      fontSize,
       maxWidth: NODE_MAX_TEXT_WIDTH,
       maxLines: NODE_MAX_LINES,
+      mono: line,
     });
     const unresolved = n.unresolved === true;
     return {
       id: n.id,
       index: i,
       label,
-      width: Math.ceil(Math.max(MIN_NODE_W, label.width + 2 * NODE_PAD_X)),
-      height: Math.ceil(Math.max(MIN_NODE_H, label.height + 2 * NODE_PAD_Y)),
+      // the line style snaps sizes to a 4 px grid (aligned rows and columns); pills need room at the rounded ends
+      width: snap(Math.max(MIN_NODE_W, label.width + 2 * (NODE_PAD_X + (line ? 6 : 0))), line),
+      height: snap(Math.max(line ? 36 : MIN_NODE_H, label.height + 2 * NODE_PAD_Y), line),
       fill: unresolved ? theme.unresolvedFill : fillFor(theme, n.kind, kinds),
       stroke: unresolved ? theme.unresolvedStroke : theme.nodeStroke,
       unresolved,
@@ -106,7 +126,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     source: idx.get(e.source)!,
     target: idx.get(e.target)!,
     label: e.label
-      ? layoutLabel(e.label, { fontSize: EDGE_FONT_SIZE, maxWidth: 160, maxLines: 2 })
+      ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono: line })
       : undefined,
     unresolved: e.unresolved === true,
     highlight: isHighlighted(e.attrs),
@@ -121,5 +141,14 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     }),
     parent: gr.parent,
   }));
-  return { theme, highlight: HIGHLIGHT[o.theme], directed: g.directed, nodes, edges, groups };
+  return {
+    theme,
+    highlight: HIGHLIGHT[o.theme],
+    fontSize,
+    edgeFontSize,
+    directed: g.directed,
+    nodes,
+    edges,
+    groups,
+  };
 }

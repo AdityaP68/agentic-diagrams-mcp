@@ -13,9 +13,9 @@
 
 ## Done since v1 (details in `docs/history/m11-m12.md`, plans in `docs/plans/`)
 
-- M11 (tag `m11`): 16 chart kinds in `render_diagram` (catalog: 94 supported, 14 planned); code `src/diagrams/chart-*.ts`, formats in `docs/knowledge/syntax/<kind>.md`.
-- M12 (tag `m12`): deadlines and limits hold on every path (shared bounded worker pool `src/worker-slots.ts`, cancellation, `publishOut`); full gate green, `maxWorkers: 4` in `vitest.config.ts` (about 8 minutes).
-- M13 (tag `m13`): output goes to a folder per local date inside `outDir`, with an `index.jsonl` record of every diagram (tool, inputs, branch and commit of the working directory, files with hashes, counters); config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1). The agent sees nothing new. Spec: `docs/knowledge/spec.md` (Output layout), plan `docs/plans/m13-daily-record.md`. The test environment forces `flat` (`vitest.config.ts`); the daily layout has its own tests (`test/m13`, `test/e2e/m13`).
+- M11 (tag `m11`): 16 chart kinds in `render_diagram`; formats in `docs/knowledge/syntax/<kind>.md`. M12 (tag `m12`): deadlines and limits hold on every path (bounded worker pool `src/worker-slots.ts`, cancellation); full gate about 8 minutes.
+- M13 (tag `m13`): output in a folder per local date with an `index.jsonl` record of every diagram; config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1); the agent sees nothing new. Spec: Output layout in `docs/knowledge/spec.md`; tests force `flat` (`vitest.config.ts`).
+- Line style (tag `line-style`): opt-in monochrome line art (pills, dotted containers, one accent, mono labels, dark and light variants) for every diagram; config `style` / `DIAGRAM_MCP_STYLE` (`classic` default). Tones (patterns) carry state instead of fills; palettes derived in `scripts/palette.mjs`. Classic output is byte-identical except text color on pie, donut, heatmap, treemap, sunburst. Plan `docs/plans/line-style.md`, tests `test/line-style/`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
 ## Next: the trial (harness built 2026-10-08, waiting for the owner to run it)
@@ -24,14 +24,15 @@ Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`
 
 ## Next steps after that
 
-1. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
-2. Tool-surface consolidation if the eval numbers support it.
+1. Naming cleanup: replace milestone codes (`m5`, `M11`) in paths, goldens, tags and docs, plan `docs/plans/naming-cleanup.md` (owner decisions listed there).
+2. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
+3. Tool-surface consolidation if the eval numbers support it.
 
 ## Process
 
-- Rules are in `docs/rules.md` (loaded every session); `docs/lessons.md` is the append-only archive (grep it). Every milestone: plan in `docs/plans/`, tests first from the spec, `ledger start`, pre-review checklist (including `test/harness/analyzer-invariants.test.ts`), an INDEPENDENT Opus review (it found HIGH issues in M7a, M7b and M10), regression test per finding, `npm run test:full`, commit and tag. Budget: stop and report at 1.4x of output plus helper reports.
-- Parallel runs: `docs/PARALLEL.md`. Worktrees from earlier runs are under `.claude/worktrees/` (all merged; remove with `git worktree remove`).
-- Bash guard false positives: commands with bare `update`/`install` words, `>` followed by text, or code-like heredocs can be blocked; use the Edit and Write tools inside the workspace.
+- Rules are in `docs/rules.md` (loaded every session); `docs/lessons.md` is the append-only archive (grep it). Every milestone: plan in `docs/plans/`, tests first from the spec, `ledger start`, pre-review checklist (including `test/harness/analyzer-invariants.test.ts`), an INDEPENDENT Opus review (found HIGH issues every time), regression test per finding, `npm run test:full`, commit and tag. Budget: stop and report at 1.4x of output plus helper reports.
+- Parallel runs: `docs/PARALLEL.md`. Old worktrees under `.claude/worktrees/` are merged; remove them.
+- Bash guard false positives (see `docs/rules.md`): use the Edit and Write tools inside the workspace.
 
 ## Known follow-ups
 

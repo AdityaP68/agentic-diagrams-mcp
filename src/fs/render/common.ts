@@ -2,7 +2,7 @@
 import { SYSTEM_FONT_STACK } from '../../render/font.ts';
 import { cleanLabel } from '../../render/labels.ts';
 import { esc } from '../../render/svg.ts';
-import type { Theme, ThemeName } from '../../render/theme.ts';
+import { toneDefs, type Theme, type ThemeName } from '../../render/theme.ts';
 import type { Metric } from '../tree.ts';
 import { valueOf } from '../tree.ts';
 import type { FsNode } from '../walk.ts';
@@ -62,7 +62,7 @@ export function branchFill(theme: Theme, i: number): string {
 export function frame(w: number, h: number, theme: Theme, body: string): string {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${esc(SYSTEM_FONT_STACK)}">` +
-    `<rect width="${w}" height="${h}" fill="${theme.bg}"/>${body}</svg>\n`
+    `${toneDefs(theme, body)}<rect width="${w}" height="${h}" fill="${theme.bg}"/>${body}</svg>\n`
   );
 }
 

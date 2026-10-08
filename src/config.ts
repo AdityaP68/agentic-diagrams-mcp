@@ -27,6 +27,7 @@ const FileConfigSchema = z.strictObject({
   readRoots: z.array(z.string().min(1)).min(1).max(32).optional(),
   outDir: z.string().min(1).optional(),
   outLayout: z.enum(['daily', 'flat']).optional(),
+  style: z.enum(['classic', 'line']).optional(),
   limits: LimitsSchema.optional(),
 });
 
@@ -37,6 +38,8 @@ export interface Config {
   outDir: string;
   /** `daily`: files go to a folder per date inside outDir, with an index.jsonl; `flat`: the v1 layout, no record. */
   outLayout?: 'daily' | 'flat';
+  /** `classic` (default) or `line`: the monochrome line-art style (pill nodes, dotted groups, one accent). */
+  style?: 'classic' | 'line';
   limits: z.infer<typeof LimitsSchema>;
 }
 
@@ -178,5 +181,9 @@ export function loadConfig(opts: LoadOptions = {}): Config {
   const layout = z.enum(['daily', 'flat']).safeParse(rawLayout);
   if (!layout.success) throw invalidInput(layout.error, rawLayout, 'DIAGRAM_MCP_OUT_LAYOUT');
 
-  return { readRoots, outDir, outLayout: layout.data, limits };
+  const rawStyle = env.DIAGRAM_MCP_STYLE || file.style || 'classic';
+  const style = z.enum(['classic', 'line']).safeParse(rawStyle);
+  if (!style.success) throw invalidInput(style.error, rawStyle, 'DIAGRAM_MCP_STYLE');
+
+  return { readRoots, outDir, outLayout: layout.data, style: style.data, limits };
 }

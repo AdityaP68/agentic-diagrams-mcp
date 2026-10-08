@@ -10,6 +10,13 @@ export const FONT_FILE = join(
   '../../assets/fonts/DejaVuSans.ttf',
 );
 export const FONT_FAMILY = 'DejaVu Sans';
+export const MONO_FONT_FILE = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../assets/fonts/DejaVuSansMono.ttf',
+);
+export const MONO_FONT_FAMILY = 'DejaVu Sans Mono';
+// same rule as the sans stack: unquoted family names, safe inside a double-quoted attribute
+export const MONO_FONT_STACK = `ui-monospace, SFMono-Regular, Menlo, ${MONO_FONT_FAMILY}, monospace`;
 // unquoted multi-word family names are valid CSS and keep the value safe inside a double-quoted attribute
 export const SYSTEM_FONT_STACK = `ui-sans-serif, system-ui, -apple-system, Segoe UI, ${FONT_FAMILY}, sans-serif`;
 
@@ -18,15 +25,20 @@ interface Metrics {
   advance: (cp: number) => number;
 }
 
-let cached: { bytes: Uint8Array; metrics: Metrics } | undefined;
+const cache = new Map<string, { bytes: Uint8Array; metrics: Metrics }>();
 
 export function fontBytes(): Uint8Array {
-  return load().bytes;
+  return load(FONT_FILE).bytes;
 }
 
-function load() {
-  if (cached) return cached;
-  const buf = readFileSync(FONT_FILE);
+export function monoFontBytes(): Uint8Array {
+  return load(MONO_FONT_FILE).bytes;
+}
+
+function load(file: string) {
+  const hit = cache.get(file);
+  if (hit) return hit;
+  const buf = readFileSync(file);
   const bytes = new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   const tables = new Map<string, number>();
@@ -117,13 +129,14 @@ function load() {
     }
     return a;
   };
-  cached = { bytes, metrics: { unitsPerEm, advance } };
-  return cached;
+  const loaded = { bytes, metrics: { unitsPerEm, advance } };
+  cache.set(file, loaded);
+  return loaded;
 }
 
 /** Width of `text` in px at `fontSize` (single line; no kerning, which keeps it deterministic and slightly conservative). */
-export function measureText(text: string, fontSize: number): number {
-  const { unitsPerEm, advance } = load().metrics;
+export function measureText(text: string, fontSize: number, mono = false): number {
+  const { unitsPerEm, advance } = load(mono ? MONO_FONT_FILE : FONT_FILE).metrics;
   let units = 0;
   for (const ch of text) units += advance(ch.codePointAt(0)!);
   return (units * fontSize) / unitsPerEm;

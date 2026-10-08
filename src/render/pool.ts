@@ -3,6 +3,7 @@ import { Worker } from 'node:worker_threads';
 import { DiagramError } from '../errors.ts';
 import { currentSignal } from '../request-context.ts';
 import { workerSlots } from '../worker-slots.ts';
+import { styleJob } from './style.ts';
 import type { Job, PngResult, SvgResult } from './jobs.ts';
 
 const WORKER_URL = new URL(
@@ -35,7 +36,7 @@ export function runInWorker(
 ): Promise<SvgResult | PngResult[]> {
   const signal = currentSignal();
   return workerSlots.hold(endAt, signal, () =>
-    spawn(job, timeoutMs, Math.max(1, endAt - Date.now()), signal),
+    spawn(styleJob(job as never) as Job, timeoutMs, Math.max(1, endAt - Date.now()), signal),
   );
 }
 
