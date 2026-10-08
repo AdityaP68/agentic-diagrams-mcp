@@ -57,7 +57,13 @@ const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).tri
 function resetRepo(dir, task) {
   if (!dir.startsWith(reposDir))
     throw new Error('refusing to reset a directory outside the repos dir');
-  git(dir, 'reset', '--hard', '--quiet', repos[task.repo].sha);
+  git(
+    dir,
+    'reset',
+    '--hard',
+    '--quiet',
+    repos[task.repo].sha === 'HEAD' ? 'HEAD' : repos[task.repo].sha,
+  );
   git(dir, 'clean', '-fdxq');
 }
 
@@ -73,7 +79,10 @@ function scoreRun(task, answer, artifacts, resultText, calls) {
     truthSize: truth.length,
     ...s,
     ...(task.mode === 'diagram'
-      ? { artifactImages: artifacts.images, coverage: coverage(truth, artifacts.text) }
+      ? {
+          artifactImages: artifacts.images,
+          coverage: coverage(truth, artifacts.text, task.coverageEntities),
+        }
       : {}),
   };
 }
@@ -181,6 +190,8 @@ for (const task of tasks)
       if (r.err) writeFileSync(join(runDir, 'stderr.txt'), r.err);
       const d = digest(r.out.split('\n').filter(Boolean));
       const artifacts = collectArtifacts([join(runDir, 'out'), join(repoDir, 'trial-output')]);
+      if (existsSync(join(repoDir, 'trial-output')))
+        cpSync(join(repoDir, 'trial-output'), join(runDir, 'artifacts'), { recursive: true });
       const sc = scoreRun(
         task,
         extractAnswer(d.resultText),

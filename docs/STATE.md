@@ -20,7 +20,7 @@
 
 ## Next: the trial (harness built 2026-10-08, waiting for the owner to run it)
 
-Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`, steps `docs/trials/README.md`, tooling `scripts/trial/` and `test/trials/` (5 repos at pinned commits, 18 tasks, conditions A without and B with the plugin). `claude -p` cannot run inside a session: the owner runs setup, selftest, probe, the 4-run pilot and the report. Verified here: scoring self-test, truths cross-checked, B starts the server with 18 tools and the skill. Not verified: any model run. The tooling is generic, so the sibling context-harness project (same parent folder) can reuse it. Multi-host support (Copilot, Codex) comes last.
+Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`, steps `docs/trials/README.md`, tooling `scripts/trial/` and `test/trials/` (5 repos at pinned commits plus fixtures for meetings, demos and docs, 24 tasks, conditions A without and B with the plugin). `claude -p` cannot run inside a session: the owner runs setup, selftest, probe, the 4-run pilot and the report. Verified here: scoring self-test, truths cross-checked, B starts the server with 18 tools and the skill. Not verified: any model run. The tooling is generic, so the sibling context-harness project (same parent folder) can reuse it. Multi-host support (Copilot, Codex) comes last.
 
 ## Next steps after that
 

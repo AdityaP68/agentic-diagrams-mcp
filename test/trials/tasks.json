@@ -20,6 +20,11 @@
       "sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
       "note": "polyglot, Kubernetes manifests of 12 deployments"
     },
+    "workspace": {
+      "url": "workspace:test/trials/workspace",
+      "sha": "HEAD",
+      "note": "meeting notes, a flow description, a release plan, metrics and an ADR as plain files: communication tasks with known content"
+    },
     "self": {
       "url": "local:m13",
       "sha": "1bc0c2a1549116f886f06d0b530456b1e19d10b0",
@@ -185,6 +190,148 @@
       "prompt": "In two sentences, explain what src/flask/globals.py provides. No picture is needed.",
       "truth": null,
       "mustMention": ["request"]
+    },
+    {
+      "id": "mtg-action-items",
+      "phase": "meetings",
+      "repo": "workspace",
+      "mode": "diagram",
+      "prompt": "Read meeting-notes.md and create a diagram of its action items by owner and due date that I can show in the follow-up meeting (a timeline, a board, a schedule: whatever fits). Label every action with its id (A1, A2, ...). Items for the ANSWER line: `<action id>-><owner>`, for example `A1->Asha`.",
+      "truth": {
+        "fn": "literal",
+        "args": { "items": ["A1->Asha", "A2->Asha", "A3->Ben", "A4->Chen", "A5->Dana", "A6->Ben"] }
+      },
+      "coverageEntities": ["A1", "A2", "A3", "A4", "A5", "A6", "Asha", "Ben", "Chen", "Dana"]
+    },
+    {
+      "id": "plan-release-gantt",
+      "phase": "planning",
+      "repo": "workspace",
+      "mode": "diagram",
+      "prompt": "Read release-plan.md and create a schedule diagram (a Gantt chart or a dependency diagram) of the release, starting Monday 6 October, that shows the tasks, their durations and their dependencies. Items for the ANSWER line: the dependency edges `<predecessor id>-><successor id>`, for example `T1->T2`.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "T1->T2",
+            "T1->T3",
+            "T2->T4",
+            "T2->T5",
+            "T3->T6",
+            "T4->T6",
+            "T4->T7",
+            "T5->T7",
+            "T6->T8",
+            "T7->T8",
+            "T8->T9"
+          ]
+        }
+      },
+      "coverageEntities": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "Freeze scope",
+        "Security review",
+        "Production release"
+      ]
+    },
+    {
+      "id": "demo-checkout-sequence",
+      "phase": "demos",
+      "repo": "workspace",
+      "mode": "diagram",
+      "prompt": "Read checkout-flow.md and create a sequence diagram of the successful checkout that I can use in a demo. Items for the ANSWER line: the distinct messages as `<sender>-><receiver>` using the actor names (Browser, API, Inventory, Payments, Email), for example `Browser->API`.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Browser->API",
+            "API->Inventory",
+            "Inventory->API",
+            "API->Payments",
+            "Payments->API",
+            "API->Email",
+            "API->Browser"
+          ]
+        }
+      },
+      "coverageEntities": ["Browser", "API", "Inventory", "Payments", "Email"]
+    },
+    {
+      "id": "demo-metrics-chart",
+      "phase": "demos",
+      "repo": "workspace",
+      "mode": "diagram",
+      "prompt": "Read metrics.md and create a chart of revenue and cost by quarter for the demo slides, with the values readable. Items for the ANSWER line: `<quarter>:<revenue>/<cost>`, for example `Q1:120/80`.",
+      "truth": {
+        "fn": "literal",
+        "args": { "items": ["Q1:120/80", "Q2:150/95", "Q3:98/70", "Q4:175/110"] }
+      },
+      "coverageEntities": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "120",
+        "150",
+        "98",
+        "175",
+        "80",
+        "95",
+        "70",
+        "110"
+      ]
+    },
+    {
+      "id": "doc-adr-matrix",
+      "phase": "documentation",
+      "repo": "workspace",
+      "mode": "diagram",
+      "prompt": "Read adr-options.md and create a comparison diagram of the three options against the criteria with their scores, for the ADR in our documentation. Items for the ANSWER line: `<criterion>|<option>|<score>`, for example `Reliability|Database table|4`.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Reliability|Database table|4",
+            "Reliability|Message broker|5",
+            "Reliability|In-memory timer|1",
+            "Operational effort|Database table|3",
+            "Operational effort|Message broker|2",
+            "Operational effort|In-memory timer|5",
+            "Latency|Database table|2",
+            "Latency|Message broker|4",
+            "Latency|In-memory timer|5",
+            "Cost|Database table|4",
+            "Cost|Message broker|2",
+            "Cost|In-memory timer|5"
+          ]
+        }
+      },
+      "coverageEntities": [
+        "Reliability",
+        "Operational effort",
+        "Latency",
+        "Cost",
+        "Database table",
+        "Message broker",
+        "In-memory timer"
+      ]
+    },
+    {
+      "id": "ctl-notes-summary",
+      "phase": "control",
+      "repo": "workspace",
+      "mode": "control",
+      "prompt": "Summarize meeting-notes.md in three bullet points. No picture is needed.",
+      "truth": null,
+      "mustMention": ["idempotency"]
     }
   ],
   "pilot": ["imp-axios-impact", "rev-flask-inheritance"]

@@ -3,7 +3,7 @@
 // OUTSIDE a cloud-synced folder such as iCloud Documents: thousands of small files make the sync daemons compete
 // with the runs and distort timings). Usage: node scripts/trial/setup.mjs [--repos-dir <abs path>]
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,26 @@ const git = (cwd, ...args) =>
 mkdirSync(reposDir, { recursive: true });
 for (const [name, r] of Object.entries(repos)) {
   const dir = join(reposDir, name);
+  if (r.url.startsWith('workspace:')) {
+    // fixture files committed into a fresh repository (recreated every time: it has no history worth keeping)
+    rmSync(dir, { recursive: true, force: true });
+    cpSync(join(root, r.url.slice(10)), dir, { recursive: true });
+    git(dir, 'init', '--quiet');
+    git(dir, '-c', 'user.name=trial', '-c', 'user.email=trial@example.invalid', 'add', '-A');
+    git(
+      dir,
+      '-c',
+      'user.name=trial',
+      '-c',
+      'user.email=trial@example.invalid',
+      'commit',
+      '--quiet',
+      '-m',
+      'fixtures',
+    );
+    console.log(`ready    ${name} (fixtures)`);
+    continue;
+  }
   if (existsSync(join(dir, '.git'))) {
     const head = git(dir, 'rev-parse', 'HEAD');
     if (head === r.sha) {

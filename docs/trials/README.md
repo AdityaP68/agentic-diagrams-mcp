@@ -17,7 +17,7 @@ axios (JavaScript, ES modules), flask (Python), spring-petclinic (Java, JPA, SQL
 
 ## Tasks
 
-16 scored tasks over the SDLC phases (onboarding, design, implementation, review, debugging, release, maintenance), 4 of them in diagram mode (the agent must also produce a diagram; the artifact is scored by coverage of the entities of the truth), and 2 control prompts that need no picture (any diagram tool call there is wasted). Every scored task ends with `ANSWER: [...]` so answers are compared as sets (precision, recall, F1) without a judge.
+21 scored tasks and 3 control prompts. 16 scored tasks are code-derived questions on the five repositories (onboarding, design, implementation, review, debugging, release, maintenance). 5 are **communication** tasks on fixture files in `test/trials/workspace/` (meeting notes, a flow description, a release plan, metrics, an ADR): action items for a follow-up meeting, a release schedule with dependencies, a sequence diagram for a demo, a revenue chart for slides, a comparison diagram for an ADR. 10 scored tasks are in diagram mode (the agent must produce a diagram; the artifact is scored by coverage of the entities the truth names). The 3 control prompts need no picture (any diagram tool call there is wasted). For the communication tasks the baseline A is the realistic alternative: the agent writes Mermaid or plain text itself. Every scored task ends with `ANSWER: [...]` so answers are compared as sets (precision, recall, F1) without a judge.
 
 ## Run it (from a normal terminal; `claude -p` does not work inside a Claude session)
 
@@ -34,7 +34,7 @@ npm run trial:report
 Then, after reading the pilot's cost per run:
 
 ```bash
-node scripts/trial/run.mjs --tasks all --conditions A,B --repeat 1 --repos-dir ~/trial-repos --budget 2   # screening: 18 tasks x 2
+node scripts/trial/run.mjs --tasks all --conditions A,B --repeat 1 --repos-dir ~/trial-repos --budget 2   # screening: 24 tasks x 2
 node scripts/trial/run.mjs --tasks <the interesting ones> --conditions A,B --repeat 5 --repos-dir ~/trial-repos   # depth
 ```
 
@@ -46,4 +46,4 @@ Quality first (F1, and coverage for diagram tasks), then cost, time and turns. F
 
 ## Limits to keep in mind
 
-Answers are set questions, so they favor exact tools; they say nothing about how readable a picture is (a handful of diagrams should be rated by hand: open `diagram-out/trial/runs/<id>/out/`). Git-history questions need history, which only the `self` clone has. One model, one machine: rerun on your daily model before deciding.
+Answers are set questions, so they favor exact tools; they say nothing about how readable a picture is (a handful of diagrams should be rated by hand: open `diagram-out/trial/runs/<id>/out/`). Readability of a picture cannot be scored by a program: open the artifacts of the diagram tasks (the run folder under `diagram-out/trial/runs/`) and rate a handful by hand, side by side. Git-history questions need history, which only the `self` clone has. One model, one machine: rerun on your daily model before deciding.

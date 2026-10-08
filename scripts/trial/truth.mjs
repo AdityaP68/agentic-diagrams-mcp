@@ -213,6 +213,10 @@ function javaFiles(repo, dir) {
 // ---- the truths ----------------------------------------------------------------------------------------------
 
 export const TRUTH = {
+  /** Known by construction: the content of a fixture file is part of the task. */
+  literal({ items }) {
+    return [...items].sort();
+  },
   /** Files in `dir` that directly import `file`. */
   dependents({ repo, dir, file }) {
     return [...reverse(jsGraph(repo, dir)).get(file)].sort();

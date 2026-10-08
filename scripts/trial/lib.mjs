@@ -99,8 +99,8 @@ export function collectArtifacts(dirs) {
 }
 
 /** Share of the truth's entities that appear in the artifacts. */
-export function coverage(truthItems, artifactText) {
-  const ents = [...new Set(truthItems.flatMap(entitiesOf))];
+export function coverage(truthItems, artifactText, explicit) {
+  const ents = explicit ?? [...new Set(truthItems.flatMap(entitiesOf))];
   if (!ents.length) return 1;
   return ents.filter((e) => artifactText.includes(e)).length / ents.length;
 }
