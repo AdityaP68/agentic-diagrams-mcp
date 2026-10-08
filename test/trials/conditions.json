@@ -1,0 +1,52 @@
+{
+  "common": {
+    "claudeArgs": [
+      "--permission-mode",
+      "dontAsk",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config"
+    ],
+    "allowedTools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Write",
+      "Bash(git log:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git show:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(awk:*)",
+      "Bash(sed:*)",
+      "Bash(python3:*)",
+      "Bash(node:*)"
+    ],
+    "suffix": {
+      "facts": "\n\nWork only inside this repository (the current directory). When you are done, end your reply with one line of exactly this form and nothing else on that line: ANSWER: <JSON array of strings>",
+      "diagram": "\n\nWork only inside this repository (the current directory). Use whatever you have to produce the diagram; if you write a file by hand put it under ./trial-output/. When you are done, end your reply with one line of exactly this form and nothing else on that line: ANSWER: <JSON array of strings>",
+      "control": "\n\nWork only inside this repository (the current directory)."
+    }
+  },
+  "conditions": {
+    "A": {
+      "label": "baseline: the same agent, no diagram plugin",
+      "mcp": false,
+      "skill": false
+    },
+    "B": {
+      "label": "diagram-mcp: the diagrams skill and the 18 tools",
+      "mcp": true,
+      "skill": true,
+      "extraAllowed": ["mcp__diagram-mcp"]
+    }
+  }
+}

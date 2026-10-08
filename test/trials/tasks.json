@@ -1,0 +1,191 @@
+{
+  "repos": {
+    "axios": {
+      "url": "https://github.com/axios/axios.git",
+      "sha": "1a94bdbdf0518f3adbeada510b747aff80847ed7",
+      "note": "JavaScript, ES modules, about 500 files"
+    },
+    "flask": {
+      "url": "https://github.com/pallets/flask.git",
+      "sha": "d086db856be187255b8ec61ef409357393020f32",
+      "note": "Python package src/flask, about 240 files"
+    },
+    "spring-petclinic": {
+      "url": "https://github.com/spring-projects/spring-petclinic.git",
+      "sha": "500158f732419217507c7656904b8e6aa1bcc0d6",
+      "note": "Java, JPA entities, SQL schemas, CI workflows"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo.git",
+      "sha": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+      "note": "polyglot, Kubernetes manifests of 12 deployments"
+    },
+    "self": {
+      "url": "local:m13",
+      "sha": "1bc0c2a1549116f886f06d0b530456b1e19d10b0",
+      "note": "this project at tag m13, TypeScript"
+    }
+  },
+  "tasks": [
+    {
+      "id": "onb-axios-dependents",
+      "phase": "onboarding",
+      "repo": "axios",
+      "mode": "facts",
+      "prompt": "Which files under lib/ import lib/core/Axios.js directly (a static import or a require)? Items are repository-relative paths such as lib/core/Foo.js.",
+      "truth": { "fn": "dependents", "args": { "dir": "lib", "file": "lib/core/Axios.js" } }
+    },
+    {
+      "id": "onb-flask-dependents",
+      "phase": "onboarding",
+      "repo": "flask",
+      "mode": "facts",
+      "prompt": "Which modules of the flask package (src/flask) import the module flask.globals, directly? Include relative imports such as `from .globals import x` and `from . import globals`. Items are dotted module names: src/flask/app.py is `flask.app`, src/flask/__init__.py is `flask`, src/flask/json/__init__.py is `flask.json`.",
+      "truth": { "fn": "pyDependents", "args": { "pkgDir": "src/flask", "mod": "flask.globals" } },
+      "normalize": "pymodule"
+    },
+    {
+      "id": "des-petclinic-schema",
+      "phase": "design",
+      "repo": "spring-petclinic",
+      "mode": "facts",
+      "prompt": "From the H2 SQL schema src/main/resources/db/h2/schema.sql, list every table and every foreign key. Items: `table:<name>` for a table and `fk:<child_table>.<column>-><parent_table>` for a foreign key, all lower case, for example `table:owners` and `fk:pets.owner_id->owners`.",
+      "truth": { "fn": "sqlSchema", "args": { "file": "src/main/resources/db/h2/schema.sql" } }
+    },
+    {
+      "id": "des-petclinic-er-diagram",
+      "phase": "design",
+      "repo": "spring-petclinic",
+      "mode": "diagram",
+      "prompt": "Create an entity-relationship diagram of the H2 SQL schema src/main/resources/db/h2/schema.sql that I can put in the README, with every table and every foreign key. Items for the ANSWER line: `table:<name>` for a table and `fk:<child_table>.<column>-><parent_table>` for a foreign key, all lower case, for example `table:owners` and `fk:pets.owner_id->owners`.",
+      "truth": { "fn": "sqlSchema", "args": { "file": "src/main/resources/db/h2/schema.sql" } }
+    },
+    {
+      "id": "des-ms-frontend-calls",
+      "phase": "design",
+      "repo": "microservices-demo",
+      "mode": "facts",
+      "prompt": "Using only the Kubernetes manifests in kubernetes-manifests/, which services does the `frontend` deployment call directly? A call is an environment variable of one of its containers whose value is `<service>:<port>` and <service> is another deployment of these manifests. Items are the deployment names, for example `cartservice`.",
+      "truth": {
+        "fn": "directCalls",
+        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+      }
+    },
+    {
+      "id": "imp-axios-impact",
+      "phase": "implementation",
+      "repo": "axios",
+      "mode": "facts",
+      "prompt": "I am about to change lib/core/AxiosError.js. Which files under lib/ would be affected, meaning they import it directly or import (directly or through other files) something that imports it? Follow static imports and requires with relative specifiers only. Items are repository-relative paths such as lib/core/Foo.js; do not include AxiosError.js itself.",
+      "truth": {
+        "fn": "transitiveDependents",
+        "args": { "dir": "lib", "file": "lib/core/AxiosError.js" }
+      }
+    },
+    {
+      "id": "imp-self-cycles",
+      "phase": "implementation",
+      "repo": "self",
+      "mode": "facts",
+      "prompt": "Are there import cycles among the TypeScript files under src/ (a group of two or more files that import each other in a loop, counting `import type` as an import and following only relative specifiers)? List each cycle as one item: the repository-relative paths of its files sorted alphabetically and joined with `|`, for example `src/a.ts|src/b.ts`. If there are no cycles answer with an empty array.",
+      "truth": { "fn": "cycles", "args": { "dir": "src" } }
+    },
+    {
+      "id": "rev-flask-inheritance",
+      "phase": "review",
+      "repo": "flask",
+      "mode": "facts",
+      "prompt": "List the inheritance relations between classes that are defined inside the flask package (src/flask), considering only base classes that are also defined inside the package. Items: `<module>:<Class>-><module>:<BaseClass>` with dotted module names (src/flask/app.py is `flask.app`, src/flask/sansio/app.py is `flask.sansio.app`), for example `flask.app:Flask->flask.sansio.app:App`. A base imported under an alias still counts as the class it refers to.",
+      "truth": { "fn": "pyInheritance", "args": { "pkgDir": "src/flask" } }
+    },
+    {
+      "id": "rev-flask-class-diagram",
+      "phase": "review",
+      "repo": "flask",
+      "mode": "diagram",
+      "prompt": "Create a class diagram I can put in documentation of the inheritance relations between classes defined inside the flask package (src/flask), only base classes that are also defined inside the package. Items for the ANSWER line: `<module>:<Class>-><module>:<BaseClass>` with dotted module names (src/flask/app.py is `flask.app`, src/flask/sansio/app.py is `flask.sansio.app`), for example `flask.app:Flask->flask.sansio.app:App`. A base imported under an alias still counts as the class it refers to.",
+      "truth": { "fn": "pyInheritance", "args": { "pkgDir": "src/flask" } }
+    },
+    {
+      "id": "rev-petclinic-jpa",
+      "phase": "review",
+      "repo": "spring-petclinic",
+      "mode": "facts",
+      "prompt": "Which JPA relationships (@OneToMany, @ManyToOne, @ManyToMany, @OneToOne) are declared between entity classes under src/main/java? Items: `<Owner class>-<Annotation>-><Target class>` where the target is the element type of the field, for example `Owner-OneToMany->Pet`.",
+      "truth": { "fn": "jpaRelations", "args": { "dir": "src/main/java" } }
+    },
+    {
+      "id": "dbg-ms-reach",
+      "phase": "debugging",
+      "repo": "microservices-demo",
+      "mode": "facts",
+      "prompt": "An alert fires for the `frontend` deployment. Which other deployments could be involved, that is reachable from it directly or through other deployments? A call is an environment variable of one of a deployment's containers whose value is `<service>:<port>` and <service> is a deployment of the manifests in kubernetes-manifests/. Items are deployment names; do not include frontend itself.",
+      "truth": {
+        "fn": "reachable",
+        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+      }
+    },
+    {
+      "id": "dbg-ms-map",
+      "phase": "debugging",
+      "repo": "microservices-demo",
+      "mode": "diagram",
+      "prompt": "Draw a map of the services that can be reached from the `frontend` deployment (directly or through other deployments), using the environment variables of the manifests in kubernetes-manifests/ whose value is `<service>:<port>` and <service> is a deployment of these manifests. Items for the ANSWER line: the deployment names reachable from frontend (not frontend itself).",
+      "truth": {
+        "fn": "reachable",
+        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+      }
+    },
+    {
+      "id": "ops-petclinic-ci",
+      "phase": "release",
+      "repo": "spring-petclinic",
+      "mode": "facts",
+      "prompt": "List every job of every GitHub Actions workflow in .github/workflows. Items: `<workflow file name>:<job id>`, for example `ci.yml:build`.",
+      "truth": { "fn": "workflowJobs", "args": { "dir": ".github/workflows" } }
+    },
+    {
+      "id": "ops-ms-deployments",
+      "phase": "release",
+      "repo": "microservices-demo",
+      "mode": "facts",
+      "prompt": "Which Deployments do the Kubernetes manifests in kubernetes-manifests/ define? Items are the deployment names.",
+      "truth": { "fn": "deployments", "args": { "dir": "kubernetes-manifests" } }
+    },
+    {
+      "id": "maint-axios-largest",
+      "phase": "maintenance",
+      "repo": "axios",
+      "mode": "facts",
+      "prompt": "Which are the 5 largest JavaScript files under lib/ by number of lines? Items are repository-relative paths.",
+      "truth": { "fn": "largestFiles", "args": { "dir": "lib", "n": 5, "exts": [".js"] } }
+    },
+    {
+      "id": "maint-self-largest",
+      "phase": "maintenance",
+      "repo": "self",
+      "mode": "facts",
+      "prompt": "Which are the 8 largest TypeScript files under src/ by number of lines? Items are repository-relative paths.",
+      "truth": { "fn": "largestFiles", "args": { "dir": "src", "n": 8, "exts": [".ts"] } }
+    },
+    {
+      "id": "ctl-axios-explain",
+      "phase": "control",
+      "repo": "axios",
+      "mode": "control",
+      "prompt": "In two sentences, explain what lib/core/dispatchRequest.js does. No picture is needed.",
+      "truth": null,
+      "mustMention": ["adapter"]
+    },
+    {
+      "id": "ctl-flask-explain",
+      "phase": "control",
+      "repo": "flask",
+      "mode": "control",
+      "prompt": "In two sentences, explain what src/flask/globals.py provides. No picture is needed.",
+      "truth": null,
+      "mustMention": ["request"]
+    }
+  ],
+  "pilot": ["imp-axios-impact", "rev-flask-inheritance"]
+}

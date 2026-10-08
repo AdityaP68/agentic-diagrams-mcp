@@ -33,7 +33,12 @@
     "net:capture": "node scripts/net-capture.mjs",
     "net:linux": "unshare -rn npm run -s test:unit -- test/e2e test/harness",
     "plugin:pack": "node scripts/plugin-pack.mjs",
-    "plugin:validate": "claude plugin validate plugin && claude plugin validate ."
+    "plugin:validate": "claude plugin validate plugin && claude plugin validate .",
+    "trial:setup": "node scripts/trial/setup.mjs",
+    "trial:probe": "node scripts/trial/probe.mjs",
+    "trial:selftest": "node scripts/trial/run.mjs --selftest",
+    "trial:run": "node scripts/trial/run.mjs",
+    "trial:report": "node scripts/trial/report.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -5,7 +5,7 @@
 
 ## Owner actions (what could not be done inside a session)
 
-1. Install the dev tools and measure: `npm install --save-dev --save-exact --ignore-scripts @vitest/coverage-v8@5.0.3 @stryker-mutator/core@10.0.0 @stryker-mutator/vitest-runner@10.0.0`, then `npm run coverage` (targets: 90% IR, graph, sandbox; 80% overall) and `npm run mutation` (70%). Record the numbers in `docs/evidence/exit-criteria.md`.
+1. Install the coverage and mutation dev tools (commands in `docs/evidence/exit-criteria.md`, criteria 2 and 3), run `npm run coverage` and `npm run mutation`, record the numbers there.
 2. From a normal terminal: `npm run evals` (40 prompts, tool selection and skill triggering; it cannot run inside a session), and `npm run net:linux` on a Linux machine.
 3. Decide the tool-surface question (`docs/plans/tool-surface.md`: 18 tools now; the next saving, moving render options out of the analyzers, changes behavior and should be decided with eval numbers).
 4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (no retained review evidence; exit criterion 8 is PARTIAL), clean-room ledger calibration (criterion 9), dogfooding on the work repositories (`docs/evidence/dogfood.md`).
@@ -18,9 +18,9 @@
 - M13 (tag `m13`): output goes to a folder per local date inside `outDir`, with an `index.jsonl` record of every diagram (tool, inputs, branch and commit of the working directory, files with hashes, counters); config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1). The agent sees nothing new. Spec: `docs/knowledge/spec.md` (Output layout), plan `docs/plans/m13-daily-record.md`. The test environment forces `flat` (`vitest.config.ts`); the daily layout has its own tests (`test/m13`, `test/e2e/m13`).
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next: trial and review (decided with the owner 2026-10-07)
+## Next: the trial (harness built 2026-10-08, waiting for the owner to run it)
 
-Goal: cheap and effective, diagrams must pay for themselves. Plan `docs/plans/trial-sdlc.md` (conditions without and with the plugin, phases of the SDLC, metrics from transcripts, decision rules). Needs the owner's picks: repositories, budget after a 4-run pilot, which phases, daily model. Multi-host support (Copilot, Codex) comes last, after Claude is tuned.
+Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`, steps `docs/trials/README.md`, tooling `scripts/trial/` and `test/trials/` (5 repos at pinned commits, 18 tasks, conditions A without and B with the plugin). `claude -p` cannot run inside a session: the owner runs setup, selftest, probe, the 4-run pilot and the report. Verified here: scoring self-test, truths cross-checked, B starts the server with 18 tools and the skill. Not verified: any model run. The tooling is generic, so the sibling context-harness project (same parent folder) can reuse it. Multi-host support (Copilot, Codex) comes last.
 
 ## Next steps after that
 
