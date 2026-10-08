@@ -84,3 +84,4 @@
 - (process) When AGENTS.md is absent, use CLAUDE.md as repository guidance when directed by the owner.
 - (M12) A shared slot pool across worker kinds must live in a neutral module (the dogfood architecture test forbids analyzers importing render/*); a reviewer finds regressions that tests cannot: moving 'wait for a slot' under a deadline made two-phase renders (layout then PNG) re-queue and time out until one slot was held across both phases.
 - (M12) Full-suite flakes were oversubscription (7 parallel files each starting servers with worker threads): vitest maxWorkers 4 fixed it; raising individual timeouts only moved the failure around.
+- (M13) A date-named folder is attacker-controlled input when the output directory sits in a cloned repository: only search folders before today, cap the scan, and never trust a planted directory or file with a date name. Tests that print local time must build dates from local components, not a UTC literal.

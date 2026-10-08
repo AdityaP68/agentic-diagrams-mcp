@@ -4,6 +4,7 @@ import type { Config } from '../config.ts';
 import { invalidInput, toToolResult, type ToolResult } from '../errors.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import { withRequestSignal } from '../request-context.ts';
+import { withRecording } from './recording.ts';
 import { Sandbox, assertWithin } from '../sandbox.ts';
 
 export interface ToolContext {
@@ -62,13 +63,10 @@ export function addPreview(result: ToolResult, png: Uint8Array | undefined): Too
 }
 
 export function createContext(server: McpServer, config: Config): ToolContext {
-  return {
-    server,
-    config,
-    sandbox: new Sandbox({
-      ...config,
-      maxFileBytes: config.limits.maxFileBytes,
-      limits: config.limits,
-    }),
-  };
+  const sandbox = new Sandbox({
+    ...config,
+    maxFileBytes: config.limits.maxFileBytes,
+    limits: config.limits,
+  });
+  return { server: withRecording(server, sandbox), config, sandbox };
 }

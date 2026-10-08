@@ -26,6 +26,7 @@ const LimitsSchema = z
 const FileConfigSchema = z.strictObject({
   readRoots: z.array(z.string().min(1)).min(1).max(32).optional(),
   outDir: z.string().min(1).optional(),
+  outLayout: z.enum(['daily', 'flat']).optional(),
   limits: LimitsSchema.optional(),
 });
 
@@ -34,6 +35,8 @@ export interface Config {
   readRoots: string[];
   /** Absolute directory renderers may write to (created on first write). */
   outDir: string;
+  /** `daily`: files go to a folder per date inside outDir, with an index.jsonl; `flat`: the v1 layout, no record. */
+  outLayout?: 'daily' | 'flat';
   limits: z.infer<typeof LimitsSchema>;
 }
 
@@ -171,5 +174,9 @@ export function loadConfig(opts: LoadOptions = {}): Config {
     limits.timeoutMs = p.data;
   }
 
-  return { readRoots, outDir, limits };
+  const rawLayout = env.DIAGRAM_MCP_OUT_LAYOUT || file.outLayout || 'daily';
+  const layout = z.enum(['daily', 'flat']).safeParse(rawLayout);
+  if (!layout.success) throw invalidInput(layout.error, rawLayout, 'DIAGRAM_MCP_OUT_LAYOUT');
+
+  return { readRoots, outDir, outLayout: layout.data, limits };
 }

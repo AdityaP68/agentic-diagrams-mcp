@@ -15,6 +15,7 @@
 
 - M11 (tag `m11`): 16 chart kinds in `render_diagram` (catalog: 94 supported, 14 planned); code `src/diagrams/chart-*.ts`, formats in `docs/knowledge/syntax/<kind>.md`.
 - M12 (tag `m12`): deadlines and limits hold on every path (shared bounded worker pool `src/worker-slots.ts`, cancellation, `publishOut`); full gate green, `maxWorkers: 4` in `vitest.config.ts` (about 8 minutes).
+- M13 (tag `m13`): output goes to a folder per local date inside `outDir`, with an `index.jsonl` record of every diagram (tool, inputs, branch and commit of the working directory, files with hashes, counters); config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1). The agent sees nothing new. Spec: `docs/knowledge/spec.md` (Output layout), plan `docs/plans/m13-daily-record.md`. The test environment forces `flat` (`vitest.config.ts`); the daily layout has its own tests (`test/m13`, `test/e2e/m13`).
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
 ## Next: trial and review (decided with the owner 2026-10-07)

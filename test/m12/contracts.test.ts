@@ -322,7 +322,11 @@ describe('publication', () => {
     const out = join(dir, 'out');
     const config = loadConfig({
       cwd: dir,
-      env: { DIAGRAM_MCP_READ_ROOTS: dir, DIAGRAM_MCP_OUT_DIR: out },
+      env: {
+        DIAGRAM_MCP_READ_ROOTS: dir,
+        DIAGRAM_MCP_OUT_DIR: out,
+        DIAGRAM_MCP_OUT_LAYOUT: 'flat',
+      },
     });
     return { out, sandbox: new Sandbox(config) };
   };
@@ -364,7 +368,14 @@ describe('publication', () => {
     }
     mkdirSync(out, { recursive: true });
     const full = new Full(
-      loadConfig({ cwd: out, env: { DIAGRAM_MCP_READ_ROOTS: out, DIAGRAM_MCP_OUT_DIR: out } }),
+      loadConfig({
+        cwd: out,
+        env: {
+          DIAGRAM_MCP_READ_ROOTS: out,
+          DIAGRAM_MCP_OUT_DIR: out,
+          DIAGRAM_MCP_OUT_LAYOUT: 'flat',
+        },
+      }),
     );
     expect(() =>
       full.publishOut([

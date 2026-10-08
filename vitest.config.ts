@@ -6,6 +6,8 @@ export default defineConfig({
     environment: 'node',
     globalSetup: ['test/helpers/global-setup.ts'],
     testTimeout: 30_000,
+    // existing tests assume the v1 flat output layout; the daily layout has its own tests (test/m13, test/e2e/m13)
+    env: { DIAGRAM_MCP_OUT_LAYOUT: 'flat' },
     // the e2e files start servers with their own worker threads: fewer files at once keeps wall-clock assertions honest
     maxWorkers: 4,
     hookTimeout: 60_000,

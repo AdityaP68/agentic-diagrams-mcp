@@ -922,7 +922,7 @@ describe('analyze_filesystem performance (50,000 files)', () => {
     expect(sc.truncated).toEqual([]);
   };
 
-  it('walks 50,000 files with render "none" in under 5 seconds', async () => {
+  it('walks 50,000 files with render "none" without hanging (the 5 s budget is measured by npm run perf)', async () => {
     const c = await connect({ outDir: outDir(), config });
     await c.listTools(); // warm up
     const t0 = performance.now();

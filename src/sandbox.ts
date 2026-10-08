@@ -8,6 +8,7 @@ import {
   fstatSync,
   lstatSync,
   mkdirSync,
+  opendirSync,
   openSync,
   readSync,
   readdirSync,
@@ -17,10 +18,11 @@ import {
   ftruncateSync,
   unlinkSync,
 } from 'node:fs';
-import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import type { Config } from './config.ts';
 import { DiagramError, safeGot } from './errors.ts';
-import { throwIfCancelled } from './request-context.ts';
+import { createHash } from 'node:crypto';
+import { requestStore, throwIfCancelled, type RecordedFile } from './request-context.ts';
 
 const MAX_PATH = 4096;
 // Unicode look-alikes for "." "/" "\" that could smuggle traversal past naive checks.
@@ -98,10 +100,70 @@ export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir'> {
   maxFileBytes?: number;
   /** The configured graph limits, for code that draws a graph it did not parse itself. */
   limits?: Pick<Config['limits'], 'maxNodes' | 'maxEdges'>;
+  /** `daily`: output goes to a folder per local date inside outDir and a record is kept; default `flat` (v1). */
+  outLayout?: 'daily' | 'flat';
+  /** The clock (tests inject one). */
+  now?: () => Date;
+}
+
+const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+const RECENT_DAYS = 60;
+/** Directory entries looked at when searching older day folders (a hostile output directory may hold millions). */
+const MAX_SCAN = 5_000;
+const INDEX_NAME = 'index.jsonl';
+const validDay = (s: string): boolean => {
+  const m = DAY.exec(s);
+  return !!m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31;
+};
+
+/** Remember a written file for the call's record (the latest write of a name replaces the earlier one). */
+function noteFile(f: RecordedFile): void {
+  const st = requestStore();
+  if (!st) return;
+  const i = st.files.findIndex((x) => x.name === f.name);
+  if (i >= 0) st.files.splice(i, 1);
+  st.files.push(f);
 }
 
 export class Sandbox {
   constructor(private readonly cfg: SandboxConfig) {}
+
+  /** The day folder of the current call ('' in the flat layout): fixed at the call's first use. */
+  private day(): string {
+    if (this.cfg.outLayout !== 'daily') return '';
+    const st = requestStore();
+    if (st?.day) return st.day;
+    const d = (this.cfg.now ?? (() => new Date()))();
+    const pad = (n: number): string => String(n).padStart(2, '0');
+    const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    if (st) st.day = day;
+    return day;
+  }
+
+  /** The directory output goes to: the output directory, or its folder for `day`. A symlink there is refused. */
+  protected outBase(day: string): string {
+    const root = this.cfg.outDir;
+    try {
+      if (lstatSync(root).isSymbolicLink()) throw denied('output directory is a symlink');
+    } catch (e) {
+      if (e instanceof DiagramError) throw e;
+    }
+    if (!day) return root;
+    const dir = join(root, day);
+    try {
+      const st = lstatSync(dir);
+      if (st.isSymbolicLink()) throw denied('output day folder is a symlink');
+      if (!st.isDirectory()) throw denied('output day folder is not a directory');
+    } catch (e) {
+      if (e instanceof DiagramError) throw e;
+    }
+    return dir;
+  }
+
+  /** Whether this layout keeps a record of the calls. */
+  get recording(): boolean {
+    return this.cfg.outLayout === 'daily';
+  }
 
   get limits(): SandboxConfig['limits'] {
     return this.cfg.limits;
@@ -285,22 +347,21 @@ export class Sandbox {
     return { entries, hiddenSecret, hiddenName, timedOut };
   }
 
-  /** Resolve an output filename (not a path) inside the output directory. */
-  resolveOutPath(name: unknown): string {
+  /** A plain output filename, validated (no path, no traversal, a known extension). */
+  private validOutName(name: unknown): string {
     if (typeof name !== 'string' || !OUT_NAME.test(name))
       throw denied('output name must be a plain filename ([A-Za-z0-9._-], max 200 chars)');
     if (name.includes('..')) throw denied('output name must not contain ".."');
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (!OUT_EXT.has(ext))
       throw denied(`output extension not allowed: ${ext}`, `allowed: ${[...OUT_EXT].join(' ')}`);
-    let dirStat;
-    try {
-      dirStat = lstatSync(this.cfg.outDir);
-    } catch {
-      dirStat = undefined; // not created yet; created by the writer
-    }
-    if (dirStat?.isSymbolicLink()) throw denied('output directory is a symlink');
-    const target = join(this.cfg.outDir, name);
+    return name;
+  }
+
+  /** Resolve an output filename (not a path) inside the output directory (today's folder in the daily layout). */
+  resolveOutPath(name: unknown): string {
+    const file = this.validOutName(name);
+    const target = join(this.outBase(this.day()), file);
     try {
       if (lstatSync(target).isSymbolicLink()) throw denied('output target is a symlink');
     } catch (e) {
@@ -309,22 +370,80 @@ export class Sandbox {
     return target;
   }
 
+  /** Day folders before `today`, newest first: a bounded scan, and a folder dated in the future is never used. */
+  private olderDays(today: string): string[] {
+    const found: string[] = [];
+    let dir;
+    try {
+      dir = opendirSync(this.cfg.outDir);
+    } catch {
+      return found; // no output directory yet
+    }
+    try {
+      for (let n = 0; n < MAX_SCAN; n++) {
+        const e = dir.readSync();
+        if (!e) break;
+        if (e.isDirectory() && validDay(e.name) && e.name < today) found.push(e.name);
+      }
+    } finally {
+      dir.closeSync();
+    }
+    return found.sort().reverse().slice(0, RECENT_DAYS);
+  }
+
+  /**
+   * Where a name given to readOutFile may live, in search order: [day folder or '' for flat, file name, whether
+   * the caller named the folder]. Lazy: today's folder is tried before anything is listed.
+   */
+  private *readCandidates(name: unknown): Generator<[string, string, boolean]> {
+    if (typeof name === 'string' && name.includes('/')) {
+      const [dayPart, file, ...rest] = name.split('/');
+      if (rest.length || !dayPart || !validDay(dayPart))
+        throw denied(
+          'output name must be a plain filename, optionally prefixed with its day folder',
+        );
+      yield [dayPart, this.validOutName(file), true];
+      return;
+    }
+    const file = this.validOutName(name);
+    if (this.cfg.outLayout !== 'daily') {
+      yield ['', file, false];
+      return;
+    }
+    const today = this.day();
+    yield [today, file, false];
+    for (const d of this.olderDays(today)) yield [d, file, false];
+    yield ['', file, false];
+  }
+
   /**
    * Read back a file this server wrote into the output directory (e.g. a saved Graph IR `.json`): a plain
-   * filename only, regular files only, O_NOFOLLOW, size-capped on the open fd. Never reaches outside outDir.
+   * filename (looked up today, then in the newest day folders, then in the flat directory) or `<day>/<filename>`;
+   * regular files only, O_NOFOLLOW, size-capped on the open fd. Never reaches outside outDir.
    */
   readOutFile(name: unknown, maxBytes = this.cfg.maxFileBytes ?? 2_000_000): Buffer {
-    const target = this.resolveOutPath(name);
-    let fd: number;
-    try {
-      fd = openSync(target, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code === 'ENOENT')
-        throw new DiagramError('NOT_FOUND', 'no such file in the output directory', {
-          path: String(safeGot(name)),
-        });
-      throw denied('output file cannot be opened (not a regular file, or a symlink)');
+    let fd: number | undefined;
+    for (const [day, file, explicit] of this.readCandidates(name)) {
+      let target: string;
+      try {
+        target = join(this.outBase(day), file);
+      } catch (e) {
+        if (explicit) throw e; // a folder the caller named must be refused loudly
+        continue; // a planted symlink or file where a day folder should be is simply not searched
+      }
+      try {
+        fd = openSync(target, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+        break;
+      } catch (e) {
+        const code = (e as NodeJS.ErrnoException).code;
+        if (code === 'ENOENT' || code === 'ENOTDIR') continue;
+        throw denied('output file cannot be opened (not a regular file, or a symlink)');
+      }
     }
+    if (fd === undefined)
+      throw new DiagramError('NOT_FOUND', 'no such file in the output directory', {
+        path: String(safeGot(name)),
+      });
     try {
       const st = fstatSync(fd);
       if (!st.isFile()) throw denied('not a regular file');
@@ -349,7 +468,7 @@ export class Sandbox {
   /** Write an output file: no symlink following, no hard-linked targets, atomic enough for deterministic content. */
   writeOutFile(name: string, data: string | Uint8Array): string {
     const target = this.resolveOutPath(name);
-    mkdirSync(this.cfg.outDir, { recursive: true });
+    mkdirSync(dirname(target), { recursive: true });
     let fd: number;
     try {
       // O_NONBLOCK: opening a FIFO for writing must fail fast instead of blocking the whole server
@@ -365,14 +484,59 @@ export class Sandbox {
       const st = fstatSync(fd);
       if (!st.isFile()) throw denied('output target is not a regular file');
       if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
+      // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
+      if (realpathSync(dirname(target)) !== join(realpathSync(this.cfg.outDir), this.day())) {
+        try {
+          unlinkSync(target);
+        } catch {
+          // gone already
+        }
+        throw denied('output folder changed during the write');
+      }
       ftruncateSync(fd, 0);
       const buf = typeof data === 'string' ? Buffer.from(data) : data;
       for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
+      noteFile({
+        name: basename(target),
+        bytes: buf.length,
+        sha256: createHash('sha256').update(buf).digest('hex'),
+      });
     } finally {
       closeSync(fd);
     }
     return target;
   }
+  /**
+   * Append one line to the day's index.jsonl (daily layout only). Best effort: a record that cannot be written is
+   * dropped and never fails the call; the file is opened without following symlinks and must be a regular file.
+   */
+  appendRecord(line: string): void {
+    if (this.cfg.outLayout !== 'daily') return;
+    try {
+      const dir = this.outBase(this.day());
+      mkdirSync(dir, { recursive: true });
+      const fd = openSync(
+        join(dir, INDEX_NAME),
+        constants.O_WRONLY |
+          constants.O_CREAT |
+          constants.O_APPEND |
+          constants.O_NOFOLLOW |
+          constants.O_NONBLOCK,
+        0o644,
+      );
+      try {
+        const st = fstatSync(fd);
+        if (!st.isFile() || st.nlink > 1) return;
+        const buf = Buffer.from(`${line}\n`);
+        for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
+      } finally {
+        closeSync(fd);
+      }
+    } catch {
+      // the record is a convenience, never a reason to fail a diagram
+    }
+  }
+
   /**
    * Write a set of output files as one unit: every name is validated before the first byte is written, and when a
    * write fails the files THIS call created are removed again (files that existed before are kept, even if they
@@ -382,6 +546,7 @@ export class Sandbox {
     const targets = files.map((f) => this.resolveOutPath(f.name));
     const created: string[] = [];
     const paths: string[] = [];
+    const noted = requestStore() ? [...requestStore()!.files] : undefined;
     try {
       files.forEach((f, i) => {
         let existed = true;
@@ -395,6 +560,8 @@ export class Sandbox {
         paths.push(this.writeOutFile(f.name, f.data));
       });
     } catch (e) {
+      const st = requestStore();
+      if (st && noted) st.files.splice(0, st.files.length, ...noted);
       for (const p of created) {
         try {
           unlinkSync(p);

@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "M13",
+    "milestone": "M13",
+    "title": "Daily output folders and a per-day record of every diagram",
+    "estimate_fresh_tokens": 150000,
+    "baseline_est_fresh_tokens": 300000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]
