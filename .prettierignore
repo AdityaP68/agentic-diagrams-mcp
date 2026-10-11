@@ -3,6 +3,7 @@ dist/
 node_modules/
 package-lock.json
 diagram-out/
+work/
 assets/
 .claude/worktrees/
 plugin/runtime/

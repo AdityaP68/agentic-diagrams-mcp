@@ -1,6 +1,7 @@
 node_modules/
 out/
 diagram-out/
+work/
 coverage/
 dist/
 .env*

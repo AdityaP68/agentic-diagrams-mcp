@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clone the trial repositories at their pinned commits into --repos-dir (default diagram-out/trial/repos; put it
+// Clone the trial repositories at their pinned commits into --repos-dir (default work/trial/repos; put it
 // OUTSIDE a cloud-synced folder such as iCloud Documents: thousands of small files make the sync daemons compete
 // with the runs and distort timings). Usage: node scripts/trial/setup.mjs [--repos-dir <abs path>]
 import { execFileSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const i = process.argv.indexOf('--repos-dir');
-const reposDir = resolve(i > 0 ? process.argv[i + 1] : join(root, 'diagram-out/trial/repos'));
+const reposDir = resolve(i > 0 ? process.argv[i + 1] : join(root, 'work/trial/repos'));
 const { repos } = JSON.parse(readFileSync(join(root, 'test/trials/tasks.json'), 'utf8'));
 const git = (cwd, ...args) =>
   execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();

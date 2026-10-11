@@ -18,7 +18,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 ensureBuilt(root);
-const work = join(root, 'diagram-out', 'perf');
+const work = join(root, 'work', 'perf');
 const baselineFile = join(root, 'docs', 'evidence', 'perf-baseline.json');
 const update = process.argv.includes('--update-baseline');
 const runs = Number(process.argv[process.argv.indexOf('--runs') + 1]) || 3;

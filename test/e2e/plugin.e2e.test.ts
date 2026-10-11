@@ -11,7 +11,7 @@ import { makeRepo, type Fixture } from '../helpers/m7b.ts';
 
 const repo = resolve(import.meta.dirname, '../..');
 const plugin = join(repo, 'plugin');
-const copy = join(repo, 'diagram-out', `plugin-copy-${process.pid}`);
+const copy = join(repo, 'work', 'scratch', `plugin-copy-${process.pid}`);
 const hasClaude = spawnSync('claude', ['--version']).status === 0;
 
 const fixtures: Fixture[] = [];
@@ -138,7 +138,7 @@ describe('packed runtime in a copied plugin directory', () => {
   }, 180_000);
 
   it('never loads HTTP, auth or network packages, though the runtime ships them (module-load trace)', async () => {
-    const log = join(repo, 'diagram-out', `modules-${process.pid}.log`);
+    const log = join(repo, 'work', 'scratch', `modules-${process.pid}.log`);
     const tracer = join(repo, 'test/helpers/trace-modules.cjs');
     const { c } = await connect({
       args: ['--require', tracer],
@@ -187,7 +187,7 @@ describe('packed runtime in a copied plugin directory', () => {
     const rel = run('relative/dir');
     expect(rel.status).toBe(2);
     expect(rel.stderr).toMatch(/must be an absolute path/);
-    const other = join(repo, 'diagram-out', `plugin-other-${process.pid}`);
+    const other = join(repo, 'work', 'scratch', `plugin-other-${process.pid}`);
     mkdirSync(join(other, 'bin'), { recursive: true });
     cpSync(join(repo, 'bin/diagram-mcp.mjs'), join(other, 'bin/diagram-mcp.mjs'));
     try {
@@ -212,7 +212,7 @@ describe('packed runtime in a copied plugin directory', () => {
   );
 
   it('explains itself when the server cannot be found', () => {
-    const empty = join(repo, 'diagram-out', `plugin-empty-${process.pid}`);
+    const empty = join(repo, 'work', 'scratch', `plugin-empty-${process.pid}`);
     mkdirSync(empty, { recursive: true });
     try {
       cpSync(join(plugin, 'server.mjs'), join(empty, 'server.mjs'));

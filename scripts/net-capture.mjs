@@ -85,7 +85,7 @@ if (
   process.exit(3);
 }
 
-const work = join(root, 'diagram-out', `netcap-${process.pid}`);
+const work = join(root, 'work', 'scratch', `netcap-${process.pid}`);
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 buildWorkspace(work);

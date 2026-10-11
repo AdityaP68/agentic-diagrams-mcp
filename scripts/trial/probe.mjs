@@ -15,13 +15,13 @@ const arg = (n, d) => {
   const i = process.argv.indexOf(`--${n}`);
   return i > 0 ? process.argv[i + 1] : d;
 };
-const reposDir = resolve(arg('repos-dir', join(root, 'diagram-out/trial/repos')));
+const reposDir = resolve(arg('repos-dir', join(root, 'work/trial/repos')));
 const model = arg('model', 'haiku');
 const { common, conditions } = JSON.parse(
   readFileSync(join(root, 'test/trials/conditions.json'), 'utf8'),
 );
 const repoDir = join(reposDir, 'axios');
-const work = join(root, 'diagram-out/trial/probe');
+const work = join(root, 'work/trial/probe');
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 

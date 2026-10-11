@@ -40,7 +40,7 @@ npm run trial:report -- --base A --with C   # the tools when they are used (B: w
 node scripts/trial/run.mjs --tasks <the interesting ones> --conditions A,B --repeat 5 --repos-dir ~/trial-repos   # depth
 ```
 
-`--budget` caps each run in dollars. Results: `docs/trials/results.jsonl` (one line per run: tokens by kind, cost, turns, time, tool calls, diagram calls, F1, coverage); raw streams in `diagram-out/trial/runs/`.
+`--budget` caps each run in dollars. Results: `docs/trials/results.jsonl` (one line per run: tokens by kind, cost, turns, time, tool calls, diagram calls, F1, coverage); raw streams in `work/trial/runs/`.
 
 ## Reading the report
 
@@ -48,4 +48,4 @@ Quality first (F1, and coverage for diagram tasks), then cost, time and turns. `
 
 ## Limits to keep in mind
 
-Answers are set questions, so they favor exact tools; they say nothing about how readable a picture is (a handful of diagrams should be rated by hand: open `diagram-out/trial/runs/<id>/out/`). Readability of a picture cannot be scored by a program: open the artifacts of the diagram tasks (the run folder under `diagram-out/trial/runs/`) and rate a handful by hand, side by side. Git-history questions need history, which only the `self` clone has. One model, one machine: rerun on your daily model before deciding.
+Answers are set questions, so they favor exact tools; they say nothing about how readable a picture is (a handful of diagrams should be rated by hand: open `work/trial/runs/<id>/out/`). Readability of a picture cannot be scored by a program: open the artifacts of the diagram tasks (the run folder under `work/trial/runs/`) and rate a handful by hand, side by side. Git-history questions need history, which only the `self` clone has. One model, one machine: rerun on your daily model before deciding.

@@ -2,7 +2,7 @@
 // Run trial tasks with `claude -p` under one or more conditions and score them against ground truth that is
 // computed from the repository by independent code (truth.mjs). Run it from a normal terminal: `claude -p` does
 // not work inside a Claude session. Results: docs/trials/results.jsonl (one line per run), raw streams under
-// diagram-out/trial/runs/.
+// work/trial/runs/.
 //
 // node scripts/trial/run.mjs --tasks pilot|all|id1,id2 --conditions A,B [--repeat 1] [--model sonnet]
 //      [--repos-dir <path>] [--budget 2] [--selftest]
@@ -38,12 +38,12 @@ const {
 const { common, conditions } = JSON.parse(
   readFileSync(join(root, 'test/trials/conditions.json'), 'utf8'),
 );
-const reposDir = resolve(arg('repos-dir', join(root, 'diagram-out/trial/repos')));
+const reposDir = resolve(arg('repos-dir', join(root, 'work/trial/repos')));
 const model = arg('model', 'sonnet');
 const budget = arg('budget', '2');
 const repeat = Number(arg('repeat', '1'));
 const results = join(root, 'docs/trials/results.jsonl');
-const rawDir = join(root, 'diagram-out/trial/runs');
+const rawDir = join(root, 'work/trial/runs');
 
 const pick = arg('tasks', 'pilot');
 const tasks =
@@ -109,7 +109,7 @@ mkdirSync(dirname(results), { recursive: true });
 mkdirSync(rawDir, { recursive: true });
 
 function skillPlugin() {
-  const dir = join(root, 'diagram-out/trial/skill-plugin');
+  const dir = join(root, 'work/trial/skill-plugin');
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(join(dir, '.claude-plugin'), { recursive: true });
   mkdirSync(join(dir, 'skills/diagrams'), { recursive: true });

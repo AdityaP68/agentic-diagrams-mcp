@@ -1,4 +1,4 @@
-// Dev aid: draw every M11 fixture to diagram-out/m11/<name>.<theme>.png for a visual check.
+// Dev aid: draw every M11 fixture to work/previews/charts/<name>.<theme>.png for a visual check.
 // Usage: npx tsx scripts/chart-preview.ts [name-prefix] [dark]
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -17,7 +17,7 @@ const theme = (['dark', 'line-light', 'line-dark'].includes(given) ? given : 'li
 await initWasm(
   readFileSync(createRequire(import.meta.url).resolve('@resvg/resvg-wasm/index_bg.wasm')),
 );
-mkdirSync('diagram-out/m11', { recursive: true });
+mkdirSync('work/previews/charts', { recursive: true });
 for (const [name, spec] of Object.entries(SPECS)) {
   if (!name.startsWith(prefix)) continue;
   const kind = name.replace(/-(grouped|stacked|nested|large|small)$/, '');
@@ -30,6 +30,6 @@ for (const [name, spec] of Object.entries(SPECS)) {
       sansSerifFamily: FONT_FAMILY,
     },
   });
-  writeFileSync(`diagram-out/m11/${name}.${theme}.png`, r.render().asPng());
+  writeFileSync(`work/previews/charts/${name}.${theme}.png`, r.render().asPng());
   console.log(name, d.width, d.height);
 }

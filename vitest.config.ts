@@ -17,7 +17,7 @@ export default defineConfig({
       include: ['src/**/*.ts'],
       exclude: ['src/index.ts', 'src/**/worker.ts'],
       reporter: ['text-summary', 'json-summary'],
-      reportsDirectory: 'diagram-out/coverage',
+      reportsDirectory: 'work/coverage',
       thresholds: {
         lines: 80,
         'src/ir/**': { lines: 90 },

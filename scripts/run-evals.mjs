@@ -2,7 +2,7 @@
 // Headless tool-selection and skill-trigger eval: runs each prompt in test/evals/prompts.json through `claude -p`
 // with the plugin loaded, watches the stream of tool calls and stops the run at the first decisive one, so a run
 // costs about one model turn. Run sparingly (it uses your Claude account): --limit N, --ids a,b, --concurrency K.
-// Results: diagram-out/evals/<timestamp>.json. Positive prompts pass when one of the expected tools is called
+// Results: work/evals/results/<timestamp>.json. Positive prompts pass when one of the expected tools is called
 // before any other decisive tool; negative prompts pass when no diagram tool and no diagrams skill is used.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ const concurrency = Math.max(1, Number.parseInt(arg('concurrency', '3'), 10) || 
 const timeoutMs = Number(arg('timeout', '120')) * 1000;
 const chosen = prompts.filter((p) => !ids || ids.includes(p.id)).slice(0, limit || undefined);
 
-const cwd = join(root, 'diagram-out', 'eval-cwd');
+const cwd = join(root, 'work', 'evals', 'cwd');
 mkdirSync(cwd, { recursive: true });
 writeFileSync(join(cwd, 'schema.sql'), 'CREATE TABLE users (id INT PRIMARY KEY);\n');
 writeFileSync(
@@ -146,7 +146,7 @@ const summary = {
   positive: { n: pos.length, passed: pos.filter((r) => r.pass).length },
   negative: { n: neg.length, passed: neg.filter((r) => r.pass).length },
 };
-const out = join(root, 'diagram-out', 'evals');
+const out = join(root, 'work', 'evals', 'results');
 mkdirSync(out, { recursive: true });
 const file = join(out, `${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
 writeFileSync(file, JSON.stringify({ summary, results }, null, 2));

@@ -4,7 +4,7 @@
 // scan for network and process APIs (production packages and our own sources), and the modules actually loaded on
 // the stdio path (module-load trace). Output has no timestamps or random ids: a clean tree regenerates byte for byte.
 // The threat model, known limits, review log and exit criteria are written by hand (docs/evidence/*.md).
-// Usage: npm run evidence   (needs the build: npm run build); --check regenerates into diagram-out/ and fails when
+// Usage: npm run evidence   (needs the build: npm run build); --check regenerates into work/scratch/ and fails when
 // the committed docs/evidence files are stale.
 import {
   existsSync,
@@ -26,7 +26,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 ensureBuilt(root);
 const check = process.argv.includes('--check');
 const committed = join(root, 'docs', 'evidence');
-const out = check ? join(root, 'diagram-out', 'evidence-check') : committed;
+const out = check ? join(root, 'work', 'scratch', 'evidence-check') : committed;
 mkdirSync(out, { recursive: true });
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
@@ -239,12 +239,12 @@ writeFileSync(
 );
 
 // ---- modules loaded on the stdio path ------------------------------------------------------------------------------
-const log = join(root, 'diagram-out', `evidence-modules-${process.pid}.log`);
+const log = join(root, 'work', 'scratch', `evidence-modules-${process.pid}.log`);
 mkdirSync(dirname(log), { recursive: true });
 const env = {};
 for (const [k, v] of Object.entries(process.env))
   if (v !== undefined && k !== 'NODE_OPTIONS') env[k] = v;
-const work = join(root, 'diagram-out', `evidence-work-${process.pid}`);
+const work = join(root, 'work', 'scratch', `evidence-work-${process.pid}`);
 mkdirSync(work, { recursive: true });
 buildWorkspace(work);
 const client = new Client({ name: 'evidence', version: '0.0.0' });

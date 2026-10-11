@@ -1,4 +1,4 @@
-// Dev aid: draw a sample grouped graph in every theme and engine to diagram-out/style/<engine>.<theme>.png.
+// Dev aid: draw a sample grouped graph in every theme and engine to work/previews/style/<engine>.<theme>.png.
 // Usage: npx tsx scripts/graph-preview.ts
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -49,7 +49,7 @@ const graph = GraphSchema.parse(raw);
 await initWasm(
   readFileSync(createRequire(import.meta.url).resolve('@resvg/resvg-wasm/index_bg.wasm')),
 );
-mkdirSync('diagram-out/style', { recursive: true });
+mkdirSync('work/previews/style', { recursive: true });
 for (const theme of ['light', 'dark', 'line-light', 'line-dark'] as const)
   for (const kind of ['elk', 'graphviz'] as const) {
     const r = (await runJob({ kind, graph, opts: { theme, rankdir: 'LR' } } as never)) as {
@@ -72,7 +72,7 @@ for (const theme of ['light', 'dark', 'line-light', 'line-dark'] as const)
     })
       .render()
       .asPng();
-    writeFileSync(`diagram-out/style/${kind}.${theme}.png`, png);
-    writeFileSync(`diagram-out/style/${kind}.${theme}.svg`, r.svg);
+    writeFileSync(`work/previews/style/${kind}.${theme}.png`, png);
+    writeFileSync(`work/previews/style/${kind}.${theme}.svg`, r.svg);
   }
-console.log('written to diagram-out/style');
+console.log('written to work/previews/style');

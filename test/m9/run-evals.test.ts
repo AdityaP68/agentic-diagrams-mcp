@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const repo = resolve(import.meta.dirname, '../..');
-const work = join(repo, 'diagram-out', `run-evals-test-${process.pid}`);
+const work = join(repo, 'work', 'scratch', `run-evals-test-${process.pid}`);
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
 function run(path: string, extra: string[] = []) {

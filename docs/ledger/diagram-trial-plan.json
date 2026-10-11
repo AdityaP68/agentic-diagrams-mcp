@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "diagram-trial",
+    "milestone": "diagram-trial",
+    "title": "Diagram-capability trial, artifact scoring, folder split and gallery",
+    "estimate_fresh_tokens": 210000,
+    "baseline_est_fresh_tokens": 420000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

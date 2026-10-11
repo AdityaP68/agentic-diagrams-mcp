@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Clean-clone proof (brief 9.7 "all tests green on a clean clone"): clones the committed state of this repository
-// into diagram-out/clean-clone, installs from the lockfile with `npm ci --ignore-scripts` (add --offline to forbid the
+// into work/clean-clone, installs from the lockfile with `npm ci --ignore-scripts` (add --offline to forbid the
 // registry: it works when the npm cache already holds the tarballs) and runs the full gate there. Only COMMITTED
 // files are tested, so commit first. Usage: npm run clean-clone [-- --offline]
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dest = join(root, 'diagram-out', 'clean-clone');
+const dest = join(root, 'work', 'clean-clone');
 const offline = process.argv.includes('--offline');
 const run = (cmd, args, cwd) => {
   process.stdout.write(`$ ${cmd} ${args.join(' ')}\n`);
