@@ -380,3 +380,60 @@ describe('fuzz: every tool survives schema-shaped and noisy input', () => {
     }, 300_000);
   }
 });
+
+// ---- the mistakes an agent actually makes -------------------------------------------------------------------------
+// Valid inputs with one realistic slip: a key renamed to its usual synonym (`from`/`to` for `source`/`target`, `name`
+// for `label`), a key dropped, a value of the wrong type. The only acceptable outcomes are the same as above: a result,
+// or a structured error that is not INTERNAL. Deterministic (no randomness), bounded per seed.
+
+const SYNONYMS: Record<string, string[]> = {
+  source: ['from', 'src'],
+  target: ['to', 'dst'],
+  label: ['name', 'title', 'text'],
+  id: ['key', 'name'],
+  nodes: ['vertices', 'items'],
+  edges: ['links', 'connections'],
+  groups: ['clusters'],
+  graph: ['ir', 'data'],
+  path: ['dir', 'directory'],
+  theme: ['colour', 'color'],
+};
+const WRONG_TYPES: unknown[] = [null, 'x', 42, true, [], {}];
+const PER_SEED = 120;
+
+function variants(v: unknown, depth: number): unknown[] {
+  const out: unknown[] = WRONG_TYPES.filter((w) => JSON.stringify(w) !== JSON.stringify(v));
+  if (depth > 3) return out;
+  if (Array.isArray(v)) {
+    if (v.length) for (const w of variants(v[0], depth + 1)) out.push([w, ...v.slice(1)]);
+  } else if (v && typeof v === 'object') {
+    for (const [k, child] of Object.entries(v)) {
+      const rest = Object.fromEntries(Object.entries(v).filter(([kk]) => kk !== k));
+      out.push(rest);
+      for (const alt of SYNONYMS[k] ?? [`${k}s`]) out.push({ ...rest, [alt]: child });
+      for (const w of variants(child, depth + 1)) out.push({ ...v, [k]: w });
+    }
+  }
+  return out;
+}
+
+describe('fuzz: the usual agent mistakes on valid inputs never cause a server fault', () => {
+  for (const [name, seeds] of Object.entries(SEEDS)) {
+    it(`${name}`, async () => {
+      let calls = 0;
+      for (const seed of seeds) {
+        const all = variants(seed, 0).filter(
+          (x) => x && typeof x === 'object' && !Array.isArray(x),
+        );
+        const step = Math.max(1, Math.ceil(all.length / PER_SEED));
+        for (let i = 0; i < all.length; i += step) {
+          await check(name, all[i]);
+          calls++;
+        }
+      }
+      // `check` fails the test on any error code that is not a caller or limit error (INTERNAL above all)
+      expect(calls, `${name}: mutated calls`).toBeGreaterThan(0);
+      expect((await client.listTools()).tools.length).toBe(tools.length);
+    }, 300_000);
+  }
+});

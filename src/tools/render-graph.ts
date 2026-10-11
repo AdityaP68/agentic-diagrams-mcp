@@ -37,7 +37,9 @@ export function register(ctx: ToolContext): void {
         graph: z
           .unknown()
           .optional()
-          .describe('Graph IR: { version: 1, nodes: [...], edges: [...], groups?: [...] }'),
+          .describe(
+            'Graph IR: { version: 1, nodes: [{ id, label?, group? }], edges: [{ source, target, label? }], groups?: [{ id, label }] }',
+          ),
         graphFile: z.string().min(1).max(200).optional().describe('Name of a saved IR file'),
         items: z
           .array(

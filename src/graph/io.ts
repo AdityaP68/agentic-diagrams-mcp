@@ -2,6 +2,8 @@
 // output directory, read through Sandbox.readOutFile), validated against the hard IR caps; content-hash names.
 import { createHash } from 'node:crypto';
 import { DiagramError, invalidInput } from '../errors.ts';
+import { noteFixup } from '../request-context.ts';
+import { applyEdgeAliases } from './aliases.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import type { Sandbox } from '../sandbox.ts';
 import { assertWithin } from '../sandbox.ts';
@@ -15,12 +17,15 @@ export const INLINE_LIMIT = 300;
  * Validate an IR against the schema and the hard IR caps. The graph tools do not apply the 2,000-node tool
  * default: their algorithms are linear and deadline-bounded, and a 5,000-file import graph must stay queryable.
  */
-export function parseGraphHard(source: unknown): Graph {
+export function parseGraphHard(source: unknown, aliases = false): Graph {
   const raw = source as { nodes?: unknown; edges?: unknown } | null;
   if (Array.isArray(raw?.nodes)) assertWithin('node count', raw.nodes.length, MAX_NODES);
   if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, MAX_EDGES);
-  const parsed = GraphSchema.safeParse(source);
-  if (!parsed.success) throw invalidInput(parsed.error, source, 'graph');
+  // the alias is for what an agent writes inline; a saved file was written by our own tools
+  const read = aliases ? applyEdgeAliases(source) : { value: source, fixups: [] };
+  for (const code of read.fixups) noteFixup(code);
+  const parsed = GraphSchema.safeParse(read.value);
+  if (!parsed.success) throw invalidInput(parsed.error, read.value, 'graph');
   return parsed.data;
 }
 
@@ -38,7 +43,7 @@ export function loadGraph(args: GraphArgs, sandbox: Sandbox): Graph {
       expected:
         'an inline Graph IR (graph) or the name of a saved IR file in the output directory (graphFile)',
     });
-  if (hasInline) return parseGraphHard(args.graph);
+  if (hasInline) return parseGraphHard(args.graph, true);
   const bytes = sandbox.readOutFile(args.graphFile, MAX_GRAPH_FILE_BYTES);
   let json: unknown;
   try {

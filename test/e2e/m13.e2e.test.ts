@@ -120,13 +120,16 @@ describe('daily layout over stdio', () => {
     }
   });
 
-  it('a call that fails or writes nothing leaves no folder and no record', async () => {
+  it('a call that writes nothing leaves no folder; a failed call leaves one failure line and no diagram record', async () => {
     const { client, out } = await connect('daily');
     try {
-      const bad = await draw(client, { kind: 'swot', spec: { title: 5 } });
-      expect(bad.isError).toBe(true);
       await client.callTool({ name: 'diagram_catalog', arguments: {} });
       expect(existsSync(out) ? readdirSync(out) : []).toEqual([]);
+      const bad = await draw(client, { kind: 'swot', spec: { title: 5 } });
+      expect(bad.isError).toBe(true);
+      const day = readdirSync(out);
+      expect(day).toHaveLength(1);
+      expect(readdirSync(join(out, day[0]!))).toEqual(['failures.jsonl']);
     } finally {
       await client.close();
     }

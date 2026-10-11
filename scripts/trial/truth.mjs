@@ -225,6 +225,11 @@ export const TRUTH = {
   transitiveDependents({ repo, dir, file }) {
     return [...closure(reverse(jsGraph(repo, dir)), file)].sort();
   },
+  /** Every import edge between files of `dir` (relative specifiers only), as "importer->imported" with repository-relative paths. */
+  importEdges({ repo, dir, exts }) {
+    const g = jsGraph(repo, dir, exts);
+    return [...g.entries()].flatMap(([from, tos]) => [...tos].map((to) => `${from}->${to}`)).sort();
+  },
   /** Import cycles (strongly connected components of two or more files), each as "a|b|c". */
   cycles({ repo, dir }) {
     return sccs(jsGraph(repo, dir))

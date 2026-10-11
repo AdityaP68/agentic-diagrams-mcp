@@ -16,6 +16,8 @@ export interface RequestStore {
   /** The day folder of this call (decided at its first write, so one call never spans two folders). */
   day?: string | undefined;
   files: RecordedFile[];
+  /** Input corrections the server applied for this call (fixed codes, at most 8): the record shows them. */
+  fixups: string[];
 }
 
 const store = new AsyncLocalStorage<RequestStore>();
@@ -24,7 +26,13 @@ const store = new AsyncLocalStorage<RequestStore>();
 export const runRequest = <T>(
   init: { signal?: AbortSignal | undefined; tool?: string | undefined },
   fn: () => T,
-): T => store.run({ ...init, files: [] }, fn);
+): T => store.run({ ...init, files: [], fixups: [] }, fn);
+
+/** Note that the server corrected the input of this call (no effect outside a request). */
+export function noteFixup(code: string): void {
+  const cur = store.getStore();
+  if (cur && cur.fixups.length < 8 && !cur.fixups.includes(code)) cur.fixups.push(code);
+}
 
 /** The store of the request being served (undefined outside one). */
 export const requestStore = (): RequestStore | undefined => store.getStore();
@@ -36,7 +44,7 @@ export function withRequestSignal<T>(signal: AbortSignal | undefined, fn: () => 
     cur.signal ??= signal;
     return fn();
   }
-  return store.run({ signal, files: [] }, fn);
+  return store.run({ signal, files: [], fixups: [] }, fn);
 }
 
 /** The signal of the request this code is running for (undefined outside a request). */

@@ -14,10 +14,12 @@ const arg = (n, d) => {
 const file = resolve(root, arg('file', 'docs/trials/results.jsonl'));
 const base = arg('base', 'A');
 const withC = arg('with', 'B');
-const runs = readFileSync(file, 'utf8')
+const all = readFileSync(file, 'utf8')
   .split('\n')
   .filter(Boolean)
   .map((l) => JSON.parse(l));
+// a run that stalled, hit a usage limit or crashed has no answer to score: it is listed below, never averaged in as F1 0
+const runs = all.filter((r) => r.ok);
 
 const median = (xs) => {
   const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
@@ -44,6 +46,7 @@ const cell = (rs) => ({
   f1: median(rs.filter((r) => r.score?.f1 !== undefined).map((r) => r.score.f1)),
   cov: median(rs.filter((r) => r.score?.coverage !== undefined).map((r) => r.score.coverage)),
   diag: median(rs.map((r) => r.diagramCalls)),
+  derr: median(rs.filter((r) => r.diagramErrors !== undefined).map((r) => r.diagramErrors)),
   first: median(rs.map((r) => r.firstTurnInput)),
 });
 
@@ -53,12 +56,14 @@ const by = (key) => {
   return m;
 };
 
-console.log(`# Trial report (${runs.length} runs, ${base} = baseline, ${withC} = with)\n`);
 console.log(
-  '| task | phase | n | F1 A | F1 B | cov A | cov B | cost A | cost B | cost Δ | fresh tok Δ | time Δ | turns A/B | diagram calls B |',
+  `# Trial report (${runs.length} runs, ${all.length - runs.length} failed and left out, ${base} = baseline, ${withC} = with)\n`,
 );
 console.log(
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| task | phase | n | F1 A | F1 B | cov A | cov B | cost A | cost B | cost Δ | fresh tok Δ | time Δ | turns A/B | diagram calls B | diagram errors B |',
+);
+console.log(
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
 );
 const tasks = [...new Set(runs.map((r) => r.task))];
 const totals = { A: [], B: [] };
@@ -69,7 +74,7 @@ for (const t of tasks) {
   totals.A.push(a);
   totals.B.push(b);
   console.log(
-    `| ${t} | ${rs[0].phase} | ${a.n}/${b.n} | ${f(a.f1, 2)} | ${f(b.f1, 2)} | ${f(a.cov, 2)} | ${f(b.cov, 2)} | $${f(a.cost, 3)} | $${f(b.cost, 3)} | ${pct(a.cost, b.cost)} | ${pct(a.fresh, b.fresh)} | ${pct(a.sec, b.sec)} | ${f(a.turns)}/${f(b.turns)} | ${f(b.diag, 1)} |`,
+    `| ${t} | ${rs[0].phase} | ${a.n}/${b.n} | ${f(a.f1, 2)} | ${f(b.f1, 2)} | ${f(a.cov, 2)} | ${f(b.cov, 2)} | $${f(a.cost, 3)} | $${f(b.cost, 3)} | ${pct(a.cost, b.cost)} | ${pct(a.fresh, b.fresh)} | ${pct(a.sec, b.sec)} | ${f(a.turns)}/${f(b.turns)} | ${f(b.diag, 1)} | ${f(b.derr, 1)} |`,
   );
 }
 
@@ -95,7 +100,20 @@ if (ctl.length) {
   );
 }
 
-const failed = runs.filter((r) => !r.ok);
+const codes = new Map();
+for (const r of runs)
+  for (const c of r.diagramErrorCodes ?? []) codes.set(c, (codes.get(c) ?? 0) + 1);
+if (codes.size || runs.some((r) => r.diagramErrors !== undefined)) {
+  const total = [...codes.values()].reduce((a, b) => a + b, 0);
+  const calls = runs
+    .filter((r) => r.diagramErrors !== undefined)
+    .reduce((a, r) => a + r.diagramCalls, 0);
+  console.log(
+    `\n## Diagram tool errors (runs that measured them: ${calls} calls)\n\n${total ? [...codes].map(([c, n]) => `- ${c}: ${n}`).join('\n') : '- none'}\n\nServer faults (INTERNAL): ${codes.get('INTERNAL') ?? 0}. Must be 0: anything else is a mistake of the caller's input or a resource limit, and each INVALID_INPUT is a description or schema to improve.`,
+  );
+}
+
+const failed = all.filter((r) => !r.ok);
 if (failed.length)
   console.log(
     `\n## Failed runs: ${failed.length}\n\n${failed

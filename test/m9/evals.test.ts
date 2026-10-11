@@ -21,10 +21,11 @@ describe('eval prompts', () => {
     sandbox: {},
   } as never);
 
-  it('has 40 unique prompts with existing expected tools', () => {
-    expect(prompts.length).toBe(40);
-    expect(new Set(prompts.map((p) => p.id)).size).toBe(40);
-    expect(new Set(prompts.map((p) => p.prompt)).size).toBe(40);
+  it('has 40 unique prompts (plus the implicit twins) with existing expected tools', () => {
+    const originals = prompts.filter((p) => !p.id.endsWith('-implicit'));
+    expect(originals.length).toBe(40);
+    expect(new Set(prompts.map((p) => p.id)).size).toBe(prompts.length);
+    expect(new Set(originals.map((p) => p.prompt)).size).toBe(40);
     for (const p of prompts)
       for (const t of p.expect) expect(names.has(t), `${p.id}: ${t}`).toBe(true);
   });

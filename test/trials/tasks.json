@@ -38,7 +38,13 @@
       "repo": "axios",
       "mode": "facts",
       "prompt": "Which files under lib/ import lib/core/Axios.js directly (a static import or a require)? Items are repository-relative paths such as lib/core/Foo.js.",
-      "truth": { "fn": "dependents", "args": { "dir": "lib", "file": "lib/core/Axios.js" } }
+      "truth": {
+        "fn": "dependents",
+        "args": {
+          "dir": "lib",
+          "file": "lib/core/Axios.js"
+        }
+      }
     },
     {
       "id": "onb-flask-dependents",
@@ -46,7 +52,13 @@
       "repo": "flask",
       "mode": "facts",
       "prompt": "Which modules of the flask package (src/flask) import the module flask.globals, directly? Include relative imports such as `from .globals import x` and `from . import globals`. Items are dotted module names: src/flask/app.py is `flask.app`, src/flask/__init__.py is `flask`, src/flask/json/__init__.py is `flask.json`.",
-      "truth": { "fn": "pyDependents", "args": { "pkgDir": "src/flask", "mod": "flask.globals" } },
+      "truth": {
+        "fn": "pyDependents",
+        "args": {
+          "pkgDir": "src/flask",
+          "mod": "flask.globals"
+        }
+      },
       "normalize": "pymodule"
     },
     {
@@ -55,7 +67,12 @@
       "repo": "spring-petclinic",
       "mode": "facts",
       "prompt": "From the H2 SQL schema src/main/resources/db/h2/schema.sql, list every table and every foreign key. Items: `table:<name>` for a table and `fk:<child_table>.<column>-><parent_table>` for a foreign key, all lower case, for example `table:owners` and `fk:pets.owner_id->owners`.",
-      "truth": { "fn": "sqlSchema", "args": { "file": "src/main/resources/db/h2/schema.sql" } }
+      "truth": {
+        "fn": "sqlSchema",
+        "args": {
+          "file": "src/main/resources/db/h2/schema.sql"
+        }
+      }
     },
     {
       "id": "des-petclinic-er-diagram",
@@ -63,7 +80,12 @@
       "repo": "spring-petclinic",
       "mode": "diagram",
       "prompt": "Create an entity-relationship diagram of the H2 SQL schema src/main/resources/db/h2/schema.sql that I can put in the README, with every table and every foreign key. Items for the ANSWER line: `table:<name>` for a table and `fk:<child_table>.<column>-><parent_table>` for a foreign key, all lower case, for example `table:owners` and `fk:pets.owner_id->owners`.",
-      "truth": { "fn": "sqlSchema", "args": { "file": "src/main/resources/db/h2/schema.sql" } }
+      "truth": {
+        "fn": "sqlSchema",
+        "args": {
+          "file": "src/main/resources/db/h2/schema.sql"
+        }
+      }
     },
     {
       "id": "des-ms-frontend-calls",
@@ -73,7 +95,10 @@
       "prompt": "Using only the Kubernetes manifests in kubernetes-manifests/, which services does the `frontend` deployment call directly? A call is an environment variable of one of its containers whose value is `<service>:<port>` and <service> is another deployment of these manifests. Items are the deployment names, for example `cartservice`.",
       "truth": {
         "fn": "directCalls",
-        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+        "args": {
+          "dir": "kubernetes-manifests",
+          "service": "frontend"
+        }
       }
     },
     {
@@ -84,7 +109,10 @@
       "prompt": "I am about to change lib/core/AxiosError.js. Which files under lib/ would be affected, meaning they import it directly or import (directly or through other files) something that imports it? Follow static imports and requires with relative specifiers only. Items are repository-relative paths such as lib/core/Foo.js; do not include AxiosError.js itself.",
       "truth": {
         "fn": "transitiveDependents",
-        "args": { "dir": "lib", "file": "lib/core/AxiosError.js" }
+        "args": {
+          "dir": "lib",
+          "file": "lib/core/AxiosError.js"
+        }
       }
     },
     {
@@ -93,7 +121,12 @@
       "repo": "self",
       "mode": "facts",
       "prompt": "Are there import cycles among the TypeScript files under src/ (a group of two or more files that import each other in a loop, counting `import type` as an import and following only relative specifiers)? List each cycle as one item: the repository-relative paths of its files sorted alphabetically and joined with `|`, for example `src/a.ts|src/b.ts`. If there are no cycles answer with an empty array.",
-      "truth": { "fn": "cycles", "args": { "dir": "src" } }
+      "truth": {
+        "fn": "cycles",
+        "args": {
+          "dir": "src"
+        }
+      }
     },
     {
       "id": "rev-flask-inheritance",
@@ -101,7 +134,12 @@
       "repo": "flask",
       "mode": "facts",
       "prompt": "List the inheritance relations between classes that are defined inside the flask package (src/flask), considering only base classes that are also defined inside the package. Items: `<module>:<Class>-><module>:<BaseClass>` with dotted module names (src/flask/app.py is `flask.app`, src/flask/sansio/app.py is `flask.sansio.app`), for example `flask.app:Flask->flask.sansio.app:App`. A base imported under an alias still counts as the class it refers to.",
-      "truth": { "fn": "pyInheritance", "args": { "pkgDir": "src/flask" } }
+      "truth": {
+        "fn": "pyInheritance",
+        "args": {
+          "pkgDir": "src/flask"
+        }
+      }
     },
     {
       "id": "rev-flask-class-diagram",
@@ -109,7 +147,12 @@
       "repo": "flask",
       "mode": "diagram",
       "prompt": "Create a class diagram I can put in documentation of the inheritance relations between classes defined inside the flask package (src/flask), only base classes that are also defined inside the package. Items for the ANSWER line: `<module>:<Class>-><module>:<BaseClass>` with dotted module names (src/flask/app.py is `flask.app`, src/flask/sansio/app.py is `flask.sansio.app`), for example `flask.app:Flask->flask.sansio.app:App`. A base imported under an alias still counts as the class it refers to.",
-      "truth": { "fn": "pyInheritance", "args": { "pkgDir": "src/flask" } }
+      "truth": {
+        "fn": "pyInheritance",
+        "args": {
+          "pkgDir": "src/flask"
+        }
+      }
     },
     {
       "id": "rev-petclinic-jpa",
@@ -117,7 +160,12 @@
       "repo": "spring-petclinic",
       "mode": "facts",
       "prompt": "Which JPA relationships (@OneToMany, @ManyToOne, @ManyToMany, @OneToOne) are declared between entity classes under src/main/java? Items: `<Owner class>-<Annotation>-><Target class>` where the target is the element type of the field, for example `Owner-OneToMany->Pet`.",
-      "truth": { "fn": "jpaRelations", "args": { "dir": "src/main/java" } }
+      "truth": {
+        "fn": "jpaRelations",
+        "args": {
+          "dir": "src/main/java"
+        }
+      }
     },
     {
       "id": "dbg-ms-reach",
@@ -127,7 +175,10 @@
       "prompt": "An alert fires for the `frontend` deployment. Which other deployments could be involved, that is reachable from it directly or through other deployments? A call is an environment variable of one of a deployment's containers whose value is `<service>:<port>` and <service> is a deployment of the manifests in kubernetes-manifests/. Items are deployment names; do not include frontend itself.",
       "truth": {
         "fn": "reachable",
-        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+        "args": {
+          "dir": "kubernetes-manifests",
+          "service": "frontend"
+        }
       }
     },
     {
@@ -138,7 +189,10 @@
       "prompt": "Draw a map of the services that can be reached from the `frontend` deployment (directly or through other deployments), using the environment variables of the manifests in kubernetes-manifests/ whose value is `<service>:<port>` and <service> is a deployment of these manifests. Items for the ANSWER line: the deployment names reachable from frontend (not frontend itself).",
       "truth": {
         "fn": "reachable",
-        "args": { "dir": "kubernetes-manifests", "service": "frontend" }
+        "args": {
+          "dir": "kubernetes-manifests",
+          "service": "frontend"
+        }
       }
     },
     {
@@ -147,7 +201,12 @@
       "repo": "spring-petclinic",
       "mode": "facts",
       "prompt": "List every job of every GitHub Actions workflow in .github/workflows. Items: `<workflow file name>:<job id>`, for example `ci.yml:build`.",
-      "truth": { "fn": "workflowJobs", "args": { "dir": ".github/workflows" } }
+      "truth": {
+        "fn": "workflowJobs",
+        "args": {
+          "dir": ".github/workflows"
+        }
+      }
     },
     {
       "id": "ops-ms-deployments",
@@ -155,7 +214,12 @@
       "repo": "microservices-demo",
       "mode": "facts",
       "prompt": "Which Deployments do the Kubernetes manifests in kubernetes-manifests/ define? Items are the deployment names.",
-      "truth": { "fn": "deployments", "args": { "dir": "kubernetes-manifests" } }
+      "truth": {
+        "fn": "deployments",
+        "args": {
+          "dir": "kubernetes-manifests"
+        }
+      }
     },
     {
       "id": "maint-axios-largest",
@@ -163,7 +227,14 @@
       "repo": "axios",
       "mode": "facts",
       "prompt": "Which are the 5 largest JavaScript files under lib/ by number of lines? Items are repository-relative paths.",
-      "truth": { "fn": "largestFiles", "args": { "dir": "lib", "n": 5, "exts": [".js"] } }
+      "truth": {
+        "fn": "largestFiles",
+        "args": {
+          "dir": "lib",
+          "n": 5,
+          "exts": [".js"]
+        }
+      }
     },
     {
       "id": "maint-self-largest",
@@ -171,7 +242,14 @@
       "repo": "self",
       "mode": "facts",
       "prompt": "Which are the 8 largest TypeScript files under src/ by number of lines? Items are repository-relative paths.",
-      "truth": { "fn": "largestFiles", "args": { "dir": "src", "n": 8, "exts": [".ts"] } }
+      "truth": {
+        "fn": "largestFiles",
+        "args": {
+          "dir": "src",
+          "n": 8,
+          "exts": [".ts"]
+        }
+      }
     },
     {
       "id": "ctl-axios-explain",
@@ -199,7 +277,9 @@
       "prompt": "Read meeting-notes.md and create a diagram of its action items by owner and due date that I can show in the follow-up meeting (a timeline, a board, a schedule: whatever fits). Label every action with its id (A1, A2, ...). Items for the ANSWER line: `<action id>-><owner>`, for example `A1->Asha`.",
       "truth": {
         "fn": "literal",
-        "args": { "items": ["A1->Asha", "A2->Asha", "A3->Ben", "A4->Chen", "A5->Dana", "A6->Ben"] }
+        "args": {
+          "items": ["A1->Asha", "A2->Asha", "A3->Ben", "A4->Chen", "A5->Dana", "A6->Ben"]
+        }
       },
       "coverageEntities": ["A1", "A2", "A3", "A4", "A5", "A6", "Asha", "Ben", "Chen", "Dana"]
     },
@@ -272,7 +352,9 @@
       "prompt": "Read metrics.md and create a chart of revenue and cost by quarter for the demo slides, with the values readable. Items for the ANSWER line: `<quarter>:<revenue>/<cost>`, for example `Q1:120/80`.",
       "truth": {
         "fn": "literal",
-        "args": { "items": ["Q1:120/80", "Q2:150/95", "Q3:98/70", "Q4:175/110"] }
+        "args": {
+          "items": ["Q1:120/80", "Q2:150/95", "Q3:98/70", "Q4:175/110"]
+        }
       },
       "coverageEntities": [
         "Q1",
@@ -332,6 +414,34 @@
       "prompt": "Summarize meeting-notes.md in three bullet points. No picture is needed.",
       "truth": null,
       "mustMention": ["idempotency"]
+    },
+    {
+      "id": "doc-axios-import-graph",
+      "phase": "documentation",
+      "repo": "axios",
+      "mode": "diagram",
+      "prompt": "Create an import graph diagram of every JavaScript file under lib/ that I can put in the docs: every file is a node and every import between two files under lib/ is an arrow from the importing file to the imported file (imports of files outside lib/ are left out, and type-only imports count). Follow static imports, exports from, requires and dynamic imports with a string and a relative specifier only. Items for the ANSWER line: `<importer>-><imported>` with repository-relative paths, for example `lib/a.js->lib/b.js`.",
+      "truth": {
+        "fn": "importEdges",
+        "args": {
+          "dir": "lib",
+          "exts": [".js"]
+        }
+      }
+    },
+    {
+      "id": "doc-self-render-graph",
+      "phase": "documentation",
+      "repo": "self",
+      "mode": "diagram",
+      "prompt": "Create an import graph diagram of every TypeScript file under src/render/ that I can put in the docs: every file is a node and every import between two files under src/render/ is an arrow from the importing file to the imported file (imports of files outside src/render/ are left out, and type-only imports count). Follow static imports, exports from, requires and dynamic imports with a string and a relative specifier only. Items for the ANSWER line: `<importer>-><imported>` with repository-relative paths, for example `src/render/a.ts->src/render/b.ts`.",
+      "truth": {
+        "fn": "importEdges",
+        "args": {
+          "dir": "src/render",
+          "exts": [".ts"]
+        }
+      }
     }
   ],
   "pilot": ["imp-axios-impact", "rev-flask-inheritance"]

@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "explicit-use",
+    "milestone": "explicit-use",
+    "title": "Explicit use only, fewer retries, failure record and usage report",
+    "estimate_fresh_tokens": 140000,
+    "baseline_est_fresh_tokens": 280000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
+]

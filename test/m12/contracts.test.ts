@@ -411,7 +411,8 @@ describe('skill text', () => {
   });
   it('every chart kind it names is supported in the catalog', () => {
     const supported = new Set(CATALOG.filter((c) => c.status === 'supported').map((c) => c.id));
-    for (const id of ['bar', 'sankey', 'chord', 'histogram']) {
+    // the skill names `bar` as its chart example and sends other kinds to diagram_catalog
+    for (const id of ['bar']) {
       expect(skill).toContain(id);
       expect(supported.has(id)).toBe(true);
       expect(SUPPORT[id]).toBeDefined();

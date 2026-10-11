@@ -140,7 +140,7 @@ function runClaude(task, cond, repoDir, runDir) {
   writeFileSync(mcpFile, JSON.stringify({ mcpServers: servers }));
   const args = [
     '-p',
-    task.prompt + common.suffix[task.mode],
+    task.prompt + common.suffix[task.mode] + (c.suffix?.[task.mode] ?? ''),
     '--output-format',
     'stream-json',
     '--verbose',
@@ -163,11 +163,23 @@ function runClaude(task, cond, repoDir, runDir) {
     });
     let out = '';
     let err = '';
-    const timer = setTimeout(() => child.kill('SIGKILL'), 15 * 60_000);
-    child.stdout.on('data', (d) => (out += d));
+    // a run that prints nothing for 3 minutes is stalled (API retries on a bad connection), not slow: runs take 10 to 60 s
+    const stop = () => child.kill('SIGKILL');
+    // and no run lasts longer than 15 minutes however much it prints
+    const cap = setTimeout(stop, 15 * 60_000);
+    let timer = setTimeout(stop, 3 * 60_000);
+    const alive = () => {
+      clearTimeout(timer);
+      timer = setTimeout(stop, 3 * 60_000);
+    };
+    child.stdout.on('data', (d) => {
+      out += d;
+      alive();
+    });
     child.stderr.on('data', (d) => (err += d));
     child.on('close', (code) => {
       clearTimeout(timer);
+      clearTimeout(cap);
       res({ out, err, code });
     });
   });
@@ -219,7 +231,7 @@ for (const task of tasks)
       appendFileSync(results, `${JSON.stringify(line)}\n`);
       console.log(
         d.ok
-          ? `f1=${sc.f1?.toFixed?.(2) ?? '-'} tokens=${line.totalTokens} cost=$${d.costUsd.toFixed(3)} turns=${d.turns} diagramCalls=${d.diagramCalls}`
+          ? `f1=${sc.f1?.toFixed?.(2) ?? '-'} tokens=${line.totalTokens} cost=$${d.costUsd.toFixed(3)} turns=${d.turns} diagramCalls=${d.diagramCalls} diagramErrors=${d.diagramErrors}`
           : `FAILED ${d.error ?? `exit ${r.code}`}`,
       );
       resetRepo(repoDir, task);

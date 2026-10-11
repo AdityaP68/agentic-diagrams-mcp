@@ -12,6 +12,7 @@ Start with `exit-criteria.md` (status of every exit criterion, with the command 
 | sbom.cdx.json      | CycloneDX SBOM of the production tree (no timestamp, no random id)                   | generated (`npm sbom`, offline)      |
 | dependencies.md    | pinned production packages with versions, licenses, integrity, install-script flag   | generated from the lockfile          |
 | licenses.md        | license report grouped by license                                                    | generated                            |
+| error-classes.md   | what each error code means, who owns it, and how server faults are measured          | hand-written                         |
 | reviews.md         | independent review log per milestone                                                 | hand-written                         |
 | dogfood.md         | the tool analyzing itself: findings                                                  | hand-written, backed by test/dogfood |
 | perf-baseline.json | performance baseline per machine (`npm run perf`)                                    | `npm run perf -- --update-baseline`  |

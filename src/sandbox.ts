@@ -111,6 +111,9 @@ const RECENT_DAYS = 60;
 /** Directory entries looked at when searching older day folders (a hostile output directory may hold millions). */
 const MAX_SCAN = 5_000;
 const INDEX_NAME = 'index.jsonl';
+const FAILURES_NAME = 'failures.jsonl';
+/** Failures stop being recorded for a day at this size: a loop of bad calls must not fill the disk. */
+const MAX_FAILURES_BYTES = 1_000_000;
 const validDay = (s: string): boolean => {
   const m = DAY.exec(s);
   return !!m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31;
@@ -511,12 +514,21 @@ export class Sandbox {
    * dropped and never fails the call; the file is opened without following symlinks and must be a regular file.
    */
   appendRecord(line: string): void {
+    this.appendLine(INDEX_NAME, line, Number.POSITIVE_INFINITY);
+  }
+
+  /** The same for a failed call: the day's failures.jsonl, which stops growing at 1 MB. */
+  appendFailure(line: string): void {
+    this.appendLine(FAILURES_NAME, line, MAX_FAILURES_BYTES);
+  }
+
+  private appendLine(file: string, line: string, maxBytes: number): void {
     if (this.cfg.outLayout !== 'daily') return;
     try {
       const dir = this.outBase(this.day());
       mkdirSync(dir, { recursive: true });
       const fd = openSync(
-        join(dir, INDEX_NAME),
+        join(dir, file),
         constants.O_WRONLY |
           constants.O_CREAT |
           constants.O_APPEND |
@@ -526,7 +538,7 @@ export class Sandbox {
       );
       try {
         const st = fstatSync(fd);
-        if (!st.isFile() || st.nlink > 1) return;
+        if (!st.isFile() || st.nlink > 1 || st.size >= maxBytes) return;
         const buf = Buffer.from(`${line}\n`);
         for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
       } finally {

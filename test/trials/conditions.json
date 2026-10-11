@@ -47,6 +47,15 @@
       "mcp": true,
       "skill": true,
       "extraAllowed": ["mcp__diagram-mcp"]
+    },
+    "C": {
+      "label": "diagram-mcp, told to use it: measures the tools when they are used, not whether the agent picks them",
+      "mcp": true,
+      "skill": true,
+      "extraAllowed": ["mcp__diagram-mcp"],
+      "suffix": {
+        "diagram": "\n\nProduce the diagram with the diagram-mcp tools (an analyzer or render_graph / render_diagram), not by writing Mermaid or SVG by hand."
+      }
     }
   }
 }

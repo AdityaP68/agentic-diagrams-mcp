@@ -105,12 +105,28 @@ export function coverage(truthItems, artifactText, explicit) {
   return ents.filter((e) => artifactText.includes(e)).length / ents.length;
 }
 
+/** The error code of a failed tool result (our tools answer {"error":{"code":...}}); UNKNOWN when it has none. */
+export function errorCodeOf(content) {
+  const text = Array.isArray(content)
+    ? content.map((x) => x?.text ?? '').join('')
+    : String(content ?? '');
+  try {
+    const code = JSON.parse(text)?.error?.code;
+    if (typeof code === 'string' && /^[A-Z][A-Z0-9_]{1,40}$/.test(code)) return code;
+  } catch {
+    // not our JSON: the SDK rejected the arguments before the tool ran
+  }
+  return /Invalid arguments|validation/i.test(text) ? 'INVALID_PARAMS' : 'UNKNOWN';
+}
+
 /** Tokens and counters out of a stream-json run (one JSON object per line). */
 export function digest(lines) {
   const tools = {};
   let init;
   let result;
   let firstInput;
+  const diagramIds = new Set();
+  const diagramErrorCodes = [];
   for (const l of lines) {
     let o;
     try {
@@ -127,8 +143,16 @@ export function digest(lines) {
           (u.cache_creation_input_tokens ?? 0) +
           (u.cache_read_input_tokens ?? 0);
       for (const c of o.message?.content ?? [])
-        if (c.type === 'tool_use') tools[c.name] = (tools[c.name] ?? 0) + 1;
+        if (c.type === 'tool_use') {
+          tools[c.name] = (tools[c.name] ?? 0) + 1;
+          if (c.name.includes('diagram-mcp')) diagramIds.add(c.id);
+        }
     }
+    // a failed call of one of our tools is a retry the agent had to make
+    if (o.type === 'user' && Array.isArray(o.message?.content))
+      for (const c of o.message.content)
+        if (c?.type === 'tool_result' && c.is_error && diagramIds.has(c.tool_use_id))
+          diagramErrorCodes.push(errorCodeOf(c.content));
     if (o.type === 'result') result = o;
   }
   const u = result?.usage ?? {};
@@ -150,6 +174,8 @@ export function digest(lines) {
     firstTurnInput: firstInput ?? 0,
     toolCalls: tools,
     diagramCalls,
+    diagramErrors: diagramErrorCodes.length,
+    diagramErrorCodes,
     toolCount: init?.tools?.length ?? 0,
     mcpServers: (init?.mcp_servers ?? []).map((s) => `${s.name}:${s.status}`),
     error: result?.is_error ? String(result?.result ?? '').slice(0, 300) : undefined,

@@ -8,7 +8,7 @@
 1. Install the coverage and mutation dev tools (commands in `docs/evidence/exit-criteria.md`, criteria 2 and 3), run `npm run coverage` and `npm run mutation`, record the numbers there.
 2. From a normal terminal: `npm run evals` (40 prompts, tool selection and skill triggering; it cannot run inside a session), and `npm run net:linux` on a Linux machine.
 3. Decide the tool-surface question (`docs/plans/tool-surface.md`: 18 tools now; the next saving, moving render options out of the analyzers, changes behavior and should be decided with eval numbers).
-4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (no retained review evidence; exit criterion 8 is PARTIAL), clean-room ledger calibration (criterion 9), dogfooding on the work repositories (`docs/evidence/dogfood.md`).
+4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (exit criterion 8 is PARTIAL), ledger calibration (criterion 9), dogfooding (`docs/evidence/dogfood.md`).
 5. Plugin install from the local path: `npm run build`, `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local` (`claude --plugin-dir plugin` also works).
 
 ## Done since v1 (details in `docs/history/m11-m12.md`, plans in `docs/plans/`)
@@ -16,11 +16,12 @@
 - M11 (tag `m11`): 16 chart kinds in `render_diagram`; formats in `docs/knowledge/syntax/<kind>.md`. M12 (tag `m12`): deadlines and limits hold on every path (bounded worker pool `src/worker-slots.ts`, cancellation); full gate about 8 minutes.
 - M13 (tag `m13`): output in a folder per local date with an `index.jsonl` record of every diagram; config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1); the agent sees nothing new. Spec: Output layout in `docs/knowledge/spec.md`; tests force `flat` (`vitest.config.ts`).
 - Line style (tag `line-style`): opt-in monochrome line art (pills, dotted containers, one accent, mono labels, dark and light variants) for every diagram; config `style` / `DIAGRAM_MCP_STYLE` (`classic` default). Tones (patterns) carry state instead of fills; palettes derived in `scripts/palette.mjs`. Classic output is byte-identical except text color on pie, donut, heatmap, treemap, sunburst. Plan `docs/plans/line-style.md`, tests `test/line-style/`.
+- Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next: the trial (harness built 2026-10-08, waiting for the owner to run it)
+## Next: re-run the trial, then the pilot
 
-Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`, steps `docs/trials/README.md`, tooling `scripts/trial/` and `test/trials/` (5 repos at pinned commits plus fixtures for meetings, demos and docs, 24 tasks, conditions A without and B with the plugin). `claude -p` cannot run inside a session: the owner runs setup, selftest, probe, the 4-run pilot and the report. Verified here: scoring self-test, truths cross-checked, B starts the server with 18 tools and the skill. Not verified: any model run. The tooling is generic, so the sibling context-harness project (same parent folder) can reuse it. Multi-host support (Copilot, Codex) comes last.
+First trial (84 runs, sonnet, one repetition, `docs/trials/`): no over-triggering, neutral cost and quality on plain questions, tools never picked up unprompted (now the policy: explicit use only), one clear quality win (import cycles), two of three failed calls were `from`/`to` edges. Owner re-runs after the explicit-use fixes: `node scripts/trial/run.mjs --tasks all --conditions A,B,C --repeat 1 --repos-dir ~/trial-repos --budget 2` (26 tasks, two new large import graphs; `claude -p` cannot run inside a session; the runs use the owner's plan quota), then `npm run trial:report -- --base A --with C`, and rates a few pictures by hand. The path to company use, with gaps and gates: `docs/plans/company-rollout.md`. Multi-host (Copilot, Codex) comes last.
 
 ## Next steps after that
 
@@ -31,13 +32,12 @@ Does diagram-mcp pay for itself across the SDLC? Plan `docs/plans/trial-sdlc.md`
 ## Process
 
 - Rules are in `docs/rules.md` (loaded every session); `docs/lessons.md` is the append-only archive (grep it). Every milestone: plan in `docs/plans/`, tests first from the spec, `ledger start`, pre-review checklist (including `test/harness/analyzer-invariants.test.ts`), an INDEPENDENT Opus review (found HIGH issues every time), regression test per finding, `npm run test:full`, commit and tag. Budget: stop and report at 1.4x of output plus helper reports.
-- Parallel runs: `docs/PARALLEL.md`. Old worktrees under `.claude/worktrees/` are merged; remove them.
+- Parallel runs: `docs/PARALLEL.md`.
 - Bash guard false positives (see `docs/rules.md`): use the Edit and Write tools inside the workspace.
 
 ## Known follow-ups
 
 - `SvgResult.stats` lacks a typed `truncatedLabels` field (M6 casts it).
 - Mermaid export is validated by our structural checker (pinned Mermaid 11.4 subset), not by Mermaid; risks in `docs/knowledge/engine-notes/m8.md`.
-- `analyze_git` leaves its scratch dir in the OS temp dir if the server is killed mid-run (no startup sweep yet); an absolute `tsconfig` `extends` path is resolved relative to the config (M4, documented).
-- Auto engine thresholds, walker speed and max-size drawings come from one machine (Apple M1); `docs/evidence/perf-baseline.json` is per machine.
-- Open question: should the write guard allow `~/.claude/plans/*` so plan mode works without the `docs/plans/` workaround?
+- `analyze_git` leaves its scratch dir in the OS temp dir if the server is killed mid-run (no startup sweep yet).
+- Auto engine thresholds and perf numbers come from one machine (Apple M1); `docs/evidence/perf-baseline.json` is per machine.

@@ -1,9 +1,10 @@
 // Shared plumbing for tool modules. Each tool lives in its own file under src/tools and exports register(ctx).
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { Config } from '../config.ts';
-import { invalidInput, toToolResult, type ToolResult } from '../errors.ts';
+import { DiagramError, invalidInput, toToolResult, type ToolResult } from '../errors.ts';
+import { applyEdgeAliases } from '../graph/aliases.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
-import { withRequestSignal } from '../request-context.ts';
+import { noteFixup, withRequestSignal } from '../request-context.ts';
 import { setRenderStyle } from '../render/style.ts';
 import { withRecording } from './recording.ts';
 import { Sandbox, assertWithin } from '../sandbox.ts';
@@ -40,8 +41,21 @@ export function parseGraph(source: unknown, config: Config): Graph {
   const maxE = Math.min(config.limits.maxEdges, MAX_EDGES);
   if (Array.isArray(raw?.nodes)) assertWithin('node count', raw.nodes.length, maxN);
   if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, maxE);
-  const parsed = GraphSchema.safeParse(source);
-  if (!parsed.success) throw invalidInput(parsed.error, source, 'graph');
+  // after the count checks: the correction is linear in the (bounded) number of edges
+  const read = applyEdgeAliases(source);
+  for (const code of read.fixups) noteFixup(code);
+  const parsed = GraphSchema.safeParse(read.value);
+  if (!parsed.success) {
+    const e = invalidInput(parsed.error, read.value, 'graph');
+    // the issues name `source` / `target`, which the agent may not have written: say what was done
+    if (read.fixups.length === 0) throw e;
+    throw new DiagramError(
+      e.code,
+      `${e.message} (edges written with from/to were read as source/target; graph edges use source and target)`,
+      e.detail,
+      e.issues,
+    );
+  }
   assertGraphLimits(parsed.data, config);
   return parsed.data;
 }

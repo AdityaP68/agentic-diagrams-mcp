@@ -16,6 +16,7 @@
     "test:full": "npm run -s check && npm run -s build && npm run -s schema:check && npm run -s format:check",
     "snapshots:update": "tsx scripts/snapshots-update.ts",
     "ledger": "tsx scripts/ledger.ts",
+    "usage:report": "tsx scripts/usage-report.ts",
     "ledger:report": "tsx scripts/ledger-report.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node bin/diagram-mcp.mjs",

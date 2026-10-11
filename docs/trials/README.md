@@ -4,10 +4,11 @@ Plan and rationale: `docs/plans/trial-sdlc.md`. This file is how to run it. The 
 
 ## What is compared
 
-| Condition | Setup                                                                                                                                              |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A         | the same model and flags, no diagram plugin (read, grep, shell, scripts)                                                                           |
-| B         | A plus the `diagrams` skill and the 18 tools (the server runs with the repository as its only read root and a private output folder, daily layout) |
+| Condition | Setup                                                                                                                                                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A         | the same model and flags, no diagram plugin (read, grep, shell, scripts)                                                                                                                                                                   |
+| B         | A plus the `diagrams` skill and the 18 tools (the server runs with the repository as its only read root and a private output folder, daily layout)                                                                                         |
+| C         | B plus one sentence on diagram-mode tasks telling the agent to use the diagram tools. B measures whether the agent picks the tools by itself; C measures the tools when they are used. Report: `npm run trial:report -- --base A --with C` |
 
 Both use `--setting-sources project --strict-mcp-config --permission-mode dontAsk` with an allowlist of read-only tools, so your own user-level skills, plugins and MCP servers are out of the measurement and nothing can write outside the throwaway clone.
 
@@ -17,7 +18,7 @@ axios (JavaScript, ES modules), flask (Python), spring-petclinic (Java, JPA, SQL
 
 ## Tasks
 
-21 scored tasks and 3 control prompts. 16 scored tasks are code-derived questions on the five repositories (onboarding, design, implementation, review, debugging, release, maintenance). 5 are **communication** tasks on fixture files in `test/trials/workspace/` (meeting notes, a flow description, a release plan, metrics, an ADR): action items for a follow-up meeting, a release schedule with dependencies, a sequence diagram for a demo, a revenue chart for slides, a comparison diagram for an ADR. 10 scored tasks are in diagram mode (the agent must produce a diagram; the artifact is scored by coverage of the entities the truth names). The 3 control prompts need no picture (any diagram tool call there is wasted). For the communication tasks the baseline A is the realistic alternative: the agent writes Mermaid or plain text itself. Every scored task ends with `ANSWER: [...]` so answers are compared as sets (precision, recall, F1) without a judge.
+23 scored tasks and 3 control prompts. 18 scored tasks are code-derived questions on the five repositories (onboarding, design, implementation, review, debugging, release, maintenance, documentation); two of them are large import graphs (axios `lib/`, 72 files and 175 edges; this project's `src/render/`, 23 files and 64 edges) where writing the diagram by hand is error-prone. 5 are **communication** tasks on fixture files in `test/trials/workspace/` (meeting notes, a flow description, a release plan, metrics, an ADR): action items for a follow-up meeting, a release schedule with dependencies, a sequence diagram for a demo, a revenue chart for slides, a comparison diagram for an ADR. 12 scored tasks are in diagram mode (the agent must produce a diagram; the artifact is scored by coverage of the entities the truth names). The 3 control prompts need no picture (any diagram tool call there is wasted). For the communication tasks the baseline A is the realistic alternative: the agent writes Mermaid or plain text itself. Every scored task ends with `ANSWER: [...]` so answers are compared as sets (precision, recall, F1) without a judge.
 
 ## Run it (from a normal terminal; `claude -p` does not work inside a Claude session)
 
@@ -34,7 +35,8 @@ npm run trial:report
 Then, after reading the pilot's cost per run:
 
 ```bash
-node scripts/trial/run.mjs --tasks all --conditions A,B --repeat 1 --repos-dir ~/trial-repos --budget 2   # screening: 24 tasks x 2
+node scripts/trial/run.mjs --tasks all --conditions A,B,C --repeat 1 --repos-dir ~/trial-repos --budget 2   # screening: 26 tasks x 3
+npm run trial:report -- --base A --with C   # the tools when they are used (B: whether the agent picks them)
 node scripts/trial/run.mjs --tasks <the interesting ones> --conditions A,B --repeat 5 --repos-dir ~/trial-repos   # depth
 ```
 
@@ -42,7 +44,7 @@ node scripts/trial/run.mjs --tasks <the interesting ones> --conditions A,B --rep
 
 ## Reading the report
 
-Quality first (F1, and coverage for diagram tasks), then cost, time and turns. Five points of F1 and 10 to 25 percent of cost are noise at one repetition. The control section shows over-triggering and the fixed price of the plugin on a prompt that does not use it. Decision rules: a tool or diagram type stays in the default surface when it wins on quality or on cost in most of its tasks and never loses badly on the other; otherwise it is demoted (still reachable through `diagram_catalog`). A task where A already reaches F1 1.0 cheaply is evidence that the diagram tools are overkill for that question.
+Quality first (F1, and coverage for diagram tasks), then cost, time and turns. `diagram errors B` counts failed calls of our tools (retries the agent had to make); it should be 0. Five points of F1 and 10 to 25 percent of cost are noise at one repetition. The control section shows over-triggering and the fixed price of the plugin on a prompt that does not use it. Decision rules: a tool or diagram type stays in the default surface when it wins on quality or on cost in most of its tasks and never loses badly on the other; otherwise it is demoted (still reachable through `diagram_catalog`). A task where A already reaches F1 1.0 cheaply is evidence that the diagram tools are overkill for that question.
 
 ## Limits to keep in mind
 

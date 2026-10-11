@@ -30,7 +30,7 @@ const RESULT_SCALARS = [
   'total',
 ] as const;
 /** Control, zero-width and bidi characters (built from code points: the write hook rewrites escapes in regexes). */
-const hasControl = (s: string): boolean => {
+export const hasControl = (s: string): boolean => {
   for (const ch of s) {
     const c = ch.codePointAt(0)!;
     if (
@@ -76,6 +76,8 @@ export interface RecordInput {
   files: RecordedFile[];
   result?: unknown;
   error?: string | undefined;
+  /** Input corrections the server applied (fixed codes). */
+  fixups?: string[] | undefined;
 }
 
 const scalarEntries = (o: unknown, allow?: readonly string[], max = MAX_STAT_KEYS) => {
@@ -119,6 +121,7 @@ export function buildRecord(i: RecordInput): Record<string, unknown> {
     tool: i.tool,
     ok: i.ok,
     ...(i.error ? { error: i.error } : {}),
+    ...(fixupList(i.fixups).length ? { fixups: fixupList(i.fixups) } : {}),
     ms: Math.round(i.ms),
     ...(clientName
       ? { client: { name: clientName, ...(clientVersion ? { version: clientVersion } : {}) } }
@@ -132,15 +135,149 @@ export function buildRecord(i: RecordInput): Record<string, unknown> {
   });
   let rec = make();
   // a hard bound, in bytes: optional parts first, then fewer listed files
-  for (const key of ['stats', 'input', 'client', 'cwd'] as const)
+  for (const key of ['stats', 'input', 'client', 'cwd', 'fixups'] as const)
     if (bytes(rec) > MAX_LINE) delete rec[key];
   while (bytes(rec) > MAX_LINE && shown.length > 1) {
     shown = shown.slice(0, Math.ceil(shown.length / 2));
     const keep = { ...rec };
     rec = { ...make(), ...(keep.stats ? {} : { stats: undefined }) };
-    for (const key of ['stats', 'input', 'client', 'cwd'] as const)
+    for (const key of ['stats', 'input', 'client', 'cwd', 'fixups'] as const)
       if (!(key in keep)) delete rec[key];
   }
+  return rec;
+}
+
+// ---- failures -----------------------------------------------------------------------------------------------------
+
+const CODE = /^[A-Z][A-Z0-9_]{1,40}$/;
+const FIXUP = /^[a-z][a-z0-9-]{1,40}$/;
+const TOOL = /^[a-z][a-z0-9_]{1,60}$/;
+const MAX_ISSUES = 5;
+const MAX_PATTERN = 80;
+const MAX_FIXUPS = 8;
+const MAX_FAILURE_LINE = 1_000;
+
+const fixupList = (f: readonly string[] | undefined): string[] =>
+  (f ?? []).filter((x) => typeof x === 'string' && FIXUP.test(x)).slice(0, MAX_FIXUPS);
+
+const KEY_NAME = /^[A-Za-z][A-Za-z0-9_]{0,19}$/;
+/** Schema field names are camelCase words; anything else in a path is somebody's key and is masked. */
+const FIELD = /^[a-z][A-Za-z0-9]{0,24}$/;
+/** Free-form containers: every key below them is the agent's own text. */
+const FREE_FORM = new Set(['attrs', 'meta', 'params', 'props', 'properties']);
+/** The only words of a schema message that are kept: what type was expected. */
+const TYPE_WORDS = new Set([
+  'string',
+  'number',
+  'boolean',
+  'object',
+  'array',
+  'null',
+  'undefined',
+  'integer',
+  'int',
+  'bigint',
+  'date',
+  'nan',
+  'never',
+  'unknown',
+  'symbol',
+  'function',
+  'map',
+  'set',
+  'record',
+  'tuple',
+  'enum',
+  'literal',
+  'union',
+]);
+
+/**
+ * What a schema message may keep. Messages can quote the agent's own ids and labels (for example "must be one of the
+ * participant ids (...)"), so the text is not trusted: only a type word, or the names of unrecognized keys (the typos
+ * to fix, each limited to a short identifier), survive; anything else becomes `invalid`, the path says where.
+ */
+function structural(expected: string): string {
+  if (TYPE_WORDS.has(expected)) return expected;
+  const keys = /^(Unrecognized keys?): ([\s\S]*)$/.exec(expected);
+  if (keys) {
+    const names = [...keys[2]!.matchAll(/"([^"]*)"/g)].map((m) =>
+      KEY_NAME.test(m[1]!) ? `"${m[1]}"` : '"?"',
+    );
+    return `${keys[1]}: ${names.join(', ')}`;
+  }
+  return 'invalid';
+}
+
+/** The path with index numbers replaced by `[]` and every key that is not a schema field name replaced by `*`. */
+function safePath(path: string): string {
+  if (path === '(root)') return path;
+  let free = false;
+  const out: string[] = [];
+  for (const tok of path.match(/\[\d+\]|[^.[\]]+/g) ?? []) {
+    if (tok.startsWith('[')) {
+      out.push('[]');
+      continue;
+    }
+    const keep = !free && FIELD.test(tok);
+    if (FREE_FORM.has(tok)) free = true;
+    const name = keep ? tok : '*';
+    if (name === '*' && out.at(-1) === '*') continue;
+    out.push(name);
+  }
+  // `a`, `[]`, `b` -> a[].b
+  return out.reduce((acc, p, i) => (p === '[]' ? `${acc}[]` : i === 0 ? p : `${acc}.${p}`), '');
+}
+
+/**
+ * One validation issue as a pattern that can be counted: the safe path, a colon, and what was expected. Text longer
+ * than 80 code points is cut; anything with a control, bidi or zero-width character is dropped. The offending value and
+ * the hint never appear (they may echo the agent's labels).
+ */
+export function issuePattern(issue: unknown): string | undefined {
+  if (!issue || typeof issue !== 'object') return undefined;
+  const { path, expected } = issue as { path?: unknown; expected?: unknown };
+  if (typeof path !== 'string' || typeof expected !== 'string') return undefined;
+  if (hasControl(path) || hasControl(expected)) return undefined;
+  return cut(`${safePath(path)}: ${structural(expected)}`, MAX_PATTERN);
+}
+
+export interface FailureInput {
+  tool: string;
+  error?: string | undefined;
+  issues?: readonly unknown[] | undefined;
+  fixups?: readonly string[] | undefined;
+  ms: number;
+  time: Date;
+  client?: { name?: string; version?: string } | undefined;
+}
+
+/** The record of a failed call: tool, error code, a few issue patterns, fix-ups. No inputs, labels or values. */
+export function buildFailure(i: FailureInput): Record<string, unknown> {
+  const issues: string[] = [];
+  for (const raw of i.issues ?? []) {
+    const p = issuePattern(raw);
+    if (p !== undefined && !issues.includes(p)) issues.push(p);
+    if (issues.length >= MAX_ISSUES) break;
+  }
+  const fixups = fixupList(i.fixups);
+  const clientName = text(i.client?.name, 100);
+  const clientVersion = text(i.client?.version, 50);
+  const rec: Record<string, unknown> = {
+    v: 1,
+    time: localIso(i.time),
+    tool: TOOL.test(i.tool) ? i.tool : 'unknown',
+    ...(i.error && CODE.test(i.error) ? { error: i.error } : {}),
+    ms: Math.round(i.ms),
+    ...(issues.length ? { issues } : {}),
+    ...(fixups.length ? { fixups } : {}),
+    ...(clientName
+      ? { client: { name: clientName, ...(clientVersion ? { version: clientVersion } : {}) } }
+      : {}),
+  };
+  // a hard bound, in bytes: optional parts first
+  for (const key of ['client', 'fixups', 'issues'] as const)
+    if (bytes(rec) > MAX_FAILURE_LINE) delete rec[key];
   return rec;
 }
 
