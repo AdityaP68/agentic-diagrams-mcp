@@ -230,6 +230,43 @@ export const TRUTH = {
     const g = jsGraph(repo, dir, exts);
     return [...g.entries()].flatMap(([from, tos]) => [...tos].map((to) => `${from}->${to}`)).sort();
   },
+  /** Every folder under `dir` joined to its subfolders, as "parent->child" with repository-relative paths. */
+  folderEdges({ repo, dir }) {
+    const dirs = new Set([dir]);
+    for (const f of walk(repo))
+      if (f.startsWith(`${dir}/`)) {
+        const parts = f.split('/').slice(0, -1);
+        for (let i = dir.split('/').length; i <= parts.length; i++)
+          dirs.add(parts.slice(0, i).join('/'));
+      }
+    return [...dirs]
+      .filter((d) => d !== dir)
+      .map((d) => `${d.slice(0, d.lastIndexOf('/'))}->${d}`)
+      .sort();
+  },
+  /** The parent to child edges of the binary search tree built by inserting `keys` in order. */
+  bstEdges({ keys }) {
+    const node = (k) => ({ k, l: undefined, r: undefined });
+    const edges = [];
+    let root;
+    for (const k of keys) {
+      if (!root) {
+        root = node(k);
+        continue;
+      }
+      let cur = root;
+      for (;;) {
+        const side = k < cur.k ? 'l' : 'r';
+        if (!cur[side]) {
+          cur[side] = node(k);
+          edges.push(`${cur.k}->${k}`);
+          break;
+        }
+        cur = cur[side];
+      }
+    }
+    return edges.sort();
+  },
   /** Import cycles (strongly connected components of two or more files), each as "a|b|c". */
   cycles({ repo, dir }) {
     return sccs(jsGraph(repo, dir))
@@ -246,8 +283,11 @@ export const TRUTH = {
   },
   /** Inheritance edges between classes defined in a Python package: "module:Child->module:Base". */
   pyInheritance({ repo, pkgDir }) {
+    // a class that extends a base of the same name from another package (flask.testing.EnvironBuilder extends
+    // werkzeug's EnvironBuilder) is not an edge inside this package: it would read as a class extending itself
     return pyInfo(repo, pkgDir)
-      .edges.map(([a, b]) => `${a}->${b}`)
+      .edges.filter(([a, b]) => a !== b)
+      .map(([a, b]) => `${a}->${b}`)
       .sort();
   },
   /** extends edges between classes of a Java source directory: "Child->Parent" (simple names, parent defined in dir). */

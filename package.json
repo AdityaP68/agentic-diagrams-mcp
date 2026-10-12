@@ -17,6 +17,7 @@
     "snapshots:update": "tsx scripts/snapshots-update.ts",
     "ledger": "tsx scripts/ledger.ts",
     "usage:report": "tsx scripts/usage-report.ts",
+    "gallery": "tsx scripts/gallery.ts",
     "ledger:report": "tsx scripts/ledger-report.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node bin/diagram-mcp.mjs",
@@ -39,7 +40,8 @@
     "trial:probe": "node scripts/trial/probe.mjs",
     "trial:selftest": "node scripts/trial/run.mjs --selftest",
     "trial:run": "node scripts/trial/run.mjs",
-    "trial:report": "node scripts/trial/report.mjs"
+    "trial:report": "node scripts/trial/report.mjs",
+    "trial:sheet": "node scripts/trial/sheet.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

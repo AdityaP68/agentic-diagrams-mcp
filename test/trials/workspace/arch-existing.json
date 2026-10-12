@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "Web",
+      "label": "Web"
+    },
+    {
+      "id": "API",
+      "label": "API"
+    },
+    {
+      "id": "Orders",
+      "label": "Orders"
+    },
+    {
+      "id": "Payments",
+      "label": "Payments"
+    },
+    {
+      "id": "Database",
+      "label": "Database"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Web",
+      "target": "API"
+    },
+    {
+      "source": "API",
+      "target": "Orders"
+    },
+    {
+      "source": "Orders",
+      "target": "Payments"
+    },
+    {
+      "source": "Orders",
+      "target": "Database"
+    },
+    {
+      "source": "Payments",
+      "target": "Database"
+    }
+  ],
+  "groups": [],
+  "meta": {}
+}

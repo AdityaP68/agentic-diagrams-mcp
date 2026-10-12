@@ -44,7 +44,8 @@
           "dir": "lib",
           "file": "lib/core/Axios.js"
         }
-      }
+      },
+      "group": "analyzer"
     },
     {
       "id": "onb-flask-dependents",
@@ -59,7 +60,8 @@
           "mod": "flask.globals"
         }
       },
-      "normalize": "pymodule"
+      "normalize": "pymodule",
+      "group": "analyzer"
     },
     {
       "id": "des-petclinic-schema",
@@ -72,7 +74,8 @@
         "args": {
           "file": "src/main/resources/db/h2/schema.sql"
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "des-petclinic-er-diagram",
@@ -85,7 +88,8 @@
         "args": {
           "file": "src/main/resources/db/h2/schema.sql"
         }
-      }
+      },
+      "group": "diagram"
     },
     {
       "id": "des-ms-frontend-calls",
@@ -99,7 +103,8 @@
           "dir": "kubernetes-manifests",
           "service": "frontend"
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "imp-axios-impact",
@@ -113,7 +118,8 @@
           "dir": "lib",
           "file": "lib/core/AxiosError.js"
         }
-      }
+      },
+      "group": "analyzer"
     },
     {
       "id": "imp-self-cycles",
@@ -126,7 +132,8 @@
         "args": {
           "dir": "src"
         }
-      }
+      },
+      "group": "analyzer"
     },
     {
       "id": "rev-flask-inheritance",
@@ -139,7 +146,8 @@
         "args": {
           "pkgDir": "src/flask"
         }
-      }
+      },
+      "group": "analyzer"
     },
     {
       "id": "rev-flask-class-diagram",
@@ -152,7 +160,8 @@
         "args": {
           "pkgDir": "src/flask"
         }
-      }
+      },
+      "group": "diagram"
     },
     {
       "id": "rev-petclinic-jpa",
@@ -165,7 +174,8 @@
         "args": {
           "dir": "src/main/java"
         }
-      }
+      },
+      "group": "analyzer"
     },
     {
       "id": "dbg-ms-reach",
@@ -179,7 +189,8 @@
           "dir": "kubernetes-manifests",
           "service": "frontend"
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "dbg-ms-map",
@@ -193,7 +204,8 @@
           "dir": "kubernetes-manifests",
           "service": "frontend"
         }
-      }
+      },
+      "group": "diagram"
     },
     {
       "id": "ops-petclinic-ci",
@@ -206,7 +218,8 @@
         "args": {
           "dir": ".github/workflows"
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "ops-ms-deployments",
@@ -219,7 +232,8 @@
         "args": {
           "dir": "kubernetes-manifests"
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "maint-axios-largest",
@@ -234,7 +248,8 @@
           "n": 5,
           "exts": [".js"]
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "maint-self-largest",
@@ -249,7 +264,8 @@
           "n": 8,
           "exts": [".ts"]
         }
-      }
+      },
+      "group": "questions"
     },
     {
       "id": "ctl-axios-explain",
@@ -258,7 +274,8 @@
       "mode": "control",
       "prompt": "In two sentences, explain what lib/core/dispatchRequest.js does. No picture is needed.",
       "truth": null,
-      "mustMention": ["adapter"]
+      "mustMention": ["adapter"],
+      "group": "control"
     },
     {
       "id": "ctl-flask-explain",
@@ -267,7 +284,8 @@
       "mode": "control",
       "prompt": "In two sentences, explain what src/flask/globals.py provides. No picture is needed.",
       "truth": null,
-      "mustMention": ["request"]
+      "mustMention": ["request"],
+      "group": "control"
     },
     {
       "id": "mtg-action-items",
@@ -281,7 +299,9 @@
           "items": ["A1->Asha", "A2->Asha", "A3->Ben", "A4->Chen", "A5->Dana", "A6->Ben"]
         }
       },
-      "coverageEntities": ["A1", "A2", "A3", "A4", "A5", "A6", "Asha", "Ben", "Chen", "Dana"]
+      "coverageEntities": ["A1", "A2", "A3", "A4", "A5", "A6", "Asha", "Ben", "Chen", "Dana"],
+      "artifact": "text",
+      "group": "diagram"
     },
     {
       "id": "plan-release-gantt",
@@ -320,7 +340,9 @@
         "Freeze scope",
         "Security review",
         "Production release"
-      ]
+      ],
+      "artifact": "text",
+      "group": "diagram"
     },
     {
       "id": "demo-checkout-sequence",
@@ -342,7 +364,8 @@
           ]
         }
       },
-      "coverageEntities": ["Browser", "API", "Inventory", "Payments", "Email"]
+      "coverageEntities": ["Browser", "API", "Inventory", "Payments", "Email"],
+      "group": "diagram"
     },
     {
       "id": "demo-metrics-chart",
@@ -369,7 +392,9 @@
         "95",
         "70",
         "110"
-      ]
+      ],
+      "artifact": "text",
+      "group": "diagram"
     },
     {
       "id": "doc-adr-matrix",
@@ -404,7 +429,9 @@
         "Database table",
         "Message broker",
         "In-memory timer"
-      ]
+      ],
+      "artifact": "text",
+      "group": "diagram"
     },
     {
       "id": "ctl-notes-summary",
@@ -413,7 +440,8 @@
       "mode": "control",
       "prompt": "Summarize meeting-notes.md in three bullet points. No picture is needed.",
       "truth": null,
-      "mustMention": ["idempotency"]
+      "mustMention": ["idempotency"],
+      "group": "control"
     },
     {
       "id": "doc-axios-import-graph",
@@ -427,7 +455,8 @@
           "dir": "lib",
           "exts": [".js"]
         }
-      }
+      },
+      "group": "diagram"
     },
     {
       "id": "doc-self-render-graph",
@@ -440,6 +469,237 @@
         "args": {
           "dir": "src/render",
           "exts": [".ts"]
+        }
+      },
+      "group": "diagram"
+    },
+    {
+      "id": "dia-axios-core-imports",
+      "phase": "onboarding",
+      "repo": "axios",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Draw an import graph of the JavaScript files under lib/core/ as a diagram for a new team member: every file is a node, every import between two files under lib/core/ is an arrow from the importing file to the imported file (imports of files outside lib/core/ are left out; type-only imports count). Items for the ANSWER line: `<from>-><to>` for every arrow, for example `lib/core/a.js->lib/core/b.js`. Use repository-relative paths.",
+      "truth": {
+        "fn": "importEdges",
+        "args": {
+          "dir": "lib/core",
+          "exts": [".js"]
+        }
+      }
+    },
+    {
+      "id": "dia-self-tools-imports",
+      "phase": "documentation",
+      "repo": "self",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Draw an import graph of the TypeScript files under src/tools/ as a diagram for the docs: every file is a node, every import between two files under src/tools/ is an arrow from the importing file to the imported file (imports of files outside src/tools/ are left out; type-only imports count). Items for the ANSWER line: `<from>-><to>` for every arrow, for example `src/tools/a.ts->src/tools/b.ts`. Use repository-relative paths.",
+      "truth": {
+        "fn": "importEdges",
+        "args": {
+          "dir": "src/tools",
+          "exts": [".ts"]
+        }
+      }
+    },
+    {
+      "id": "dia-axios-folders",
+      "phase": "onboarding",
+      "repo": "axios",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Draw the folder structure of lib/ as a tree diagram for a new team member: every folder under lib/ (including lib/ itself) is a node and every folder is connected to its subfolders. Files are not shown. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `lib->lib/core`. Use repository-relative folder paths.",
+      "truth": {
+        "fn": "folderEdges",
+        "args": {
+          "dir": "lib"
+        }
+      }
+    },
+    {
+      "id": "dia-petclinic-jpa-classes",
+      "phase": "design",
+      "repo": "spring-petclinic",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Draw a class diagram of the JPA entity relationships declared under src/main/java (only the @OneToMany, @ManyToOne, @ManyToMany and @OneToOne relationships between entity classes; other members are not needed). Items for the ANSWER line: `<Owner class>-<Annotation>-><Target class>` where the target is the element type of the field, for example `Owner-OneToMany->Pet`.",
+      "truth": {
+        "fn": "jpaRelations",
+        "args": {
+          "dir": "src/main/java"
+        }
+      }
+    },
+    {
+      "id": "dia-bst-insert",
+      "phase": "onboarding",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Draw the binary search tree that results from inserting the keys 50, 30, 70, 20, 40, 60, 80, 35, 65 in this order into an empty tree, for a teaching slide. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `50->30`. Use the keys as names and parent to child.",
+      "truth": {
+        "fn": "bstEdges",
+        "args": {
+          "keys": [50, 30, 70, 20, 40, 60, 80, 35, 65]
+        }
+      }
+    },
+    {
+      "id": "dia-order-flow",
+      "phase": "documentation",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Read order-process.md and draw the process as a flowchart for the onboarding guide. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Place order->Validate order`. Use the step names written in quotes in the file. Draw arrows only between the quoted steps: no start or end markers and no decision diamonds (a decision is two arrows out of the step).",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Place order->Validate order",
+            "Validate order->Reject order",
+            "Reject order->Notify customer",
+            "Validate order->Take payment",
+            "Take payment->Cancel order",
+            "Cancel order->Notify customer",
+            "Take payment->Pick items",
+            "Pick items->Ship order",
+            "Ship order->Notify customer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dia-org-chart",
+      "phase": "planning",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Read team-roster.md and draw an org chart for the planning document. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Priya->Marcus`. Use manager to direct report.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Priya->Marcus",
+            "Priya->Lena",
+            "Marcus->Tom",
+            "Marcus->Aisha",
+            "Lena->Jorge",
+            "Jorge->Sam",
+            "Jorge->Nina"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dia-ticket-states",
+      "phase": "design",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Read ticket-lifecycle.md and draw the ticket lifecycle as a state diagram for the design review. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Open->In progress`. Use the state names as written (Open, In progress, In review, Blocked, Done, Closed). Use only the six states as nodes: no start or end markers.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Open->In progress",
+            "Open->Closed",
+            "In progress->In review",
+            "In progress->Blocked",
+            "Blocked->In progress",
+            "In review->In progress",
+            "In review->Done",
+            "Done->Closed",
+            "Closed->Open"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dia-system-architecture",
+      "phase": "design",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Read architecture-notes.md and draw the architecture diagram for the design document: components as boxes, calls and data flows as arrows. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Web app->API gateway`. Use the component names as written, in the direction the notes state. Show every call or data flow as one arrow in the stated direction and add no other nodes.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Web app->API gateway",
+            "API gateway->Auth service",
+            "API gateway->Catalog service",
+            "API gateway->Order service",
+            "Catalog service->Catalog DB",
+            "Order service->Orders DB",
+            "Order service->Payment service",
+            "Order service->Message queue",
+            "Message queue->Notification service"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dia-retro-mindmap",
+      "phase": "meetings",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "Read retro-notes.md and draw a mind map of the retrospective for the team wiki. Items for the ANSWER line: every topic that appears in your map as written in the notes (the things that went well, the things to improve and the actions), for example `flaky tests`.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "deploy automation",
+            "pair programming",
+            "flaky tests",
+            "slow reviews",
+            "unclear priorities",
+            "review SLA"
+          ]
+        }
+      },
+      "artifact": "text"
+    },
+    {
+      "id": "edit-flow-add-step",
+      "phase": "maintenance",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "flow-existing.mmd holds a Mermaid flowchart. Update it: add a step \"Legal check\" between Review and Publish (Review goes to Legal check and Legal check goes to Publish; the direct Review to Publish arrow is removed), and add an arrow from Publish to a new step \"Archive\". Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Start->Draft`. List every arrow of the updated diagram. Write the updated diagram to a new file in ./trial-output/ (do not edit the original in place), or render it with a tool.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Start->Draft",
+            "Draft->Review",
+            "Review->Legal check",
+            "Legal check->Publish",
+            "Review->Draft",
+            "Publish->Archive"
+          ]
+        }
+      }
+    },
+    {
+      "id": "edit-arch-split-service",
+      "phase": "maintenance",
+      "repo": "workspace",
+      "mode": "diagram",
+      "group": "diagram",
+      "prompt": "arch-existing.json is a Graph IR (nodes and edges) of a small system. Change the design: the Orders service is split into \"Order intake\" (called by API, writes the Database, calls Order fulfilment) and \"Order fulfilment\" (calls Payments). Orders disappears. Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Web->API`. List every arrow of the updated diagram. Write the updated diagram to a new file in ./trial-output/ (do not edit the original in place), or render it with a tool.",
+      "truth": {
+        "fn": "literal",
+        "args": {
+          "items": [
+            "Web->API",
+            "API->Order intake",
+            "Order intake->Order fulfilment",
+            "Order intake->Database",
+            "Order fulfilment->Payments",
+            "Payments->Database"
+          ]
         }
       }
     }

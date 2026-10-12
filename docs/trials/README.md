@@ -1,51 +1,59 @@
-# Trials: does diagram-mcp pay for itself?
+# Trials: does diagram-mcp make better diagrams, and does it pay?
 
-Plan and rationale: `docs/plans/trial-sdlc.md`. This file is how to run it. The trial tooling does not know about diagram-mcp (a condition is a set of `claude` arguments in `test/trials/conditions.json`), so it can be reused to compare any two ways of working, for example for the context-harness project.
+Plan and rationale: `docs/plans/diagram-trial.md` (and `docs/plans/trial-sdlc.md` for the first, broader trial). This file is how to run it. The trial tooling does not know about diagram-mcp (a condition is a set of `claude` arguments in `test/trials/conditions.json`), so it can be reused to compare any two ways of working, for example for the context-harness project.
 
 ## What is compared
 
-| Condition | Setup                                                                                                                                                                                                                                      |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A         | the same model and flags, no diagram plugin (read, grep, shell, scripts)                                                                                                                                                                   |
-| B         | A plus the `diagrams` skill and the 18 tools (the server runs with the repository as its only read root and a private output folder, daily layout)                                                                                         |
-| C         | B plus one sentence on diagram-mode tasks telling the agent to use the diagram tools. B measures whether the agent picks the tools by itself; C measures the tools when they are used. Report: `npm run trial:report -- --base A --with C` |
+| Condition | Setup                                                                                                                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A         | the same model and flags, no diagram plugin: the agent reads, greps, runs scripts and writes diagrams itself (Mermaid, DOT, text)                                                                                |
+| B         | A plus the `diagrams` skill and the 18 tools, not told to use them (tool selection is measured by `npm run evals`; B is optional here)                                                                           |
+| C         | B plus one sentence on diagram tasks telling the agent to use the diagram tools. This is the main comparison: A against C. The server runs with the repository as its only read root and a private output folder |
 
-Both use `--setting-sources project --strict-mcp-config --permission-mode dontAsk` with an allowlist of read-only tools, so your own user-level skills, plugins and MCP servers are out of the measurement and nothing can write outside the throwaway clone.
+All use `--setting-sources project --strict-mcp-config --permission-mode dontAsk` with an allowlist of read-only tools, so your own user-level skills, plugins and MCP servers are out of the measurement and nothing can write outside the throwaway clone.
 
-## Repositories (pinned commits in `test/trials/tasks.json`)
+## Tasks (`test/trials/tasks.json`, field `group`)
 
-axios (JavaScript, ES modules), flask (Python), spring-petclinic (Java, JPA, SQL, CI), GoogleCloudPlatform/microservices-demo (Kubernetes manifests of 12 deployments), and this project at tag `m13` (TypeScript, has git history). Ground truth is computed from the files by code that shares nothing with diagram-mcp (`scripts/trial/truth.mjs`: regular expressions, Python `ast`, the `yaml` parser, `git`), and `npm run trial:selftest` proves the scoring on every task. Four truths were also cross-checked by hand with grep.
+- **diagram** (22, the primary set): code-derived diagrams of five repositories at three sizes (import graphs of 16, 40, 64 and 175 edges, a folder tree, a class diagram of JPA relations, ER, Kubernetes map, a data-structure drawing), described-in-words diagrams from fixture files in `test/trials/workspace/` (flowchart, org chart, state diagram, architecture, mind map, sequence, Gantt, chart, comparison matrix, action-item board), and two **edit** tasks (a diagram file plus a change request).
+- **analyzer** (6): questions where an analyzer should beat reading (cycles, dependents, impact, inheritance, JPA relations).
+- **control** (3): prompts that need no picture; any diagram tool call there is wasted.
+- **questions** (7): plain questions no tool can help with; kept for completeness, not part of the default run.
 
-## Tasks
+Ground truth is computed from the files by code that shares nothing with diagram-mcp (`scripts/trial/truth.mjs`: regular expressions, Python `ast`, the `yaml` parser, `git`), and `npm run trial:selftest` proves the scoring on every task.
 
-23 scored tasks and 3 control prompts. 18 scored tasks are code-derived questions on the five repositories (onboarding, design, implementation, review, debugging, release, maintenance, documentation); two of them are large import graphs (axios `lib/`, 72 files and 175 edges; this project's `src/render/`, 23 files and 64 edges) where writing the diagram by hand is error-prone. 5 are **communication** tasks on fixture files in `test/trials/workspace/` (meeting notes, a flow description, a release plan, metrics, an ADR): action items for a follow-up meeting, a release schedule with dependencies, a sequence diagram for a demo, a revenue chart for slides, a comparison diagram for an ADR. 12 scored tasks are in diagram mode (the agent must produce a diagram; the artifact is scored by coverage of the entities the truth names). The 3 control prompts need no picture (any diagram tool call there is wasted). For the communication tasks the baseline A is the realistic alternative: the agent writes Mermaid or plain text itself. Every scored task ends with `ANSWER: [...]` so answers are compared as sets (precision, recall, F1) without a judge.
+## How a diagram is scored
+
+From what the run left behind, not from what the agent says: the files of the server's last render or export call plus whatever the agent wrote by hand (earlier renders and saved analyzer graphs are not the delivered picture). `scripts/trial/artifacts.mjs` reads our Graph IR, Mermaid (flowchart, state, sequence, class, ER), DOT and Graphviz SVG into nodes and edges and matches them to the truth by name. **Quality** = edge F1 where the truth names edges, otherwise the share of its entities found. The `ANSWER:` line (what the agent claims) is scored separately as **claim**; a gap between the two is a finding. Also reported: images produced, output tokens, turns, cost, and `retries` (failed calls of our tools).
 
 ## Run it (from a normal terminal; `claude -p` does not work inside a Claude session)
 
-Put the repositories outside cloud-synced folders (iCloud Documents makes the sync daemons compete with the runs):
+Put the repositories outside cloud-synced folders. `trial:setup` rewrites the `workspace` fixtures every time: run it again after the fixtures change.
 
 ```bash
 npm run trial:setup -- --repos-dir ~/trial-repos
 npm run trial:selftest
-node scripts/trial/probe.mjs --repos-dir ~/trial-repos      # a few cents: flags, auth, 18 tools, skill, fixed cost
-node scripts/trial/run.mjs --tasks pilot --conditions A,B --repos-dir ~/trial-repos --model sonnet   # 4 runs
+node scripts/trial/run.mjs --tasks pilot --conditions A,C --repos-dir ~/trial-repos --model sonnet      # 4 runs
+node scripts/trial/run.mjs --tasks default --conditions A,C --repeat 3 --repos-dir ~/trial-repos --budget 2   # diagram, analyzer, control
 npm run trial:report
 ```
 
-Then, after reading the pilot's cost per run:
+`--tasks` takes `pilot`, `default`, `all`, a group name or a comma-separated list of ids. For every task and repetition the order of the conditions is shuffled with `--seed`, so prompt caching does not favour one condition. A run that prints nothing for 3 minutes is stopped (a stalled connection); none lasts over 15 minutes. `--budget` caps each run in dollars. The runs use your Claude plan quota.
 
-```bash
-node scripts/trial/run.mjs --tasks all --conditions A,B,C --repeat 1 --repos-dir ~/trial-repos --budget 2   # screening: 26 tasks x 3
-npm run trial:report -- --base A --with C   # the tools when they are used (B: whether the agent picks them)
-node scripts/trial/run.mjs --tasks <the interesting ones> --conditions A,B --repeat 5 --repos-dir ~/trial-repos   # depth
-```
-
-`--budget` caps each run in dollars. Results: `docs/trials/results.jsonl` (one line per run: tokens by kind, cost, turns, time, tool calls, diagram calls, F1, coverage); raw streams in `work/trial/runs/`.
+Results: `docs/trials/results.jsonl` (one line per run; runs of the first trial have no `seed` and are left out of the report unless you add `--all`). Everything else of a run is in `work/trial/runs/<run id>/`: `stream.jsonl` (the raw events), `out/` (what the server wrote, in its daily folder), `artifacts/` (what the agent wrote by hand).
 
 ## Reading the report
 
-Quality first (F1, and coverage for diagram tasks), then cost, time and turns. `diagram errors B` counts failed calls of our tools (retries the agent had to make); it should be 0. Five points of F1 and 10 to 25 percent of cost are noise at one repetition. The control section shows over-triggering and the fixed price of the plugin on a prompt that does not use it. Decision rules: a tool or diagram type stays in the default surface when it wins on quality or on cost in most of its tasks and never loses badly on the other; otherwise it is demoted (still reachable through `diagram_catalog`). A task where A already reaches F1 1.0 cheaply is evidence that the diagram tools are overkill for that question.
+`npm run trial:report` (add `-- --with B` for the other condition): diagram tasks first, then analyzer questions, controls, readability ratings, errors and failed runs. Failed runs are never averaged in. A gap in quality above 0.05 is a difference; at equal quality compare output tokens and turns (steady) before cost (moved by caching). The control section shows over-triggering and the fixed price of having the plugin installed. Errors are split by cause: server faults (`INTERNAL`) must be 0; every `INVALID_INPUT` is a description or schema to improve.
+
+## Readability needs people
+
+```bash
+npm run trial:sheet                       # work/trial/rating/sheet.html (add -- --mermaid-cdn to draw Mermaid in your browser)
+node scripts/trial/sheet.mjs --import ~/Downloads/ratings.json
+```
+
+The sheet shows the pictures of A and C under random letters with four questions each; the key stays in `work/trial/rating/key.json` until you import. Ratings go to `docs/trials/ratings.jsonl` and appear in the report.
 
 ## Limits to keep in mind
 
-Answers are set questions, so they favor exact tools; they say nothing about how readable a picture is (a handful of diagrams should be rated by hand: open `work/trial/runs/<id>/out/`). Readability of a picture cannot be scored by a program: open the artifacts of the diagram tasks (the run folder under `work/trial/runs/`) and rate a handful by hand, side by side. Git-history questions need history, which only the `self` clone has. One model, one machine: rerun on your daily model before deciding.
+One model, one machine, small samples (use `--repeat 3` or more before believing a difference of a few points). Answers and edge scores favour exact tools; they say nothing about how a picture looks, which is why the sheet exists. Git-history questions need history, which only the `self` clone has. The trial measures diagrams, not code generation. Rerun on your daily model before deciding.

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Summarize docs/trials/results.jsonl: per task and condition (medians over repetitions), the difference between
-// the conditions, per phase totals and the over-trigger count on control tasks. Usage:
-//   node scripts/trial/report.mjs [--file docs/trials/results.jsonl] [--base A --with B]
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+// The trial report. Diagram tasks first (what the product is for), then the questions where an analyzer should help,
+// the controls (does it cost anything when it is not needed), errors by cause and failed runs. Failed runs are never
+// averaged in. Usage:
+//   node scripts/trial/report.mjs [--file docs/trials/results.jsonl] [--base A] [--with C]
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { summarizeRatings } from './rating.mjs';
+import { selectTrial, summarizeRuns } from './summary.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = (n, d) => {
@@ -13,153 +16,108 @@ const arg = (n, d) => {
 };
 const file = resolve(root, arg('file', 'docs/trials/results.jsonl'));
 const base = arg('base', 'A');
-const withC = arg('with', 'B');
+const against = arg('with', 'C');
+// runs made before groups existed get theirs from the task list
+const groupOf = new Map(
+  JSON.parse(readFileSync(resolve(root, 'test/trials/tasks.json'), 'utf8')).tasks.map((t) => [
+    t.id,
+    t.group,
+  ]),
+);
 const all = readFileSync(file, 'utf8')
   .split('\n')
   .filter(Boolean)
-  .map((l) => JSON.parse(l));
-// a run that stalled, hit a usage limit or crashed has no answer to score: it is listed below, never averaged in as F1 0
-const runs = all.filter((r) => r.ok);
+  .map((l) => JSON.parse(l))
+  .map((r) => ({ ...r, group: r.group ?? groupOf.get(r.task) }));
+const picked = selectTrial(all, { includeOld: process.argv.includes('--all') });
+const s = summarizeRuns(picked.runs, { base, against });
 
-const median = (xs) => {
-  const s = xs.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
-  return s.length
-    ? s.length % 2
-      ? s[(s.length - 1) / 2]
-      : (s[s.length / 2 - 1] + s[s.length / 2]) / 2
-    : NaN;
-};
-const f = (x, d = 0) => (Number.isFinite(x) ? x.toFixed(d) : '-');
-const pct = (a, b) =>
-  Number.isFinite(a) && Number.isFinite(b) && a !== 0
-    ? `${(((b - a) / a) * 100).toFixed(0)}%`
-    : '-';
-
-const cell = (rs) => ({
-  n: rs.length,
-  failed: rs.filter((r) => !r.ok).length,
-  tokens: median(rs.map((r) => r.totalTokens)),
-  fresh: median(rs.map((r) => r.tokens.input + r.tokens.cacheCreate + r.tokens.output)),
-  cost: median(rs.map((r) => r.costUsd)),
-  sec: median(rs.map((r) => r.durationMs / 1000)),
-  turns: median(rs.map((r) => r.turns)),
-  f1: median(rs.filter((r) => r.score?.f1 !== undefined).map((r) => r.score.f1)),
-  cov: median(rs.filter((r) => r.score?.coverage !== undefined).map((r) => r.score.coverage)),
-  diag: median(rs.map((r) => r.diagramCalls)),
-  derr: median(rs.filter((r) => r.diagramErrors !== undefined).map((r) => r.diagramErrors)),
-  first: median(rs.map((r) => r.firstTurnInput)),
-});
-
-const by = (key) => {
-  const m = new Map();
-  for (const r of runs) m.set(key(r), [...(m.get(key(r)) ?? []), r]);
-  return m;
-};
+const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : '-');
+const pc = (x) => (Number.isFinite(x) ? `${x >= 0 ? '+' : ''}${(x * 100).toFixed(0)}%` : '-');
+const ab = (a, b, d = 2) => `${f(a, d)} / ${f(b, d)}`;
 
 console.log(
-  `# Trial report (${runs.length} runs, ${all.length - runs.length} failed and left out, ${base} = baseline, ${withC} = with)\n`,
+  `# Trial report: ${base} (baseline) against ${against}\n\n${picked.excluded ? `${picked.excluded} runs of the first trial are not included (they were scored differently; add --all to include them). ` : ''}${s.counts.valid} valid runs; ${s.counts.failed} failed runs are left out of every number below. Numbers are medians over the repetitions; cells read "${base} / ${against}".`,
+);
+
+const diagrams = s.rows.filter((r) => r.group === 'diagram');
+console.log(`\n## Diagram tasks (${diagrams.length})\n`);
+console.log(
+  'Quality is what the diagram itself contains: edge F1 against the truth where the truth names edges, otherwise the share of its entities found. "claim" is the F1 of the ANSWER line, what the agent says it drew.\n',
 );
 console.log(
-  '| task | phase | n | F1 A | F1 B | cov A | cov B | cost A | cost B | cost Δ | fresh tok Δ | time Δ | turns A/B | diagram calls B | diagram errors B |',
+  `| task | runs | quality | edge P | edge R | claim | images | output tokens | turns | cost | retries (${against}) | verdict |`,
 );
+console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+for (const r of diagrams)
+  console.log(
+    `| ${r.task} | ${r.a.n}/${r.b.n} | ${ab(r.a.quality, r.b.quality)} | ${ab(r.a.edgePrecision, r.b.edgePrecision)} | ${ab(r.a.edgeRecall, r.b.edgeRecall)} | ${ab(r.a.claim, r.b.claim)} | ${ab(r.a.images, r.b.images, 0)} | ${ab(r.a.output, r.b.output, 0)} (${pc(r.outputChange)}) | ${ab(r.a.turns, r.b.turns, 0)} | ${ab(r.a.cost, r.b.cost, 3)} (${pc(r.costChange)}) | ${f(r.b.errors, 1)} | ${r.verdict} |`,
+  );
+const tally = (rows) =>
+  ['better', 'equal', 'worse']
+    .map((v) => `${rows.filter((r) => r.verdict === v).length} ${v}`)
+    .join(', ');
+console.log(`\n${against} against ${base} on quality: ${tally(diagrams)}.`);
 console.log(
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '\nCost compares runs in a shuffled order, but prompt caching still moves it: output tokens and turns are the steadier measures of work.',
 );
-const tasks = [...new Set(runs.map((r) => r.task))];
-const totals = { A: [], B: [] };
-for (const t of tasks) {
-  const rs = runs.filter((r) => r.task === t);
-  const a = cell(rs.filter((r) => r.condition === base));
-  const b = cell(rs.filter((r) => r.condition === withC));
-  totals.A.push(a);
-  totals.B.push(b);
-  console.log(
-    `| ${t} | ${rs[0].phase} | ${a.n}/${b.n} | ${f(a.f1, 2)} | ${f(b.f1, 2)} | ${f(a.cov, 2)} | ${f(b.cov, 2)} | $${f(a.cost, 3)} | $${f(b.cost, 3)} | ${pct(a.cost, b.cost)} | ${pct(a.fresh, b.fresh)} | ${pct(a.sec, b.sec)} | ${f(a.turns)}/${f(b.turns)} | ${f(b.diag, 1)} | ${f(b.derr, 1)} |`,
-  );
-}
 
-console.log('\n## By phase (median of the task medians)\n');
-console.log('| phase | tasks | F1 A | F1 B | cost A | cost B | cost Δ |');
-console.log('| --- | --- | --- | --- | --- | --- | --- |');
-for (const [phase, rs] of by((r) => r.phase)) {
-  const ts = [...new Set(rs.map((r) => r.task))];
-  const a = ts.map((t) => cell(rs.filter((r) => r.task === t && r.condition === base)));
-  const b = ts.map((t) => cell(rs.filter((r) => r.task === t && r.condition === withC)));
-  const ma = (k, xs) => median(xs.map((x) => x[k]));
+const ratingsFile = resolve(root, 'docs/trials/ratings.jsonl');
+if (existsSync(ratingsFile)) {
+  const ratings = readFileSync(ratingsFile, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => JSON.parse(l));
+  const r = summarizeRatings(ratings);
   console.log(
-    `| ${phase} | ${ts.length} | ${f(ma('f1', a), 2)} | ${f(ma('f1', b), 2)} | $${f(ma('cost', a), 3)} | $${f(ma('cost', b), 3)} | ${pct(ma('cost', a), ma('cost', b))} |`,
-  );
-}
-
-const ctl = runs.filter((r) => r.mode === 'control' && r.condition === withC);
-if (ctl.length) {
-  const over = ctl.filter((r) => r.score.overtrigger).length;
-  const ctlA = runs.filter((r) => r.mode === 'control' && r.condition === base);
-  console.log(
-    `\n## Over-triggering\n\nControl prompts (no picture needed) with the plugin: ${over} of ${ctl.length} runs called a diagram tool. Fixed cost of having the plugin installed on a prompt that does not use it: median extra first-turn input ${f(median(ctl.map((r) => r.firstTurnInput)) - median(ctlA.map((r) => r.firstTurnInput)))} tokens, extra cost ${pct(median(ctlA.map((r) => r.costUsd)), median(ctl.map((r) => r.costUsd)))}.`,
-  );
-}
-
-const codes = new Map();
-for (const r of runs)
-  for (const c of r.diagramErrorCodes ?? []) codes.set(c, (codes.get(c) ?? 0) + 1);
-if (codes.size || runs.some((r) => r.diagramErrors !== undefined)) {
-  const total = [...codes.values()].reduce((a, b) => a + b, 0);
-  const calls = runs
-    .filter((r) => r.diagramErrors !== undefined)
-    .reduce((a, r) => a + r.diagramCalls, 0);
-  console.log(
-    `\n## Diagram tool errors (runs that measured them: ${calls} calls)\n\n${total ? [...codes].map(([c, n]) => `- ${c}: ${n}`).join('\n') : '- none'}\n\nServer faults (INTERNAL): ${codes.get('INTERNAL') ?? 0}. Must be 0: anything else is a mistake of the caller's input or a resource limit, and each INVALID_INPUT is a description or schema to improve.`,
-  );
-}
-
-const failed = all.filter((r) => !r.ok);
-if (failed.length)
-  console.log(
-    `\n## Failed runs: ${failed.length}\n\n${failed
-      .slice(0, 10)
-      .map((r) => `- ${r.id}: ${r.error ?? `exit ${r.exit}`}`)
+    `\n## Readability, rated by people (1 to 5, ${ratings.length} ratings, blind labels)\n\n${Object.entries(
+      r.byCondition,
+    )
+      .map(([c, m]) => `- ${c}: ${f(m, 2)}`)
       .join('\n')}`,
   );
+}
 
-const wins = tasks.map((t) => {
-  const a = cell(runs.filter((r) => r.task === t && r.condition === base));
-  const b = cell(runs.filter((r) => r.task === t && r.condition === withC));
-  return {
-    t,
-    better:
-      (b.f1 ?? 0) > (a.f1 ?? 0) + 0.05 ||
-      (Math.abs((b.f1 ?? 0) - (a.f1 ?? 0)) <= 0.05 && b.cost < a.cost * 0.9),
-    worse:
-      (b.f1 ?? 0) < (a.f1 ?? 0) - 0.05 ||
-      (Math.abs((b.f1 ?? 0) - (a.f1 ?? 0)) <= 0.05 && b.cost > a.cost * 1.25),
-  };
-});
+const analyzers = s.rows.filter((r) => r.group === 'analyzer');
+if (analyzers.length) {
+  console.log(`\n## Questions where an analyzer should help (${analyzers.length})\n`);
+  console.log(
+    '| task | runs | claim F1 | diagram calls | output tokens | turns | cost | verdict |',
+  );
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const r of analyzers)
+    console.log(
+      `| ${r.task} | ${r.a.n}/${r.b.n} | ${ab(r.a.claim, r.b.claim)} | ${f(r.b.calls, 1)} | ${ab(r.a.output, r.b.output, 0)} | ${ab(r.a.turns, r.b.turns, 0)} | ${ab(r.a.cost, r.b.cost, 3)} (${pc(r.costChange)}) | ${r.verdict} |`,
+    );
+  console.log(`\nOn quality: ${tally(analyzers)}.`);
+}
+
+const questions = s.rows.filter((r) => r.group === 'questions');
+if (questions.length)
+  console.log(
+    `\n## Plain questions (${questions.length})\n\nNo tool can add to these. Quality ${tally(questions)}; they are kept only to show that installing the plugin changes nothing here.`,
+  );
+
+console.log(`\n## Controls (no picture wanted)\n`);
 console.log(
-  `\n## Verdict per task (quality first, then cost; 5 points of F1 and 10-25% of cost are noise)\n`,
+  `With the plugin, ${s.controls.overtriggered} of ${s.controls.runs} control runs called a diagram tool. Fixed cost of having it installed: median ${f(s.controls.extraFirstTurnInput, 0)} extra first-turn input tokens.`,
 );
+
+console.log(`\n## Errors of the diagram tools\n`);
 console.log(
-  `- ${withC} better: ${
-    wins
-      .filter((w) => w.better)
-      .map((w) => w.t)
-      .join(', ') || 'none'
-  }`,
+  s.errors.codes.length
+    ? s.errors.codes.map(([c, n]) => `- ${c}: ${n}`).join('\n')
+    : '- none recorded',
 );
+const faults = s.errors.codes.find(([c]) => c === 'INTERNAL')?.[1] ?? 0;
 console.log(
-  `- ${withC} worse: ${
-    wins
-      .filter((w) => w.worse)
-      .map((w) => w.t)
-      .join(', ') || 'none'
-  }`,
+  `\n${s.errors.measuredCalls} calls in runs that counted errors. Server faults (INTERNAL): ${faults}, must be 0. Every INVALID_INPUT is a description or schema to improve.`,
 );
-console.log(
-  `- about equal: ${
-    wins
-      .filter((w) => !w.better && !w.worse)
-      .map((w) => w.t)
-      .join(', ') || 'none'
-  }`,
-);
-void join;
+
+if (s.failed.length)
+  console.log(
+    `\n## Failed runs: ${s.failed.length}\n\n${s.failed
+      .slice(0, 15)
+      .map((r) => `- ${r.id}: ${r.error ?? `exit ${r.exit}`}`)
+      .join('\n')}${s.failed.length > 15 ? `\n- and ${s.failed.length - 15} more` : ''}`,
+  );

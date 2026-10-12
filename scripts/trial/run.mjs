@@ -4,7 +4,7 @@
 // not work inside a Claude session. Results: docs/trials/results.jsonl (one line per run), raw streams under
 // work/trial/runs/.
 //
-// node scripts/trial/run.mjs --tasks pilot|all|id1,id2 --conditions A,B [--repeat 1] [--model sonnet]
+// node scripts/trial/run.mjs --tasks pilot|default|all|<group>|id1,id2 --conditions A,C [--repeat 1] [--model sonnet] [--seed N]
 //      [--repos-dir <path>] [--budget 2] [--selftest]
 // --selftest scores the truth itself and an empty answer for every task (no claude calls): proves the scoring.
 import { spawn } from 'node:child_process';
@@ -20,7 +20,18 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { collectArtifacts, coverage, digest, extractAnswer, score, totalTokens } from './lib.mjs';
+import {
+  collectArtifacts,
+  coverage,
+  digest,
+  extractAnswer,
+  finalDocs,
+  score,
+  selectTasks,
+  shuffled,
+  totalTokens,
+} from './lib.mjs';
+import { parseDiagramFiles, scoreArtifacts } from './artifacts.mjs';
 import { computeTruth } from './truth.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -46,11 +57,9 @@ const results = join(root, 'docs/trials/results.jsonl');
 const rawDir = join(root, 'work/trial/runs');
 
 const pick = arg('tasks', 'pilot');
-const tasks =
-  pick === 'all'
-    ? ALL
-    : ALL.filter((t) => (pick === 'pilot' ? pilot : pick.split(',')).includes(t.id));
-const condIds = arg('conditions', 'A,B').split(',');
+const tasks = selectTasks(ALL, pick, pilot);
+const condIds = arg('conditions', 'A,C').split(',');
+const seed = arg('seed', '20261012');
 
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
 
@@ -67,7 +76,7 @@ function resetRepo(dir, task) {
   git(dir, 'clean', '-fdxq');
 }
 
-function scoreRun(task, answer, artifacts, resultText, calls) {
+function scoreRun(task, answer, artifacts, resultText, calls, outDir) {
   if (task.mode === 'control') {
     const mention = (task.mustMention ?? []).every((w) => resultText.toLowerCase().includes(w));
     return { kind: 'control', mentions: mention, overtrigger: calls > 0 };
@@ -82,6 +91,10 @@ function scoreRun(task, answer, artifacts, resultText, calls) {
       ? {
           artifactImages: artifacts.images,
           coverage: coverage(truth, artifacts.text, task.coverageEntities),
+          // pictures of things that are not graphs (a board, a chart, a matrix) are scored by `coverage` alone
+          ...(task.artifact === 'text'
+            ? {}
+            : scoreArtifacts(truth, parseDiagramFiles(finalDocs(artifacts.docs, outDir)))),
         }
       : {}),
   };
@@ -164,13 +177,17 @@ function runClaude(task, cond, repoDir, runDir) {
     let out = '';
     let err = '';
     // a run that prints nothing for 3 minutes is stalled (API retries on a bad connection), not slow: runs take 10 to 60 s
-    const stop = () => child.kill('SIGKILL');
+    let killed;
+    const stop = (why) => () => {
+      killed = why;
+      child.kill('SIGKILL');
+    };
     // and no run lasts longer than 15 minutes however much it prints
-    const cap = setTimeout(stop, 15 * 60_000);
-    let timer = setTimeout(stop, 3 * 60_000);
+    const cap = setTimeout(stop('over the 15 minute cap'), 15 * 60_000);
+    let timer = setTimeout(stop('stalled: no output for 3 minutes'), 3 * 60_000);
     const alive = () => {
       clearTimeout(timer);
-      timer = setTimeout(stop, 3 * 60_000);
+      timer = setTimeout(stop('stalled: no output for 3 minutes'), 3 * 60_000);
     };
     child.stdout.on('data', (d) => {
       out += d;
@@ -180,14 +197,16 @@ function runClaude(task, cond, repoDir, runDir) {
     child.on('close', (code) => {
       clearTimeout(timer);
       clearTimeout(cap);
-      res({ out, err, code });
+      res({ out, err, code, killed });
     });
   });
 }
 
+// repetitions outermost and the order of conditions shuffled (seeded) for every task and repetition: prompt caching
+// then favours no condition systematically
 for (const task of tasks)
-  for (const cond of condIds)
-    for (let rep = 1; rep <= repeat; rep++) {
+  for (let rep = 1; rep <= repeat; rep++)
+    for (const cond of shuffled(condIds, `${seed}/${task.id}/${rep}`)) {
       const repoDir = join(reposDir, task.repo);
       if (!existsSync(repoDir))
         throw new Error(`missing ${repoDir}: run node scripts/trial/setup.mjs first`);
@@ -210,6 +229,7 @@ for (const task of tasks)
         artifacts,
         d.resultText,
         d.diagramCalls,
+        join(runDir, 'out'),
       );
       const line = {
         id,
@@ -220,10 +240,13 @@ for (const task of tasks)
         mode: task.mode,
         condition: cond,
         rep,
+        group: task.group,
+        seed,
         model,
         exit: r.code,
         wallMs: Date.now() - t0,
         ...d,
+        error: d.error ?? r.killed,
         resultText: undefined,
         totalTokens: totalTokens(d.tokens),
         score: sc,

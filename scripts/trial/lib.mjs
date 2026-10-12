@@ -81,7 +81,10 @@ const IMAGE_EXT = /\.(svg|png)$/i;
 
 function walkFiles(dir, out = []) {
   if (!existsSync(dir)) return out;
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
+  const entries = readdirSync(dir, { withFileTypes: true }).sort((x, y) =>
+    x.name < y.name ? -1 : 1,
+  );
+  for (const e of entries) {
     const p = join(dir, e.name);
     if (e.isDirectory()) walkFiles(p, out);
     else if (e.isFile()) out.push(p);
@@ -89,13 +92,57 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
+/** The words of an SVG: its <text> and <title> contents. Coordinates and styles are not evidence of anything. */
+export function svgWords(svg) {
+  const out = [];
+  for (const m of svg.matchAll(/<(?:text|title)\b[^>]{0,400}>([^<]{0,400})</g)) out.push(m[1]);
+  return out.join(' ');
+}
+
 /** What a run left behind: its text, and which files are images, for the diagram-mode coverage check. */
 export function collectArtifacts(dirs) {
   const files = dirs.flatMap((d) => walkFiles(d)).filter((f) => !f.endsWith('index.jsonl'));
   let text = '';
+  const docs = [];
   for (const f of files)
-    if (TEXT_EXT.test(f) && statSync(f).size < 3_000_000) text += `\n${readFileSync(f, 'utf8')}`;
-  return { files, text, images: files.filter((f) => IMAGE_EXT.test(f)).length };
+    if (TEXT_EXT.test(f) && statSync(f).size < 3_000_000) {
+      const t = readFileSync(f, 'utf8');
+      text += `\n${f.endsWith('.svg') ? svgWords(t) : t}`;
+      docs.push({ path: f, text: t });
+    }
+  return { files, text, docs, images: files.filter((f) => IMAGE_EXT.test(f)).length };
+}
+
+/**
+ * The documents that make up the FINAL diagram: of what the server wrote, only the files of its last render or export
+ * call (earlier renders, saved analyzer graphs and intermediate files are not the picture the agent delivered),
+ * plus everything the agent wrote by hand. `outDir` is the server's output directory.
+ */
+export function finalDocs(docs, outDir) {
+  const inOut = (d) => d.path.startsWith(`${outDir}/`);
+  const records = [];
+  try {
+    for (const day of readdirSync(outDir).sort()) {
+      const f = join(outDir, day, 'index.jsonl');
+      if (!existsSync(f)) continue;
+      for (const l of readFileSync(f, 'utf8').split('\n').filter(Boolean)) {
+        try {
+          records.push({ day, rec: JSON.parse(l) });
+        } catch {
+          // a torn line
+        }
+      }
+    }
+  } catch {
+    // no server output
+  }
+  const last = records
+    .filter((r) => /^(render_|export_mermaid)/.test(String(r.rec.tool)) && r.rec.ok !== false)
+    .at(-1);
+  const names = new Set((last?.rec.files ?? []).map((f) => `${last.day}/${f.name}`));
+  return docs.filter((d) =>
+    inOut(d) ? names.size === 0 || names.has(d.path.slice(outDir.length + 1)) : true,
+  );
 }
 
 /** Share of the truth's entities that appear in the artifacts. */
@@ -183,3 +230,39 @@ export function digest(lines) {
 }
 
 export const totalTokens = (t) => t.input + t.cacheCreate + t.cacheRead + t.output;
+
+function hashSeed(text) {
+  let h = 1779033703 ^ text.length;
+  for (let i = 0; i < text.length; i++) {
+    h = Math.imul(h ^ text.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return () => {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+
+/** A deterministic permutation of `items` for a seed string (Fisher-Yates over a seeded generator). */
+export function shuffled(items, seed) {
+  const next = hashSeed(String(seed));
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = next() % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Tasks for a `--tasks` value: all, default (diagram, analyzer, control groups), a group name, pilot or a list of ids. */
+export function selectTasks(all, pick, pilot) {
+  if (pick === 'all') return all;
+  if (pick === 'default')
+    return all.filter((t) => ['diagram', 'analyzer', 'control'].includes(t.group));
+  if (pick === 'pilot') return all.filter((t) => pilot.includes(t.id));
+  const groups = new Set(all.map((t) => t.group));
+  if (groups.has(pick)) return all.filter((t) => t.group === pick);
+  const ids = pick.split(',');
+  return all.filter((t) => ids.includes(t.id));
+}
