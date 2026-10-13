@@ -55,6 +55,10 @@ npm run trial:report
 
 Results: `docs/trials/results.jsonl` (one line per run; runs of the first trial have no `seed` and are left out of the report unless you add `--all`). Everything else of a run is in `work/trial/runs/<run id>/`: `stream.jsonl` (the raw events), `out/` (what the server wrote, in its daily folder), `artifacts/` (what the agent wrote by hand).
 
+## After the scoring code changes
+
+`npm run trial:rescore` shows, free of any model call, which stored diagram scores would change when recomputed from the run folders in `work/trial/runs/`; `npm run trial:rescore -- --write` rewrites `results.jsonl` (the old file is kept in `work/trial/`). Only scores derived from the artifacts change; what was measured during the run does not.
+
 ## Reading the report
 
 `npm run trial:report` (add `-- --with B` for the other condition): diagram tasks first, then analyzer questions, controls, readability ratings, errors and failed runs. Failed runs are never averaged in. A gap in quality above 0.05 is a difference; at equal quality compare output tokens and turns (steady) before cost (moved by caching). The control section shows over-triggering and the fixed price of having the plugin installed. Errors are split by cause: server faults (`INTERNAL`) must be 0; every `INVALID_INPUT` is a description or schema to improve.

@@ -41,7 +41,8 @@
     "trial:selftest": "node scripts/trial/run.mjs --selftest",
     "trial:run": "node scripts/trial/run.mjs",
     "trial:report": "node scripts/trial/report.mjs",
-    "trial:sheet": "node scripts/trial/sheet.mjs"
+    "trial:sheet": "node scripts/trial/sheet.mjs",
+    "trial:rescore": "node scripts/trial/rescore.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
