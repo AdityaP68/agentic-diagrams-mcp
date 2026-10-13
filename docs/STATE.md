@@ -19,9 +19,9 @@
 - Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next: run the diagram trial, then the pilot
+## Next: the cheap check, then the pilot
 
-First trial (155 runs, one repetition): no over-triggering, no server fault, equal quality on most tasks, tools used only when told, but 16 of 26 tasks could not use a diagram tool and diagrams were scored by names in a file. Redesigned (`docs/plans/diagram-trial.md`, steps `docs/trials/README.md`): 22 diagram tasks, scoring from the artifact (edges, nodes), shuffled condition order, human rating sheet. Owner: `npm run trial:setup -- --repos-dir ~/trial-repos` (refreshes the fixtures), then `node scripts/trial/run.mjs --tasks default --conditions A,C --repeat 3 --repos-dir ~/trial-repos --budget 2` (about 186 runs, the owner's plan quota; `claude -p` cannot run in a session), `npm run trial:report`, `npm run trial:sheet`. Dev output lives in `work/` (gitignored), the product's in `diagram-out/` (`npm run gallery`). Company use: `docs/plans/company-rollout.md`. Multi-host comes last.
+diagram-mcp's job is to draw a diagram on demand: the check is plugin-only (no baseline), few failed calls, pictures that look good. First trials (about 330 runs): 2 failed calls in 42 diagram-tool calls, both a comparison matrix written with `values` (now read as `cells`); no server fault; small and medium pictures look clean, a dense graph (50 nodes, 18 file clusters) does not (use `transform_graph` or fewer groups). Owner: `npm run trial:setup -- --repos-dir ~/trial-repos`, then `node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1` (12 runs; `claude -p` cannot run in a session; it stops by itself at the plan limit), `npm run trial:report`. Details `docs/trials/README.md`, plan `docs/plans/diagram-trial.md`. Dev output is in `work/`, the product's in `diagram-out/` (`npm run gallery`). Company use: `docs/plans/company-rollout.md`. Multi-host comes last.
 
 ## Next steps after that
 

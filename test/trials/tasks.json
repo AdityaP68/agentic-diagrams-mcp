@@ -704,5 +704,19 @@
       }
     }
   ],
-  "pilot": ["imp-axios-impact", "rev-flask-inheritance"]
+  "pilot": ["imp-axios-impact", "rev-flask-inheritance"],
+  "smoke": [
+    "des-petclinic-er-diagram",
+    "demo-checkout-sequence",
+    "doc-adr-matrix",
+    "demo-metrics-chart",
+    "dia-order-flow",
+    "dia-org-chart",
+    "dia-ticket-states",
+    "dia-system-architecture",
+    "dia-axios-core-imports",
+    "rev-flask-class-diagram",
+    "edit-flow-add-step",
+    "dia-bst-insert"
+  ]
 }

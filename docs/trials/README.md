@@ -1,6 +1,20 @@
-# Trials: does diagram-mcp make better diagrams, and does it pay?
+# Trials: does diagram-mcp draw what is asked, in few calls, and does it look good?
 
 Plan and rationale: `docs/plans/diagram-trial.md` (and `docs/plans/trial-sdlc.md` for the first, broader trial). This file is how to run it. The trial tooling does not know about diagram-mcp (a condition is a set of `claude` arguments in `test/trials/conditions.json`), so it can be reused to compare any two ways of working, for example for the context-harness project.
+
+## The usual check (cheap): the plugin alone
+
+diagram-mcp's job is to draw a diagram on demand. The check that matters is whether it does that with no failed calls, in few turns, and whether the picture looks good. How the agent behaves without the plugin is not a concern here, so the default run is condition C only on 12 tasks, one run each (about a dollar notionally, a dozen runs of the plan quota):
+
+```bash
+npm run trial:setup -- --repos-dir ~/trial-repos
+node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1
+npm run trial:report
+```
+
+The report then shows, per task, the quality of the diagram (edges and nodes against the truth), the images produced, the diagram-tool calls, the **failed calls** (the retries to drive towards zero), turns and output tokens. A run stops by itself, recording nothing, when the plan limit or the login is gone. Whether it looks good is judged by eye: open the pictures (`work/trial/runs/<run>/out/`, or `npm run trial:sheet`).
+
+The comparison with the agent working alone (conditions A and C below) is optional and expensive; run it only for a reason, on a few tasks.
 
 ## What is compared
 
@@ -32,8 +46,8 @@ Put the repositories outside cloud-synced folders. `trial:setup` rewrites the `w
 ```bash
 npm run trial:setup -- --repos-dir ~/trial-repos
 npm run trial:selftest
-node scripts/trial/run.mjs --tasks pilot --conditions A,C --repos-dir ~/trial-repos --model sonnet      # 4 runs
-node scripts/trial/run.mjs --tasks default --conditions A,C --repeat 3 --repos-dir ~/trial-repos --budget 2   # diagram, analyzer, control
+node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1      # the usual check: C only, 12 runs
+node scripts/trial/run.mjs --tasks <a few ids> --conditions A,C --repeat 2 --repos-dir ~/trial-repos --budget 1   # optional comparison with the agent alone
 npm run trial:report
 ```
 

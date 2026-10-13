@@ -768,7 +768,8 @@ describe('comparison-matrix', () => {
     s2.columns = 'a';
     expectInvalid('comparison-matrix', s2, 'columns');
     const s3 = base();
-    s3.rows[0].cells[0] = 5;
+    // a number is read as its text (agents write numbers into cells); a value that is not text or a number is wrong
+    s3.rows[0].cells[0] = { n: 5 };
     expectInvalid('comparison-matrix', s3, 'rows[0].cells[0]');
   });
 });

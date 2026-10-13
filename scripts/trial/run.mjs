@@ -4,7 +4,7 @@
 // not work inside a Claude session. Results: docs/trials/results.jsonl (one line per run), raw streams under
 // work/trial/runs/.
 //
-// node scripts/trial/run.mjs --tasks pilot|default|all|<group>|id1,id2 --conditions A,C [--repeat 1] [--model sonnet] [--seed N]
+// node scripts/trial/run.mjs --tasks smoke|pilot|default|all|<group>|id1,id2 --conditions C [--repeat 1] [--model sonnet] [--seed N]
 //      [--repos-dir <path>] [--budget 2] [--selftest]
 // --selftest scores the truth itself and an empty answer for every task (no claude calls): proves the scoring.
 import { spawn } from 'node:child_process';
@@ -45,6 +45,7 @@ const {
   repos,
   tasks: ALL,
   pilot,
+  smoke,
 } = JSON.parse(readFileSync(join(root, 'test/trials/tasks.json'), 'utf8'));
 const { common, conditions } = JSON.parse(
   readFileSync(join(root, 'test/trials/conditions.json'), 'utf8'),
@@ -57,8 +58,8 @@ const results = join(root, 'docs/trials/results.jsonl');
 const rawDir = join(root, 'work/trial/runs');
 
 const pick = arg('tasks', 'pilot');
-const tasks = selectTasks(ALL, pick, pilot);
-const condIds = arg('conditions', 'A,C').split(',');
+const tasks = selectTasks(ALL, pick, pilot, smoke);
+const condIds = arg('conditions', 'C').split(',');
 const seed = arg('seed', '20261012');
 
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
@@ -251,6 +252,14 @@ for (const task of tasks)
         totalTokens: totalTokens(d.tokens),
         score: sc,
       };
+      // the plan limit or the login is gone: every further run would fail the same way, so stop here and record nothing
+      if (
+        !d.ok &&
+        /session limit|usage limit|rate limit|OAuth|authenticate/i.test(String(d.error))
+      ) {
+        console.log(`\nstopped: ${d.error}`);
+        process.exit(2);
+      }
       appendFileSync(results, `${JSON.stringify(line)}\n`);
       console.log(
         d.ok

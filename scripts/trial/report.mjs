@@ -40,6 +40,31 @@ console.log(
   `# Trial report: ${base} (baseline) against ${against}\n\n${picked.excluded ? `${picked.excluded} runs of the first trial are not included (they were scored differently; add --all to include them). ` : ''}${s.counts.valid} valid runs; ${s.counts.failed} failed runs are left out of every number below. Numbers are medians over the repetitions; cells read "${base} / ${against}".`,
 );
 
+// The usual check is the plugin alone: does it draw what was asked, in few calls, without failed ones? A comparison
+// with the agent working without it is optional (run condition A too).
+if (!s.rows.some((r) => r.a.n)) {
+  const mine = s.rows.filter((r) => r.b.n);
+  console.log(`\n## ${against} alone (${mine.length} tasks)\n`);
+  console.log(
+    '| task | quality | edge P | edge R | images | diagram calls | failed calls | turns | output tokens |',
+  );
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (const r of mine)
+    console.log(
+      `| ${r.task} | ${f(r.b.quality)} | ${f(r.b.edgePrecision)} | ${f(r.b.edgeRecall)} | ${f(r.b.images, 0)} | ${f(r.b.calls, 0)} | ${f(r.b.errors, 0)} | ${f(r.b.turns, 0)} | ${f(r.b.output, 0)} |`,
+    );
+  const calls = mine.reduce((n, r) => n + (r.b.calls || 0), 0);
+  const failed = mine.reduce((n, r) => n + (r.b.errors || 0), 0);
+  console.log(
+    `\n${calls} diagram-tool calls, ${failed} failed (${calls ? ((failed / calls) * 100).toFixed(0) : 0}%). The goal is a picture with no failed call: every failed call is a description, schema or skill to improve (see \`npm run usage:report\`).`,
+  );
+  console.log(
+    '\nQuality is what the diagram itself contains (edge F1 against the truth where the truth names edges, otherwise the share of its entities found). Whether it looks good is judged by eye: `npm run trial:sheet`.',
+  );
+  tail();
+  process.exit(0);
+}
+
 const diagrams = s.rows.filter((r) => r.group === 'diagram');
 console.log(`\n## Diagram tasks (${diagrams.length})\n`);
 console.log(
@@ -103,21 +128,25 @@ console.log(
   `With the plugin, ${s.controls.overtriggered} of ${s.controls.runs} control runs called a diagram tool. Fixed cost of having it installed: median ${f(s.controls.extraFirstTurnInput, 0)} extra first-turn input tokens.`,
 );
 
-console.log(`\n## Errors of the diagram tools\n`);
-console.log(
-  s.errors.codes.length
-    ? s.errors.codes.map(([c, n]) => `- ${c}: ${n}`).join('\n')
-    : '- none recorded',
-);
-const faults = s.errors.codes.find(([c]) => c === 'INTERNAL')?.[1] ?? 0;
-console.log(
-  `\n${s.errors.measuredCalls} calls in runs that counted errors. Server faults (INTERNAL): ${faults}, must be 0. Every INVALID_INPUT is a description or schema to improve.`,
-);
-
-if (s.failed.length)
+function tail() {
+  console.log(`\n## Errors of the diagram tools\n`);
   console.log(
-    `\n## Failed runs: ${s.failed.length}\n\n${s.failed
-      .slice(0, 15)
-      .map((r) => `- ${r.id}: ${r.error ?? `exit ${r.exit}`}`)
-      .join('\n')}${s.failed.length > 15 ? `\n- and ${s.failed.length - 15} more` : ''}`,
+    s.errors.codes.length
+      ? s.errors.codes.map(([c, n]) => `- ${c}: ${n}`).join('\n')
+      : '- none recorded',
   );
+  const faults = s.errors.codes.find(([c]) => c === 'INTERNAL')?.[1] ?? 0;
+  console.log(
+    `\n${s.errors.measuredCalls} calls in runs that counted errors. Server faults (INTERNAL): ${faults}, must be 0. Every INVALID_INPUT is a description or schema to improve.`,
+  );
+
+  if (s.failed.length)
+    console.log(
+      `\n## Failed runs: ${s.failed.length}\n\n${s.failed
+        .slice(0, 15)
+        .map((r) => `- ${r.id}: ${r.error ?? `exit ${r.exit}`}`)
+        .join('\n')}${s.failed.length > 15 ? `\n- and ${s.failed.length - 15} more` : ''}`,
+    );
+}
+
+tail();

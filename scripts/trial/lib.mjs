@@ -255,12 +255,13 @@ export function shuffled(items, seed) {
   return a;
 }
 
-/** Tasks for a `--tasks` value: all, default (diagram, analyzer, control groups), a group name, pilot or a list of ids. */
-export function selectTasks(all, pick, pilot) {
+/** Tasks for a `--tasks` value: smoke (one of each family, the cheap check), all, default (diagram, analyzer, control groups), a group name, pilot or a list of ids. */
+export function selectTasks(all, pick, pilot, smoke = []) {
   if (pick === 'all') return all;
   if (pick === 'default')
     return all.filter((t) => ['diagram', 'analyzer', 'control'].includes(t.group));
   if (pick === 'pilot') return all.filter((t) => pilot.includes(t.id));
+  if (pick === 'smoke') return all.filter((t) => smoke.includes(t.id));
   const groups = new Set(all.map((t) => t.group));
   if (groups.has(pick)) return all.filter((t) => t.group === pick);
   const ids = pick.split(',');

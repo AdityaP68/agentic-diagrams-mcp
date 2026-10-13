@@ -19,6 +19,8 @@ import { SWOT } from './swot.ts';
 import { TIMELINE } from './timeline.ts';
 import { TWO_BY_TWO } from './two-by-two.ts';
 import { VENN } from './venn.ts';
+import { noteFixup } from '../request-context.ts';
+import { normalizeSpec } from './spec-aliases.ts';
 import { parseSpec, type DiagramSvg, type Issue, type KindDef, type ThemeName } from './common.ts';
 
 export type { DiagramSvg, Issue, ThemeName } from './common.ts';
@@ -116,7 +118,10 @@ export function validateCustomDiagram(kind: string, spec: unknown): Validation {
         },
       ],
     };
-  const parsed = parseSpec(def.schema, spec, def.maxDepth);
+  // slips agents actually make are read as intended before the strict validation (and noted in the call's record)
+  const read = normalizeSpec(kind as string, spec);
+  for (const code of read.fixups) noteFixup(code);
+  const parsed = parseSpec(def.schema, read.spec, def.maxDepth);
   if (!parsed.ok) return { valid: false, kind, issues: parsed.issues };
   const extra = def.check?.(parsed.spec) ?? [];
   if (extra.length) return { valid: false, kind, issues: extra.slice(0, 50) };

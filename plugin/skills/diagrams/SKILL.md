@@ -44,7 +44,7 @@ Call the render tool directly with these; nothing else is needed first.
 - `"sequence"`: `{ "title", "participants": [{ "id", "label?" }], "messages": [{ "from", "to", "text", "kind?": "sync|async|reply" }] }`
 - `"gantt"`: `{ "title", "sections": [{ "name", "tasks": [{ "id", "label", "start": "YYYY-MM-DD", "days": 5 }] }] }`; a task has `days` or `end` (exclusive), not dependencies: resolve them to dates.
 - `"bar"`: `{ "title", "categories": ["Q1", "Q2"], "series": [{ "name", "values": [1, 2] }] }`, one value per category; `line`, `area`, `pie` and the other charts follow the same idea.
-- `"comparison-matrix"`: `{ "title", "columns": ["A", "B"], "rows": [{ "label", "cells": ["x", "y"] }] }`, exactly one cell per column.
+- `"comparison-matrix"`: `{ "title", "columns": ["A", "B"], "rows": [{ "label", "cells": ["x", "y"] }] }`, exactly one cell per column, each cell text (write numbers as text, in `cells`).
 
 Other kinds (fishbone, SWOT, Venn, timeline, railroad, 2x2, pyramid, cycle, charts, ...): call `diagram_catalog` with that type for its exact format and a valid example.
 
@@ -59,5 +59,6 @@ Other kinds (fishbone, SWOT, Venn, timeline, railroad, 2x2, pyramid, cycle, char
 - Paths must be inside the read roots; output goes only to the output directory. Never ask for a path outside them; if a call is denied, say which root is allowed.
 - Analyzers are read-only and skip secrets, ignored files and symlinks; they never put file contents in labels. Do not work around skipped files.
 - Keep user text out of code: put labels in the spec fields, never build file names or paths from them.
+- A graph with more than about 40 nodes or many groups is hard to read: reduce it first (`transform_graph`: filter, collapse by folder, focus on a node) or leave the groups out, and say what was left out.
 - `render_graph` draws every node as a labelled box (groups as clusters): for decision diamonds, state-machine start/end states or C4 shapes, offer `export_mermaid` too and say which one the user is looking at.
 - Do not call a diagram done until the tool result confirms it rendered; if a render is skipped for size, say so instead of describing an image that does not exist.
