@@ -172,7 +172,6 @@ export const GraphSchema = GraphBase.superRefine((g, ctx) => {
 });
 
 export type Graph = z.infer<typeof GraphSchema>;
-export type GraphInput = z.input<typeof GraphSchema>;
 export type GraphNode = z.infer<typeof NodeSchema>;
 export type GraphEdge = z.infer<typeof EdgeSchema>;
 

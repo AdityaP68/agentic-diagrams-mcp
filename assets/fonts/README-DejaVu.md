@@ -5,7 +5,7 @@ containing version 2.37 of DejaVu fonts in TrueType format.
 
 The DejaVu fonts are a font family based on the Bitstream Vera Fonts
 (http://gnome.org/fonts/). Its purpose is to provide a wider range of
-characters (see [status.txt](status.txt) for more information) while
+characters (see status.txt (upstream file, not copied here) for more information) while
 maintaining the original look and feel.
 
 DejaVu fonts are based on Bitstream Vera fonts version 1.10.
@@ -37,13 +37,13 @@ DejaVu Serif Condensed Italic (experimental)
 DejaVu Math TeX Gyre
 ```
 
-What's new is described in [NEWS](NEWS).
-Known bugs are in [BUGS](BUGS).
-All authors are mentioned in [AUTHORS](AUTHORS).
+What's new is described in NEWS (upstream file, not copied here).
+Known bugs are in BUGS (upstream file, not copied here).
+All authors are mentioned in AUTHORS (upstream file, not copied here).
 
 For more information on DejaVu fonts please see
 [dejavu-fonts.org](http://dejavu-fonts.org)
-and original DejaVu fonts [README file](README-dejavu-fonts.md).
+and original DejaVu fonts README file (upstream file, not copied here).
 
 
 ## Installation
@@ -77,7 +77,7 @@ body {
 
 ## License
 
-For license information on DejaVu fonts see [LICENSE](LICENSE).
+For license information on DejaVu fonts see LICENSE-DejaVu.txt in this folder.
 
 The following statement is applied only to the files which have been
 added alongside DejaVu fonts in order to make this software package:

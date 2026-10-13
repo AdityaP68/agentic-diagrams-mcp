@@ -45,8 +45,8 @@ Known gaps to record honestly (no tool today): a diff-aware view (only git histo
 ## Mechanics (what I would build; nothing runs inside a session because `claude -p` fails there)
 
 - `test/trials/tasks.json`: task id, phase, repository, prompt, checker (script id or "owner score"), condition list.
-- `scripts/trial-run.mjs`: runs each task and condition from a normal terminal with `claude -p --output-format json`, in a throwaway checkout, A with the plugin disabled and B with `--plugin-dir plugin`, saves result JSON and transcript, writes `docs/trials/results.jsonl`.
-- `scripts/trial-report.mjs`: per phase and per tool: median tokens, time, score, win rate, over-trigger rate; a table the owner can read in a minute.
+- `scripts/trial/run.mjs`: runs each task and condition from a normal terminal with `claude -p --output-format json`, in a throwaway checkout, A with the plugin disabled and B with `--plugin-dir plugin`, saves result JSON and transcript, writes `docs/trials/results.jsonl`.
+- `scripts/trial/report.mjs`: per phase and per tool: median tokens, time, score, win rate, over-trigger rate; a table the owner can read in a minute.
 - Checkers for the auto-scorable tasks; a blind sheet for the rest.
 
 ## Decisions needed from the owner

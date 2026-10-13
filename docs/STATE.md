@@ -1,7 +1,7 @@
 # STATE
 
-**v1 is built.** Done and tagged: M0 to M9 (M7 as M7a and M7b); M10 (hardening and evidence pack) is committed and tagged `m10` once its clean-clone run is recorded. Charts are v1.1.
-**Status:** `main` has 18 tools: `diagram_catalog` (list and syntax guides), `validate_diagram`, `render_graph` (inline, `graphFile` or `items`), `render_diagram`, `render_data_structure`, `render_algorithm_trace`, `export_mermaid`, `query_graph`, `transform_graph`, and the analyzers `analyze_filesystem`, `analyze_imports`, `analyze_calls`, `analyze_types`, `analyze_schema`, `analyze_infra`, `analyze_openapi`, `analyze_bpmn`, `analyze_git`. About 2,640 tests green (one Linux-only test skipped on macOS). Tool definitions cost about 9,200 tokens (`npm run tools:cost`).
+**v1 is built.** Everything through the milestone tags (`m0` to `m13`) and the later pieces below is committed and tagged. Overview and install: `README.md`.
+**Status:** `main` has 18 tools (list in `README.md`). 3,169 tests green (`npm run check`; one Linux-only test skipped on macOS). Tool definitions cost about 9,200 tokens (`npm run tools:cost`).
 
 ## Owner actions (what could not be done inside a session)
 
@@ -9,7 +9,7 @@
 2. From a normal terminal: `npm run evals` (40 prompts, tool selection and skill triggering; it cannot run inside a session), and `npm run net:linux` on a Linux machine.
 3. Decide the tool-surface question (`docs/plans/tool-surface.md`: 18 tools now; the next saving, moving render options out of the analyzers, changes behavior and should be decided with eval numbers).
 4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (exit criterion 8 is PARTIAL), ledger calibration (criterion 9), dogfooding (`docs/evidence/dogfood.md`).
-5. Plugin install from the local path: `npm run build`, `npm run plugin:pack`, then `claude plugin marketplace add <repo>` and install `diagram-mcp@diagram-mcp-local` (`claude --plugin-dir plugin` also works).
+5. Plugin install from the local path: steps in `README.md`.
 
 ## Done since v1 (details in `docs/history/m11-m12.md`, plans in `docs/plans/`)
 
@@ -25,6 +25,7 @@ diagram-mcp's job is to draw a diagram on demand: the check is plugin-only (no b
 
 ## Next steps after that
 
+0. Cleanup: quick wins from `docs/plans/cleanup-audit.md` are done; the rest of it (dead code, duplication, stale docs) is the work list, in the order given there.
 1. Naming cleanup: replace milestone codes (`m5`, `M11`) in paths, goldens, tags and docs, plan `docs/plans/naming-cleanup.md` (owner decisions listed there).
 2. Other planned catalog rows with a reason in `docs/knowledge/diagram-catalog.md` (react-component-tree: the extractor already records JSX usage; data-lineage, petri-net and others have no plan).
 3. Tool-surface consolidation if the eval numbers support it.

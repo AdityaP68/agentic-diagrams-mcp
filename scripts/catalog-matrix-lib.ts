@@ -1,6 +1,6 @@
 // The catalog as a machine-checked matrix (docs/knowledge/diagram-catalog.md is generated from this).
-import { CATALOG } from './catalog.ts';
-import { PLANNED, SUPPORT } from './catalog-tools.ts';
+import { CATALOG } from '../src/catalog.ts';
+import { PLANNED, SUPPORT } from '../src/catalog-tools.ts';
 
 export function renderMatrix(): string {
   const supported = CATALOG.filter((c) => c.status === 'supported');

@@ -89,8 +89,6 @@ const KINDS = new Map<string, KindDef<never>>(
   ].map((k) => [k.id, k as unknown as KindDef<never>]),
 );
 
-export const isKind = (kind: string): kind is KindId => KINDS.has(kind);
-
 export type Validation =
   { valid: true; kind: KindId; spec: unknown } | { valid: false; kind: string; issues: Issue[] };
 

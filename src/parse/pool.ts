@@ -90,7 +90,7 @@ export class ParsePool {
 
   private constructor(
     granted: number,
-    private readonly deadlineAt: number,
+    deadlineAt: number,
     private readonly batchTimeoutMs: number,
   ) {
     this.granted = granted;

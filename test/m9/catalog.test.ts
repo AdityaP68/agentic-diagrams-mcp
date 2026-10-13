@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CATALOG } from '../../src/catalog.ts';
-import { renderMatrix } from '../../src/catalog-matrix.ts';
+import { renderMatrix } from '../../scripts/catalog-matrix-lib.ts';
 import { PLANNED, SUPPORT } from '../../src/catalog-tools.ts';
 import { registerAll } from '../../src/tools/index.ts';
 

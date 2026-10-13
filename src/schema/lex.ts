@@ -13,9 +13,6 @@ export interface Tok {
   line: number;
 }
 
-/** A statement terminator. */
-export const TERM = ';';
-
 function isWordStart(c: number): boolean {
   return (
     (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95 || c >= 0x80 || c === 35 || c === 64

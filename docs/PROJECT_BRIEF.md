@@ -195,8 +195,8 @@ Verify hook event names and payload fields against the installed Claude Code ver
 - `spec.md`: tool contracts and examples (the test-writer's source of truth).
 - `ir-schema.md`: IR definition with examples.
 - `diagram-catalog.md`: section 5 as a machine-checkable matrix (each row maps to a renderer, test and skill note).
-- `engine-notes.md`: quirks of viz-js, elkjs, resvg, Vega, web-tree-sitter, learned during the build.
-- `vendor/`: trimmed offline copies of the API docs the agent needs (MCP SDK, viz-js, elkjs options, Vega-Lite spec, tree-sitter queries). The agent has no web access, so this replaces doc lookups.
+- `engine-notes.md`: quirks of viz-js, elkjs, resvg, web-tree-sitter, learned during the build.
+- `vendor/`: planned offline copies of API docs; never written, folder removed (the engine quirks that mattered are in `engine-notes.md`).
 - `pitfalls.md` and `lessons.md`: every repeated mistake becomes a one-line rule.
 
 ### 7.7 Memory

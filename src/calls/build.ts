@@ -81,7 +81,7 @@ export function findEntries(idx: SymbolIndex, entry: string): string[] {
       if (f.fnQ[i] === entry) qualified.push(keyF(f.idx, i));
       if (fn.name === entry) simple.push(keyF(f.idx, i));
     });
-    f.syms.types.forEach((t, ti) => {
+    f.syms.types.forEach((_t, ti) => {
       if (f.typeQ[ti] !== entry && `${f.rel}#${f.typeId[ti]!}` !== entry) return;
       const ctors = f.syms.fns.flatMap((fn, i) =>
         fn.owner === ti && !fn.synthetic && fn.kind === 'ctor' ? [i] : [],
