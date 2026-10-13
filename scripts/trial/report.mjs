@@ -51,15 +51,15 @@ if (!s.rows.some((r) => r.a.n)) {
   const mine = s.rows.filter((r) => r.b.n);
   console.log(`\n## ${against} alone (${mine.length} tasks)\n`);
   console.log(
-    '| task | quality | edge P | edge R | images | diagram calls | failed calls | turns | output tokens |',
+    '| task | runs | quality | edge P | edge R | images | diagram calls (all runs) | failed calls (all runs) | turns | output tokens |',
   );
-  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  console.log('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   for (const r of mine)
     console.log(
-      `| ${r.task} | ${f(r.b.quality)} | ${f(r.b.edgePrecision)} | ${f(r.b.edgeRecall)} | ${f(r.b.images, 0)} | ${f(r.b.calls, 0)} | ${f(r.b.errors, 0)} | ${f(r.b.turns, 0)} | ${f(r.b.output, 0)} |`,
+      `| ${r.task} | ${r.b.n} | ${f(r.b.quality)} | ${f(r.b.edgePrecision)} | ${f(r.b.edgeRecall)} | ${f(r.b.images, 0)} | ${r.b.callsSum} | ${r.b.errorsSum} | ${f(r.b.turns, 0)} | ${f(r.b.output, 0)} |`,
     );
-  const calls = mine.reduce((n, r) => n + (r.b.calls || 0), 0);
-  const failed = mine.reduce((n, r) => n + (r.b.errors || 0), 0);
+  const calls = mine.reduce((n, r) => n + r.b.callsSum, 0);
+  const failed = mine.reduce((n, r) => n + r.b.errorsSum, 0);
   console.log(
     `\n${calls} diagram-tool calls, ${failed} failed (${calls ? ((failed / calls) * 100).toFixed(0) : 0}%). The goal is a picture with no failed call: every failed call is a description, schema or skill to improve (see \`npm run usage:report\`).`,
   );

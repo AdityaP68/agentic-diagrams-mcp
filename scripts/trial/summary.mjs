@@ -38,6 +38,8 @@ export function cell(runs) {
     seconds: pick((r) => r.durationMs / 1000),
     calls: pick((r) => r.diagramCalls),
     errors: pick((r) => r.diagramErrors),
+    callsSum: ok.reduce((n, r) => n + (r.diagramCalls ?? 0), 0),
+    errorsSum: ok.reduce((n, r) => n + (r.diagramErrors ?? 0), 0),
     spread: ok.length > 1 ? Math.max(...ok.map(quality)) - Math.min(...ok.map(quality)) : NaN,
   };
 }
