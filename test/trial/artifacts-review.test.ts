@@ -110,3 +110,32 @@ describe('bounded on hostile text', () => {
     expect(pairs('digraph G { a -> b; b -> c; }', 'g.dot')).toEqual(['a->b', 'b->c']);
   });
 });
+
+describe('a tree drawn by render_data_structure', () => {
+  const model = {
+    tool: 'render_data_structure',
+    kind: 'bst',
+    model: {
+      nodes: [
+        { key: 50, left: 1, right: 2 },
+        { key: 30, left: -1, right: -1 },
+        { key: 70, left: -1, right: 3 },
+        { key: 80, left: -1, right: -1 },
+      ],
+    },
+  };
+  it('gives parent to child edges named by key', () => {
+    const s = scoreArtifacts(
+      ['50->30', '50->70', '70->80'],
+      parseDiagramFiles([{ path: 'bst-ds-bst-1.json', text: JSON.stringify(model) }]),
+    );
+    expect(s).toMatchObject({ edgePrecision: 1, edgeRecall: 1, nodeCoverage: 1 });
+  });
+  it('a wrong tree scores below 1', () => {
+    const s = scoreArtifacts(
+      ['50->30', '50->70', '30->80'],
+      parseDiagramFiles([{ path: 'b.json', text: JSON.stringify(model) }]),
+    );
+    expect(s.edgeRecall).toBeLessThan(1);
+  });
+});

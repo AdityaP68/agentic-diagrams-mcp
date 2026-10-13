@@ -75,3 +75,35 @@ describe('through the validator', () => {
     if (!v.valid) expect(v.issues.map((i) => i.path).join(' ')).toContain('rows[0].cells');
   });
 });
+
+describe('data structure params', () => {
+  it('a tree given its keys as values or insert is read as keys, and the call notes it', async () => {
+    const { parseDsParams } = await import('../../src/ds/schema.ts');
+    for (const field of ['values', 'insert', 'inserts']) {
+      runRequest({ tool: 'render_data_structure' }, () => {
+        const p = parseDsParams('bst', { [field]: [50, 30, 70] });
+        expect(p.keys).toEqual([50, 30, 70]);
+        expect(requestStore()?.fixups).toEqual([`ds-${field}-as-keys`]);
+      });
+    }
+  });
+  it('a list given its values as keys is read as values', async () => {
+    const { parseDsParams } = await import('../../src/ds/schema.ts');
+    expect(parseDsParams('array', { keys: [1, 2, 3] }).values).toEqual([1, 2, 3]);
+  });
+  it('leaves a structure that has both fields, or the right field already, alone', async () => {
+    const { parseDsParams } = await import('../../src/ds/schema.ts');
+    expect(() => parseDsParams('bst', { keys: [1], values: [2] })).toThrow();
+    expect(parseDsParams('bst', { keys: [1, 2] }).keys).toEqual([1, 2]);
+  });
+  it('an unknown field now names the documented ones', async () => {
+    const { parseDsParams } = await import('../../src/ds/schema.ts');
+    try {
+      parseDsParams('bst', { nodes: [1] });
+      expect.unreachable();
+    } catch (e) {
+      const issue = (e as { issues: { expected: string }[] }).issues[0]!;
+      expect(issue.expected).toBe('only these fields: keys, ops');
+    }
+  });
+});

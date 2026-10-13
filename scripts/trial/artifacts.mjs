@@ -61,6 +61,13 @@ function fromIr(text, out) {
     return;
   }
   if (v && typeof v === 'object' && Array.isArray(v.messages)) return fromSequenceSpec(v, out);
+  // a saved data-structure drawing of a tree: nodes with the indexes of their children
+  if (
+    v?.model &&
+    Array.isArray(v.model.nodes) &&
+    v.model.nodes.some((n) => n && ('left' in n || 'right' in n))
+  )
+    return fromTree(v.model.nodes, out);
   // a saved custom-kind spec: { diagram, spec }
   if (v && typeof v === 'object' && v.spec && Array.isArray(v.spec.messages))
     return fromSequenceSpec(v.spec, out);
@@ -75,6 +82,19 @@ function fromIr(text, out) {
     if (!e || typeof e !== 'object' || typeof e.source !== 'string' || typeof e.target !== 'string')
       continue;
     out.edge(labels.get(e.source) ?? names(e.source), labels.get(e.target) ?? names(e.target));
+  }
+}
+
+/** A binary tree as drawn by render_data_structure: parent to child edges, named by key. */
+function fromTree(nodes, out) {
+  for (const n of nodes) {
+    if (!n || typeof n !== 'object' || n.key === undefined || n.key === null) continue;
+    out.node(String(n.key));
+    for (const side of ['left', 'right']) {
+      const child = Number.isInteger(n[side]) ? nodes[n[side]] : undefined;
+      if (child && child.key !== undefined && child.key !== null)
+        out.edge(names(String(n.key)), names(String(child.key)));
+    }
   }
 }
 

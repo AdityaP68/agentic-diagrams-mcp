@@ -46,6 +46,8 @@ Call the render tool directly with these; nothing else is needed first.
 - `"bar"`: `{ "title", "categories": ["Q1", "Q2"], "series": [{ "name", "values": [1, 2] }] }`, one value per category; `line`, `area`, `pie` and the other charts follow the same idea.
 - `"comparison-matrix"`: `{ "title", "columns": ["A", "B"], "rows": [{ "label", "cells": ["x", "y"] }] }`, exactly one cell per column, each cell text (write numbers as text, in `cells`).
 
+`render_data_structure` takes `kind` and `params`: trees (`bst`, `red-black-tree`, ...) take `{ "keys": [50, 30, 70] }` in insertion order, lists and arrays take `{ "values": [...] }`; an unknown field is rejected with the list of documented ones.
+
 Other kinds (fishbone, SWOT, Venn, timeline, railroad, 2x2, pyramid, cycle, charts, ...): call `diagram_catalog` with that type for its exact format and a valid example.
 
 ## Workflow

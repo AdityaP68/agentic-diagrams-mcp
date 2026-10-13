@@ -9,10 +9,10 @@ diagram-mcp's job is to draw a diagram on demand. The check that matters is whet
 ```bash
 npm run trial:setup -- --repos-dir ~/trial-repos
 node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1
-npm run trial:report
+npm run trial:report -- --alone --since 2026-10-13
 ```
 
-The report then shows, per task, the quality of the diagram (edges and nodes against the truth), the images produced, the diagram-tool calls, the **failed calls** (the retries to drive towards zero), turns and output tokens. A run stops by itself, recording nothing, when the plan limit or the login is gone. Whether it looks good is judged by eye: open the pictures (`work/trial/runs/<run>/out/`, or `npm run trial:sheet`).
+(`--alone` shows only the plugin's runs, `--since` only the runs from that time on; without them old runs of the optional comparison are mixed in.) The report then shows, per task, the quality of the diagram (edges and nodes against the truth), the images produced, the diagram-tool calls, the **failed calls** (the retries to drive towards zero), turns and output tokens. A run stops by itself, recording nothing, when the plan limit or the login is gone. Whether it looks good is judged by eye: open the pictures (`work/trial/runs/<run>/out/`, or `npm run trial:sheet`).
 
 The comparison with the agent working alone (conditions A and C below) is optional and expensive; run it only for a reason, on a few tasks.
 

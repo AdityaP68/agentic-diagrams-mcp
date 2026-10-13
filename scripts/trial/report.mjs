@@ -29,7 +29,12 @@ const all = readFileSync(file, 'utf8')
   .filter(Boolean)
   .map((l) => JSON.parse(l))
   .map((r) => ({ ...r, group: r.group ?? groupOf.get(r.task) }));
+// --since <iso time> keeps the runs from then on; --alone keeps only the plugin's runs (the plugin-only view)
+const sinceArg = arg('since', '');
 const picked = selectTrial(all, { includeOld: process.argv.includes('--all') });
+picked.runs = picked.runs
+  .filter((r) => !sinceArg || String(r.time) >= sinceArg)
+  .filter((r) => !process.argv.includes('--alone') || r.condition === against);
 const s = summarizeRuns(picked.runs, { base, against });
 
 const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : '-');
@@ -37,7 +42,7 @@ const pc = (x) => (Number.isFinite(x) ? `${x >= 0 ? '+' : ''}${(x * 100).toFixed
 const ab = (a, b, d = 2) => `${f(a, d)} / ${f(b, d)}`;
 
 console.log(
-  `# Trial report: ${base} (baseline) against ${against}\n\n${picked.excluded ? `${picked.excluded} runs of the first trial are not included (they were scored differently; add --all to include them). ` : ''}${s.counts.valid} valid runs; ${s.counts.failed} failed runs are left out of every number below. Numbers are medians over the repetitions; cells read "${base} / ${against}".`,
+  `# Trial report: ${process.argv.includes('--alone') ? `${against} alone` : `${base} (baseline) against ${against}`}\n\n${picked.excluded ? `${picked.excluded} runs of the first trial are not included (they were scored differently; add --all to include them). ` : ''}${s.counts.valid} valid runs; ${s.counts.failed} failed runs are left out of every number below. Numbers are medians over the repetitions${process.argv.includes('--alone') ? '' : `; cells read "${base} / ${against}"`}.`,
 );
 
 // The usual check is the plugin alone: does it draw what was asked, in few calls, without failed ones? A comparison

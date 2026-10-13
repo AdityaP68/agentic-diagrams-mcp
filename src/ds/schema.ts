@@ -1,6 +1,7 @@
 // zod schemas for render_data_structure / render_algorithm_trace params (main thread only: imports zod and errors).
 // Size caps on arrays surface as LIMIT_EXCEEDED (with a hint); everything else as INVALID_INPUT with params.<path>.
 import { z } from 'zod';
+import { noteFixup } from '../request-context.ts';
 import { DiagramError, issuesFromZod, safeGot, type ErrorDetail } from '../errors.ts';
 import { CAPS, ModelError } from './common.ts';
 
@@ -241,7 +242,12 @@ const dotted = (path: ReadonlyArray<PropertyKey>): string => {
 };
 
 /** Convert a failed parse into one structured error (array caps become LIMIT_EXCEEDED). */
-function fromZod(err: z.ZodError, params: unknown, what: string): DiagramError {
+function fromZod(
+  err: z.ZodError,
+  params: unknown,
+  what: string,
+  allowed: readonly string[] = [],
+): DiagramError {
   const raw = err.issues as unknown as {
     code: string;
     origin?: string;
@@ -271,7 +277,12 @@ function fromZod(err: z.ZodError, params: unknown, what: string): DiagramError {
       ...d,
       path: dotted(r.path),
       ...(r.code === 'unrecognized_keys'
-        ? { expected: 'only documented fields', got: r.keys?.join(', ') }
+        ? {
+            expected: allowed.length
+              ? `only these fields: ${allowed.join(', ')}`
+              : 'only documented fields',
+            got: r.keys?.join(', '),
+          }
         : {}),
       ...(r.code === 'invalid_union'
         ? { expected: 'one of the documented variants (check fn / problem / op)' }
@@ -312,10 +323,35 @@ function precheck(params: unknown): void {
       });
 }
 
+const shapeKeys = (schema: unknown): string[] =>
+  Object.keys((schema as { shape?: Record<string, unknown> }).shape ?? {});
+
+/**
+ * A slip agents make: a tree given its keys as `values` or `insert`, a list given its values as `keys`. Read as
+ * intended only when the structure has exactly one of the two fields; everything else stays strict. The correction is
+ * noted on the request (it reaches the daily record).
+ */
+function aliasParams(kind: DsKind, params: unknown): unknown {
+  if (params === null || typeof params !== 'object' || Array.isArray(params)) return params;
+  const fields = shapeKeys(DS_SCHEMAS[kind]);
+  const hasKeys = fields.includes('keys');
+  const hasValues = fields.includes('values');
+  if (hasKeys === hasValues) return params;
+  const want = hasKeys ? 'keys' : 'values';
+  if (Object.hasOwn(params, want)) return params;
+  const found = (hasKeys ? ['values', 'insert', 'inserts'] : ['keys']).find(
+    (a) => Object.hasOwn(params, a) && Array.isArray((params as Record<string, unknown>)[a]),
+  );
+  if (!found) return params;
+  noteFixup(`ds-${found}-as-${want}`);
+  // fromEntries defines own data properties: a hostile `__proto__` key stays a plain key
+  return Object.fromEntries(Object.entries(params).map(([k, v]) => [k === found ? want : k, v]));
+}
+
 export function parseDsParams(kind: DsKind, params: unknown): Record<string, unknown> {
   precheck(params);
-  const r = DS_SCHEMAS[kind].safeParse(params);
-  if (!r.success) throw fromZod(r.error, params, `"${kind}"`);
+  const r = DS_SCHEMAS[kind].safeParse(aliasParams(kind, params));
+  if (!r.success) throw fromZod(r.error, params, `"${kind}"`, shapeKeys(DS_SCHEMAS[kind]));
   return r.data as Record<string, unknown>;
 }
 
