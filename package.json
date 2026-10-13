@@ -42,7 +42,8 @@
     "trial:run": "node scripts/trial/run.mjs",
     "trial:report": "node scripts/trial/report.mjs",
     "trial:sheet": "node scripts/trial/sheet.mjs",
-    "trial:rescore": "node scripts/trial/rescore.mjs"
+    "trial:rescore": "node scripts/trial/rescore.mjs",
+    "trial:pictures": "node scripts/trial/pictures.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

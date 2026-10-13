@@ -12,7 +12,7 @@ node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1
 npm run trial:report -- --alone --since 2026-10-13
 ```
 
-(`--alone` shows only the plugin's runs, `--since` only the runs from that time on; without them old runs of the optional comparison are mixed in.) The report then shows, per task, the quality of the diagram (edges and nodes against the truth), the images produced, the diagram-tool calls, the **failed calls** (the retries to drive towards zero), turns and output tokens. A run stops by itself, recording nothing, when the plan limit or the login is gone. Whether it looks good is judged by eye: open the pictures (`work/trial/runs/<run>/out/`, or `npm run trial:sheet`).
+(`--alone` shows only the plugin's runs, `--since` only the runs from that time on; without them old runs of the optional comparison are mixed in.) The report then shows, per task, the quality of the diagram (edges and nodes against the truth), the images produced, the diagram-tool calls, the **failed calls** (the retries to drive towards zero), turns and output tokens. A run stops by itself, recording nothing, when the plan limit or the login is gone. Whether it looks good is judged by eye: `npm run trial:pictures -- --since 2026-10-13T07:30` builds one page with every task's picture and score (`open work/trial/pictures/index.html`). Each run keeps its own files in the `out` folder of its run folder, under the day's date: the pictures are the `.png` and `.svg` files there, the `.json` is the saved source and `index.jsonl` the record.
 
 The comparison with the agent working alone (conditions A and C below) is optional and expensive; run it only for a reason, on a few tasks.
 
