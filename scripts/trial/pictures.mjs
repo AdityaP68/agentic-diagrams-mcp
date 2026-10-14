@@ -33,7 +33,7 @@ export function renderPictures(items) {
         : `<p>no picture: this run wrote only ${
             it.source
               ? `<a href="${esc(it.source)}">${esc(it.source.split('.').pop())} text</a>`
-              : 'no file'
+              : 'no diagram file'
           }</p>`
     }</div><figcaption><b>${esc(it.task)}</b><br><small>quality ${esc(q)} · ${esc(it.calls)} calls · ${esc(it.failed)} failed${
       it.svg ? ` · <a href="${esc(it.svg)}">svg</a>` : ''
@@ -92,7 +92,7 @@ function main() {
   };
   const items = [];
   for (const [task, r] of last) {
-    if (!tasks.has(task)) continue;
+    if (tasks.get(task)?.mode !== 'diagram') continue; // questions and controls draw nothing
     const run = join(root, 'work/trial/runs', String(r.id));
     const files = [...walk(join(run, 'out')), ...walk(join(run, 'artifacts'))];
     const newest = (xs) => xs.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
