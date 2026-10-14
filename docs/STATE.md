@@ -19,9 +19,9 @@
 - Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next: the cheap check, then the pilot
+## Next: look at the showcase, verify by batch, then the pilot
 
-diagram-mcp's job is to draw a diagram on demand: the check is plugin-only (no baseline), few failed calls, pictures that look good. First trials (about 330 runs): 2 failed calls in 42 diagram-tool calls, both a comparison matrix written with `values` (now read as `cells`); no server fault; small and medium pictures look clean, a dense graph (50 nodes, 18 file clusters) does not (use `transform_graph` or fewer groups). Owner: `npm run trial:setup -- --repos-dir ~/trial-repos`, then `node scripts/trial/run.mjs --tasks smoke --repos-dir ~/trial-repos --budget 1` (12 runs; `claude -p` cannot run in a session; it stops by itself at the plan limit), `npm run trial:report`. Details `docs/trials/README.md`, plan `docs/plans/diagram-trial.md`. Dev output is in `work/`, the product's in `diagram-out/` (`npm run gallery`). Company use: `docs/plans/company-rollout.md`. Multi-host comes last.
+Job: draw a diagram on demand with few failed calls and good-looking pictures. Free check, no model: `npm run build && npm run showcase` (68 diagrams of every kind, `work/showcase/out/index.html`). Agent check, by batch: `node scripts/trial/run.mjs --tasks changed --repos-dir ~/trial-repos --budget 1` runs only the tasks of the areas you touched (`test/trials/areas.json`; shared code runs the smoke set; `--dry` lists them). First trials: failed calls were 4 of 62, all fixed; dense graphs (50 nodes, 18 clusters) look poor: use `transform_graph`, or `analyze_types` with `associations: false` for inheritance only. Details `docs/trials/README.md`; dev output `work/`, product output `diagram-out/`. Company use: `docs/plans/company-rollout.md`. Multi-host comes last.
 
 ## Next steps after that
 

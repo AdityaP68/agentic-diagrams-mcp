@@ -16,6 +16,18 @@ npm run trial:report -- --alone --since 2026-10-13
 
 The comparison with the agent working alone (conditions A and C below) is optional and expensive; run it only for a reason, on a few tasks.
 
+## Run by batch: only what a change touched
+
+`test/trials/areas.json` maps source paths to the tasks that exercise them (class diagrams, import and call graphs, folder trees, schema and infra, graph drawing, specs and charts, data structures). After a change, run only those:
+
+```bash
+node scripts/trial/run.mjs --tasks changed --dry --since <git ref>      # which tasks (uncommitted files when no --since)
+node scripts/trial/run.mjs --tasks changed --repos-dir ~/trial-repos --budget 1
+node scripts/trial/run.mjs --tasks area:class-diagrams --repos-dir ~/trial-repos --budget 1
+```
+
+A change in shared code (server, sandbox, config, IR, skill) or in a source path no area lists runs the smoke set; docs and tests run nothing. `test/trial/areas.test.ts` fails when a source folder is in no area. The free, model-less look at every diagram kind is `npm run showcase` (builds nothing; run `npm run build` first); it draws about 70 diagrams through the real server into `work/showcase/out/index.html`.
+
 ## What is compared
 
 | Condition | Setup                                                                                                                                                                                                            |

@@ -1,0 +1,100 @@
+{
+  "note": "Which part of the code each trial task exercises. A change under a path runs only the tasks of its area (`--tasks changed`, `--tasks area:<name>`); a change in shared code, or in a path no area lists, runs the smoke set.",
+  "areas": {
+    "class-diagrams": {
+      "paths": ["src/types/", "src/tools/analyze-types.ts"],
+      "tasks": ["rev-flask-class-diagram", "dia-petclinic-jpa-classes"]
+    },
+    "import-and-call-graphs": {
+      "paths": [
+        "src/imports/",
+        "src/calls/",
+        "src/parse/",
+        "src/symbols/",
+        "src/tools/analyze-imports.ts",
+        "src/tools/analyze-calls.ts"
+      ],
+      "tasks": ["dia-axios-core-imports", "dia-self-tools-imports", "doc-self-render-graph"]
+    },
+    "folder-trees": {
+      "paths": ["src/fs/", "src/tools/analyze-filesystem.ts"],
+      "tasks": ["dia-axios-folders"]
+    },
+    "schema-and-infra": {
+      "paths": [
+        "src/m7a/",
+        "src/infra/",
+        "src/openapi/",
+        "src/bpmn/",
+        "src/gitlog/",
+        "src/tools/m7a.ts"
+      ],
+      "tasks": ["des-petclinic-er-diagram", "dbg-ms-map"]
+    },
+    "graph-drawing": {
+      "paths": [
+        "src/graph/",
+        "src/render/dot.ts",
+        "src/render/elk.ts",
+        "src/render/index.ts",
+        "src/mermaid/",
+        "src/tools/render-graph.ts",
+        "src/tools/transform-graph.ts",
+        "src/tools/query-graph.ts",
+        "src/tools/m8.ts"
+      ],
+      "tasks": [
+        "dia-order-flow",
+        "dia-ticket-states",
+        "dia-system-architecture",
+        "dia-org-chart",
+        "dia-retro-mindmap",
+        "doc-axios-import-graph"
+      ]
+    },
+    "specs-and-charts": {
+      "paths": [
+        "src/diagrams/",
+        "src/render/custom",
+        "src/authoring/",
+        "src/tools/m6.ts",
+        "src/tools/validate-diagram.ts",
+        "src/tools/diagram-catalog.ts"
+      ],
+      "tasks": [
+        "demo-checkout-sequence",
+        "demo-metrics-chart",
+        "doc-adr-matrix",
+        "plan-release-gantt",
+        "mtg-action-items"
+      ]
+    },
+    "data-structures": {
+      "paths": [
+        "src/ds/",
+        "src/tools/render-data-structure.ts",
+        "src/tools/render-algorithm-trace.ts"
+      ],
+      "tasks": ["dia-bst-insert"]
+    }
+  },
+  "shared": [
+    "src/server.ts",
+    "src/index.ts",
+    "src/config.ts",
+    "src/sandbox.ts",
+    "src/record.ts",
+    "src/request-context.ts",
+    "src/errors.ts",
+    "src/worker-slots.ts",
+    "src/ir/",
+    "src/schema/",
+    "src/tools/context.ts",
+    "src/tools/recording.ts",
+    "src/tools/index.ts",
+    "src/tools/m4",
+    "src/catalog",
+    "plugin/",
+    "bin/"
+  ]
+}

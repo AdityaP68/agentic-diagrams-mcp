@@ -18,6 +18,7 @@
     "ledger": "tsx scripts/ledger.ts",
     "usage:report": "tsx scripts/usage-report.ts",
     "gallery": "tsx scripts/gallery.ts",
+    "showcase": "tsx scripts/showcase.ts",
     "ledger:report": "tsx scripts/ledger-report.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node bin/diagram-mcp.mjs",

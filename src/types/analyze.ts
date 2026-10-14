@@ -19,6 +19,7 @@ export interface TypesInput {
   respectGitignore: boolean;
   memberLimit: number;
   includeSignatureTypes: boolean;
+  associations?: boolean;
   externals: boolean;
   unresolved: boolean;
   maxNodes: number;
@@ -82,6 +83,7 @@ export async function analyzeTypes(
   const built = buildTypeGraph(idx, {
     memberLimit: input.memberLimit,
     includeSignatureTypes: input.includeSignatureTypes,
+    associations: input.associations,
     includeExternals: input.externals,
     includeUnresolved: input.unresolved,
     maxNodes: input.maxNodes,

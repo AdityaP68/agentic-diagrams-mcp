@@ -14,6 +14,8 @@ import type { Ent, FileInfo, SymbolIndex } from '../symbols/index.ts';
 export interface TypesBuildOptions {
   memberLimit: number;
   includeSignatureTypes: boolean;
+  /** false: no field-type association edges (inheritance and implementation only); default true */
+  associations?: boolean;
   includeExternals: boolean;
   includeUnresolved: boolean;
   maxNodes: number;
@@ -243,7 +245,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
         }
       }
       // field associations to analyzed types
-      for (const m of t.members) {
+      for (const m of o.associations === false ? [] : t.members) {
         if (m.kind !== 'field' || !m.type) continue;
         // every type named in the field type: `Repo`, `Repo | null`, `List<Repo>`, `Optional[Repo]`, `Repo[]`
         for (const name of collectTypeNames(m.type)) {

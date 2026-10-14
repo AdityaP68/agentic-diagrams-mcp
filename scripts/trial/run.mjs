@@ -58,9 +58,25 @@ const results = join(root, 'docs/trials/results.jsonl');
 const rawDir = join(root, 'work/trial/runs');
 
 const pick = arg('tasks', 'pilot');
-const tasks = selectTasks(ALL, pick, pilot, smoke);
+const areas = JSON.parse(readFileSync(join(root, 'test/trials/areas.json'), 'utf8'));
+const tasks = selectTasks(ALL, pick, pilot, smoke, areas, pick === 'changed' ? changedFiles() : []);
+if (pick === 'changed')
+  console.log(`changed -> ${tasks.map((t) => t.id).join(', ') || 'nothing to run'}`);
+if (flag('dry')) {
+  console.log(`${tasks.length} tasks selected (--dry: nothing was run)`);
+  process.exit(0);
+}
 const condIds = arg('conditions', 'C').split(',');
 const seed = arg('seed', '20261012');
+
+/** Files changed since --since <ref> (commits), or the uncommitted ones when no ref is given. */
+function changedFiles() {
+  const since = arg('since', '');
+  const run = (...a) =>
+    execFileSync('git', a, { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+  if (since) return run('diff', '--name-only', since);
+  return run('status', '--porcelain').map((l) => l.slice(3).replace(/^.* -> /, ''));
+}
 
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
 

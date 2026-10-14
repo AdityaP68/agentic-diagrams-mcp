@@ -4,7 +4,7 @@ Builds a class/interface diagram of a directory (read-only, inside the configure
 
 ## Input
 
-`{ path?: string ("."), maxDepth?: int 1..64 (32), respectGitignore?: boolean (true), memberLimit?: int 0..200 (40), includeSignatureTypes?: boolean (false), externals?: boolean (true), unresolved?: boolean (true), maxNodes?: int 10..50000 (5000), mermaid?: boolean (false), inline?: boolean (false), name?: /^[A-Za-z0-9._-]{1,48}$/, render?: boolean (false), engine?: "auto"|"graphviz"|"elk", format?: "svg"|"png"|"both" ("both"), theme?: "light"|"dark", rankdir?: "TB"|"LR"|"BT"|"RL" ("BT"), renderExternals?: boolean (false), renderUnresolved?: boolean (false), preview?: boolean (true) }`.
+`{ path?: string ("."), maxDepth?: int 1..64 (32), respectGitignore?: boolean (true), memberLimit?: int 0..200 (40), includeSignatureTypes?: boolean (false), associations?: boolean (true), externals?: boolean (true), unresolved?: boolean (true), maxNodes?: int 10..50000 (5000), mermaid?: boolean (false), inline?: boolean (false), name?: /^[A-Za-z0-9._-]{1,48}$/, render?: boolean (false), engine?: "auto"|"graphviz"|"elk", format?: "svg"|"png"|"both" ("both"), theme?: "light"|"dark", rankdir?: "TB"|"LR"|"BT"|"RL" ("BT"), renderExternals?: boolean (false), renderUnresolved?: boolean (false), preview?: boolean (true) }`.
 
 ## Discovery
 
@@ -27,6 +27,7 @@ Anonymous classes, local classes inside functions (TypeScript, JavaScript, Java)
 - **Edges**: sorted by (source, target, kind).
   - `extends`: subclass to superclass, interface to the interfaces it extends (TypeScript, Java), Python bases. `implements`: class to implemented interface. Source is always the subtype (what `export_mermaid` expects).
   - `association`: from a type to every analyzed type named anywhere in one of its fields' declared types (`Repo`, `Repo | null`, `Optional[Repo]`, `List<Repo>`, `Array<Repo>`, `Repo[]`, `List[Repo]`); `attrs.via` = the first field name (sorted), `attrs.count` when several fields.
+  - With `associations: false` no `association` edges are emitted (inheritance and implementation only).
   - `uses` (only with `includeSignatureTypes`): from a type to an analyzed type named by a parameter or return type of one of its methods; `attrs.via` = the first method name.
   - Self edges are not emitted.
   - A base that resolves to nothing analyzed: if the head name is bound to an external package (or is a Java `java.lang`-style simple name), an `ext` node; otherwise an `unresolved` node. Both carry `unresolved: true` and a `reason` on node and edge.

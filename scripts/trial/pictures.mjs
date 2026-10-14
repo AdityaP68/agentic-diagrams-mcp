@@ -30,7 +30,11 @@ export function renderPictures(items) {
     return `<figure><div class="pic">${
       it.image
         ? `<a href="${esc(it.image)}"><img src="${esc(it.image)}" alt="${esc(it.task)}"></a>`
-        : '<p>no picture</p>'
+        : `<p>no picture: this run wrote only ${
+            it.source
+              ? `<a href="${esc(it.source)}">${esc(it.source.split('.').pop())} text</a>`
+              : 'no file'
+          }</p>`
     }</div><figcaption><b>${esc(it.task)}</b><br><small>quality ${esc(q)} · ${esc(it.calls)} calls · ${esc(it.failed)} failed${
       it.svg ? ` · <a href="${esc(it.svg)}">svg</a>` : ''
     }</small></figcaption></figure>`;
@@ -100,6 +104,13 @@ function main() {
       cpSync(f, join(outDir, name));
       return name;
     };
+    const copyText = (fs) => {
+      const f = newest(fs.filter((x) => /\.(mmd|dot|json)$/.test(x) && !x.endsWith('index.jsonl')));
+      if (!f) return undefined;
+      const name = `img/${task}.${f.split('.').pop()}`;
+      cpSync(f, join(outDir, name));
+      return name;
+    };
     const q = r.score?.edgeF1 ?? r.score?.coverage ?? r.score?.f1;
     items.push({
       task,
@@ -108,6 +119,7 @@ function main() {
       failed: r.diagramErrors ?? 0,
       image: copy(png) ?? copy(svg),
       svg: png ? copy(svg) : undefined,
+      source: png || svg ? undefined : copyText(files),
     });
   }
   writeFileSync(join(outDir, 'index.html'), renderPictures(items));

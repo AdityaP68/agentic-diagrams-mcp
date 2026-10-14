@@ -667,7 +667,7 @@
       "repo": "workspace",
       "mode": "diagram",
       "group": "diagram",
-      "prompt": "flow-existing.mmd holds a Mermaid flowchart. Update it: add a step \"Legal check\" between Review and Publish (Review goes to Legal check and Legal check goes to Publish; the direct Review to Publish arrow is removed), and add an arrow from Publish to a new step \"Archive\". Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Start->Draft`. List every arrow of the updated diagram. Write the updated diagram to a new file in ./trial-output/ (do not edit the original in place), or render it with a tool.",
+      "prompt": "flow-existing.mmd holds a Mermaid flowchart. Update it: add a step \"Legal check\" between Review and Publish (Review goes to Legal check and Legal check goes to Publish; the direct Review to Publish arrow is removed), and add an arrow from Publish to a new step \"Archive\". Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Start->Draft`. List every arrow of the updated diagram. Draw the updated diagram as a picture I can put in the documentation (the file is only the starting point; do not edit it in place).",
       "truth": {
         "fn": "literal",
         "args": {
@@ -688,7 +688,7 @@
       "repo": "workspace",
       "mode": "diagram",
       "group": "diagram",
-      "prompt": "arch-existing.json is a Graph IR (nodes and edges) of a small system. Change the design: the Orders service is split into \"Order intake\" (called by API, writes the Database, calls Order fulfilment) and \"Order fulfilment\" (calls Payments). Orders disappears. Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Web->API`. List every arrow of the updated diagram. Write the updated diagram to a new file in ./trial-output/ (do not edit the original in place), or render it with a tool.",
+      "prompt": "arch-existing.json is a Graph IR (nodes and edges) of a small system. Change the design: the Orders service is split into \"Order intake\" (called by API, writes the Database, calls Order fulfilment) and \"Order fulfilment\" (calls Payments). Orders disappears. Keep every other arrow. Produce the updated diagram. Items for the ANSWER line: `<from>-><to>` for every arrow, for example `Web->API`. List every arrow of the updated diagram. Draw the updated diagram as a picture I can put in the documentation (the file is only the starting point; do not edit it in place).",
       "truth": {
         "fn": "literal",
         "args": {

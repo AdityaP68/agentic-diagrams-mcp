@@ -40,6 +40,12 @@ export function register(ctx: ToolContext): void {
           .boolean()
           .default(false)
           .describe('Add uses edges for parameter and return types that are analyzed types'),
+        associations: z
+          .boolean()
+          .default(true)
+          .describe(
+            'Draw field-type associations; false keeps inheritance and implementation only (for a diagram of base classes)',
+          ),
         externals: z
           .boolean()
           .default(true)
@@ -96,6 +102,7 @@ export function register(ctx: ToolContext): void {
         respectGitignore: boolean;
         memberLimit: number;
         includeSignatureTypes: boolean;
+        associations: boolean;
         externals: boolean;
         unresolved: boolean;
         maxNodes: number;
@@ -118,6 +125,7 @@ export function register(ctx: ToolContext): void {
             respectGitignore: args.respectGitignore,
             memberLimit: args.memberLimit,
             includeSignatureTypes: args.includeSignatureTypes,
+            associations: args.associations,
             externals: args.externals,
             unresolved: args.unresolved,
             maxNodes: args.maxNodes,

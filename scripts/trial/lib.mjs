@@ -255,9 +255,46 @@ export function shuffled(items, seed) {
   return a;
 }
 
-/** Tasks for a `--tasks` value: smoke (one of each family, the cheap check), all, default (diagram, analyzer, control groups), a group name, pilot or a list of ids. */
-export function selectTasks(all, pick, pilot, smoke = []) {
+/**
+ * Which trial tasks a set of changed files can affect: the tasks of every area whose paths the files fall under. A file
+ * in shared code, or under src/ or plugin/ but in no area, can change any picture, so the answer is then the smoke set
+ * (`fallback: true`, `ids` empty: the caller picks the smoke list). Files elsewhere (docs, tests) change nothing.
+ */
+export function affectedTasks(areas, files) {
+  const hit = new Set();
+  let fallback = false;
+  for (const f of files) {
+    let found = false;
+    for (const [name, a] of Object.entries(areas.areas))
+      if (a.paths.some((p) => f.startsWith(p))) {
+        hit.add(name);
+        found = true;
+      }
+    if (found) continue;
+    if (
+      areas.shared.some((p) => f.startsWith(p)) ||
+      ['src/', 'plugin/', 'bin/'].some((p) => f.startsWith(p))
+    )
+      fallback = true;
+  }
+  const names = [...hit].sort();
+  const ids = [...new Set(names.flatMap((n) => areas.areas[n].tasks))].sort();
+  return { areas: names, ids: fallback ? [] : ids, fallback };
+}
+
+/** Tasks for a `--tasks` value: changed (the areas of the changed files, see affectedTasks), area:<name>, smoke (one of each family, the cheap check), all, default (diagram, analyzer, control groups), a group name, pilot or a list of ids. */
+export function selectTasks(all, pick, pilot, smoke = [], areas = undefined, changed = []) {
   if (pick === 'all') return all;
+  if (pick.startsWith('area:')) {
+    const a = areas?.areas[pick.slice(5)];
+    if (!a) throw new Error(`known areas: ${Object.keys(areas?.areas ?? {}).join(', ')}`);
+    return all.filter((t) => a.tasks.includes(t.id));
+  }
+  if (pick === 'changed') {
+    const r = affectedTasks(areas, changed);
+    const want = r.fallback ? smoke : r.ids;
+    return all.filter((t) => want.includes(t.id));
+  }
   if (pick === 'default')
     return all.filter((t) => ['diagram', 'analyzer', 'control'].includes(t.group));
   if (pick === 'pilot') return all.filter((t) => pilot.includes(t.id));
