@@ -19,9 +19,9 @@
 - Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Next: look at the showcase, verify by batch, then the pilot
+## Where we left off (2026-10-15)
 
-Job: draw a diagram on demand with few failed calls and good-looking pictures. Free check, no model: `npm run build && npm run showcase` (68 diagrams of every kind, `work/showcase/out/index.html`). Agent check, by batch: `node scripts/trial/run.mjs --tasks changed --repos-dir ~/trial-repos --budget 1` runs only the tasks of the areas you touched (`test/trials/areas.json`; shared code runs the smoke set; `--dry` lists them). First trials: failed calls were 4 of 62, all fixed; dense graphs (50 nodes, 18 clusters) look poor: use `transform_graph`, or `analyze_types` with `associations: false` for inheritance only. Details `docs/trials/README.md`; dev output `work/`, product output `diagram-out/`. Company use: `docs/plans/company-rollout.md`. Multi-host comes last.
+Job: draw a diagram on demand, few failed calls, good pictures; the plugin only generates (no editing), only when asked. Free check: `npm run build && npm run showcase` (68 kinds, all draw; `work/showcase/out/index.html`). Agent check by batch: `node scripts/trial/run.mjs --tasks changed|area:<name> --repos-dir ~/trial-repos --budget 1` (`test/trials/areas.json`, `--dry` lists; shared code runs smoke), then `npm run trial:pictures`. Last batch (class-diagrams, owner): petclinic 1.00; flask 0.78 with `associations: false` (was 0.51); its 10 "extra" edges are real classes under `if TYPE_CHECKING:` in `globals.py` that the truth (`pyInheritance`, top-level classes only) misses: fix the truth or decide they do not count. Weakest point now: wide, grouped code graphs (petclinic classes, import graphs) are hard to read; this is the next work if the owner agrees. Not re-run yet: `edit-flow-add-step` (prompt now asks for a picture). Details `docs/trials/README.md`; company use `docs/plans/company-rollout.md`; multi-host last.
 
 ## Next steps after that
 
