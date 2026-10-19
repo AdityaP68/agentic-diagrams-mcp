@@ -5,6 +5,8 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     environment: 'node',
     globalSetup: ['test/helpers/global-setup.ts'],
+    // caps for every property test (no shrinking, time limit): test/helpers/fast-check-setup.ts
+    setupFiles: ['test/helpers/fast-check-setup.ts'],
     testTimeout: 30_000,
     // existing tests assume the v1 flat output layout; the daily layout has its own tests (test/m13, test/e2e/m13)
     env: { DIAGRAM_MCP_OUT_LAYOUT: 'flat' },
