@@ -63,6 +63,8 @@ export interface Model {
   nodes: MNode[];
   edges: MEdge[];
   groups: MGroup[];
+  /** The path prefix shared by every group label, cut from the boxes and written once at the top. */
+  caption?: LabelBox;
 }
 
 /** Above this many nodes+edges both engines switch to a cheaper layout profile (fewer sweeps, simpler routing). */
@@ -90,6 +92,29 @@ export const GROUP_FONT_SIZE = 12;
 const GRID = 4;
 const snap = (v: number, line: boolean): number =>
   line ? Math.ceil(v / GRID) * GRID : Math.ceil(v);
+
+/**
+ * The longest path prefix ending in `/` that every label starts with and is longer than; '' when there is none or
+ * fewer than 2 labels. Linear in the total label length.
+ */
+export function sharedGroupPrefix(labels: readonly string[]): string {
+  if (labels.length < 2) return '';
+  let len = labels[0]!.length;
+  let shortest = len;
+  for (const l of labels) {
+    shortest = Math.min(shortest, l.length);
+    len = Math.min(len, l.length);
+    let i = 0;
+    while (i < len && l.charCodeAt(i) === labels[0]!.charCodeAt(i)) i++;
+    len = i;
+    if (len === 0) return '';
+  }
+  // labels.length >= 2 and every label starts with labels[0].slice(0, len); cut back to a '/' that leaves every
+  // label something after it (a label equal to the prefix would be shown empty)
+  let cut = labels[0]!.lastIndexOf('/', len - 1);
+  while (cut >= 0 && cut + 1 >= shortest) cut = cut > 0 ? labels[0]!.lastIndexOf('/', cut - 1) : -1;
+  return cut < 0 ? '' : labels[0]!.slice(0, cut + 1);
+}
 
 export function buildModel(g: Graph, o: RenderOptions): Model {
   const theme = THEMES[o.theme];
@@ -131,10 +156,11 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     unresolved: e.unresolved === true,
     highlight: isHighlighted(e.attrs),
   }));
+  const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));
   const groups: MGroup[] = g.groups.map((gr, i) => ({
     id: gr.id,
     index: i,
-    label: layoutLabel(gr.label ?? gr.id, {
+    label: layoutLabel((gr.label ?? gr.id).slice(prefix.length), {
       fontSize: GROUP_FONT_SIZE,
       maxWidth: 260,
       maxLines: 1,
@@ -150,5 +176,8 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     nodes,
     edges,
     groups,
+    ...(prefix
+      ? { caption: layoutLabel(prefix, { fontSize: GROUP_FONT_SIZE, maxWidth: 720, maxLines: 1 }) }
+      : {}),
   };
 }

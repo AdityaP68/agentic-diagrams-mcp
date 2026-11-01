@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "wide-graphs",
+    "milestone": "wide-graphs",
+    "title": "Wide graphs A-C: folder groups for types, shared label prefix, packed disconnected parts",
+    "estimate_fresh_tokens": 350000,
+    "baseline_est_fresh_tokens": 600000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus"
+  }
+]

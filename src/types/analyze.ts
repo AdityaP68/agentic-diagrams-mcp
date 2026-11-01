@@ -23,6 +23,7 @@ export interface TypesInput {
   externals: boolean;
   unresolved: boolean;
   maxNodes: number;
+  groupBy?: 'folder' | 'file';
   mermaid: boolean;
   name?: string;
   inline: boolean;
@@ -87,6 +88,7 @@ export async function analyzeTypes(
     includeExternals: input.externals,
     includeUnresolved: input.unresolved,
     maxNodes: input.maxNodes,
+    ...(input.groupBy ? { groupBy: input.groupBy } : {}),
     deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)),
   });
   for (const x of built.truncated) truncated.add(x);

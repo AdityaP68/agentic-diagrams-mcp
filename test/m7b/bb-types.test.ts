@@ -895,13 +895,16 @@ describe('ids, groups and summary', () => {
     expect(get(graph, `type:${dir}/a.ts#Short`).label).toBe('Short');
   });
 
-  it('every file holding a type is a file:<path> group; files without types are not; provenance and attrs', async () => {
-    const { graph } = await run({
-      'a.ts': '\n\nexport class A {}\n',
-      'b.ts': 'export function f() {}\n',
-      'c.py': 'class C:\n    pass\n',
-      'x.txt': 'hello\n',
-    });
+  it('groupBy file: every file holding a type is a file:<path> group; files without types are not; provenance and attrs', async () => {
+    const { graph } = await run(
+      {
+        'a.ts': '\n\nexport class A {}\n',
+        'b.ts': 'export function f() {}\n',
+        'c.py': 'class C:\n    pass\n',
+        'x.txt': 'hello\n',
+      },
+      { groupBy: 'file' },
+    );
     expect(graph.groups.map((g) => g.id).sort()).toEqual(['file:a.ts', 'file:c.py']);
     expect(get(graph, 'type:a.ts#A').group).toBe('file:a.ts');
     expect(get(graph, 'type:c.py#C').group).toBe('file:c.py');

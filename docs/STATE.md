@@ -19,9 +19,11 @@
 - Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
 - Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
 
-## Where we left off (2026-10-15)
+## Where we left off (2026-11-02)
 
-Job: draw a diagram on demand, few failed calls, good pictures; the plugin only generates (no editing), only when asked. Free check: `npm run build && npm run showcase` (68 kinds, all draw; `work/showcase/out/index.html`). Agent check by batch: `node scripts/trial/run.mjs --tasks changed|area:<name> --repos-dir ~/trial-repos --budget 1` (`test/trials/areas.json`, `--dry` lists; shared code runs smoke), then `npm run trial:pictures`. Last batch (class-diagrams, owner): petclinic 1.00; flask 0.78 with `associations: false` (was 0.51); its 10 "extra" edges are real classes under `if TYPE_CHECKING:` in `globals.py` that the truth (`pyInheritance`, top-level classes only) misses: fix the truth or decide they do not count. Weakest point now: wide, grouped code graphs (petclinic classes, import graphs) are hard to read; this is the next work if the owner agrees. Not re-run yet: `edit-flow-add-step` (prompt now asks for a picture). Details `docs/trials/README.md`; company use `docs/plans/company-rollout.md`; multi-host last.
+**Wide graphs A-C done** (tag `wide-graphs`, `docs/plans/wide-graphs.md`): folder groups, shared-prefix caption, packing. D-F wait for the owner. Gate runs need the Mac awake: sleep and iCloud sync cause timeouts.
+
+Job: draw a diagram on demand, few failed calls, good pictures; the plugin only generates (no editing), only when asked. Free check: `npm run build && npm run showcase` (68 kinds, all draw; `work/showcase/out/index.html`). Agent check by batch: `node scripts/trial/run.mjs --tasks changed|area:<name> --repos-dir ~/trial-repos --budget 1` (`test/trials/areas.json`, `--dry` lists; shared code runs smoke), then `npm run trial:pictures`. Last batch (class-diagrams, owner): petclinic 1.00; flask 0.78 with `associations: false` (was 0.51); its 10 "extra" edges are real classes under `if TYPE_CHECKING:` in `globals.py` that the truth (`pyInheritance`, top-level classes only) misses: fix the truth or decide they do not count. Not re-run yet: `edit-flow-add-step` (prompt now asks for a picture). Details `docs/trials/README.md`; company use `docs/plans/company-rollout.md`; multi-host last.
 
 ## Next steps after that
 

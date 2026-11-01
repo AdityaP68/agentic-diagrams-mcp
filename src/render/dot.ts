@@ -21,7 +21,11 @@ function labelOf(lines: string[]): string {
   return quote(lines.join('\n'));
 }
 
-export function toDot(m: Model, rankdir: Rankdir): string {
+/**
+ * packColumns: lay out each component alone and pack them in an array of that many columns (for drawings that come
+ * out too elongated). Graphviz drops clusters when packing with newrank, so packed drawings rank without it.
+ */
+export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
   const t = m.theme;
   const line = t.line;
   // the line style: unfilled rounded boxes in ink, open arrowheads, monospaced labels (no pills or dots in Graphviz)
@@ -31,7 +35,7 @@ export function toDot(m: Model, rankdir: Rankdir): string {
   const op = m.directed ? '->' : '--';
   out.push(`${kw} G {`);
   out.push(
-    `  graph [rankdir=${rankdir}, bgcolor=${quote(t.bg)}, pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true${isLarge(m) ? ', mclimit=0.2, nslimit=4, nslimit1=4, splines=line' : ''}, fontname=${quote(FONT_FAMILY)}, fontsize=${GROUP_FONT_SIZE}, fontcolor=${quote(t.mutedText)}];`,
+    `  graph [rankdir=${rankdir}, bgcolor=${quote(t.bg)}, pad=0.3, nodesep=0.4, ranksep=0.6, ${packColumns > 0 ? `pack=true, packmode="array_${packColumns}"` : 'newrank=true'}${isLarge(m) ? ', mclimit=0.2, nslimit=4, nslimit1=4, splines=line' : ''}, fontname=${quote(FONT_FAMILY)}, fontsize=${GROUP_FONT_SIZE}, fontcolor=${quote(t.mutedText)}${m.caption ? `, label=${labelOf(m.caption.lines)}, labelloc=t, labeljust=l` : ''}];`,
   );
   out.push(
     `  node [shape=box, style=${line ? '"rounded"' : '"rounded,filled"'}, fixedsize=true, fontname=${quote(nodeFont)}, fontsize=${m.fontSize}, fontcolor=${quote(t.text)}, color=${quote(t.nodeStroke)}, penwidth=${line ? 1 : 1.2}];`,

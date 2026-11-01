@@ -20,6 +20,7 @@ import {
   monoFontBytes,
 } from './font.ts';
 import { buildModel, type RenderOptions } from './model.ts';
+import { components, mayPack, packColumns, tooElongated } from './pack.ts';
 
 export interface PngVariant {
   maxWidth: number;
@@ -71,8 +72,18 @@ export function normalizeSvg(svg: string): string {
 }
 
 async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
-  const dot = toDot(buildModel(graph, opts), opts.rankdir);
+  const m = buildModel(graph, opts);
   const viz = await (vizPromise ??= instance());
+  const first = renderDot(viz, toDot(m, opts.rankdir));
+  const size = /<svg width="([\d.]+)pt" height="([\d.]+)pt"/.exec(first.svg);
+  if (!mayPack(m, 'graphviz') || !size || !tooElongated(Number(size[1]), Number(size[2])))
+    return first;
+  const count = components(m).length;
+  if (count < 2) return first;
+  return renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count)));
+}
+
+function renderDot(viz: Viz, dot: string): SvgResult {
   const r = viz.render(dot, { format: 'svg', engine: 'dot' });
   if (r.status !== 'success') {
     throw new Error(

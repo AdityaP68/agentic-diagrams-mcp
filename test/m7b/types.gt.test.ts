@@ -60,7 +60,8 @@ describe('details', () => {
       declaredKind: 'record',
       outer: 'Circle',
     });
-    expect(node('type:j/p/Circle.java#Circle').group).toBe('file:j/p/Circle.java');
+    // two types in j/p (Circle and its nested record): the folder group (default groupBy)
+    expect(node('type:j/p/Circle.java#Circle').group).toBe('dir:j/p');
   });
 
   it('includeSignatureTypes adds uses edges, memberLimit counts what it drops', async () => {

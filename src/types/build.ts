@@ -19,6 +19,8 @@ export interface TypesBuildOptions {
   includeExternals: boolean;
   includeUnresolved: boolean;
   maxNodes: number;
+  /** "folder" (default): one flat group per directory with at least two kept types; "file": one group per file */
+  groupBy?: 'folder' | 'file';
   deadlineAt: number;
 }
 
@@ -86,6 +88,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
   const edgesByKind: Record<string, number> = {};
   const unresolvedByReason: Record<string, number> = {};
   const members = { fields: 0, methods: 0, dropped: 0 };
+  const relOfNode = new Map<string, string>(); // type node id -> file path relative to the analyzed directory
 
   const idOfType = (f: number, t: number): string => {
     const key = `${f}:${t}`;
@@ -161,6 +164,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
       byKind[t.kind] = (byKind[t.kind] ?? 0) + 1;
       const lang = languageName(f.grammar);
       byLanguage[lang] = (byLanguage[lang] ?? 0) + 1;
+      relOfNode.set(id, f.rel);
       nodes.set(id, {
         id,
         label: text(f.typeQ[ti]!),
@@ -321,11 +325,37 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
     };
   });
   const sinks = nodeList.filter((n) => n.kind === 'external' || n.kind === 'unresolved');
-  const fileGroups = new Set(nodeList.flatMap((n) => (n.group !== undefined ? [n.group] : [])));
-  const groups = idx.files
-    .map((f) => ({ id: fitId(`file:${f.rel}`), label: text(f.rel, 480), attrs: {} }))
-    .filter((g) => fileGroups.has(g.id))
-    .sort((a, b) => cmp(a.id, b.id));
+  let groups: Graph['groups'];
+  if (o.groupBy === 'file') {
+    const fileGroups = new Set(nodeList.flatMap((n) => (n.group !== undefined ? [n.group] : [])));
+    groups = idx.files
+      .map((f) => ({ id: fitId(`file:${f.rel}`), label: text(f.rel, 480), attrs: {} }))
+      .filter((g) => fileGroups.has(g.id))
+      .sort((a, b) => cmp(a.id, b.id));
+  } else {
+    // one flat group per directory that holds at least two kept types (nested package paths would nest deeply)
+    const dirOf = (rel: string): string => rel.slice(0, Math.max(0, rel.lastIndexOf('/')));
+    const perDir = new Map<string, number>();
+    for (const n of nodeList) {
+      const rel = relOfNode.get(n.id);
+      if (rel === undefined) continue;
+      const d = dirOf(rel);
+      if (d !== '') perDir.set(d, (perDir.get(d) ?? 0) + 1);
+    }
+    const dirs = [...perDir].filter(([, c]) => c >= 2).map(([d]) => d);
+    const groupOfDir = new Map(dirs.map((d) => [d, fitId(`dir:${d}`)]));
+    nodeList = nodeList.map((n) => {
+      if (n.group === undefined) return n;
+      const { group: _file, ...rest } = n;
+      void _file;
+      const rel = relOfNode.get(n.id);
+      const g = rel === undefined ? undefined : groupOfDir.get(dirOf(rel));
+      return g === undefined ? rest : { ...rest, group: g };
+    });
+    groups = dirs
+      .map((d) => ({ id: groupOfDir.get(d)!, label: text(d, 480), attrs: {} }))
+      .sort((a, b) => cmp(a.id, b.id));
+  }
   const graph: Graph = {
     version: 1,
     directed: true,

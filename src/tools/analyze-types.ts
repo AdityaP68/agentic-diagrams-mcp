@@ -63,6 +63,10 @@ export function register(ctx: ToolContext): void {
           .describe(
             'Keep at most this many nodes (the most connected ones; truncation is reported)',
           ),
+        groupBy: z
+          .enum(['folder', 'file'])
+          .default('folder')
+          .describe('Boxes around the types of one folder (default) or of one file'),
         mermaid: z
           .boolean()
           .default(false)
@@ -106,6 +110,7 @@ export function register(ctx: ToolContext): void {
         externals: boolean;
         unresolved: boolean;
         maxNodes: number;
+        groupBy: 'folder' | 'file';
         mermaid: boolean;
         inline: boolean;
         name?: string;
@@ -129,6 +134,7 @@ export function register(ctx: ToolContext): void {
             externals: args.externals,
             unresolved: args.unresolved,
             maxNodes: args.maxNodes,
+            groupBy: args.groupBy,
             mermaid: args.mermaid,
             inline: args.inline,
             ...(args.name ? { name: args.name } : {}),

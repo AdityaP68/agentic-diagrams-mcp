@@ -3,6 +3,7 @@ import ELKModule from 'elkjs/lib/elk.bundled.js';
 import { MONO_FONT_STACK, SYSTEM_FONT_STACK } from './font.ts';
 import { cleanLabel } from './labels.ts';
 import { GROUP_FONT_SIZE, HIGHLIGHT_WIDTH, isLarge, type Model, type Rankdir } from './model.ts';
+import { components, mayPack, shelfPack, tooElongated } from './pack.ts';
 import { esc, n } from './svg.ts';
 import { FONT_SIZE, NODE_PAD_Y, toneDefs } from './theme.ts';
 
@@ -119,8 +120,95 @@ export async function layoutElk(
 ): Promise<{ svg: string; source: string }> {
   const input = buildElkGraph(m, rankdir);
   const source = JSON.stringify(input, null, 2) + '\n';
-  const laid = (await new ELK().layout(JSON.parse(source))) as ElkNode;
-  return { svg: drawSvg(m, laid), source };
+  const elk = new ELK();
+  const laid = (await elk.layout(JSON.parse(source))) as ElkNode;
+  if (!mayPack(m, 'elk') || !tooElongated(laid.width ?? 0, laid.height ?? 0))
+    return { svg: drawSvg(m, laid), source };
+  const parts = components(m);
+  if (parts.length < 2) return { svg: drawSvg(m, laid), source };
+  return packElk(m, input, parts, elk);
+}
+
+/**
+ * Lays out every component alone (same options) and packs the results into rows. Ids stay those of the full graph,
+ * so the SVG writer draws the combined root as usual. The source is the list of component graphs.
+ */
+async function packElk(
+  m: Model,
+  input: ElkNode,
+  parts: string[][],
+  elk: ElkEngine,
+): Promise<{ svg: string; source: string }> {
+  const partOf = new Map<string, number>();
+  parts.forEach((units, pi) => units.forEach((u) => partOf.set(u, pi)));
+  // the unit (top-level child) of every node, to send each edge to its component
+  const unitOfNode = new Map<string, string>();
+  const mark = (node: ElkNode, unit: string) => {
+    for (const c of node.children ?? []) {
+      unitOfNode.set(c.id, unit);
+      mark(c, unit);
+    }
+  };
+  const kids: ElkNode[][] = parts.map(() => []);
+  const edges: ElkEdge[][] = parts.map(() => []);
+  for (const c of input.children ?? []) {
+    unitOfNode.set(c.id, c.id);
+    mark(c, c.id);
+    // a top-level group without nodes belongs to no component: draw it with the first one
+    kids[partOf.get(c.id) ?? 0]!.push(c);
+  }
+  for (const e of input.edges ?? []) edges[partOf.get(unitOfNode.get(e.sources[0]!)!)!]!.push(e);
+  const inputs: ElkNode[] = parts.map((_, pi) => ({
+    id: 'root',
+    layoutOptions: input.layoutOptions,
+    children: kids[pi]!,
+    edges: edges[pi]!,
+  }));
+  const source = JSON.stringify({ id: 'packed', components: inputs }, null, 2) + '\n';
+  const laidParts: ElkNode[] = [];
+  for (const one of JSON.parse(source).components as ElkNode[])
+    laidParts.push((await elk.layout(one)) as ElkNode);
+  const packed = shelfPack(
+    laidParts.map((lp, pi) => ({
+      width: lp.width ?? 0,
+      height: lp.height ?? 0,
+      single: parts[pi]!.length === 1 && parts[pi]![0]!.startsWith('n'),
+      order: pi,
+    })),
+  );
+  const root: ElkNode = {
+    id: 'root',
+    width: packed.width,
+    height: packed.height,
+    children: [],
+    edges: [],
+  };
+  laidParts.forEach((lp, pi) => {
+    const { x: dx, y: dy } = packed.offsets[pi]!;
+    const at = <P extends { x?: number; y?: number }>(p: P): P => ({
+      ...p,
+      x: (p.x ?? 0) + dx,
+      y: (p.y ?? 0) + dy,
+    });
+    for (const c of lp.children ?? []) root.children!.push(at(c));
+    for (const e of lp.edges ?? [])
+      root.edges!.push({
+        ...e,
+        ...(e.labels ? { labels: e.labels.map(at) } : {}),
+        ...(e.sections
+          ? {
+              sections: e.sections.map((sec) => ({
+                startPoint: at(sec.startPoint),
+                endPoint: at(sec.endPoint),
+                ...(sec.bendPoints ? { bendPoints: sec.bendPoints.map(at) } : {}),
+              })),
+            }
+          : {}),
+      });
+  });
+  // drawSvg writes edges in model order, as in the single layout
+  root.edges!.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
+  return { svg: drawSvg(m, root), source };
 }
 
 /** A polyline with rounded corners: every bend becomes a small quadratic curve (the line style's circuit look). */
@@ -223,8 +311,11 @@ function drawSvg(m: Model, root: ElkNode): string {
     edges.push(g + '</g>');
   }
 
-  const w = Math.ceil((root.width ?? 0) + 2 * MARGIN);
-  const h = Math.ceil((root.height ?? 0) + 2 * MARGIN);
+  // the shared group-label prefix sits in a band above the drawing
+  const cap = m.caption;
+  const capH = cap ? LINE_H + 8 : 0;
+  const w = Math.ceil(Math.max((root.width ?? 0) + 2 * MARGIN, cap ? cap.width + 2 * MARGIN : 0));
+  const h = Math.ceil((root.height ?? 0) + 2 * MARGIN + capH);
   const marker = (id: string, color: string) =>
     line
       ? `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${color}" stroke-width="1.4"/></marker>`
@@ -238,6 +329,9 @@ function drawSvg(m: Model, root: ElkNode): string {
     (defs ? `<defs>${defs}</defs>` : '') +
     toneDefs(t, body) +
     `<rect width="${w}" height="${h}" fill="${t.bg}"/>` +
-    `<g transform="translate(${MARGIN} ${MARGIN})">${body}</g></svg>\n`
+    (cap
+      ? `<text class="caption" x="${MARGIN}" y="${MARGIN + GROUP_FONT_SIZE}" font-size="${GROUP_FONT_SIZE}" fill="${t.mutedText}">${esc(cap.lines[0] ?? '')}</text>`
+      : '') +
+    `<g transform="translate(${MARGIN} ${MARGIN + capH})">${body}</g></svg>\n`
   );
 }
