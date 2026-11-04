@@ -1,0 +1,11 @@
+[
+  {
+    "task_id": "layer-stack",
+    "milestone": "layer-stack",
+    "title": "Layer-stack diagram kind, ELK back-edge ordering, shorter result text",
+    "estimate_fresh_tokens": 250000,
+    "baseline_est_fresh_tokens": 500000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus"
+  }
+]

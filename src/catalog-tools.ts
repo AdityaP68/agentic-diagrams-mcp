@@ -130,6 +130,11 @@ export const SUPPORT: Record<string, Support> = {
   railroad: custom('railroad'),
   'two-by-two': custom('two-by-two'),
   pyramid: custom('pyramid'),
+  'layer-stack': {
+    tools: ['render_diagram'],
+    guide: 'layer-stack',
+    evidence: ['test/golden/layer-stack.light.svg'],
+  },
   cycle: custom('cycle'),
   gantt: custom('gantt'),
   // Mermaid text only

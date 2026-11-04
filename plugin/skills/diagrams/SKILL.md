@@ -48,6 +48,8 @@ Call the render tool directly with these; nothing else is needed first.
 
 `render_data_structure` takes `kind` and `params`: trees (`bst`, `red-black-tree`, ...) take `{ "keys": [50, 30, 70] }` in insertion order, lists and arrays take `{ "values": [...] }`; an unknown field is rejected with the list of documented ones.
 
+Layer stacks (rows of system layers with arrows, a side panel and a loop-back): `render_diagram` kind `layer-stack`.
+
 Other kinds (fishbone, SWOT, Venn, timeline, railroad, 2x2, pyramid, cycle, charts, ...): call `diagram_catalog` with that type for its exact format and a valid example.
 
 ## Workflow
@@ -58,6 +60,7 @@ Other kinds (fishbone, SWOT, Venn, timeline, railroad, 2x2, pyramid, cycle, char
 
 ## Rules
 
+- Check a picture from the preview in the tool result; do not open the full PNG again (it costs about twice the tokens and shows the same drawing). To redraw a graph with a change, pass `graphFile` from the analyzer's result instead of resending the graph.
 - Paths must be inside the read roots; output goes only to the output directory. Never ask for a path outside them; if a call is denied, say which root is allowed.
 - Analyzers are read-only and skip secrets, ignored files and symlinks; they never put file contents in labels. Do not work around skipped files.
 - Keep user text out of code: put labels in the spec fields, never build file names or paths from them.

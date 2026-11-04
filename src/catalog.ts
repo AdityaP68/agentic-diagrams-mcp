@@ -43,6 +43,7 @@ export const CATALOG: CatalogEntry[] = [
   ...rows('code', ['G', 'M'], 'M7', ['class-diagram']),
   ...rows('code', ['C', 'M'], 'M7', ['git-graph']),
   ...rows('code', ['V'], 'M7', ['churn-heatmap']),
+  ...rows('architecture', ['C'], 'layer-stack', ['layer-stack']),
   ...rows('architecture', ['G'], 'M2', [
     'layered-architecture',
     'component-diagram',

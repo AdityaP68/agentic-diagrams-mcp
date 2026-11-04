@@ -91,6 +91,10 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
       'elk.spacing.nodeNode': line ? '24' : '28',
       'elk.layered.spacing.nodeNodeBetweenLayers': '48',
       'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+      // flat graphs: an edge back to an earlier node (a feedback arrow) is the one that is reversed, so layers keep
+      // input order. Not with groups: INCLUDE_CHILDREN numbers each nesting level from 0, so model order compares
+      // across levels and turns forward edges into feedback edges (an acyclic grouped graph drew right to left).
+      ...(m.groups.length === 0 ? { 'elk.layered.cycleBreaking.strategy': 'MODEL_ORDER' } : {}),
       'elk.edgeRouting': isLarge(m) ? 'POLYLINE' : 'ORTHOGONAL',
       'elk.layered.thoroughness': isLarge(m) ? '1' : '7',
     },

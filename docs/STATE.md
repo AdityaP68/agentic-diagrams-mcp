@@ -11,13 +11,13 @@
 4. Optional: retrospective Opus reviews of M4, M5, M6, M8 (exit criterion 8 is PARTIAL), ledger calibration (criterion 9), dogfooding (`docs/evidence/dogfood.md`).
 5. Plugin install from the local path: steps in `README.md`.
 
-## Done since v1 (details in `docs/history/m11-m12.md`, plans in `docs/plans/`)
+## Done since v1
 
-- M11 (tag `m11`): 16 chart kinds in `render_diagram`; formats in `docs/knowledge/syntax/<kind>.md`. M12 (tag `m12`): deadlines and limits hold on every path (bounded worker pool `src/worker-slots.ts`, cancellation); full gate about 8 minutes.
-- M13 (tag `m13`): output in a folder per local date with an `index.jsonl` record of every diagram; config `outLayout` / `DIAGRAM_MCP_OUT_LAYOUT` (`daily` default, `flat` = v1); the agent sees nothing new. Spec: Output layout in `docs/knowledge/spec.md`; tests force `flat` (`vitest.config.ts`).
-- Line style (tag `line-style`): opt-in monochrome line art (pills, dotted containers, one accent, mono labels, dark and light variants) for every diagram; config `style` / `DIAGRAM_MCP_STYLE` (`classic` default). Tones (patterns) carry state instead of fills; palettes derived in `scripts/palette.mjs`. Classic output is byte-identical except text color on pie, donut, heatmap, treemap, sunburst. Plan `docs/plans/line-style.md`, tests `test/line-style/`.
-- Explicit use (tag `explicit-use`): skill only when the user asks for diagram-mcp; `from`/`to` edges accepted; failed calls recorded in `failures.jsonl`; `npm run usage:report`. Plan `docs/plans/explicit-use.md`.
-- Harness: `test/harness/context-budget.test.ts` caps the always-loaded files (15 KB total, about 4,000 tokens); history goes to `docs/history/`, never into STATE.md.
+Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, explicit use, wide graphs A-C: one line each with tags and plans in `docs/history/since-v1.md`. Why-we-chose records: `docs/decisions.md` (read on demand). The always-loaded files are capped by `test/harness/context-budget.test.ts`; history goes to `docs/history/`, never here.
+
+## Current work (update at each step; this survives compaction)
+
+Dogfooding with the plugin bound (`.mcp.json`). Done: ELK cycle breaking by model order (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`, 3 ELK goldens updated). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); passes its tests and the scoped runs (487 tests); NOT yet: full gate, commit and tag. Independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Tool-result text stays equal to structuredContent (shortening tried and reverted); tool cost is still 9,388 tokens, next saving is schema trimming (`docs/plans/tool-surface.md`). To use `layer-stack` live: `npm run build`, restart the session. Rule for now: no full-suite runs, only the affected test files.
 
 ## Where we left off (2026-11-02)
 

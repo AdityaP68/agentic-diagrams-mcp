@@ -41,4 +41,4 @@ Read `docs/STATE.md` first, every session.
 
 @docs/rules.md @docs/knowledge/ir-schema.md @docs/knowledge/pitfalls.md
 
-Read on demand (not loaded every session): `docs/lessons.md` (append-only archive, grep it), `docs/knowledge/engine-notes.md` and `engine-notes/m*.md`, `docs/knowledge/spec/*.md`.
+Read on demand (not loaded every session): `docs/lessons.md` (append-only archive, grep it), `docs/decisions.md` (why we chose X; add one line per non-obvious decision), `docs/knowledge/engine-notes.md` and `engine-notes/m*.md`, `docs/knowledge/spec/*.md`.

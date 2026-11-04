@@ -13,3 +13,6 @@
 - 2026-10-08T16:16:16.474Z line style: first goldens for the graph, sequence, swot, bar and donut diagrams in the line-light and line-dark variants
 - 2026-10-08T16:43:54.134Z line style: tone patterns, derived palettes, black or white text on fills (classic pie, donut, heatmap, treemap, sunburst text color); new line-style goldens
 - 2026-10-15T16:14:59.514Z wide graphs: analyze_types groups by folder by default (groupBy file keeps v1); group labels drop a shared path prefix shown once as a caption; drawings over 3:1 with disconnected parts are packed
+- 2026-11-01T21:59:22.733Z ELK breaks cycles by model order: an edge back to an earlier node is reversed, so layers keep input order (feedback arrows no longer flip the stack)
+- 2026-11-01T22:17:21Z new layer-stack diagram kind: first goldens layer-stack.light.svg and layer-stack.dark.svg (scoped run of test/layer-stack only)
+- 2026-11-01T22:30:41Z ELK model-order cycle breaking now only for graphs without groups (with groups it turned forward edges into feedback edges); line-style ELK goldens return to their original layout, m4.highlight keeps its cycle layout (scoped run)

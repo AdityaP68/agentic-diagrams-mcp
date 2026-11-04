@@ -12,6 +12,7 @@ import { CYCLE } from './cycle.ts';
 import { FISHBONE } from './fishbone.ts';
 import { GANTT } from './gantt.ts';
 import { MATRIX } from './comparison-matrix.ts';
+import { LAYER_STACK } from './layer-stack.ts';
 import { PYRAMID } from './pyramid.ts';
 import { RAILROAD } from './railroad.ts';
 import { SEQUENCE } from './sequence.ts';
@@ -36,6 +37,7 @@ export const KIND_IDS = [
   'railroad',
   'two-by-two',
   'pyramid',
+  'layer-stack',
   'cycle',
   'gantt',
   'bar',
@@ -68,6 +70,7 @@ const KINDS = new Map<string, KindDef<never>>(
     RAILROAD,
     TWO_BY_TWO,
     PYRAMID,
+    LAYER_STACK,
     CYCLE,
     GANTT,
     BAR,

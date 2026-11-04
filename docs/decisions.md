@@ -1,0 +1,10 @@
+# Decisions (append-only; newest last; read on demand, never always-loaded)
+
+One entry per decision that is not obvious from the code: what, why, what it replaced. Rules go to `docs/rules.md`, corrections to `docs/lessons.md`, where we are to `docs/STATE.md`.
+
+- 2026-11-02 Bash guard hook removed from `.claude/settings.json` (owner): it blocked ordinary work on word matches (`update`, `golden`). The script `scripts/hooks/guard-bash.mjs` and its tests stay; the Write/Edit guard still blocks the lockfile, `expected/` and `tasks.jsonl`. Deny rules for curl, wget, git push stay in `permissions`.
+- 2026-11-02 ELK cycle breaking is `MODEL_ORDER` for graphs WITHOUT groups: an edge back to an earlier node is the reversed one, so input order is the layer order (the default flipped stacks with a feedback arrow; Graphviz already behaved). Not with groups: INCLUDE_CHILDREN numbers each nesting level from 0, so forward edges became feedback edges (found by the independent review; test `test/layout/back-edges.test.ts`).
+- 2026-11-02 Diagrams like a fixed layer stack (full-width rows, uniform gaps, side panel) get their own `render_diagram` kind with a grid layout, not more ELK options: a layout engine decides placement, so spacing and alignment could never be stated by the caller.
+- 2026-11-02 The project is bound to the agent by `.mcp.json` (project scope, absolute path to `bin/diagram-mcp.mjs`), so dogfooding uses the same server a user gets.
+- 2026-11-02 Golden updates run only the affected test files today; `snapshots:update` runs the whole suite (8+ min) and gets a `--files` option later.
+- 2026-11-02 Tool-result token cost: `content[0].text` must equal `structuredContent` (pinned by tests, and what MCP clients expect), so the text is not shortened (a try listing files under one `dir` saved only ~50 tokens a call and broke that contract; reverted). The agent checks a picture from the preview (skill rule) and redraws with `graphFile`; real savings are `preview: false` once the layout looks right and the schema trimming in `docs/plans/tool-surface.md`.
