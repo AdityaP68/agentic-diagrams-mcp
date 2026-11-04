@@ -86,7 +86,7 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Query a graph',
       description:
-        'Answer structural questions about a Graph IR (inline "graph", or "graphFile": a saved IR file name in the output directory, e.g. from analyze_imports): import cycles and strongly connected components (members, back edges, an example cycle), fan-in/fan-out (top N and per node), shortest paths between two nodes, orphans, reachability, and layer-rule violations (ordered layer globs; a lower layer importing a higher one). Deterministic, bounded results with reported truncation. Read-only.',
+        'Answer structural questions about a Graph IR (inline "graph" or a saved "graphFile"): import cycles and strongly connected components, fan-in/fan-out, shortest paths, orphans, reachability, layer-rule violations (ordered layer globs). Bounded results; truncation is reported. Read-only.',
       inputSchema: {
         graph: z.unknown().optional().describe('Graph IR object (or use graphFile)'),
         graphFile: z

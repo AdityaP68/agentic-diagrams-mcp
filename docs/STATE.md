@@ -1,7 +1,7 @@
 # STATE
 
 **v1 is built.** Everything through the milestone tags (`m0` to `m13`) and the later pieces below is committed and tagged. Overview and install: `README.md`.
-**Status:** `main` has 18 tools (list in `README.md`). 3,169 tests green (`npm run check`; one Linux-only test skipped on macOS). Tool definitions cost about 9,200 tokens (`npm run tools:cost`).
+**Status:** `main` has 18 tools (list in `README.md`). 3,169 tests green (`npm run check`; one Linux-only test skipped on macOS). Tool definitions cost about 8,800 tokens (`npm run tools:cost`).
 
 ## Owner actions (what could not be done inside a session)
 
@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Tool-result text stays equal to structuredContent (shortening tried and reverted); tool cost is still 9,388 tokens, next saving is schema trimming (`docs/plans/tool-surface.md`). To use `layer-stack` live: `npm run build`, restart the session.
+Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Tool-result text stays equal to structuredContent (shortening tried and reverted); tool cost is now 8,788 tokens (cheap description and parameter-text cuts done; the rest is structure, see `docs/plans/tool-surface.md`). To use `layer-stack` live: `npm run build`, restart the session.
 
 ## Where we left off (2026-11-02)
 

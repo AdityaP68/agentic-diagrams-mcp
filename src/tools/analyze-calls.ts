@@ -24,7 +24,7 @@ const renderShape = {
     .boolean()
     .default(false)
     .describe('Draw unresolved sink nodes (hidden by default: there are many)'),
-  preview: z.boolean().default(true).describe('Include a small inline PNG preview'),
+  preview: z.boolean().default(true),
 };
 
 export function register(ctx: ToolContext): void {
@@ -34,16 +34,14 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze calls',
       description:
-        'Static call graph of a directory (TypeScript/JavaScript, Python, Java): functions, methods and constructors as nodes grouped by file and class, calls as edges with counts. Resolution is name-based with no type inference; every call it cannot resolve becomes an unresolved sink with one reason code (dynamic-receiver, computed-callee, external-package, ambiguous, not-found), and builtins are only counted. mode all draws everything; forward shows what an entry calls, reverse who calls it. Writes a Graph IR file for query_graph, transform_graph and render_graph; render: true also draws it. Read-only, .gitignore honored.',
+        'Static call graph of a directory (TypeScript/JavaScript, Python, Java): functions and methods as nodes grouped by file and class, calls as edges with counts. Name-based resolution; unresolved calls become sinks with a reason code. mode forward shows what an entry calls, reverse who calls it. Writes a Graph IR file (usable by query_graph, transform_graph, render_graph); render: true also draws it. Read-only, .gitignore honored.',
       inputSchema: {
         path: z
           .string()
           .min(1)
           .max(4096)
           .default('.')
-          .describe(
-            'Directory to analyze (relative to the first read root, or absolute inside a root)',
-          ),
+          .describe('Path to analyze (relative to the first read root, or absolute inside one)'),
         mode: z
           .enum(['all', 'forward', 'reverse'])
           .default('all')
@@ -95,8 +93,7 @@ export function register(ctx: ToolContext): void {
         name: z
           .string()
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
-          .optional()
-          .describe('Readable file-name prefix'),
+          .optional(),
         ...renderShape,
       },
       annotations: {

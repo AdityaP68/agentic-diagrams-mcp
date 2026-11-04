@@ -92,8 +92,7 @@ export function register(ctx: ToolContext): void {
         name: z
           .string()
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
-          .optional()
-          .describe('Readable file-name prefix'),
+          .optional(),
         ...renderShape,
       },
       annotations: {

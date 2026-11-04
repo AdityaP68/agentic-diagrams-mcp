@@ -63,7 +63,7 @@ export function register(ctx: ToolContext): void {
         format: Format.default('both'),
         theme: Theme.default('light'),
         rankdir: Rankdir.default('TB'),
-        name: Name.optional().describe('Readable file-name prefix'),
+        name: Name.optional(),
         preview: z
           .boolean()
           .default(true)

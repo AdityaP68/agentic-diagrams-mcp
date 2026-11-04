@@ -4,36 +4,21 @@ import type { ToolResult } from '../errors.ts';
 import type { RenderOutcome, RenderOptions } from '../graph/render.ts';
 
 export const renderShape = {
-  render: z
-    .boolean()
-    .default(false)
-    .describe(
-      'Also render the graph (SVG/PNG next to the saved IR). Big graphs are collapsed by folder to fit',
-    ),
+  render: z.boolean().default(false).describe('Also draw it; big graphs are collapsed by folder'),
   engine: z.enum(['auto', 'graphviz', 'elk']).default('auto'),
   format: z.enum(['svg', 'png', 'both']).default('both'),
   theme: z.enum(['light', 'dark']).default('light'),
   rankdir: z.enum(['TB', 'LR', 'BT', 'RL']).default('TB'),
-  highlightCycles: z
-    .boolean()
-    .default(true)
-    .describe(
-      'Render nodes and edges inside import cycles in the highlight style (red, thick dotted, double outline)',
-    ),
-  renderExternals: z
-    .boolean()
-    .default(false)
-    .describe('Draw external package nodes (hidden by default: they clutter the picture)'),
+  highlightCycles: z.boolean().default(true).describe('Highlight cycles in the render'),
+  renderExternals: z.boolean().default(false).describe('Draw external package nodes'),
   collapseDepth: z
     .number()
     .int()
     .min(1)
     .max(32)
     .optional()
-    .describe(
-      'Collapse by folder to this depth before rendering (otherwise only when the graph is too big)',
-    ),
-  preview: z.boolean().default(true).describe('Include a small inline PNG preview'),
+    .describe('Collapse by folder to this depth before drawing'),
+  preview: z.boolean().default(true),
 };
 
 export interface RenderArgs {

@@ -11,16 +11,14 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze types',
       description:
-        'Class and interface diagram of a directory (TypeScript/JavaScript, Python, Java): classes, interfaces, enums, records and protocols as nodes with fields and methods as attrs (the shape export_mermaid reads), extends/implements as edges, field types as associations. External or unknown bases become ext or unresolved nodes, never dropped. Writes a Graph IR file; mermaid: true also writes a Mermaid classDiagram; render: true draws the boxes (names only). Read-only, .gitignore honored.',
+        'Class and interface diagram of a directory (TypeScript/JavaScript, Python, Java): classes, interfaces, enums, records and protocols as nodes with fields and methods as attrs, extends/implements as edges, field types as associations. Unknown bases become ext or unresolved nodes. Writes a Graph IR file; mermaid: true also writes a Mermaid classDiagram; render: true draws it. Read-only, .gitignore honored.',
       inputSchema: {
         path: z
           .string()
           .min(1)
           .max(4096)
           .default('.')
-          .describe(
-            'Directory to analyze (relative to the first read root, or absolute inside a root)',
-          ),
+          .describe('Path to analyze (relative to the first read root, or absolute inside one)'),
         maxDepth: z
           .number()
           .int()
@@ -78,8 +76,7 @@ export function register(ctx: ToolContext): void {
         name: z
           .string()
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
-          .optional()
-          .describe('Readable file-name prefix'),
+          .optional(),
         render: z
           .boolean()
           .default(false)
@@ -90,7 +87,7 @@ export function register(ctx: ToolContext): void {
         rankdir: z.enum(['TB', 'LR', 'BT', 'RL']).default('BT'),
         renderExternals: z.boolean().default(false).describe('Draw external base nodes'),
         renderUnresolved: z.boolean().default(false).describe('Draw unresolved nodes'),
-        preview: z.boolean().default(true).describe('Include a small inline PNG preview'),
+        preview: z.boolean().default(true),
       },
       annotations: {
         readOnlyHint: false,

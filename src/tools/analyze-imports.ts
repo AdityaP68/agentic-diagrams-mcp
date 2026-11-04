@@ -25,9 +25,7 @@ export function register(ctx: ToolContext): void {
           .min(1)
           .max(4096)
           .default('.')
-          .describe(
-            'Directory to analyze (relative to the first read root, or absolute inside a root)',
-          ),
+          .describe('Path to analyze (relative to the first read root, or absolute inside one)'),
         maxDepth: z
           .number()
           .int()
@@ -49,8 +47,7 @@ export function register(ctx: ToolContext): void {
         name: z
           .string()
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
-          .optional()
-          .describe('Readable file-name prefix'),
+          .optional(),
         ...renderShape,
       },
       annotations: {

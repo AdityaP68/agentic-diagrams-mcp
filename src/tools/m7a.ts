@@ -19,14 +19,11 @@ const pathField = z
   .min(1)
   .max(4096)
   .default('.')
-  .describe(
-    'File or directory to analyze (relative to the first read root, or absolute inside a root)',
-  );
+  .describe('Path to analyze (relative to the first read root, or absolute inside one)');
 const nameField = z
   .string()
   .regex(/^[A-Za-z0-9._-]{1,48}$/)
-  .optional()
-  .describe('Readable file-name prefix for saved files');
+  .optional();
 
 const renderShape = {
   render: z
@@ -37,7 +34,7 @@ const renderShape = {
     ),
   theme: z.enum(['light', 'dark']).default('light'),
   rankdir: z.enum(['TB', 'LR', 'BT', 'RL']).default('TB'),
-  preview: z.boolean().default(true).describe('Include a small inline PNG preview when rendering'),
+  preview: z.boolean().default(true),
   name: nameField,
 };
 
