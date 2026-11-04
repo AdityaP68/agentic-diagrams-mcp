@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "test:unit": "node scripts/run-guarded.mjs vitest run",
+    "check:changed": "node scripts/check-changed.mjs",
     "check": "npm run -s typecheck && npm run -s lint && npm run -s test:unit",
     "test:full": "npm run -s check && npm run -s build && npm run -s schema:check && npm run -s format:check && npm run -s docs:leaks",
     "snapshots:update": "tsx scripts/snapshots-update.ts",
