@@ -123,7 +123,47 @@ About 45 diagrams. Rule for placement: a diagram only where it answers the page'
 | M8  | analyzer value              | for 6 code-derived diagrams, analyzer route versus agent-reads-files route: correctness against M1, output tokens, turns                                                          | decide per analyzer: keep, change description, or merge |
 | M9  | skill value                 | skill-creator style A/B: the docs skill versus no skill on 2 other repos (from `~/trial-repos`), graded with M1, M3, M5                                                           | the skill wins on at least two of three                 |
 
+| M10 | tool fit | every tool call labelled against the expected-tool table (5.1): right tool, wrong tool, avoidable | at least 85% right; every "wrong" pattern becomes a skill or description fix |
+| M11 | tool payoff | share of calls whose output reached the delivered docs (5.1) | at least 60%; tools under 30% are reviewed for removal from the workflow |
+| M12 | redundancy | tokens spent on duplicate work (5.1) as a share of all tokens | under 10% |
+| M13 | review economics | review and fix tokens against generation tokens; findings per 100k review tokens; fix rounds | review plus fix under 50% of generation; stop a review loop when a round finds nothing HIGH or MEDIUM |
+
 Independence: the question writer (M3), the non-technical reader (M4) and the diagram critic (M5) never see the writers' notes or each other's results; the fact-checker sees the code and the docs but not the writers' reasoning. Their prompts are fixed in the plan before the docs exist.
+
+### 5.1 Tracking every tool call (owner request: which tool, should it have been used, did it help, redundant work, cost of the cycle)
+
+Source: the Claude Code transcripts of this session and its subagents (`<session>.jsonl` and `<session>/subagents/*.jsonl`), which `scripts/ledger.ts` already reads for tokens. A new script `npm run trace -- --session <id>` (built and tested before any agent runs, on this session's own transcript, free) turns them into `docs/site/_trace/calls.jsonl`, one line per tool call, plus a report. Nothing leaves the machine; file contents are never copied into the trace, only paths, tool names, argument hashes and sizes.
+
+**Per call:** agent role (from the subagent's description), phase stage (`inventory`, `generate`, `review`, `fix`), tool name, argument hash (same tool + same arguments = same hash), path or MCP target, result size, error code, tokens of the turn (input, cache read, cache write, output), wall time.
+
+**Should it have been used** (M10): each call is labelled by rules against an expected-tool table, written now, before the run:
+
+| situation                                                                  | expected                                                           | labelled wrong when                                                          | labelled avoidable when                               |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------- |
+| structure of code (imports, folders, classes, calls) for a page or diagram | the analyzer (`analyze_*`), then `transform_graph` / `query_graph` | the agent greps or reads many files to rebuild a structure an analyzer gives |                                                       |
+| the meaning of one module                                                  | Read of its entry file and the facts file                          | an analyzer is called just to learn what a module does                       |                                                       |
+| a fact already in `_facts.json`                                            | read the facts file                                                |                                                                              | Grep or Read for the same fact again                  |
+| a diagram that is in the manifest                                          | reuse the file                                                     |                                                                              | the same render with the same argument hash           |
+| a hand-described picture                                                   | `render_diagram` / `render_graph` directly                         | `diagram_catalog` called for a kind whose format the skill already gives     | `validate_diagram` before a render that then succeeds |
+| reviewing                                                                  | read the page and the cited `path:line`                            | the reviewer re-derives structure an analyzer already saved                  |                                                       |
+
+Calls the rules cannot place go to a sample that the orchestrator labels by hand (at most 30 per phase), and the rule table grows from them.
+
+**Did it help** (M11): a call's output is "used" when its product is traceable into the delivered docs: a rendered file in the manifest, a saved IR that a diagram or the facts file came from, a Read whose path appears as a `path:line` citation, a query answer quoted on a page. Everything else is "not used". Per tool: calls, used share, tokens. For the analyzers this is the direct answer to "are they helping": calls, used share, and the M8 comparison against the agent reading files.
+
+**Redundant work** (M12), detected by the script:
+
+- the same file read twice by one agent (beyond a re-read after an edit);
+- the same file read by several agents when the facts file already has what they needed;
+- identical MCP calls (same argument hash) across or within agents;
+- a render that is redone without a change to its spec or graph;
+- review findings that repeat an earlier round's finding (the fix did not land);
+- tokens of failed calls and their retries.
+  Reported as tokens and as a share of the phase.
+
+**Cost of the generate and review cycle** (M13): tokens and time per stage, per page and per diagram; review plus fix against generation; findings per 100k review tokens by severity; number of fix rounds. Rule: a review loop stops when a round finds nothing HIGH or MEDIUM, or when a round's findings per 100k tokens fall below a third of the first round's.
+
+**Report** after every phase (in the gate report): a table per tool (calls, right / wrong / avoidable, used share, tokens, failures), the top 5 redundant patterns with their tokens, the stage split, and three recommendations (a skill line, a tool description, a step to drop). Each recommendation is checked in the next phase: the pattern it targets must shrink.
 
 ## 6. The team and the workflow
 
@@ -155,13 +195,14 @@ Estimates follow `docs/rules.md` (helpers budgeted up front; stop and report at 
 | phase | what                                                                                                                                   | helpers                                                                | estimate   | gate (owner)                                                           |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------- |
 | 0     | this plan, research on existing tools (done in this session)                                                                           | 1 research agent                                                       | about 100k | approve plan and pilot budget                                          |
+| 0.5   | `npm run trace` (5.1): tests first, run on this session's transcript, rule table for M10, report format                                | test-writer                                                            | about 120k | look at the trace of this session                                      |
 | 1     | pilot: inventory, 3 sections (Overview, Architecture, Inventory) with about 15 diagrams, all four independent checks, M8 on 6 diagrams | inventory, diagram, 2 writers, fact-checker, questions, reader, critic | about 900k | look at the pages; pick style; decide if the workflow is worth scaling |
 | 2     | `code-docs` skill from what worked; review rubrics as files; `docs:diagrams` replay and its test                                       | 1 writer, test-writer                                                  | about 250k |                                                                        |
 | 3     | rest of the site (about 30 more diagrams)                                                                                              | 3 writers, diagram agent, checks again                                 | about 900k |                                                                        |
 | 4     | skill benchmark on 2 other repos (M9)                                                                                                  | per run about 150k, 2 repos x 2 conditions x 2 repeats                 | about 1.2M | decide what to keep                                                    |
 | 5     | optimize: cut what the metrics say does not pay (diagram kinds, steps, prompts), rerun the cheapest checks                             |                                                                        | about 300k | final                                                                  |
 
-Whole program: about 3.6M tokens. Phase 4 is the most expensive and optional; the owner can run it from a terminal by batch, like the trials.
+Whole program: about 3.7M tokens. Phase 4 is the most expensive and optional; the owner can run it from a terminal by batch, like the trials.
 
 ## 9. Existing work to reuse (research)
 

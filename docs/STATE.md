@@ -19,6 +19,8 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Tool-result text stays equal to structuredContent (shortening tried and reverted); tool cost is now 8,788 tokens (cheap description and parameter-text cuts done; the rest is structure, see `docs/plans/tool-surface.md`). To use `layer-stack` live: `npm run build`, restart the session.
 
+**Next: docs site** (owner approved the direction 2026-11-04): plan `docs/plans/docs-site.md` (agent team, tool-call tracking 5.1, metrics M1-M13, phases with gates). Start with phase 0.5 (`npm run trace`), then the pilot (about 900k, owner gate).
+
 ## Where we left off (2026-11-02)
 
 **Wide graphs A-C done** (tag `wide-graphs`, `docs/plans/wide-graphs.md`): folder groups, shared-prefix caption, packing. D-F wait for the owner. Gate runs need the Mac awake: sleep and iCloud sync cause timeouts.
