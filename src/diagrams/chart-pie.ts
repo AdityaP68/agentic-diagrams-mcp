@@ -32,7 +32,13 @@ import {
 } from './chart-common.ts';
 
 const Slice = z.strictObject({ label: label(40), value: nonNeg });
-const shape = { ...chartBase, slices: list(Slice, 24, 1), unit: label(8).optional() };
+const shape = {
+  ...chartBase,
+  slices: list(Slice, 24, 1),
+  unit: label(8).optional(),
+  /** Percent: slices under this share merge into one "Other (n)" slice (only when at least two qualify). */
+  otherBelow: z.number().min(0.1).max(50).optional(),
+};
 const total = (s: { slices: { value: number }[] }): number =>
   s.slices.reduce((a, b) => a + b.value, 0);
 const positive = (s: { slices: { value: number }[] }, ctx: z.RefinementCtx): void => {
@@ -45,12 +51,24 @@ export const DonutSchema = z
 export type Pie = z.infer<typeof PieSchema>;
 export type Donut = z.infer<typeof DonutSchema>;
 
+/** Gather the slices under `otherBelow` percent into one last slice; the sum and the order of the rest are kept. */
+function mergeSmall(spec: Pie): Pie {
+  if (spec.otherBelow === undefined) return spec;
+  const sum = total(spec);
+  const small = spec.slices.filter((sl) => (100 * sl.value) / sum < spec.otherBelow!);
+  if (small.length < 2) return spec;
+  const keep = spec.slices.filter((sl) => (100 * sl.value) / sum >= spec.otherBelow!);
+  const other = { label: `Other (${small.length})`, value: small.reduce((a, b) => a + b.value, 0) };
+  return { ...spec, slices: [...keep, other] };
+}
+
 function draw(
-  spec: Pie & { centerLabel?: string | undefined },
+  input: Pie & { centerLabel?: string | undefined },
   theme: ThemeName,
   hole: number,
   name: string,
 ): DiagramSvg {
+  const spec = { ...mergeSmall(input), centerLabel: input.centerLabel };
   const c = new Canvas(theme);
   const t = c.t;
   const sum = total(spec);
