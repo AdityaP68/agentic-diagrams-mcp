@@ -1,0 +1,93 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 0,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 5,
+  "numPassedTests": 0,
+  "numFailedTests": 1,
+  "numPendingTests": 4,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1792080556615,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["M7b tools over stdio"],
+          "fullName": "M7b tools over stdio lists both tools with honest annotations and marks their catalog types supported",
+          "status": "skipped",
+          "title": "lists both tools with honest annotations and marks their catalog types supported",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["M7b tools over stdio"],
+          "fullName": "M7b tools over stdio analyze_calls returns path and stats, the IR matches the golden, and rendering works",
+          "status": "skipped",
+          "title": "analyze_calls returns path and stats, the IR matches the golden, and rendering works",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["M7b tools over stdio"],
+          "fullName": "M7b tools over stdio analyze_types returns the diagram IR, the Mermaid source and a render",
+          "status": "failed",
+          "title": "analyze_types returns the diagram IR, the Mermaid source and a render",
+          "duration": 3030.0434580000006,
+          "failureMessages": [
+            "AssertionError: expected '{\"version\":1,\"directed\":true,\"nodes\":…' to be '{\"version\":1,\"directed\":true,\"nodes\":…' // Object.is equality\n    at expectGolden (/private/tmp/diagram-review-20261015.SALeOm/test/helpers/golden.ts:20:18)\n    at /private/tmp/diagram-review-20261015.SALeOm/test/e2e/m7b.e2e.test.ts:119:5\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///Users/adityaprakash/Documents/Agentic%20Diagram%20Generation%20Plugin/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:20"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["M7b tools over stdio"],
+          "fullName": "M7b tools over stdio returns structured errors for bad entries and denied paths",
+          "status": "skipped",
+          "title": "returns structured errors for bad entries and denied paths",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["M7b tools over stdio"],
+          "fullName": "M7b tools over stdio works with all network denied by the OS sandbox (workers included)",
+          "status": "skipped",
+          "title": "works with all network denied by the OS sandbox (workers included)",
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080596457,
+      "endTime": 1792080599487.0435,
+      "status": "failed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/e2e/m7b.e2e.test.ts"
+    }
+  ]
+}

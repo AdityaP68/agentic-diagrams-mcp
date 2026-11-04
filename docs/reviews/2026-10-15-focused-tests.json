@@ -1,0 +1,692 @@
+{
+  "numTotalTestSuites": 22,
+  "numPassedTestSuites": 22,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 56,
+  "numPassedTests": 56,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1792080438563,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool grants up to max at once and hands a released slot to the next waiter in order",
+          "status": "passed",
+          "title": "grants up to max at once and hands a released slot to the next waiter in order",
+          "duration": 21.27187499999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool a waiter gives up at its own deadline with TIMEOUT, not after the holder finishes",
+          "status": "passed",
+          "title": "a waiter gives up at its own deadline with TIMEOUT, not after the holder finishes",
+          "duration": 64.26087499999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool the queue is bounded: the call after the bound fails at once with LIMIT_EXCEEDED",
+          "status": "passed",
+          "title": "the queue is bounded: the call after the bound fails at once with LIMIT_EXCEEDED",
+          "duration": 0.7196250000001783,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool an aborted waiter leaves the queue and an already aborted signal is refused",
+          "status": "passed",
+          "title": "an aborted waiter leaves the queue and an already aborted signal is refused",
+          "duration": 10.287041000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool release is idempotent and the pool is reusable afterwards",
+          "status": "passed",
+          "title": "release is idempotent and the pool is reusable afterwards",
+          "duration": 0.6378749999998945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool"],
+          "fullName": "SlotPool a timed-out waiter does not take a slot later",
+          "status": "passed",
+          "title": "a timed-out waiter does not take a slot later",
+          "duration": 29.194040999999743,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool.hold (one slot for both phases of a render)"],
+          "fullName": "SlotPool.hold (one slot for both phases of a render) a call that holds a slot across layout and PNG is not queued again behind newcomers",
+          "status": "passed",
+          "title": "a call that holds a slot across layout and PNG is not queued again behind newcomers",
+          "duration": 753.6546659999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool.hold (one slot for both phases of a render)"],
+          "fullName": "SlotPool.hold (one slot for both phases of a render) a nested hold takes no second slot, the pool is clean afterwards",
+          "status": "passed",
+          "title": "a nested hold takes no second slot, the pool is clean afterwards",
+          "duration": 0.7721670000000813,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool.hold (one slot for both phases of a render)"],
+          "fullName": "SlotPool.hold (one slot for both phases of a render) an expired deadline is refused at once, and a slot granted after the deadline is not used",
+          "status": "passed",
+          "title": "an expired deadline is refused at once, and a slot granted after the deadline is not used",
+          "duration": 64.06212499999947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SlotPool.hold (one slot for both phases of a render)"],
+          "fullName": "SlotPool.hold (one slot for both phases of a render) an aborted signal is refused by hold before anything runs",
+          "status": "passed",
+          "title": "an aborted signal is refused by hold before anything runs",
+          "duration": 3.435417000000598,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["request context"],
+          "fullName": "request context safe() makes the request signal visible to the work and forwards errors as results",
+          "status": "passed",
+          "title": "safe() makes the request signal visible to the work and forwards errors as results",
+          "duration": 9.682999999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines cycles: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "cycles: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "duration": 235.54724999999962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines sccs: the deadline is consulted at every stage (at least 2 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "sccs: the deadline is consulted at every stage (at least 2 times on 20,000 nodes)",
+          "duration": 161.00504199999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines fan: the deadline is consulted at every stage (at least 2 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "fan: the deadline is consulted at every stage (at least 2 times on 20,000 nodes)",
+          "duration": 150.47304200000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines path: the deadline is consulted at every stage (at least 4 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "path: the deadline is consulted at every stage (at least 4 times on 20,000 nodes)",
+          "duration": 255.8787080000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines orphans: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "orphans: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "duration": 95.60054200000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines reachability: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "reachability: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "duration": 183.10633400000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines layers: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "status": "passed",
+          "title": "layers: the deadline is consulted at every stage (at least 3 times on 20,000 nodes)",
+          "duration": 245.24316700000054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["query deadlines"],
+          "fullName": "query deadlines an expired deadline stops every query, whatever stage it expires in",
+          "status": "passed",
+          "title": "an expired deadline stops every query, whatever stage it expires in",
+          "duration": 1398.0432910000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["configured graph limits"],
+          "fullName": "configured graph limits assertGraphLimits applies maxNodes and maxEdges to a loaded graph",
+          "status": "passed",
+          "title": "assertGraphLimits applies maxNodes and maxEdges to a loaded graph",
+          "duration": 63.765957999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["publication"],
+          "fullName": "publication writes the whole set and returns the paths in order",
+          "status": "passed",
+          "title": "writes the whole set and returns the paths in order",
+          "duration": 17.0747080000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["publication"],
+          "fullName": "publication a failure in the middle removes the files this call created and keeps older ones",
+          "status": "passed",
+          "title": "a failure in the middle removes the files this call created and keeps older ones",
+          "duration": 6.869292000000314,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["publication"],
+          "fullName": "publication a write that fails AFTER creating its file (disk full) leaves no partial file either",
+          "status": "passed",
+          "title": "a write that fails AFTER creating its file (disk full) leaves no partial file either",
+          "duration": 9.800167000000329,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["publication"],
+          "fullName": "publication validates every name before the first byte is written",
+          "status": "passed",
+          "title": "validates every name before the first byte is written",
+          "duration": 2.1776660000004995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["skill text"],
+          "fullName": "skill text does not call supported types planned",
+          "status": "passed",
+          "title": "does not call supported types planned",
+          "duration": 1.108166999999412,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["skill text"],
+          "fullName": "skill text every chart kind it names is supported in the catalog",
+          "status": "passed",
+          "title": "every chart kind it names is supported in the catalog",
+          "duration": 4.863000000000284,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080537094,
+      "endTime": 1792080540907.863,
+      "status": "passed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/m12/contracts.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["analyze_types groupBy folder (default)"],
+          "fullName": "analyze_types groupBy folder (default) makes one flat group per directory with at least two types",
+          "status": "passed",
+          "title": "makes one flat group per directory with at least two types",
+          "duration": 717.23675,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["analyze_types groupBy folder (default)"],
+          "fullName": "analyze_types groupBy folder (default) leaves lone types, types in the analyzed directory, and external or unresolved nodes ungrouped",
+          "status": "passed",
+          "title": "leaves lone types, types in the analyzed directory, and external or unresolved nodes ungrouped",
+          "duration": 640.0497079999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["analyze_types groupBy folder (default)"],
+          "fullName": "analyze_types groupBy folder (default) is the default; every group has at least two members; the IR passes GraphSchema",
+          "status": "passed",
+          "title": "is the default; every group has at least two members; the IR passes GraphSchema",
+          "duration": 2314.9272919999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["analyze_types groupBy folder (default)"],
+          "fullName": "analyze_types groupBy folder (default) is deterministic: two runs give byte-identical IR",
+          "status": "passed",
+          "title": "is deterministic: two runs give byte-identical IR",
+          "duration": 1257.1466250000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["analyze_types groupBy file"],
+          "fullName": "analyze_types groupBy file keeps v1 file groups, single-member ones included",
+          "status": "passed",
+          "title": "keeps v1 file groups, single-member ones included",
+          "duration": 497.5244160000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["grouping is language independent"],
+          "fullName": "grouping is language independent Python",
+          "status": "passed",
+          "title": "Python",
+          "duration": 502.1376249999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["grouping is language independent"],
+          "fullName": "grouping is language independent TypeScript",
+          "status": "passed",
+          "title": "TypeScript",
+          "duration": 1289.3183329999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["membership is counted after maxNodes truncation"],
+          "fullName": "membership is counted after maxNodes truncation a directory that falls to one kept type gets no group",
+          "status": "passed",
+          "title": "a directory that falls to one kept type gets no group",
+          "duration": 2467.663999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080523819,
+      "endTime": 1792080533512.664,
+      "status": "passed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/wide-graphs/analyze-types-groups.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["packing (graphviz)"],
+          "fullName": "packing (graphviz) a petclinic-like graph with many parts gets a ratio of at most 3 in both directions, nothing lost",
+          "status": "passed",
+          "title": "a petclinic-like graph with many parts gets a ratio of at most 3 in both directions, nothing lost",
+          "duration": 2483.341042,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (graphviz)"],
+          "fullName": "packing (graphviz) 30 isolated nodes end up in a compact drawing",
+          "status": "passed",
+          "title": "30 isolated nodes end up in a compact drawing",
+          "duration": 857.0239999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (graphviz)"],
+          "fullName": "packing (graphviz) a long chain (one component) still renders with every node and edge",
+          "status": "passed",
+          "title": "a long chain (one component) still renders with every node and edge",
+          "duration": 3116.5594579999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (graphviz)"],
+          "fullName": "packing (graphviz) a small two-component graph within 3:1 is deterministic and complete",
+          "status": "passed",
+          "title": "a small two-component graph within 3:1 is deterministic and complete",
+          "duration": 1993.6994170000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (elk)"],
+          "fullName": "packing (elk) a petclinic-like graph with many parts gets a ratio of at most 3 in both directions, nothing lost",
+          "status": "passed",
+          "title": "a petclinic-like graph with many parts gets a ratio of at most 3 in both directions, nothing lost",
+          "duration": 5085.601708,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (elk)"],
+          "fullName": "packing (elk) 30 isolated nodes end up in a compact drawing",
+          "status": "passed",
+          "title": "30 isolated nodes end up in a compact drawing",
+          "duration": 1869.7133750000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (elk)"],
+          "fullName": "packing (elk) a long chain (one component) still renders with every node and edge",
+          "status": "passed",
+          "title": "a long chain (one component) still renders with every node and edge",
+          "duration": 2212.701833000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["packing (elk)"],
+          "fullName": "packing (elk) a small two-component graph within 3:1 is deterministic and complete",
+          "status": "passed",
+          "title": "a small two-component graph within 3:1 is deterministic and complete",
+          "duration": 2767.5474579999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080498813,
+      "endTime": 1792080519208.5474,
+      "status": "passed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/wide-graphs/disconnected-parts.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["shared prefix in the line style (graphviz)"],
+          "fullName": "shared prefix in the line style (graphviz) shows short titles and one caption, and the PNG renders",
+          "status": "passed",
+          "title": "shows short titles and one caption, and the PNG renders",
+          "duration": 1406.050875,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix in the line style (elk)"],
+          "fullName": "shared prefix in the line style (elk) shows short titles and one caption, and the PNG renders",
+          "status": "passed",
+          "title": "shows short titles and one caption, and the PNG renders",
+          "duration": 1703.10975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080542252,
+      "endTime": 1792080545362.1099,
+      "status": "passed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/wide-graphs/prefix-caption-line-style.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) shows short titles and writes the prefix once",
+          "status": "passed",
+          "title": "shows short titles and writes the prefix once",
+          "duration": 975.0680000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) is deterministic",
+          "status": "passed",
+          "title": "is deterministic",
+          "duration": 1921.2254169999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) does nothing without a shared prefix",
+          "status": "passed",
+          "title": "does nothing without a shared prefix",
+          "duration": 782.9150829999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) does nothing for a single group",
+          "status": "passed",
+          "title": "does nothing for a single group",
+          "duration": 1245.7806250000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) uses the strict prefix: org/a and org/a/b share only org/",
+          "status": "passed",
+          "title": "uses the strict prefix: org/a and org/a/b share only org/",
+          "duration": 754.0269580000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (graphviz)"],
+          "fullName": "shared prefix (graphviz) stays valid with hostile label text",
+          "status": "passed",
+          "title": "stays valid with hostile label text",
+          "duration": 2827.3587080000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) shows short titles and writes the prefix once",
+          "status": "passed",
+          "title": "shows short titles and writes the prefix once",
+          "duration": 1447.8658329999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) is deterministic",
+          "status": "passed",
+          "title": "is deterministic",
+          "duration": 2391.620834000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) does nothing without a shared prefix",
+          "status": "passed",
+          "title": "does nothing without a shared prefix",
+          "duration": 1028.767084000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) does nothing for a single group",
+          "status": "passed",
+          "title": "does nothing for a single group",
+          "duration": 1903.7042919999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) uses the strict prefix: org/a and org/a/b share only org/",
+          "status": "passed",
+          "title": "uses the strict prefix: org/a and org/a/b share only org/",
+          "duration": 1201.6572919999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["shared prefix (elk)"],
+          "fullName": "shared prefix (elk) stays valid with hostile label text",
+          "status": "passed",
+          "title": "stays valid with hostile label text",
+          "duration": 3886.202208999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1792080477420,
+      "endTime": 1792080497793.2021,
+      "status": "passed",
+      "message": "",
+      "name": "/private/tmp/diagram-review-20261015.SALeOm/test/wide-graphs/prefix-caption.test.ts"
+    }
+  ]
+}

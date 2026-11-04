@@ -1,0 +1,851 @@
+{
+  "timestamp": "2026-10-15T16:07:15.746Z",
+  "root": "/private/tmp/diagram-review-20261015.SALeOm",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.19.0",
+    "cpu": "Apple M1",
+    "cores": 8,
+    "totalMemoryGiB": 8
+  },
+  "method": "Local stdio MCP, default 30s server deadline, instrumented 50ms whole-server RSS sampling; sparse synthetic graphs; no model calls; no sustained-load or cross-platform claim.",
+  "environmentNote": "This review run occurred on a busy 8 GiB workstation with a separate existing test run and focused review checks active. These are contention-exposed observations, not an idle benchmark or evidence of regression against historical numbers. RSS is sampled, not an exact high-water mark.",
+  "sourceSha256": "356bee372df599fd16a1d39d03d65e49febf51620f99e35f367e4994ce2a57cb",
+  "cases": [
+    {
+      "name": "cold-start-to-catalog-three-processes",
+      "runs": [
+        {
+          "elapsedMs": 2031.7,
+          "ok": true,
+          "sampledPeakRssMiB": 90.8,
+          "serverErrors": []
+        },
+        {
+          "elapsedMs": 2000.1,
+          "ok": true,
+          "sampledPeakRssMiB": 87.9,
+          "serverErrors": []
+        },
+        {
+          "elapsedMs": 2399.1,
+          "ok": true,
+          "sampledPeakRssMiB": 88.8,
+          "serverErrors": []
+        }
+      ],
+      "elapsedMs": {
+        "min": 2000.1,
+        "median": 2031.7,
+        "max": 2399.1
+      }
+    },
+    {
+      "name": "fresh-tool-surface",
+      "tools": 18,
+      "totalChars": 37523,
+      "approximateTokensCharsDiv4": 9381,
+      "rows": [
+        {
+          "name": "diagram_catalog",
+          "chars": 1052,
+          "params": 5
+        },
+        {
+          "name": "validate_diagram",
+          "chars": 892,
+          "params": 2
+        },
+        {
+          "name": "render_graph",
+          "chars": 1976,
+          "params": 9
+        },
+        {
+          "name": "analyze_filesystem",
+          "chars": 1869,
+          "params": 12
+        },
+        {
+          "name": "analyze_imports",
+          "chars": 2509,
+          "params": 15
+        },
+        {
+          "name": "query_graph",
+          "chars": 4106,
+          "params": 8
+        },
+        {
+          "name": "transform_graph",
+          "chars": 4593,
+          "params": 14
+        },
+        {
+          "name": "render_data_structure",
+          "chars": 1423,
+          "params": 6
+        },
+        {
+          "name": "render_algorithm_trace",
+          "chars": 1404,
+          "params": 8
+        },
+        {
+          "name": "render_diagram",
+          "chars": 1598,
+          "params": 6
+        },
+        {
+          "name": "analyze_schema",
+          "chars": 1665,
+          "params": 8
+        },
+        {
+          "name": "analyze_infra",
+          "chars": 1714,
+          "params": 8
+        },
+        {
+          "name": "analyze_bpmn",
+          "chars": 1332,
+          "params": 7
+        },
+        {
+          "name": "analyze_openapi",
+          "chars": 1611,
+          "params": 10
+        },
+        {
+          "name": "analyze_git",
+          "chars": 1809,
+          "params": 10
+        },
+        {
+          "name": "analyze_calls",
+          "chars": 3319,
+          "params": 20
+        },
+        {
+          "name": "analyze_types",
+          "chars": 3165,
+          "params": 21
+        },
+        {
+          "name": "export_mermaid",
+          "chars": 1486,
+          "params": 4
+        }
+      ],
+      "sampledPeakRssMiB": 91.2,
+      "serverErrors": []
+    },
+    {
+      "name": "graphviz-50",
+      "runs": [
+        {
+          "elapsedMs": 2714,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 30548,
+          "stats": {
+            "nodes": 50,
+            "edges": 49,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 411,
+            "durationMs": 2634
+          }
+        },
+        {
+          "elapsedMs": 3779.2,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 30548,
+          "stats": {
+            "nodes": 50,
+            "edges": 49,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 411,
+            "durationMs": 3735
+          }
+        },
+        {
+          "elapsedMs": 4407.3,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 30548,
+          "stats": {
+            "nodes": 50,
+            "edges": 49,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 411,
+            "durationMs": 4374
+          }
+        }
+      ],
+      "elapsedMs": {
+        "min": 2714,
+        "median": 3779.2,
+        "max": 4407.3
+      },
+      "sampledPeakRssMiB": 193.4,
+      "serverErrors": []
+    },
+    {
+      "name": "graphviz-500",
+      "runs": [
+        {
+          "elapsedMs": 4353.4,
+          "ok": true,
+          "error": null,
+          "textChars": 582,
+          "imageBytes": 7871,
+          "stats": {
+            "nodes": 500,
+            "edges": 499,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 57,
+            "durationMs": 4280
+          }
+        },
+        {
+          "elapsedMs": 3482.2,
+          "ok": true,
+          "error": null,
+          "textChars": 582,
+          "imageBytes": 7871,
+          "stats": {
+            "nodes": 500,
+            "edges": 499,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 57,
+            "durationMs": 3397
+          }
+        },
+        {
+          "elapsedMs": 3472.3,
+          "ok": true,
+          "error": null,
+          "textChars": 582,
+          "imageBytes": 7871,
+          "stats": {
+            "nodes": 500,
+            "edges": 499,
+            "groups": 0,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 57,
+            "durationMs": 3432
+          }
+        }
+      ],
+      "elapsedMs": {
+        "min": 3472.3,
+        "median": 3482.2,
+        "max": 4353.4
+      },
+      "sampledPeakRssMiB": 202,
+      "serverErrors": []
+    },
+    {
+      "name": "elk-grouped-100",
+      "runs": [
+        {
+          "elapsedMs": 3255.3,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 28784,
+          "stats": {
+            "nodes": 100,
+            "edges": 99,
+            "groups": 10,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 841,
+            "durationMs": 3218
+          }
+        },
+        {
+          "elapsedMs": 3962.9,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 28784,
+          "stats": {
+            "nodes": 100,
+            "edges": 99,
+            "groups": 10,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 841,
+            "durationMs": 3947
+          }
+        },
+        {
+          "elapsedMs": 4908.2,
+          "ok": true,
+          "error": null,
+          "textChars": 580,
+          "imageBytes": 28784,
+          "stats": {
+            "nodes": 100,
+            "edges": 99,
+            "groups": 10,
+            "unresolved": 0,
+            "pngWidth": 2400,
+            "pngHeight": 841,
+            "durationMs": 4873
+          }
+        }
+      ],
+      "elapsedMs": {
+        "min": 3255.3,
+        "median": 3962.9,
+        "max": 4908.2
+      },
+      "sampledPeakRssMiB": 263,
+      "serverErrors": []
+    },
+    {
+      "name": "imports5000-one-import-per-file-no-render",
+      "runs": [
+        {
+          "elapsedMs": 5138.4,
+          "ok": true,
+          "error": null,
+          "structured": {
+            "root": "imports5000",
+            "summary": {
+              "languages": [
+                {
+                  "language": "TypeScript",
+                  "files": 5000,
+                  "loc": 10000
+                }
+              ],
+              "imports": 5000,
+              "edges": 5000,
+              "assets": 0,
+              "externals": {
+                "omitted": 0,
+                "packages": 0,
+                "top": []
+              },
+              "unresolved": {
+                "imports": 0,
+                "edges": 0,
+                "nodes": 0,
+                "byReason": []
+              },
+              "parseErrors": {
+                "count": 0,
+                "byStatus": {},
+                "files": []
+              },
+              "notEdges": {
+                "selfImports": 0,
+                "namespacePackages": 0,
+                "unusedWildcards": 0
+              },
+              "resolution": {
+                "localPackages": 0,
+                "tsconfigs": 0,
+                "extendsUnresolved": 0
+              },
+              "skipped": {
+                "tooLarge": 0,
+                "unreadable": 0,
+                "notParsed": 0,
+                "binary": 0,
+                "notResolved": 0
+              },
+              "droppedForCaps": {
+                "nodes": 0,
+                "edges": 0,
+                "groupDepth": 0,
+                "groups": 0
+              },
+              "importsTruncatedFiles": 0,
+              "truncated": []
+            },
+            "files": {
+              "discovered": 5000,
+              "sources": 5000,
+              "skipped": {
+                "ignored": 0,
+                "secret": 0,
+                "symlink": 0,
+                "special": 0,
+                "binary": 0,
+                "tooLarge": 0,
+                "unreadable": 0,
+                "hostileName": 0,
+                "vendored": 0,
+                "longPath": 0,
+                "reservedName": 0
+              }
+            },
+            "cycles": {
+              "count": 1,
+              "nodes": 5000,
+              "countIgnoringTypeOnly": 1
+            },
+            "graphFile": {
+              "name": "imports-dacc8c54854d.json",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/imports-dacc8c54854d.json",
+              "bytes": 895685
+            },
+            "truncated": [],
+            "durationMs": 5105
+          },
+          "textChars": 1090,
+          "imageBytes": 0
+        },
+        {
+          "elapsedMs": 3893.2,
+          "ok": true,
+          "error": null,
+          "structured": {
+            "root": "imports5000",
+            "summary": {
+              "languages": [
+                {
+                  "language": "TypeScript",
+                  "files": 5000,
+                  "loc": 10000
+                }
+              ],
+              "imports": 5000,
+              "edges": 5000,
+              "assets": 0,
+              "externals": {
+                "omitted": 0,
+                "packages": 0,
+                "top": []
+              },
+              "unresolved": {
+                "imports": 0,
+                "edges": 0,
+                "nodes": 0,
+                "byReason": []
+              },
+              "parseErrors": {
+                "count": 0,
+                "byStatus": {},
+                "files": []
+              },
+              "notEdges": {
+                "selfImports": 0,
+                "namespacePackages": 0,
+                "unusedWildcards": 0
+              },
+              "resolution": {
+                "localPackages": 0,
+                "tsconfigs": 0,
+                "extendsUnresolved": 0
+              },
+              "skipped": {
+                "tooLarge": 0,
+                "unreadable": 0,
+                "notParsed": 0,
+                "binary": 0,
+                "notResolved": 0
+              },
+              "droppedForCaps": {
+                "nodes": 0,
+                "edges": 0,
+                "groupDepth": 0,
+                "groups": 0
+              },
+              "importsTruncatedFiles": 0,
+              "truncated": []
+            },
+            "files": {
+              "discovered": 5000,
+              "sources": 5000,
+              "skipped": {
+                "ignored": 0,
+                "secret": 0,
+                "symlink": 0,
+                "special": 0,
+                "binary": 0,
+                "tooLarge": 0,
+                "unreadable": 0,
+                "hostileName": 0,
+                "vendored": 0,
+                "longPath": 0,
+                "reservedName": 0
+              }
+            },
+            "cycles": {
+              "count": 1,
+              "nodes": 5000,
+              "countIgnoringTypeOnly": 1
+            },
+            "graphFile": {
+              "name": "imports-dacc8c54854d.json",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/imports-dacc8c54854d.json",
+              "bytes": 895685
+            },
+            "truncated": [],
+            "durationMs": 3879
+          },
+          "textChars": 1090,
+          "imageBytes": 0
+        },
+        {
+          "elapsedMs": 3092.7,
+          "ok": true,
+          "error": null,
+          "structured": {
+            "root": "imports5000",
+            "summary": {
+              "languages": [
+                {
+                  "language": "TypeScript",
+                  "files": 5000,
+                  "loc": 10000
+                }
+              ],
+              "imports": 5000,
+              "edges": 5000,
+              "assets": 0,
+              "externals": {
+                "omitted": 0,
+                "packages": 0,
+                "top": []
+              },
+              "unresolved": {
+                "imports": 0,
+                "edges": 0,
+                "nodes": 0,
+                "byReason": []
+              },
+              "parseErrors": {
+                "count": 0,
+                "byStatus": {},
+                "files": []
+              },
+              "notEdges": {
+                "selfImports": 0,
+                "namespacePackages": 0,
+                "unusedWildcards": 0
+              },
+              "resolution": {
+                "localPackages": 0,
+                "tsconfigs": 0,
+                "extendsUnresolved": 0
+              },
+              "skipped": {
+                "tooLarge": 0,
+                "unreadable": 0,
+                "notParsed": 0,
+                "binary": 0,
+                "notResolved": 0
+              },
+              "droppedForCaps": {
+                "nodes": 0,
+                "edges": 0,
+                "groupDepth": 0,
+                "groups": 0
+              },
+              "importsTruncatedFiles": 0,
+              "truncated": []
+            },
+            "files": {
+              "discovered": 5000,
+              "sources": 5000,
+              "skipped": {
+                "ignored": 0,
+                "secret": 0,
+                "symlink": 0,
+                "special": 0,
+                "binary": 0,
+                "tooLarge": 0,
+                "unreadable": 0,
+                "hostileName": 0,
+                "vendored": 0,
+                "longPath": 0,
+                "reservedName": 0
+              }
+            },
+            "cycles": {
+              "count": 1,
+              "nodes": 5000,
+              "countIgnoringTypeOnly": 1
+            },
+            "graphFile": {
+              "name": "imports-dacc8c54854d.json",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/imports-dacc8c54854d.json",
+              "bytes": 895685
+            },
+            "truncated": [],
+            "durationMs": 3083
+          },
+          "textChars": 1090,
+          "imageBytes": 0
+        }
+      ],
+      "elapsedMs": {
+        "min": 3092.7,
+        "median": 3893.2,
+        "max": 5138.4
+      },
+      "sampledPeakRssMiB": 233.6,
+      "serverErrors": []
+    },
+    {
+      "name": "render-burst-1",
+      "elapsedMs": 4269.5,
+      "successes": 1,
+      "errors": [],
+      "successfulLatencyMs": {
+        "min": 4268.7,
+        "median": 4268.7,
+        "max": 4268.7
+      },
+      "catalogLatencyMs": 97,
+      "catalogOk": true,
+      "recovery": {
+        "elapsedMs": 652,
+        "ok": true,
+        "error": null,
+        "structured": {
+          "engine": "graphviz",
+          "files": [
+            {
+              "kind": "svg",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.svg",
+              "bytes": 8811
+            },
+            {
+              "kind": "source",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.dot",
+              "bytes": 1558
+            }
+          ],
+          "stats": {
+            "nodes": 10,
+            "edges": 9,
+            "groups": 0,
+            "unresolved": 0,
+            "durationMs": 645
+          }
+        },
+        "textChars": 374,
+        "imageBytes": 0
+      },
+      "sampledPeakRssMiB": 192.5,
+      "serverErrors": []
+    },
+    {
+      "name": "render-burst-2",
+      "elapsedMs": 3724.7,
+      "successes": 2,
+      "errors": [],
+      "successfulLatencyMs": {
+        "min": 3699,
+        "median": 3720.7,
+        "max": 3720.7
+      },
+      "catalogLatencyMs": 94.1,
+      "catalogOk": true,
+      "recovery": {
+        "elapsedMs": 612.9,
+        "ok": true,
+        "error": null,
+        "structured": {
+          "engine": "graphviz",
+          "files": [
+            {
+              "kind": "svg",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.svg",
+              "bytes": 8811
+            },
+            {
+              "kind": "source",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.dot",
+              "bytes": 1558
+            }
+          ],
+          "stats": {
+            "nodes": 10,
+            "edges": 9,
+            "groups": 0,
+            "unresolved": 0,
+            "durationMs": 601
+          }
+        },
+        "textChars": 374,
+        "imageBytes": 0
+      },
+      "sampledPeakRssMiB": 243.6,
+      "serverErrors": []
+    },
+    {
+      "name": "render-burst-4",
+      "elapsedMs": 7500.6,
+      "successes": 4,
+      "errors": [],
+      "successfulLatencyMs": {
+        "min": 3273.4,
+        "median": 7490.5,
+        "max": 7490.8
+      },
+      "catalogLatencyMs": 189.3,
+      "catalogOk": true,
+      "recovery": {
+        "elapsedMs": 800.1,
+        "ok": true,
+        "error": null,
+        "structured": {
+          "engine": "graphviz",
+          "files": [
+            {
+              "kind": "svg",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.svg",
+              "bytes": 8811
+            },
+            {
+              "kind": "source",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.dot",
+              "bytes": 1558
+            }
+          ],
+          "stats": {
+            "nodes": 10,
+            "edges": 9,
+            "groups": 0,
+            "unresolved": 0,
+            "durationMs": 790
+          }
+        },
+        "textChars": 374,
+        "imageBytes": 0
+      },
+      "sampledPeakRssMiB": 260.8,
+      "serverErrors": []
+    },
+    {
+      "name": "render-burst-8",
+      "elapsedMs": 16258.7,
+      "successes": 6,
+      "errors": [
+        {
+          "elapsedMs": 814.7,
+          "ok": false,
+          "error": {
+            "code": "LIMIT_EXCEEDED",
+            "message": "4 renders are already waiting for a slot",
+            "hint": "the server is busy: retry in a few seconds"
+          },
+          "structured": {
+            "error": {
+              "code": "LIMIT_EXCEEDED",
+              "message": "4 renders are already waiting for a slot",
+              "hint": "the server is busy: retry in a few seconds"
+            }
+          },
+          "textChars": 140,
+          "imageBytes": 0
+        },
+        {
+          "elapsedMs": 864.5,
+          "ok": false,
+          "error": {
+            "code": "LIMIT_EXCEEDED",
+            "message": "4 renders are already waiting for a slot",
+            "hint": "the server is busy: retry in a few seconds"
+          },
+          "structured": {
+            "error": {
+              "code": "LIMIT_EXCEEDED",
+              "message": "4 renders are already waiting for a slot",
+              "hint": "the server is busy: retry in a few seconds"
+            }
+          },
+          "textChars": 140,
+          "imageBytes": 0
+        }
+      ],
+      "successfulLatencyMs": {
+        "min": 5762.7,
+        "median": 9875.4,
+        "max": 16235.2
+      },
+      "catalogLatencyMs": 864,
+      "catalogOk": true,
+      "recovery": {
+        "elapsedMs": 457.6,
+        "ok": true,
+        "error": null,
+        "structured": {
+          "engine": "graphviz",
+          "files": [
+            {
+              "kind": "svg",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.svg",
+              "bytes": 8811
+            },
+            {
+              "kind": "source",
+              "path": "/private/tmp/diagram-review-20261015.SALeOm/work/review-measurements/out/graph-ec2b16408c2d.dot",
+              "bytes": 1558
+            }
+          ],
+          "stats": {
+            "nodes": 10,
+            "edges": 9,
+            "groups": 0,
+            "unresolved": 0,
+            "durationMs": 433
+          }
+        },
+        "textChars": 374,
+        "imageBytes": 0
+      },
+      "sampledPeakRssMiB": 239.7,
+      "serverErrors": []
+    },
+    {
+      "name": "render-over-cap",
+      "elapsedMs": 44.9,
+      "ok": false,
+      "error": {
+        "code": "LIMIT_EXCEEDED",
+        "message": "graph (1001 nodes, 1000 edges) exceeds the graphviz render limit (1000 nodes, 2000 edges)",
+        "expected": "<= 1000 nodes and <= 2000 edges",
+        "got": "1001 nodes, 1000 edges",
+        "hint": "reduce the graph (transform_graph: collapse, filter, focus)"
+      },
+      "structured": {
+        "error": {
+          "code": "LIMIT_EXCEEDED",
+          "message": "graph (1001 nodes, 1000 edges) exceeds the graphviz render limit (1000 nodes, 2000 edges)",
+          "expected": "<= 1000 nodes and <= 2000 edges",
+          "got": "1001 nodes, 1000 edges",
+          "hint": "reduce the graph (transform_graph: collapse, filter, focus)"
+        }
+      },
+      "textChars": 282,
+      "imageBytes": 0,
+      "sampledPeakRssMiB": 94.5,
+      "serverErrors": []
+    }
+  ]
+}
