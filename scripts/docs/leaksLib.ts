@@ -59,6 +59,19 @@ const PATTERNS: [string, RegExp][] = [
   ],
 ];
 
+const SERVER_NAME = /^diagram-out\/\d{4}-\d{2}-\d{2}\/([a-z0-9]+(?:-[a-z0-9]+)*)-[0-9a-f]{12}$/;
+const SERVER_EXT = /^\.(?:json|svg|png|pdf|dot|mmd|d2|md)(?![A-Za-z0-9])/;
+
+/**
+ * A file name the server generated (`diagram-out/<date>/<slug>-<12 hex>.<ext>`) is not a secret. The slug is
+ * words of at most 24 characters, none of them a long hex run, so a key cannot hide in it.
+ */
+export function isServerFileName(token: string, rest: string): boolean {
+  const m = SERVER_NAME.exec(token);
+  if (!m || !SERVER_EXT.test(rest)) return false;
+  return m[1]!.split('-').every((w) => w.length <= 24 && !/^[0-9a-f]{20,}$/.test(w));
+}
+
 function entropy(s: string): number {
   const f = new Map<string, number>();
   for (const c of s) f.set(c, (f.get(c) ?? 0) + 1);
@@ -101,7 +114,8 @@ export function scanText(path: string, text: string, names: string[]): Hit[] {
     for (const [kind, re] of PATTERNS) for (const m of l.matchAll(re)) add(kind, m[0], m.index);
     for (const re of nameRes) for (const m of l.matchAll(re)) add('name', m[0], m.index);
     for (const m of l.matchAll(/[A-Za-z0-9+/=_-]{32,}/g))
-      if (entropy(m[0]) >= 4.5) add('entropy', m[0], m.index);
+      if (entropy(m[0]) >= 4.5 && !isServerFileName(m[0], l.slice(m.index + m[0].length)))
+        add('entropy', m[0], m.index);
     // a match inside a larger match on the same line is the same leak: keep the larger (earlier on a tie)
     found.forEach((f, idx) => {
       const covered = found.some(

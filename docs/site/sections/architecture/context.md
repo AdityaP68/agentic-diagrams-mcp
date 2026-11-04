@@ -22,8 +22,8 @@ Diagram A1 shows the containers: the client, the launcher, the server core, the 
 ## What is outside the boundary
 
 - The analyzed repository. It is read-only. A "read root" is a folder the configuration allows analyzers to read; nothing outside the read roots can be read (`src/sandbox.ts:3`).
-- The output directory. Writing is allowed only there, using plain file names, through one function (`src/sandbox.ts:4`).
-- The network. The project rule is that nothing needs the network at runtime. The repository ships a guard script that, when loaded into Node, makes every non-loopback network attempt throw an error with the code `ENETBLOCKED` (`scripts/no-network.cjs:5`, `scripts/no-network.cjs:13`). Loopback means the machine talking to itself (`localhost`, `127.0.0.1`, `::1`); that stays allowed because stdio tooling needs it (`scripts/no-network.cjs:24`).
+- The output directory. Writing is allowed only there, using plain file names, and only on two paths: `writeOutFile` for result files, and `appendLine` for the two log files `index.jsonl` and `failures.jsonl` (`src/sandbox.ts:4`, `src/sandbox.ts:525`). Both stay inside the output folder and refuse symlinks and hard links.
+- The network. The project rule is that nothing needs the network at runtime. The repository ships a guard script that, when loaded into Node, makes most non-loopback network attempts throw an error with the code `ENETBLOCKED` (`scripts/no-network.cjs:5`, `scripts/no-network.cjs:13`). Loopback means the machine talking to itself (`localhost`, `127.0.0.1`, `::1`); that stays allowed because stdio tooling needs it (`scripts/no-network.cjs:24`). The guard cannot stop native add-ons, so it is defense in depth, not proof (`scripts/no-network.cjs:6`).
 
 Exactness note on the network claim: the guard is described in its own header as "defense in depth". It patches JavaScript-level calls (sockets, DNS, HTTP, TLS, UDP, `fetch`). By its own comment it cannot stop native add-ons, and the operating-system sandbox is named as the hard proof (`scripts/no-network.cjs:6`, `scripts/no-network.cjs:7`). This page did not audit every dependency for network use.
 
@@ -36,7 +36,7 @@ Exactness note on the network claim: the guard is described in its own header as
 | A configuration error ends the process with exit code 2              | `src/index.ts:14`                    | exit         |
 | The server name is a constant                                        | `src/server.ts:7`                    | SERVER_NAME  |
 | Reads are allowed only inside configured roots                       | `src/sandbox.ts:2`                   | roots        |
-| Writes go to one output directory through writeOutFile               | `src/sandbox.ts:4`                   | writeOutFile |
+| Writes go to one output directory through writeOutFile or appendLine | `src/sandbox.ts:4`                   | writeOutFile |
 | The network guard script is described as in-process defense in depth | `scripts/no-network.cjs:2`           | guard        |
 | Non-loopback attempts throw ENETBLOCKED                              | `scripts/no-network.cjs:13`          | ENETBLOCKED  |
 | Loopback host names are on an allow list                             | `scripts/no-network.cjs:24`          | LOOPBACK     |

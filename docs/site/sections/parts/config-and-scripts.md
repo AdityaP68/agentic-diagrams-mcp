@@ -5,7 +5,7 @@
 
 ## Config file
 
-The server looks for `diagram-mcp.config.json` in the working directory. If `DIAGRAM_MCP_CONFIG` names a file, that file is used instead and must exist. The file must be JSON, under 64 KB, and may only use known keys (unknown keys are rejected).
+The server looks for `diagram-mcp.config.json` in the working directory. If `DIAGRAM_MCP_CONFIG` names a file, that file is used instead and must exist. The file must be JSON, under 64 KB, and may only use known keys (an unknown top-level key is rejected; an unknown key inside `limits` is silently ignored and the default applies, `src/config.ts:10`).
 
 | Key         | Meaning                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +19,7 @@ Trust rule: a config file merely found in the working directory can only narrow 
 
 ## Environment variables
 
-Environment values win over the file. Six are read: `DIAGRAM_MCP_CONFIG` (path of the config file), `DIAGRAM_MCP_READ_ROOTS` (list of roots, split on the platform path separator), `DIAGRAM_MCP_OUT_DIR`, `DIAGRAM_MCP_TIMEOUT_MS` (digits only, checked against the same bounds as `limits.timeoutMs`), `DIAGRAM_MCP_OUT_LAYOUT` and `DIAGRAM_MCP_STYLE`.
+Environment values win over the file. Six are read: `DIAGRAM_MCP_CONFIG` (path of the config file), `DIAGRAM_MCP_READ_ROOTS` (list of roots, split on the platform list delimiter, `:` or `;`), `DIAGRAM_MCP_OUT_DIR`, `DIAGRAM_MCP_TIMEOUT_MS` (digits only, checked against the same bounds as `limits.timeoutMs`), `DIAGRAM_MCP_OUT_LAYOUT` and `DIAGRAM_MCP_STYLE`.
 
 ## npm scripts
 
@@ -44,7 +44,7 @@ Environment values win over the file. Six are read: `DIAGRAM_MCP_CONFIG` (path o
 | Config files are capped at 64 KB                         | src/config.ts:8   | MAX_CONFIG_BYTES        |
 | The default node limit is 2,000                          | src/config.ts:12  | maxNodes                |
 | The default timeout is 30,000 ms                         | src/config.ts:16  | timeoutMs               |
-| Unknown config keys are rejected                         | src/config.ts:26  | strictObject            |
+| Unknown top-level config keys are rejected               | src/config.ts:26  | strictObject            |
 | readRoots accepts 1 to 32 entries                        | src/config.ts:27  | readRoots               |
 | outLayout is daily or flat                               | src/config.ts:29  | outLayout               |
 | The default config file name                             | src/config.ts:81  | diagram-mcp.config.json |

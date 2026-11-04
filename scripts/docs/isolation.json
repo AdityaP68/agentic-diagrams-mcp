@@ -6,13 +6,21 @@
       "tools": ["*"],
       "read": ["**"],
       "deny": [],
-      "write": ["docs/**", "scripts/docs/**", "test/**"],
-      "bash": true
+      "write": [
+        "docs/**",
+        "scripts/docs/**",
+        "test/**",
+        "scripts/**",
+        "package.json",
+        ".claude/agents/**"
+      ],
+      "bash": true,
+      "readOutsideRoot": true
     },
     {
       "contains": "question writer",
       "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["src/**", "test/**", "docs/knowledge/**", "README.md"],
+      "read": ["src/**", "test/**", "docs/knowledge/**", "README.md", "src", "test"],
       "deny": ["docs/site/**"],
       "write": ["docs/site/_questions/**"],
       "bash": false
@@ -42,7 +50,7 @@
     {
       "contains": "structure reader",
       "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["src/**", "test/**"],
+      "read": ["src/**", "test/**", "src", "test"],
       "deny": ["docs/site/**"],
       "write": ["docs/site/_m8/**"],
       "bash": false
@@ -63,9 +71,18 @@
         "Glob",
         "Write",
         "mcp__diagram-mcp__analyze_*",
-        "mcp__diagram-mcp__query_graph"
+        "mcp__diagram-mcp__query_graph",
+        "mcp__diagram-mcp__transform_graph"
       ],
-      "read": ["src/**", "test/**", "docs/knowledge/**", "package.json"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/knowledge/**",
+        "package.json",
+        "src",
+        "test",
+        "diagram-out/**"
+      ],
       "deny": ["docs/site/sections/**"],
       "write": ["docs/site/_inventory/**"],
       "bash": false
@@ -73,15 +90,40 @@
     {
       "contains": "page writer",
       "tools": ["Read", "Grep", "Glob", "Write", "Edit", "mcp__diagram-mcp__*"],
-      "read": ["src/**", "test/**", "docs/**", "README.md", "package.json"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/**",
+        "README.md",
+        "package.json",
+        "scripts/no-network.cjs",
+        "plugin/**",
+        "diagram-out/**",
+        "src",
+        "test",
+        "scripts/tool-cost.mjs"
+      ],
       "deny": ["docs/site/_questions/**"],
       "write": ["docs/site/sections/**", "docs/site/_work/**"],
       "bash": false
     },
     {
       "contains": "fact-check",
-      "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["src/**", "test/**", "docs/**", "README.md"],
+      "tools": ["Read", "Grep", "Glob", "Write", "Edit"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/**",
+        "README.md",
+        "scripts/no-network.cjs",
+        "plugin/**",
+        "diagram-out/**",
+        "src",
+        "test",
+        "bin/**",
+        "package.json",
+        "vitest.config.ts"
+      ],
       "deny": ["docs/site/_questions/**"],
       "write": ["docs/site/_reports/**"],
       "bash": false

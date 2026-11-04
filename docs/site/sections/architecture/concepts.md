@@ -5,9 +5,9 @@
 
 ## Sandbox
 
-The sandbox is the `Sandbox` class in `src/sandbox.ts`. It is deny-by-default: analyzers and renderers touch the filesystem only through it.
+The sandbox is the `Sandbox` class in `src/sandbox.ts`. It is deny-by-default: every path that a user, a tool call or an analyzed repository supplies goes through it. The server also reads its own shipped files directly (fonts, WebAssembly, syntax notes: `src/render/index.ts:3`, `src/authoring/guides.ts:3`) and its config file (`src/config.ts`).
 
-**Reads.** A path must be a non-empty string, short, without control characters, look-alike dot or slash characters, percent-encoded separators, backslashes or `..` segments. It must be inside a read root, both as written and after symlinks are resolved. Secret files (for example `.env`, `*.pem`, `id_rsa`, `.ssh/`) are never readable and are not even named in listings. Files are opened with `O_NOFOLLOW` (do not follow a symlink in the last path part) and the size cap is checked on the open file, not on the name.
+**Reads.** A path must be a non-empty string, short, without control characters, look-alike dot or slash characters, percent-encoded separators, backslashes or `..` segments. It must be inside a read root, both as written and after symlinks are resolved. Secret files (for example `.env`, `*.pem`, `id_rsa`, `.ssh/`) are never readable and the listing methods used for output hide them. One method, `listKinds`, returns every name unfiltered; it is used only to check the git object store (`src/sandbox.ts:262`). Files are opened with `O_NOFOLLOW` (do not follow a symlink in the last path part) and the size cap is checked on the open file, not on the name.
 
 **Writes.** A name must be a plain file name with a known extension (`.svg .png .pdf .dot .mmd .d2 .json .md`), no path. The target is refused if it is a symlink or has more than one hard link, and the folder is re-checked after opening so a swap during the write is caught.
 

@@ -19,7 +19,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`), reviewed, findings fixed with tests. Tool cost is now 8,788 tokens (rest is structure, see `docs/plans/tool-surface.md`).
 
-**Next: docs site** (`docs/plans/docs-site.md`): 0.5 trace and 0.6 guards (`npm run docs:*`, tag `docs-guards`) done; pilot plan `docs/plans/docs-pilot.md` (tag `docs-pilot-plan`), setup done on branch `docs-pilot` (tag `docs-round-0`); round 1 done (tag `docs-round-1`, gate packet `docs/site/_gate/docs-pilot.md`: FAIL, 1 HIGH + 8 MEDIUM findings, owner decides next); preflight needs a clean tree and low load. Per-task gate: `npm run check:changed`; full check before commit and tag.
+**Next: docs site** (`docs/plans/docs-site.md`): pilot on branch `docs-pilot`, round 1 FAIL (`docs/site/_gate/docs-pilot.md`), MCP fixes done. Round 2 (workflow only, `docs/plans/docs-pilot-round-2.md`): guard, prompt and page fixes done, uncommitted; agent files via `npx tsx scripts/docs/agents.ts --write`; no agent spawned yet. Docs dashboard (owner): static HTML written by the stdio server, no HTTP (MCP track, later).
 
 ## Where we left off (2026-11-02)
 
@@ -38,11 +38,9 @@ Job: draw a diagram on demand, few failed calls, good pictures; the plugin only 
 
 - Rules are in `docs/rules.md` (loaded every session); `docs/lessons.md` is the append-only archive (grep it). Every milestone: plan in `docs/plans/`, tests first from the spec, `ledger start`, pre-review checklist (including `test/harness/analyzer-invariants.test.ts`), an INDEPENDENT Opus review (found HIGH issues every time), regression test per finding, `npm run test:full`, commit and tag. Budget: stop and report at 1.4x of output plus helper reports.
 - Parallel runs: `docs/PARALLEL.md`.
-- Bash guard false positives (see `docs/rules.md`): use the Edit and Write tools inside the workspace.
 
 ## Known follow-ups
 
 - `SvgResult.stats` lacks a typed `truncatedLabels` field (M6 casts it).
 - Mermaid export is validated by our structural checker (pinned Mermaid 11.4 subset), not by Mermaid; risks in `docs/knowledge/engine-notes/m8.md`.
 - `analyze_git` leaves its scratch dir in the OS temp dir if the server is killed mid-run (no startup sweep yet).
-- Auto engine thresholds and perf numbers come from one machine (Apple M1); `docs/evidence/perf-baseline.json` is per machine.

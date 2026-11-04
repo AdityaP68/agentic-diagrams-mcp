@@ -13,3 +13,5 @@ docs/evidence/licenses.md
 docs/evidence/static-grep.md
 docs/evidence/network-denial.md
 docs/site/_gate/
+.claude/agents/docs-*.md
+scripts/docs/prompts/page-writer.md

@@ -18,10 +18,10 @@ Claude Code sends a tool call to the server. The server hands it to the matching
 
 ## Built-in guarantees
 
-- **Local only.** The launcher installs a guard before any dependency loads. The guard throws an error on any attempt to reach a non-loopback network address. Layout and PNG drawing use WebAssembly (compiled code that runs inside Node.js) rather than separate programs.
+- **Local only.** The launcher installs a guard before any dependency loads. When it is loaded, the guard makes most attempts to reach a non-loopback network address throw an error. It works at the JavaScript level only, so it cannot stop native add-ons; it is a safety net, and the operating-system sandbox is the hard proof. Graphviz and PNG drawing use WebAssembly (compiled code that runs inside Node.js) and the ELK layout engine is plain JavaScript, so no separate programs are needed.
 - **Read-only analysis.** A sandbox limits reading to allowed folders and writing to one output directory.
 - **Honest gaps.** Anything an analyzer cannot resolve is kept and marked unresolved instead of being dropped.
-- **Settings.** An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables set the folders, output directory and size limits. A graph is capped at 2,000 nodes by default.
+- **Settings.** An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables set the folders, output directory and size limits. The drawing and analysis tools cap a graph at 2,000 nodes by default; `query_graph` and `transform_graph` only apply the hard cap of 50,000 nodes.
 
 ## What it is not
 

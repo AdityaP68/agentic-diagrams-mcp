@@ -32,6 +32,13 @@ interface Call {
 
 const READ_TOOLS = new Set(['Read', 'Grep', 'Glob', 'NotebookEdit']);
 const WRITE_TOOLS = new Set(['Write', 'Edit']);
+/** The harness's own calls: they read and write no repository file and reach no network. */
+const HARNESS_TOOLS = new Set([
+  'SubagentHandback',
+  'ToolSearch',
+  'mcp__ccd_turn__update_plan',
+  'mcp__ccd_turn__wrap_up',
+]);
 const KEYS = ['role', 'contains', 'tools', 'read', 'deny', 'write', 'bash', 'readOutsideRoot'];
 
 const only = (o: Record<string, unknown>, keys: string[]): void => {
@@ -98,6 +105,7 @@ function violation(
   root: string,
   realRoot: string,
 ): string | null {
+  if (HARNESS_TOOLS.has(c.tool)) return null;
   if (NETWORK_TOOL(c.tool)) return 'R4 network tool';
   if (!m.tools(c.tool) || (c.tool === 'Bash' && !m.r.bash))
     return 'R6 tool not allowed for the role';

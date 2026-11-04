@@ -7,7 +7,7 @@
 
 `src/` holds 188 TypeScript files and about 35,600 lines (counts from `analyze_filesystem` and `analyze_imports`; see `docs/site/_inventory/facts.json`). It has 27 folders plus a handful of loose files at the top.
 
-The loose files are the spine of the server. `index.ts` is the process entry: it reads the config and starts a stdio MCP server. `server.ts` builds the server and hands it to the tool registry. `config.ts` loads settings. `sandbox.ts` is the only way analyzers and renderers touch the disk. Other loose files cover errors, request context, worker slots, tool-call recording and the diagram catalog.
+The loose files are the spine of the server. `index.ts` is the process entry: it reads the config and starts a stdio MCP server. `server.ts` builds the server and hands it to the tool registry. `config.ts` loads settings. `sandbox.ts` is the gate for every user-supplied path; the server reads its own shipped files and the config file directly. Other loose files cover errors, request context, worker slots, tool-call recording and the diagram catalog.
 
 The rule that shapes the folders: analyzers never draw, renderers never parse code, and the Graph IR in `src/ir` is the only contract between them.
 
@@ -36,7 +36,7 @@ Folders at depth 1 are folded into one box each so the pictures stay readable.
 | The server factory creates an MCP server named from constants     | src/server.ts:11          | McpServer             |
 | One function registers every tool                                 | src/tools/index.ts:14     | registerAll           |
 | The Graph IR is the only contract between analyzers and renderers | src/ir/schema.ts:1        | contract              |
-| The sandbox is the only way code touches the filesystem           | src/sandbox.ts:1          | Sandbox               |
+| Every user-supplied path goes through the sandbox                 | src/sandbox.ts:1          | Sandbox               |
 | The filesystem analyzer backs analyze_filesystem                  | src/fs/analyze.ts:1       | analyze_filesystem    |
 | The call-graph analyzer backs analyze_calls                       | src/calls/analyze.ts:1    | analyze_calls         |
 | The git analyzer backs analyze_git                                | src/gitlog/analyze.ts:1   | analyze_git           |

@@ -10,7 +10,7 @@ The Graph IR (intermediate representation) is a JSON document describing a graph
 ## Shape and limits
 
 - `version` must be 1 (`src/ir/schema.ts:4`).
-- Hard caps in the schema: 50,000 nodes, 200,000 edges, 20,000 groups, groups nested at most 32 deep (`src/ir/schema.ts:5` to `src/ir/schema.ts:8`). Tools apply tighter configured limits (default 2,000 nodes).
+- Hard caps in the schema: 50,000 nodes, 200,000 edges, 20,000 groups, groups nested at most 32 deep (`src/ir/schema.ts:5` to `src/ir/schema.ts:8`). The drawing and analysis tools apply tighter configured limits (default 2,000 nodes); `query_graph` and `transform_graph` use only the hard caps (`src/graph/io.ts:17`).
 - Ids are 1 to 512 characters with no control characters (`src/ir/schema.ts:13`). Labels and string attribute values are at most 2,000 characters.
 - Attribute values are flat: string, number, boolean or null (`src/ir/schema.ts:26`). The names `__proto__`, `constructor` and `prototype` are rejected (`src/ir/schema.ts:27`).
 - Objects are strict: an unknown key is an error, so typos are visible (`src/ir/schema.ts:49`).
