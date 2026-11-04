@@ -67,3 +67,88 @@ export interface RedundantPattern {
   count: number;
   tokens: number;
 }
+
+// ---- performance and task classes (docs/plans/docs-trace.md, addendum) ----
+
+/** One line of the server's daily record, checked on the way in. `epochMs` is the parsed `time`. */
+export interface ServerRecord {
+  tool: string;
+  ok: boolean;
+  ms: number;
+  epochMs: number;
+  nodes: number | null;
+  edges: number | null;
+}
+
+export type TaskClass =
+  | 'code-structure'
+  | 'infra-config'
+  | 'git-history'
+  | 'graph-transform'
+  | 'hand-drawn'
+  | 'data-structure'
+  | 'algorithm-trace'
+  | 'export-validate'
+  | 'catalog'
+  | 'other';
+
+export type SizeBand = 'small' | 'medium' | 'large' | 'unknown';
+export type Outcome = 'delivered' | 'retried' | 'abandoned' | 'no-diagram';
+
+export interface PerfRow {
+  /** Tool name as in the calls (full mcp__ name for MCP). */
+  tool: string;
+  calls: number;
+  failures: number;
+  /** failures / calls, 0 when no calls. */
+  failRate: number;
+  p50Ms: number;
+  p95Ms: number;
+  maxMs: number;
+  /** Server time percentiles; null when no call of the tool had a joined server record. */
+  serverP50Ms: number | null;
+  serverP95Ms: number | null;
+  p50Bytes: number;
+  maxBytes: number;
+  /** Mean of input + cacheWrite + output per call, rounded. */
+  tokensPerCall: number;
+  /** Share of round-trip time outside the server (0..1), over calls with a join; null without any. */
+  overheadShare: number | null;
+}
+
+export interface TaskRecord {
+  index: number;
+  startedAt: string | null;
+  /** sha256 prefix of the owner message text (links to prompts.jsonl). */
+  promptHash: string;
+  calls: number;
+  tokens: number;
+  ms: number;
+  classes: TaskClass[];
+  size: SizeBand;
+  outcome: Outcome;
+}
+
+export interface ClassRow {
+  taskClass: TaskClass;
+  size: SizeBand;
+  tasks: number;
+  delivered: number;
+  retried: number;
+  abandoned: number;
+  noDiagram: number;
+  /** (delivered + retried) / tasks. */
+  successRate: number;
+  p50TaskMs: number;
+  p95TaskMs: number;
+  tokensPerTask: number;
+  callsPerTask: number;
+}
+
+export interface Benchmark {
+  version: 1;
+  calls: number;
+  tasks: number;
+  byTool: PerfRow[];
+  byClass: ClassRow[];
+}

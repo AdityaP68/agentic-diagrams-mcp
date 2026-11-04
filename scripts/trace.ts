@@ -3,7 +3,7 @@
 // writes calls.jsonl (no text), prompts.jsonl (every prompt and input, local only) and report.txt. Nothing leaves the
 // machine. Usage:
 //   npm run trace -- --session <transcript.jsonl | session-id> [--out docs/site/_trace] [--stage S] [--task ID]
-//     [--delivered file] [--facts file] [--known-kinds a,b] [--inputs mcp|all]
+//     [--server-dir dir] [--delivered file] [--facts file] [--known-kinds a,b] [--inputs mcp|all]
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -14,6 +14,9 @@ import { readCalls } from './trace/read.ts';
 import { renderReport } from './trace/report.ts';
 import type { Stage, SubagentInput } from './trace/types.ts';
 import { markUsed } from './trace/used.ts';
+import { buildBenchmark } from './trace/benchmark.ts';
+import { attachServer, readServerRecords } from './trace/serverrec.ts';
+import { readTasks } from './trace/tasks.ts';
 
 const STAGES = new Set(['inventory', 'generate', 'review', 'fix']);
 
@@ -35,6 +38,22 @@ function findTranscript(session: string): string {
   const p = join(homedir(), '.claude', 'projects', slug, `${session}.jsonl`);
   if (existsSync(p)) return p;
   throw new Error(`transcript not found: ${session}`);
+}
+
+/** Server records from every --server-dir (a day folder, or an output folder holding day folders). */
+function serverRecords() {
+  const texts: string[] = [];
+  process.argv.forEach((a, i) => {
+    if (a !== '--server-dir' || !process.argv[i + 1]) return;
+    const dir = resolve(process.argv[i + 1]!);
+    const days = existsSync(dir)
+      ? [dir, ...readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(dir, d.name))]
+      : [];
+    for (const d of days)
+      for (const f of ['index.jsonl', 'failures.jsonl'])
+        if (existsSync(join(d, f))) texts.push(readFileSync(join(d, f), 'utf8'));
+  });
+  return readServerRecords(texts.join('\n'));
 }
 
 function main(): void {
@@ -68,12 +87,17 @@ function main(): void {
   const delivered = arg('--delivered') ? lines(arg('--delivered')!) : null;
   const facts = arg('--facts') ? lines(arg('--facts')!) : undefined;
   const knownKinds = arg('--known-kinds')?.split(',').filter(Boolean);
+  const servers = serverRecords();
   const calls = markUsed(
-    labelCalls(readCalls(mainText, subs, { stage }), { factsPaths: facts, knownKinds }),
+    attachServer(
+      labelCalls(readCalls(mainText, subs, { stage }), { factsPaths: facts, knownKinds }),
+      servers,
+    ),
     delivered,
   );
+  const bench = buildBenchmark(calls, readTasks(mainText, subs, { servers }));
   const prompts = readPrompts(mainText, subs, { inputs, task: arg('--task'), stage });
-  const report = renderReport(calls, prompts);
+  const report = renderReport(calls, prompts, bench);
   const out = resolve(arg('--out') ?? 'docs/site/_trace');
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'calls.jsonl'), calls.map((c) => JSON.stringify(c)).join('\n') + '\n');
@@ -82,6 +106,7 @@ function main(): void {
     prompts.map((p) => JSON.stringify(p)).join('\n') + '\n',
   );
   writeFileSync(join(out, 'report.txt'), report);
+  writeFileSync(join(out, 'benchmark.json'), JSON.stringify(bench, null, 2) + '\n');
   console.log(report);
   console.error(
     `wrote ${out}/calls.jsonl (${calls.length}), prompts.jsonl (${prompts.length}), report.txt`,

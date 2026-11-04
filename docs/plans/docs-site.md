@@ -206,6 +206,7 @@ Estimates follow `docs/rules.md` (helpers budgeted up front; stop and report at 
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------- |
 | 0     | this plan, research on existing tools (done in this session)                                                                           | 1 research agent                                                       | about 100k | approve plan and pilot budget                                          |
 | 0.5   | `npm run trace` (5.1): tests first, run on this session's transcript, rule table for M10, report format                                | test-writer                                                            | about 120k | look at the trace of this session                                      |
+| 0.6   | guards from `docs/plans/docs-site-risks.md`: preflight with the frozen tool-surface hash, budget breaker, scope guard, leak scan, isolation assertion, claim and lock checks, gate packet | test-writer, reviewer | about 250k | dry round fails closed on seeded faults |
 | 1     | pilot: inventory, 3 sections (Overview, Architecture, Inventory) with about 15 diagrams, all four independent checks, M8 on 6 diagrams | inventory, diagram, 2 writers, fact-checker, questions, reader, critic | about 900k | look at the pages; pick style; decide if the workflow is worth scaling |
 | 2     | `code-docs` skill from what worked; review rubrics as files; `docs:diagrams` replay and its test                                       | 1 writer, test-writer                                                  | about 250k |                                                                        |
 | 3     | rest of the site (about 30 more diagrams)                                                                                              | 3 writers, diagram agent, checks again                                 | about 900k |                                                                        |
@@ -242,6 +243,8 @@ Research pass on 2026-11-04 (GitHub pages and API; stars, license, last push as 
 4. Site generator: Starlight, after dep-vetting (phase 2).
 
 ## 10. Risks
+
+Full register, mechanisms, trip-wires and stop rules: `docs/plans/docs-site-risks.md` (guards are built in phase 0.6, before the pilot). Summary:
 
 - **Confident wrong docs** are worse than none: M1 with an independent fact-checker, `path:line` on every claim, the staleness script.
 - **Diagram overload**: the placement rule, the critic, and the 40-node limit.

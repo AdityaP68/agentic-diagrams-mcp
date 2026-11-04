@@ -166,3 +166,60 @@ export function mkCall(p: CallInit = {}): TraceCall {
 export function mkCalls(ps: CallInit[]): TraceCall[] {
   return ps.map((p, i) => mkCall({ ...p, seq: i }));
 }
+
+// ---- performance and task-class helpers (docs/plans/docs-trace.md addendum) ----
+
+let timedCounter = 0;
+/** The tool_use line and its tool_result line at exact times (ms after T0). */
+export function timedCall(o: {
+  name: string;
+  input?: Record<string, unknown>;
+  useMs: number;
+  resMs: number | null;
+  isError?: boolean;
+  sidechain?: boolean;
+  id?: string;
+}): Record<string, unknown>[] {
+  const n = timedCounter++;
+  const id = o.id ?? `toolu_t${n}`;
+  const out: Record<string, unknown>[] = [
+    assistantLine({
+      requestId: `req_t${n}`,
+      tsMs: o.useMs,
+      tools: [{ id, name: o.name, input: o.input ?? { root: '/repo/src' } }],
+      sidechain: o.sidechain,
+    }),
+  ];
+  if (o.resMs !== null) {
+    out.push(resultLine({ toolUseId: id, tsMs: o.resMs, isError: o.isError }));
+  }
+  return out;
+}
+
+/** One line of the server's index.jsonl / failures.jsonl; `tsMs` is on the T0 clock. */
+export function srvRec(o: {
+  tsMs: number;
+  tool: string;
+  ms?: number;
+  ok?: boolean;
+  nodes?: number;
+  edges?: number;
+}): Record<string, unknown> {
+  const rec: Record<string, unknown> = {
+    v: 1,
+    time: new Date(T0 + o.tsMs).toISOString(),
+    tool: o.tool,
+    ok: o.ok ?? true,
+    ms: o.ms ?? 100,
+    input: { root: '/repo/src' },
+    files: [],
+  };
+  if (o.ok === false) rec.error = 'boom';
+  if (o.nodes !== undefined || o.edges !== undefined) {
+    const stats: Record<string, number> = {};
+    if (o.nodes !== undefined) stats.nodes = o.nodes;
+    if (o.edges !== undefined) stats.edges = o.edges;
+    rec.stats = stats;
+  }
+  return rec;
+}

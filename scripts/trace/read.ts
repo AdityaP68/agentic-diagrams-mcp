@@ -2,7 +2,7 @@
 // Transcript lines are untrusted data: every field is type-checked, nothing throws, and no prompt, result or file text is
 // copied into a TraceCall (prompts.ts is the only place input text is kept, in its own records).
 import { createHash } from 'node:crypto';
-import { setSidecar } from './sidecar.ts';
+import { setSidecar, type Sidecar } from './sidecar.ts';
 import type { Stage, SubagentInput, TraceCall } from './types.ts';
 
 type Obj = Record<string, unknown>;
@@ -219,7 +219,12 @@ function scanFile(
         label: 'unplaced',
         used: null,
       };
-      const side: { src?: string; kind?: string; bashStructure?: boolean } = {};
+      const side: Sidecar = {
+        t0: use.ts ? Date.parse(use.ts) : null,
+        t1: res?.ts ? Date.parse(res.ts) : null,
+      };
+      if (side.t0 !== null && !Number.isFinite(side.t0)) side.t0 = null;
+      if (side.t1 !== null && !Number.isFinite(side.t1)) side.t1 = null;
       if (typeof use.input.source === 'string') side.src = sha12(use.input.source);
       if (typeof use.input.kind === 'string') side.kind = use.input.kind;
       if (use.name === 'Bash' && typeof use.input.command === 'string')

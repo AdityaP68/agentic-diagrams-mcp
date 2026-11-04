@@ -9,6 +9,11 @@ export interface Sidecar {
   kind?: string;
   /** Bash command that hunts for structure (find, ls -R, tree). */
   bashStructure?: boolean;
+  /** Epoch ms of the tool_use line and of its tool_result line (null when unknown). */
+  t0?: number | null;
+  t1?: number | null;
+  /** Joined server record (serverrec.ts attachServer). */
+  server?: { ms: number; ok: boolean; nodes: number | null };
 }
 
 const table = new WeakMap<TraceCall, Sidecar>();

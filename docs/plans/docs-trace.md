@@ -60,3 +60,24 @@ Per tool: calls, right / wrong / avoidable / unplaced, used share (or "n/a"), to
 ## Done when
 
 Tests green, `npm run check` green, run on the previous session's transcript (`bf0badf2...`, with its one subagent) and the report shown to the owner. Tag `docs-trace`. Phase 1 (pilot) not started.
+
+## Addendum: performance and task classes (owner request, 2026-11-04)
+
+Goal: enough data per call and per task to benchmark the MCP and say which classes of task it handles well. Ledger task `docs-trace-perf`, budget about 70k plus one test-writer (about 70k); stop and report at 1.4x. Nothing new runs agents. Tool surface unchanged.
+
+**Data sources.** The transcript gives round-trip time (`ms`), result bytes and tokens. The server's own daily record (`<out>/<day>/index.jsonl`, `failures.jsonl`, passed with `--server-dir`) gives server time `ms`, `ok`, scalar input and `stats` (nodes, edges when present). Server records are joined to MCP calls by tool name and time (the record's time inside the call's tool_use to tool_result window, plus or minus 2 s; each record used once, calls taken in order). A call keeps the join in the sidecar (like `src`), never as a new field of `TraceCall`.
+
+**Modules (all in `scripts/trace/`)**
+
+| file          | exports                                                         | job                                                                                           |
+| ------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `serverrec.ts`| `readServerRecords(text)`, `attachServer(calls, recs)`          | parse index/failures lines (hostile input safe), join to calls                                |
+| `perf.ts`     | `percentile(values, p)`, `perfByTool(calls)`                    | per tool: calls, failure rate, p50 / p95 / max round trip and server ms, result bytes p50/max, tokens per call, share of time spent outside the server (round trip minus server) |
+| `classify.ts` | `classOf(call)`, `sizeBand(nodes)`                              | task class from tool: `code-structure` (analyze_imports, calls, types, filesystem), `infra-config` (infra, schema, openapi, bpmn), `git-history`, `graph-transform` (transform, query), `hand-drawn` (render_diagram, render_graph), `data-structure`, `algorithm-trace`, `export-validate`, `catalog`, `other`; size band `small` up to 50 nodes, `medium` up to 500, `large`, `unknown` |
+| `tasks.ts`    | `readTasks(mainText, subs, opts)`                               | one task per owner message: calls from that message to the next (subagent calls by time), tokens, ms, classes, `promptHash` (links to prompts.jsonl), outcome: `delivered` (last diagram call ok, no failure before), `retried` (ok after at least one failure), `abandoned` (last diagram call failed), `no-diagram` |
+| `benchmark.ts`| `buildBenchmark(calls, tasks)`                                  | by class and size band: tasks, outcome counts, success rate, p50 / p95 task time, tokens per task, calls per task; by tool: the perf rows; header with run date, transcript count |
+| `report.ts`   | `renderReport(calls, prompts, bench?)`                          | adds "Performance" (per-tool table) and "Task classes" (benchmark table) sections                |
+
+CLI: `--server-dir <dir>` (repeatable days), writes `benchmark.json` beside `calls.jsonl`. Benchmarks from several runs are compared by diffing `benchmark.json` (the file has no times or paths, only numbers and class names, byte-identical for the same input).
+
+**Classification rule of thumb.** The class says what the user asked for, inferred from the first diagram-mcp tool of the task; a task with several classes is listed under each and counted once per class. Calls and tasks the rules cannot classify are `other` and printed with their count, never dropped.

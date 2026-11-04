@@ -19,7 +19,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Result text equals structuredContent (shortening reverted); tool cost is now 8,788 tokens (cheap description and parameter-text cuts done; the rest is structure, see `docs/plans/tool-surface.md`).
 
-**Next: docs site**, plan `docs/plans/docs-site.md`: phase 0.5 done (`npm run trace`, tag `docs-trace`); pilot: owner OK. Tool surface frozen until the trace and evals decide.
+**Next: docs site**, plan `docs/plans/docs-site.md`: 0.5 done (`npm run trace`, tag `docs-trace-perf`); next 0.6 guards (`docs-site-risks.md`), then pilot: owner OK. Tool surface frozen until the trace and evals decide.
 
 ## Where we left off (2026-11-02)
 
