@@ -2,6 +2,16 @@
 
 Owner request (2026-11-04): one place for everyone who has worked on or will work on diagram-mcp (architecture, inventory, how-tos, reference, history), with as many diagrams as fit, each the right kind in the right place. An agent reads the code and does the heavy lifting. A team of agents writes it, independent agents review it (including a non-technical reader), and the run is evaluated so the workflow and its skills can be reused on other repositories and tuned.
 
+**Two tracks at once** (owner, 2026-11-04). The work serves two goals, and the docs site is what they produce together:
+
+1. **MCP track:** use diagram-mcp hard on a real job to find its issues and monitor it (which tools are used, right or wrong, helpful or not, failures, redundancy: M8, M10, M11, M12, `usage:report`).
+2. **Workflow track:** perfect the agent setup for documentation (the `code-docs` skill, roles, rubrics, the generate and review cycle: M1 to M5, M9, M13).
+
+Two rules keep the tracks apart so a result can be blamed on the right one:
+
+- **Every finding names its owner.** `mcp` (a tool, its description, a schema, a render, the plugin skill) or `workflow` (the docs skill, a prompt, a role, a review step). The gate report keeps two lists; `mcp` fixes go into the server or plugin, `workflow` fixes into the docs skill and prompts. A finding that could be either is tested by changing one side only.
+- **One track changes per round.** Between two measured rounds only one track changes, so the numbers say which change moved them. `mcp` fixes found during a phase are queued and land together, with `npm run check`, before the next round; that round then changes nothing in the workflow.
+
 This is a plan. Nothing in phases 1 to 5 has run. Every phase ends at a gate the owner approves, with its cost stated first (`docs/rules.md`: agent runs cost the owner's plan).
 
 ## 1. Facts the plan rests on
