@@ -14,3 +14,6 @@ docs/ledger/.current.json
 .tsbuildinfo
 .claude/worktrees/
 plugin/runtime/
+
+# tool-call traces (local only: they hold prompts)
+docs/site/_trace/

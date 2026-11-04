@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Tool-call tracer (plan: docs/plans/docs-trace.md). Reads one Claude Code transcript and its subagent transcripts and
+// writes calls.jsonl (no text), prompts.jsonl (every prompt and input, local only) and report.txt. Nothing leaves the
+// machine. Usage:
+//   npm run trace -- --session <transcript.jsonl | session-id> [--out docs/site/_trace] [--stage S] [--task ID]
+//     [--delivered file] [--facts file] [--known-kinds a,b] [--inputs mcp|all]
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { labelCalls } from './trace/label.ts';
+import { readPrompts } from './trace/prompts.ts';
+import { readCalls } from './trace/read.ts';
+import { renderReport } from './trace/report.ts';
+import type { Stage, SubagentInput } from './trace/types.ts';
+import { markUsed } from './trace/used.ts';
+
+const STAGES = new Set(['inventory', 'generate', 'review', 'fix']);
+
+function arg(flag: string): string | undefined {
+  const i = process.argv.indexOf(flag);
+  return i > 0 ? process.argv[i + 1] : undefined;
+}
+
+const lines = (file: string): string[] =>
+  readFileSync(file, 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+/** A transcript path, or a session id looked up under ~/.claude/projects/<working directory>/. */
+function findTranscript(session: string): string {
+  if (session.endsWith('.jsonl') && existsSync(session)) return resolve(session);
+  const slug = process.cwd().replace(/[^A-Za-z0-9]/g, '-');
+  const p = join(homedir(), '.claude', 'projects', slug, `${session}.jsonl`);
+  if (existsSync(p)) return p;
+  throw new Error(`transcript not found: ${session}`);
+}
+
+function main(): void {
+  const session = arg('--session');
+  if (!session) {
+    console.error(
+      'usage: npm run trace -- --session <transcript.jsonl | id> [--out dir] [--stage S]',
+    );
+    process.exit(1);
+  }
+  const stageArg = arg('--stage');
+  if (stageArg !== undefined && !STAGES.has(stageArg)) throw new Error(`unknown stage ${stageArg}`);
+  const inputs = arg('--inputs') === 'all' ? 'all' : 'mcp';
+  const stage = stageArg as Stage | undefined;
+  const transcript = findTranscript(session);
+  const mainText = readFileSync(transcript, 'utf8');
+  const dir = join(transcript.replace(/\.jsonl$/, ''), 'subagents');
+  const subs: SubagentInput[] = [];
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl'))) {
+      const metaFile = join(dir, f.replace(/\.jsonl$/, '.meta.json'));
+      let meta: SubagentInput['meta'];
+      try {
+        meta = existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : null;
+      } catch {
+        meta = null;
+      }
+      subs.push({ name: f, text: readFileSync(join(dir, f), 'utf8'), meta });
+    }
+  }
+  const delivered = arg('--delivered') ? lines(arg('--delivered')!) : null;
+  const facts = arg('--facts') ? lines(arg('--facts')!) : undefined;
+  const knownKinds = arg('--known-kinds')?.split(',').filter(Boolean);
+  const calls = markUsed(
+    labelCalls(readCalls(mainText, subs, { stage }), { factsPaths: facts, knownKinds }),
+    delivered,
+  );
+  const prompts = readPrompts(mainText, subs, { inputs, task: arg('--task'), stage });
+  const report = renderReport(calls, prompts);
+  const out = resolve(arg('--out') ?? 'docs/site/_trace');
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'calls.jsonl'), calls.map((c) => JSON.stringify(c)).join('\n') + '\n');
+  writeFileSync(
+    join(out, 'prompts.jsonl'),
+    prompts.map((p) => JSON.stringify(p)).join('\n') + '\n',
+  );
+  writeFileSync(join(out, 'report.txt'), report);
+  console.log(report);
+  console.error(
+    `wrote ${out}/calls.jsonl (${calls.length}), prompts.jsonl (${prompts.length}), report.txt`,
+  );
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

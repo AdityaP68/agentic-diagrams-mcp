@@ -20,6 +20,7 @@
     "gallery": "tsx scripts/gallery.ts",
     "showcase": "tsx scripts/showcase.ts",
     "ledger:report": "tsx scripts/ledger-report.ts",
+    "trace": "tsx scripts/trace.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node bin/diagram-mcp.mjs",
     "schema:export": "tsx scripts/export-schema.ts",
