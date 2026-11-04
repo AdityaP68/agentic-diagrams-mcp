@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (fixed-grid rows, side panel, loop-back; plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`, tests `test/layer-stack/`, goldens `layer-stack.{light,dark}.svg`); independent review done (HIGH: ELK option only without groups; MEDIUM: minimum box width; both fixed with tests). Result text equals structuredContent (shortening reverted); tool cost is now 8,788 tokens (cheap description and parameter-text cuts done; the rest is structure, see `docs/plans/tool-surface.md`).
+Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`), reviewed, findings fixed with tests. Tool cost is now 8,788 tokens (rest is structure, see `docs/plans/tool-surface.md`).
 
 **Next: docs site** (`docs/plans/docs-site.md`): 0.5 trace and 0.6 guards (`npm run docs:*`, tag `docs-guards`) done; pilot needs owner OK; run rounds on a branch.
 

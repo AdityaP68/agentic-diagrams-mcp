@@ -20,7 +20,12 @@
       "Bash(wget*)",
       "Bash(git push*)",
       "Read(.env*)",
-      "Read(**/*.pem)"
+      "Read(**/*.pem)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./scripts/hooks/**)",
+      "Write(./scripts/hooks/**)",
+      "Edit(./test/harness/context-budget.test.ts)"
     ]
   },
   "hooks": {
@@ -77,16 +82,13 @@
           }
         ]
       }
-    ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/pre-compact.mjs\""
-          }
-        ]
-      }
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": [],
+      "strictAllowlist": true
+    }
   }
 }

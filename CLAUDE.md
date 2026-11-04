@@ -2,7 +2,7 @@
 
 Fully local MCP server (stdio) + Claude Code plugin that generates diagrams, focused on code-derived ones
 (folder trees, import/call graphs, class/ER, data structures, infra). Full spec (read on demand, 28 KB, do not import): docs/PROJECT_BRIEF.md.
-Read `docs/STATE.md` first, every session.
+`docs/STATE.md` is printed by the SessionStart hook: do not Read it again; update it at each step.
 
 ## Hard constraints
 
@@ -29,7 +29,7 @@ Read `docs/STATE.md` first, every session.
 - Never edit `package-lock.json`, `fixtures/**/expected/**`, `docs/ledger/tasks.jsonl` by hand (hooks block it).
 - Delegate "where is X" exploration to `explorer`; milestone-end review goes to `reviewer`.
 - After any user correction, append one line to `docs/lessons.md` in the same turn; if it is a rule that should always apply, also add it to `docs/rules.md` (keep that file under 45 lines).
-- Budget: each task has an estimate in the ledger. Past 1.5x, stop and report why.
+- Budget: each task has an estimate in the ledger. Past 1.4x, stop and report why.
 - Git: local only, no push. One commit per piece of work titled by what it is (`Charts: ...`) + a descriptive tag
   (`charts`), after criteria pass and `npm run check` is green. End commits with the Co-Authored-By trailer.
 - Decisions (brief §10): config file `diagram-mcp.config.json` + `DIAGRAM_MCP_*` env overrides; Chromium path in v1.1;

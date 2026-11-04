@@ -23,7 +23,7 @@
 - Agent trials cost the owner's plan: free `npm run showcase` first, then only by batch (`--tasks changed`, `--budget 1`); state commands and cost; the owner runs them.
 - Plan first (`docs/plans/`), tests first from the spec, one tool per black-box writer and at most one writer per milestone; independent Opus review of the highest-risk component is never optional. Add each review finding as a regression test.
 - Run `test/harness/analyzer-invariants.test.ts` (no file text in output, valid IR, unique ids, determinism) for every new analyzer: extend its fixture instead of writing ad hoc leak tests.
-- Budget: the estimate comes from the previous similar milestone's actual (output + helper reports), not a fresh guess; helpers (writers, reviewers) are budgeted up front (about 120-150k each) and added to the running total before spawning more; stop and report at 1.4x. Rate-limit kills double helper cost.
+- Budget: the estimate comes from the previous similar milestone's actual (output + helper reports), not a fresh guess; helpers (writers, reviewers) are budgeted up front (about 120-150k each) and added to the total before spawning more; stop and report at 1.4x.
 - Parallel milestones: `docs/PARALLEL.md`. Goldens change only through `snapshots-update` with a reason. Never edit the lockfile, `tasks.jsonl` or `expected/` by hand.
 
 ## Tooling quirks
@@ -31,7 +31,7 @@
 - After each task run `npm run check:changed` (typecheck, lint, format, tests related to the changed files, against `main`); run the full `npm run check` once before a commit and tag, on a quiet machine (`uptime`). Shared-state tests (invariants, goldens, context budget, hooks) need the full run after edits to shared files. This replaces the "run after each task" line in CLAUDE.md.
 
 - The repo path has spaces: quote it everywhere (`NODE_OPTIONS=--require="/abs path/x.cjs"`); compare `import.meta.url` with `pathToFileURL(realpathSync(argv[1]))`.
-- Bash guard false positives: words like `update`/`install`, `>` followed by text, heredocs with code; use the Edit/Write tools inside the workspace (the guard also blocks writes outside it, scratchpad included). Run vitest through npm scripts.
+- The Bash guard hook is off (`docs/decisions.md`); writes outside the workspace are still blocked by the write guard. Run vitest through npm scripts.
 - Write/format hooks rewrite unicode escapes in literals: build such strings with `String.fromCodePoint`. Test files that import other tests re-register suites: share fixtures from `test/helpers/`.
 - Tests run in parallel files: do not assert on shared temp dirs without polling; timing tests need generous timeouts.
 - Ledger `fresh` tokens include cache re-creation: judge budget by output tokens plus subagent reports.
