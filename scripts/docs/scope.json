@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "never": [
+    "src/**",
+    "package.json",
+    "package-lock.json",
+    "fixtures/**/expected/**",
+    "docs/ledger/tasks.jsonl",
+    ".claude/**",
+    "CLAUDE.md"
+  ],
+  "sectionRoot": "docs/site/sections/{section}/",
+  "roles": {
+    "inventory writer": {
+      "write": ["docs/site/_work/inventory-writer/**", "docs/site/_inventory/**"]
+    },
+    "page writer": {
+      "write": [
+        "docs/site/sections/{section}/**",
+        "docs/site/_work/page-writer/{section}.done",
+        "docs/site/_work/page-writer/{section}/**"
+      ]
+    },
+    "fact-checker": { "write": ["docs/site/_reports/**"] },
+    "question writer": { "write": ["docs/site/_questions/**"] },
+    "answerer": { "write": ["docs/site/_answers/**"] },
+    "critic": { "write": ["docs/site/_reports/**"] },
+    "orchestrator": { "write": ["docs/site/**", "docs/plans/**", "docs/ledger/**"] }
+  },
+  "tracks": {
+    "mcp": ["src/**", "plugin/**", "bin/**"],
+    "workflow": ["docs/site/**", ".claude/skills/code-docs/**", "scripts/docs/prompts/**"]
+  }
+}

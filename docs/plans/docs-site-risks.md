@@ -53,7 +53,7 @@ All are plain scripts under `scripts/docs/`, tests first (`test-writer`), no net
 
 ### 2.6 Preflight (R9, R10, R13, R16)
 
-`npm run docs:preflight`: (1) branch is not `main` and the tree is clean; (2) tool surface hash (names, descriptions, input schemas of all tools, from the built server) equals `docs/ledger/tool-surface.sha256`, and `npm run tools:cost` is within 1% of the baseline; (3) only one track changed since the last tagged round (plugin files versus `docs/site/**` and the docs skill); (4) machine, node version and load average recorded into the round header; (5) `npm run check` is green. Any failure stops the round and says which rule. The baseline hash is written once, by the owner's OK, when the surface is frozen.
+`npm run docs:preflight`: (1) branch is not `main` and the tree is clean; (2) tool surface hash (names, descriptions, input schemas of all tools, from the built server) equals `docs/ledger/tool-surface.json`, and `npm run tools:cost` is within 1% of the baseline; (3) only one track changed since the last tagged round (plugin files versus `docs/site/**` and the docs skill); (4) machine, node version and load average recorded into the round header; (5) `npm run check` is green. Any failure stops the round and says which rule. The baseline hash is written once, by the owner's OK, when the surface is frozen.
 
 ### 2.7 Gate packet (R10, R12, R15)
 

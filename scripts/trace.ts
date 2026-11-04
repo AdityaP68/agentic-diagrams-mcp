@@ -14,6 +14,8 @@ import { readCalls } from './trace/read.ts';
 import { renderReport } from './trace/report.ts';
 import type { Stage, SubagentInput } from './trace/types.ts';
 import { markUsed } from './trace/used.ts';
+import { Cannot } from './docs/lib.ts';
+import { readCallsFile, runIsolation } from './docs/isolation.ts';
 import { buildBenchmark } from './trace/benchmark.ts';
 import { attachServer, readServerRecords } from './trace/serverrec.ts';
 import { readTasks } from './trace/tasks.ts';
@@ -47,7 +49,12 @@ function serverRecords() {
     if (a !== '--server-dir' || !process.argv[i + 1]) return;
     const dir = resolve(process.argv[i + 1]!);
     const days = existsSync(dir)
-      ? [dir, ...readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(dir, d.name))]
+      ? [
+          dir,
+          ...readdirSync(dir, { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .map((d) => join(dir, d.name)),
+        ]
       : [];
     for (const d of days)
       for (const f of ['index.jsonl', 'failures.jsonl'])
@@ -56,8 +63,26 @@ function serverRecords() {
   return readServerRecords(texts.join('\n'));
 }
 
+function isolationOnly(): boolean {
+  const rules = arg('--assert-isolation');
+  if (!rules) return false;
+  const root = resolve(arg('--root') ?? process.cwd());
+  let code = 2;
+  try {
+    const calls = arg('--calls');
+    if (!calls) throw new Cannot('R6', '--assert-isolation needs --calls (or --session)');
+    code = runIsolation(rules, readCallsFile(resolve(root, calls)), root);
+  } catch (e) {
+    process.stderr.write(
+      `R6 cannot run: ${e instanceof Cannot ? e.message : 'internal error'}\ndocs:isolation cannot run\n`,
+    );
+  }
+  process.exit(code);
+}
+
 function main(): void {
   const session = arg('--session');
+  if (arg('--assert-isolation') && !session && isolationOnly()) return;
   if (!session) {
     console.error(
       'usage: npm run trace -- --session <transcript.jsonl | id> [--out dir] [--stage S]',
@@ -108,6 +133,17 @@ function main(): void {
   writeFileSync(join(out, 'report.txt'), report);
   writeFileSync(join(out, 'benchmark.json'), JSON.stringify(bench, null, 2) + '\n');
   console.log(report);
+  const iso = arg('--assert-isolation');
+  if (iso) {
+    try {
+      process.exitCode = runIsolation(iso, calls, resolve(arg('--root') ?? process.cwd()));
+    } catch (e) {
+      process.stderr.write(
+        `R6 cannot run: ${e instanceof Cannot ? e.message : 'internal error'}\n`,
+      );
+      process.exitCode = 2;
+    }
+  }
   console.error(
     `wrote ${out}/calls.jsonl (${calls.length}), prompts.jsonl (${prompts.length}), report.txt`,
   );

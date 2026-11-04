@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "roles": [
+    {
+      "role": "main",
+      "tools": ["*"],
+      "read": ["**"],
+      "deny": [],
+      "write": ["docs/**", "scripts/docs/**", "test/**"],
+      "bash": true
+    },
+    {
+      "contains": "question writer",
+      "tools": ["Read", "Grep", "Glob", "Write"],
+      "read": ["src/**", "test/**", "docs/knowledge/**", "README.md"],
+      "deny": ["docs/site/**"],
+      "write": ["docs/site/_questions/**"],
+      "bash": false
+    },
+    {
+      "contains": "answerer",
+      "tools": ["Read", "Grep", "Glob", "Write"],
+      "read": ["docs/site/**"],
+      "deny": ["src/**", "test/**", "docs/site/_questions/**"],
+      "write": ["docs/site/_answers/**"],
+      "bash": false
+    },
+    {
+      "contains": "critic",
+      "tools": ["Read", "Write"],
+      "read": ["docs/site/img/**", "docs/site/_captions/**"],
+      "deny": ["src/**"],
+      "write": ["docs/site/_reports/**"],
+      "bash": false
+    },
+    {
+      "contains": "inventory",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "mcp__diagram-mcp__analyze_*",
+        "mcp__diagram-mcp__query_graph"
+      ],
+      "read": ["src/**", "test/**", "docs/knowledge/**", "package.json"],
+      "deny": ["docs/site/sections/**"],
+      "write": ["docs/site/_inventory/**"],
+      "bash": false
+    },
+    {
+      "contains": "page writer",
+      "tools": ["Read", "Grep", "Glob", "Write", "Edit", "mcp__diagram-mcp__*"],
+      "read": ["src/**", "test/**", "docs/**", "README.md", "package.json"],
+      "deny": ["docs/site/_questions/**"],
+      "write": ["docs/site/sections/**", "docs/site/_work/**", "docs/site/img/**"],
+      "bash": false
+    },
+    {
+      "contains": "fact-check",
+      "tools": ["Read", "Grep", "Glob", "Write"],
+      "read": ["src/**", "test/**", "docs/**", "README.md"],
+      "deny": ["docs/site/_questions/**"],
+      "write": ["docs/site/_reports/**"],
+      "bash": false
+    }
+  ]
+}
