@@ -93,3 +93,4 @@
 - 2026-11-02: owner: do not run the whole suite for a layout fix. `npm run snapshots:update` always runs `vitest run -u` over everything (8+ min, and after a Mac sleep every e2e test times out). Run only the affected test files (`npx vitest run <files>`); a scoped `--files` option for snapshots:update is the follow-up.
 - 2026-11-04 test-writer arithmetic slip: a hand-computed mean in a fixture was wrong (1.5 not 1.0); recompute expected numbers before blaming the implementation.
 - 2026-11-04 docs guards: review of the first guards found fail-open paths in git-based checks (config in the working tree, ignored files, skip-worktree, fsmonitor, moving `--since`). Rule: any guard that asks git "what changed" runs git with a cleared env and safe config, reads its own config as protected, and refuses states that hide changes.
+- Commit messages carry no Co-Authored-By trailer (owner, 2026-11-04); this overrides the CLAUDE.md Git line.
