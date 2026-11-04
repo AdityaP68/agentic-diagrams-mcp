@@ -55,3 +55,17 @@ That is 8 tools, about 5,500 tokens (roughly 45% less), with no capability remov
 1. Cheap and safe now (no behavior change): shorten the three render descriptions to about 300 characters each (syntax is in the guide), drop render parameters nobody uses, split the flat schemas of `transform_graph` and `query_graph` per operation. Expected saving: about 2,500 tokens.
 2. Merge `list_diagram_types` into `get_syntax_guide`/catalog and `render_batch` into `render_graph`: -2 tools.
 3. Decide the analyzer consolidation with eval numbers in hand.
+
+## Go/no-go criteria and rollback (for the consolidation above)
+
+Decided before any code moves, so the result cannot be argued after the fact.
+
+**Measure first.** Run `npm run evals` on the current surface three times (results vary), then on the merged surface three times. Add 8 prompts aimed at the merged tools (a config file, a git history, a call graph, a type diagram, a graph query, a transform, a picture from a saved IR, one that needs two tools in a row).
+
+**Go** only if all hold on the merged surface: first-tool accuracy is at least the current mean minus 2 points and the worst of the three runs is no more than 5 points below the current worst; wrong-parameter errors per prompt (structured errors in the run logs) do not rise; tool cost is at least 25% lower (`npm run tools:cost`); turns per picture in the trial batch (`--tasks area:imports`, `area:calls`) rise by at most 0.3 on average.
+
+**No-go** if any fails. Then keep the separate tools for the failing intent (the most used first: `analyze_calls`, `analyze_imports`) and merge only the groups that passed (the four config analyzers, `query_graph` with `transform_graph`).
+
+**Rollback.** One commit per merged group, each tagged, so a group reverts alone. Old tool names stay as deprecated aliases for one release (same handler, description "Deprecated: use X", no schema), so the plugin skill, commands and any saved prompt keep working while the specs and e2e tests move to the new names; tests for the new names are written first. Aliases are removed only after a clean eval run without them.
+
+**Guardrails during the work.** `test/harness/context-budget.test.ts` keeps the always-loaded files capped; the tool-definition size is asserted by a test with a ceiling (set to the new measured number), so it cannot drift back up unnoticed.
