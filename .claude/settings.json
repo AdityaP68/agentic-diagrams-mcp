@@ -18,13 +18,8 @@
       "WebSearch",
       "Bash(curl*)",
       "Bash(wget*)",
-      "Bash(git push*)",
       "Read(.env*)",
       "Read(**/*.pem)",
-      "Edit(./.claude/**)",
-      "Write(./.claude/**)",
-      "Edit(./scripts/hooks/**)",
-      "Write(./scripts/hooks/**)",
       "Edit(./test/harness/context-budget.test.ts)"
     ]
   },
