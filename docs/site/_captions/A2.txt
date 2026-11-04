@@ -1,0 +1,1 @@
+Import graph of src collapsed to one node per top-level folder (188 files to 31 nodes, 130 edges); cycles are highlighted. Made from analyze_imports(path src, externals false), named arch-imports.

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "A1",
+    "tool": "render_graph",
+    "arguments": {
+      "name": "arch-containers",
+      "rankdir": "LR",
+      "graph": "inline Graph IR: 14 nodes, 15 edges, 4 groups"
+    },
+    "file": "diagram-out/2026-11-04/arch-containers-graph-1d0ff66ee753.png",
+    "caption": "Containers: the client talks stdio to one server process; all file reads and writes pass through the sandbox.",
+    "alt": "Boxes for client, launcher, server core, analyzers, Graph IR, renderers with worker threads, the read-only repository and the output directory, joined by arrows; read and write arrows pass through the sandbox.",
+    "analyzer": null
+  },
+  {
+    "id": "A2",
+    "tool": "transform_graph",
+    "arguments": {
+      "graphFile": "arch-imports-imports-f696a13d0a24.json",
+      "operations": [{ "op": "collapse", "depth": 1 }],
+      "render": true,
+      "name": "arch-imports-folders"
+    },
+    "file": "diagram-out/2026-11-04/arch-imports-folders-hlc1869c63-graph-db16b2918e1a.png",
+    "caption": "Import graph of src collapsed to one node per top-level folder (188 files to 31 nodes, 130 edges); cycles are highlighted. Made from analyze_imports(path src, externals false), named arch-imports.",
+    "alt": "Directed graph of 31 folder nodes with 130 import edges; nodes in import cycles are highlighted.",
+    "analyzer": "analyze_imports"
+  },
+  {
+    "id": "A3",
+    "tool": "analyze_calls",
+    "arguments": {
+      "path": "src/tools",
+      "mode": "forward",
+      "entry": "index.ts#registerAll",
+      "render": true,
+      "name": "arch-dispatch"
+    },
+    "file": "diagram-out/2026-11-04/arch-dispatch-graph-be1f848d32ff.png",
+    "caption": "Could not show the dispatch: registerAll calls each register function through a loop variable (dynamic receiver), so the analyzer drew only the entry node with no edges. The entry is given relative to the analyzed root (index.ts#registerAll).",
+    "alt": "A single node, registerAll, with no edges.",
+    "analyzer": "analyze_calls"
+  },
+  {
+    "id": "A4",
+    "tool": "analyze_types",
+    "arguments": { "path": "src/graph", "render": true, "maxNodes": 30, "name": "arch-ir-types" },
+    "file": "diagram-out/2026-11-04/arch-ir-types-graph-b8220fcc791e.png",
+    "caption": "Interfaces of src/graph (20 types, 2 associations). The IR types themselves are zod-inferred and the first run on src/ir found 0 types, so this is the nearest drawable view; see ir.md.",
+    "alt": "Class diagram of 20 interface boxes with fields, mostly unconnected.",
+    "analyzer": "analyze_types"
+  },
+  {
+    "id": "A5",
+    "tool": "render_diagram",
+    "arguments": {
+      "kind": "sequence",
+      "name": "arch-sequence",
+      "spec": "6 participants, 10 messages: client, tool handler, sandbox, analyzer, slot pool, worker"
+    },
+    "file": "diagram-out/2026-11-04/arch-sequence-sequence-a64540da053b.png",
+    "caption": "One call: the analyzer reads through the sandbox, a worker renders under a slot and timeout, and the handler writes through publishOut.",
+    "alt": "Sequence diagram between Client, Tool handler, Sandbox, Analyzer, Slot pool and Worker, from the tool call to the returned paths.",
+    "analyzer": null
+  },
+  {
+    "id": "A6",
+    "tool": "render_graph",
+    "arguments": {
+      "name": "arch-workers",
+      "rankdir": "LR",
+      "graph": "inline Graph IR: 11 nodes, 12 edges"
+    },
+    "file": "diagram-out/2026-11-04/arch-workers-graph-3834dc004bde.png",
+    "caption": "Worker pool: 2 active slots, a queue of 4, a worker with a 1024 MB heap, and the TIMEOUT, CANCELLED and LIMIT_EXCEEDED exits.",
+    "alt": "Flow from a tool call to slot acquisition, queue, worker spawn, timer and the three failure exits.",
+    "analyzer": null
+  },
+  {
+    "id": "A7",
+    "tool": "analyze_types",
+    "arguments": {
+      "path": "src",
+      "maxDepth": 1,
+      "render": true,
+      "maxNodes": 30,
+      "name": "arch-config-types"
+    },
+    "file": "diagram-out/2026-11-04/arch-config-types-graph-eab30284c50f.png",
+    "caption": "A 30-type sample of the root files of src (the analyzer cut nodes, edges and members, and says so). Not the config types alone: a first run with path src/config.ts failed because the path must be a directory, and the retry could not narrow to one file.",
+    "alt": "Class diagram of 30 types with 20 associations, grouped by folder.",
+    "analyzer": "analyze_types"
+  }
+]

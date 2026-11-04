@@ -19,7 +19,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`), reviewed, findings fixed with tests. Tool cost is now 8,788 tokens (rest is structure, see `docs/plans/tool-surface.md`).
 
-**Next: docs site** (`docs/plans/docs-site.md`): 0.5 trace and 0.6 guards (`npm run docs:*`, tag `docs-guards`) done; pilot plan `docs/plans/docs-pilot.md` (tag `docs-pilot-plan`), setup done on branch `docs-pilot` (tag `docs-round-0`); round 1 waits for a clean tree and load below 6 (`npm run docs:preflight`). Per-task gate: `npm run check:changed`; full check before commit and tag.
+**Next: docs site** (`docs/plans/docs-site.md`): 0.5 trace and 0.6 guards (`npm run docs:*`, tag `docs-guards`) done; pilot plan `docs/plans/docs-pilot.md` (tag `docs-pilot-plan`), setup done on branch `docs-pilot` (tag `docs-round-0`); round 1 done (tag `docs-round-1`, gate packet `docs/site/_gate/docs-pilot.md`: FAIL, 1 HIGH + 8 MEDIUM findings, owner decides next); preflight needs a clean tree and low load. Per-task gate: `npm run check:changed`; full check before commit and tag.
 
 ## Where we left off (2026-11-02)
 

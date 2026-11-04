@@ -1,0 +1,47 @@
+[
+  {
+    "id": "O1",
+    "tool": "render_diagram",
+    "arguments": {
+      "kind": "layer-stack",
+      "name": "overview-layers",
+      "preview": false,
+      "spec": "see the source file beside the render (overview-layers-layer-stack-41f5f819679b.json): 8 rows from Claude Code plugin down to Sandbox"
+    },
+    "file": "overview-layers-layer-stack-41f5f819679b.png",
+    "svg": "overview-layers-layer-stack-41f5f819679b.svg",
+    "source": "overview-layers-layer-stack-41f5f819679b.json",
+    "caption": "Read top to bottom. The highlighted Graph IR row is the only thing analyzers and renderers share; nothing crosses it any other way.",
+    "alt": "A stack of eight horizontal layers: the Claude Code plugin, the process entry and network guard, the MCP server and tool registry, analyzers beside authoring, the Graph IR, renderers beside the SVG kit and Mermaid export, and the sandbox."
+  },
+  {
+    "id": "O2",
+    "tool": "render_graph",
+    "arguments": {
+      "name": "overview-context",
+      "preview": false,
+      "rankdir": "LR",
+      "graph": "5 nodes (User, Claude Code, plugin, server, file system) and 5 labelled edges; see the .dot source beside the render"
+    },
+    "file": "overview-context-graph-089cb66c0f0f.png",
+    "svg": "overview-context-graph-089cb66c0f0f.svg",
+    "source": "overview-context-graph-089cb66c0f0f.dot",
+    "caption": "Follow the arrows from the user to the file system. The only outward arrow from the server goes to local files; there is no network box.",
+    "alt": "Left-to-right context diagram: a user asks Claude Code, which loads the plugin and talks to the server over stdio; the plugin starts the server; the server reads code and writes images in the file system."
+  },
+  {
+    "id": "O3",
+    "tool": "render_diagram",
+    "arguments": {
+      "kind": "sequence",
+      "name": "overview-tool-call",
+      "preview": false,
+      "spec": "see the source file beside the render (overview-tool-call-sequence-6e5d8435c01f.json): 5 participants, 9 messages"
+    },
+    "file": "overview-tool-call-sequence-6e5d8435c01f.png",
+    "svg": "overview-tool-call-sequence-6e5d8435c01f.svg",
+    "source": "overview-tool-call-sequence-6e5d8435c01f.json",
+    "caption": "One render_graph call from request to result. The handler checks the input first, renders in memory, and only then writes files through the sandbox.",
+    "alt": "Sequence diagram with five lifelines: Claude Code calls the server, which dispatches to the render_graph handler; the handler parses the graph, asks the layout and PNG engine to render, writes files via the sandbox, and returns paths and stats."
+  }
+]

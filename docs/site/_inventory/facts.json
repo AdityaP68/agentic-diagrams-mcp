@@ -1,0 +1,463 @@
+{
+  "generated": "2026-11-04",
+  "graphs": {
+    "filesystem": "diagram-out/2026-11-04/fs-repo-fs-none-8eb8deeb5d7b.json",
+    "imports": "diagram-out/2026-11-04/imports-src-imports-f696a13d0a24.json",
+    "imports_collapsed_by_folder": "diagram-out/2026-11-04/imports-src-folders-transform-61a925a5a0e0.json",
+    "types": "diagram-out/2026-11-04/types-src-types-311986c9b635.json",
+    "calls": "diagram-out/2026-11-04/calls-src-calls-637013bee392.json",
+    "calls_forward_registerAll": "diagram-out/2026-11-04/calls-dispatch-calls-8b0ab4f062e2.json",
+    "calls_register_functions": "diagram-out/2026-11-04/calls-register-fns-transform-efde25363831.json"
+  },
+  "tool_notes": [
+    {
+      "tool": "analyze_calls",
+      "error_code": "INVALID_INPUT",
+      "what": "entry 'src/tools/index.ts#registerAll' matched no function (entry path is relative to the analyzed root 'src'). Retried with 'tools/index.ts#registerAll'.",
+      "outcome": "Retry worked but returned only the entry node with 0 edges: registerAll calls each register through a loop variable (dynamic receiver), so the dispatcher edges are not resolved. Used the call graph of all 'register' functions (transform_graph filter) for their line numbers, and Read for the registerTool lines."
+    },
+    {
+      "tool": "analyze_imports / analyze_types / analyze_calls",
+      "error_code": "none",
+      "what": "analyze_imports reports 1 syntax-error parse status for src/parse/types.ts; the same file is counted in analyze_types and analyze_calls syntaxErrors:1. analyze_calls kept 400 nodes of 372+ functions (truncated: nodes, edges). analyze_types truncated members.",
+      "outcome": "Used only for structure; counts below come from analyze_imports (188 src files, 35605 loc, 766 imports, 2 import cycles of 6 nodes) and analyze_types (319 types: 23 class, 292 interface, 4 type)."
+    }
+  ],
+  "stats": {
+    "src_files": 188,
+    "src_loc": 35605,
+    "types": { "class": 23, "interface": 292, "type": 4 },
+    "import_cycles": 2
+  },
+  "modules": [
+    {
+      "name": "src (root files)",
+      "purpose": "Process entry, server factory, config loading, error type, read sandbox, request context, worker slots and tool-call recording.",
+      "entry": "src/index.ts:1",
+      "also": [
+        "src/server.ts:10 createServer",
+        "src/config.ts:76 loadConfig",
+        "src/errors.ts:1",
+        "src/sandbox.ts:1",
+        "src/request-context.ts:1",
+        "src/worker-slots.ts:1",
+        "src/record.ts:1",
+        "src/catalog.ts:1",
+        "src/catalog-tools.ts:1"
+      ]
+    },
+    {
+      "name": "src/tools",
+      "purpose": "MCP tool registration: one file per tool (or per milestone group) plus shared context and the registry.",
+      "entry": "src/tools/index.ts:14 registerAll"
+    },
+    {
+      "name": "src/ir",
+      "purpose": "Graph IR zod schema, the only contract between analyzers and renderers.",
+      "entry": "src/ir/schema.ts:1"
+    },
+    {
+      "name": "src/graph",
+      "purpose": "Graph IR file I/O, queries (cycles, fan, paths, layers), transforms (collapse, filter, focus, reduce), glob matching and the graph render entry.",
+      "entry": "src/graph/io.ts:1",
+      "also": [
+        "src/graph/query.ts:1",
+        "src/graph/transform.ts:1",
+        "src/graph/render.ts:1",
+        "src/graph/scc.ts:1"
+      ]
+    },
+    {
+      "name": "src/fs",
+      "purpose": "Read-only filesystem walker and folder tree renderers (tree, treemap, sunburst).",
+      "entry": "src/fs/analyze.ts:1",
+      "also": ["src/fs/walk.ts:1", "src/fs/render/index.ts:1"]
+    },
+    {
+      "name": "src/parse",
+      "purpose": "Tree-sitter WASM parsing pool and symbol extraction for TypeScript, JavaScript, Python and Java.",
+      "entry": "src/parse/extract.ts:1",
+      "also": ["src/parse/symbols.ts:1", "src/parse/pool.ts:1", "src/parse/loader.ts:1"]
+    },
+    {
+      "name": "src/imports",
+      "purpose": "Import graph analyzer with TS/JS, Python and Java resolution.",
+      "entry": "src/imports/analyze.ts:1",
+      "also": ["src/imports/build.ts:1", "src/imports/resolve-js.ts:1"]
+    },
+    {
+      "name": "src/symbols",
+      "purpose": "Shared symbol table loading and ids for the call and type analyzers.",
+      "entry": "src/symbols/index.ts:1"
+    },
+    {
+      "name": "src/calls",
+      "purpose": "Static call graph analyzer (forward, reverse, all modes).",
+      "entry": "src/calls/analyze.ts:1",
+      "also": ["src/calls/build.ts:1", "src/calls/resolve.ts:1"]
+    },
+    {
+      "name": "src/types",
+      "purpose": "Class and interface diagram analyzer.",
+      "entry": "src/types/analyze.ts:1",
+      "also": ["src/types/build.ts:1"]
+    },
+    {
+      "name": "src/schema",
+      "purpose": "SQL DDL lexer and parser, ER and dependency graph analyzer.",
+      "entry": "src/schema/index.ts:1",
+      "also": ["src/schema/lex.ts:1", "src/schema/parse.ts:1"]
+    },
+    {
+      "name": "src/infra",
+      "purpose": "Infra analyzers: docker-compose, Kubernetes, Helm, Terraform HCL, CI workflows.",
+      "entry": "src/infra/index.ts:1",
+      "also": [
+        "src/infra/compose.ts:1",
+        "src/infra/k8s.ts:1",
+        "src/infra/helm.ts:1",
+        "src/infra/terraform.ts:1",
+        "src/infra/hcl.ts:1",
+        "src/infra/ci.ts:1"
+      ]
+    },
+    {
+      "name": "src/bpmn",
+      "purpose": "BPMN 2.0 XML analyzer.",
+      "entry": "src/bpmn/index.ts:1",
+      "also": ["src/bpmn/scan.ts:1"]
+    },
+    {
+      "name": "src/openapi",
+      "purpose": "OpenAPI 3.x and Swagger 2 analyzer.",
+      "entry": "src/openapi/index.ts:1"
+    },
+    {
+      "name": "src/gitlog",
+      "purpose": "Git history analyzer using a hardened subprocess over a shadow gitdir.",
+      "entry": "src/gitlog/analyze.ts:1",
+      "also": ["src/gitlog/exec.ts:1", "src/gitlog/repo.ts:1"]
+    },
+    {
+      "name": "src/m7a",
+      "purpose": "Shared pipeline for the infra, schema, BPMN, OpenAPI analyzers: file discovery, worker pool, YAML safety, IR helpers.",
+      "entry": "src/m7a/run.ts:1",
+      "also": [
+        "src/m7a/pool.ts:1",
+        "src/m7a/worker.ts:1",
+        "src/m7a/files.ts:1",
+        "src/m7a/safe-yaml.ts:1"
+      ],
+      "note": "folder name carries a milestone code (see docs/plans/naming-cleanup.md)"
+    },
+    {
+      "name": "src/render",
+      "purpose": "Rendering engine: Graphviz WASM and ELK layout, SVG theme and fonts, resvg PNG, worker pool, plus the data-structure and trace SVG kit.",
+      "entry": "src/render/index.ts:1",
+      "also": [
+        "src/render/dot.ts:1",
+        "src/render/elk.ts:1",
+        "src/render/pool.ts:1",
+        "src/render/theme.ts:1",
+        "src/render/custom.ts:1",
+        "src/render/m5/index.ts:1"
+      ],
+      "note": "subfolder m5 carries a milestone code"
+    },
+    {
+      "name": "src/diagrams",
+      "purpose": "Custom SVG diagram kinds (charts, sequence, gantt, venn, swot and more) with strict specs and validation.",
+      "entry": "src/diagrams/index.ts:1"
+    },
+    {
+      "name": "src/ds",
+      "purpose": "Data-structure and algorithm-trace builders and schemas.",
+      "entry": "src/ds/render.ts:1",
+      "also": ["src/ds/schema.ts:1", "src/ds/build/index.ts:1", "src/ds/trace/index.ts:1"]
+    },
+    {
+      "name": "src/mermaid",
+      "purpose": "Mermaid source export with escaping and a structural validator.",
+      "entry": "src/mermaid/index.ts:1",
+      "also": [
+        "src/mermaid/validate.ts:1",
+        "src/mermaid/graph-types.ts:1",
+        "src/mermaid/native-types.ts:1"
+      ]
+    },
+    {
+      "name": "src/authoring",
+      "purpose": "Authoring guides and input validation behind diagram_catalog and validate_diagram.",
+      "entry": "src/authoring/guides.ts:1",
+      "also": ["src/authoring/validate.ts:1"]
+    },
+    {
+      "name": "src/catalog-status",
+      "purpose": "Per-area availability flags for the diagram catalog.",
+      "entry": "src/catalog-status/index.ts:1",
+      "note": "files named after milestone codes"
+    }
+  ],
+  "tools": [
+    { "name": "diagram_catalog", "handler": "src/tools/diagram-catalog.ts:10" },
+    { "name": "validate_diagram", "handler": "src/tools/validate-diagram.ts:9" },
+    { "name": "render_graph", "handler": "src/tools/render-graph.ts:16" },
+    { "name": "analyze_filesystem", "handler": "src/tools/analyze-filesystem.ts:6" },
+    { "name": "analyze_imports", "handler": "src/tools/analyze-imports.ts:13" },
+    { "name": "query_graph", "handler": "src/tools/query-graph.ts:81" },
+    { "name": "transform_graph", "handler": "src/tools/transform-graph.ts:70" },
+    { "name": "render_data_structure", "handler": "src/tools/render-data-structure.ts:10" },
+    { "name": "render_algorithm_trace", "handler": "src/tools/render-algorithm-trace.ts:10" },
+    { "name": "render_diagram", "handler": "src/tools/m6.ts:45" },
+    { "name": "analyze_schema", "handler": "src/tools/m7a.ts:109" },
+    { "name": "analyze_infra", "handler": "src/tools/m7a.ts:128" },
+    { "name": "analyze_bpmn", "handler": "src/tools/m7a.ts:146" },
+    { "name": "analyze_openapi", "handler": "src/tools/m7a.ts:158" },
+    { "name": "analyze_git", "handler": "src/tools/m7a.ts:183" },
+    { "name": "analyze_calls", "handler": "src/tools/analyze-calls.ts:30" },
+    { "name": "analyze_types", "handler": "src/tools/analyze-types.ts:7" },
+    { "name": "export_mermaid", "handler": "src/tools/m8.ts:14" }
+  ],
+  "tool_registry": {
+    "dispatcher": "src/tools/index.ts:14",
+    "server_factory": "src/server.ts:10",
+    "process_entry": "src/index.ts:1",
+    "bin": "bin/diagram-mcp.mjs:1",
+    "note": "handler lines for tools whose file has a single register function point at that function (the registerTool call is a few lines later)"
+  },
+  "config": {
+    "file": {
+      "name": "diagram-mcp.config.json",
+      "loader": "src/config.ts:76",
+      "schema": "src/config.ts:26",
+      "max_bytes_const": "src/config.ts:8"
+    },
+    "keys": [
+      { "key": "readRoots", "at": "src/config.ts:27" },
+      { "key": "outDir", "at": "src/config.ts:28" },
+      { "key": "outLayout", "at": "src/config.ts:29" },
+      { "key": "style", "at": "src/config.ts:30" },
+      { "key": "limits", "at": "src/config.ts:31" },
+      { "key": "limits.maxNodes", "at": "src/config.ts:12" },
+      { "key": "limits.maxEdges", "at": "src/config.ts:13" },
+      { "key": "limits.maxFiles", "at": "src/config.ts:14" },
+      { "key": "limits.maxFileBytes", "at": "src/config.ts:15" },
+      { "key": "limits.timeoutMs", "at": "src/config.ts:16" }
+    ],
+    "env": [
+      { "name": "DIAGRAM_MCP_CONFIG", "at": "src/config.ts:80" },
+      { "name": "DIAGRAM_MCP_READ_ROOTS", "at": "src/config.ts:124" },
+      { "name": "DIAGRAM_MCP_OUT_DIR", "at": "src/config.ts:144" },
+      { "name": "DIAGRAM_MCP_TIMEOUT_MS", "at": "src/config.ts:172" },
+      { "name": "DIAGRAM_MCP_OUT_LAYOUT", "at": "src/config.ts:180" },
+      { "name": "DIAGRAM_MCP_STYLE", "at": "src/config.ts:184" }
+    ]
+  },
+  "npm_scripts": {
+    "source": "package.json:10",
+    "names": [
+      "typecheck:11",
+      "lint:12",
+      "format:check:13",
+      "test:unit:14",
+      "check:changed:15",
+      "check:16",
+      "test:full:17",
+      "snapshots:update:18",
+      "ledger:19",
+      "usage:report:20",
+      "gallery:21",
+      "showcase:22",
+      "ledger:report:23",
+      "trace:24",
+      "docs:preflight:25",
+      "docs:budget:26",
+      "docs:scope:27",
+      "docs:leaks:28",
+      "docs:lock:29",
+      "docs:claims:30",
+      "docs:stale:31",
+      "docs:gate:32",
+      "build:33",
+      "start:34",
+      "schema:export:35",
+      "schema:check:36",
+      "catalog:matrix:37",
+      "evals:38",
+      "tools:cost:39",
+      "coverage:40",
+      "mutation:41",
+      "perf:42",
+      "evidence:43",
+      "evidence:check:44",
+      "clean-clone:45",
+      "net:capture:46",
+      "net:linux:47",
+      "plugin:pack:48",
+      "plugin:validate:49",
+      "trial:setup:50",
+      "trial:probe:51",
+      "trial:selftest:52",
+      "trial:run:53",
+      "trial:report:54",
+      "trial:sheet:55",
+      "trial:rescore:56",
+      "trial:pictures:57"
+    ],
+    "format": "name:line in package.json"
+  },
+  "skills": {
+    "project": [
+      { "name": "add-analyzer", "path": ".claude/skills/add-analyzer/SKILL.md:1" },
+      { "name": "add-renderer", "path": ".claude/skills/add-renderer/SKILL.md:1" },
+      { "name": "dep-vetting", "path": ".claude/skills/dep-vetting/SKILL.md:1" },
+      { "name": "pre-review-checklist", "path": ".claude/skills/pre-review-checklist/SKILL.md:1" },
+      { "name": "svg-style-guide", "path": ".claude/skills/svg-style-guide/SKILL.md:1" },
+      { "name": "test-protocol", "path": ".claude/skills/test-protocol/SKILL.md:1" },
+      { "name": "token-ledger", "path": ".claude/skills/token-ledger/SKILL.md:1" }
+    ],
+    "plugin": [{ "name": "diagrams", "path": "plugin/skills/diagrams/SKILL.md:1" }]
+  },
+  "commands": {
+    "project": [
+      { "name": "ledger-report", "path": ".claude/commands/ledger-report.md:1" },
+      { "name": "milestone-status", "path": ".claude/commands/milestone-status.md:1" }
+    ],
+    "plugin": [
+      { "name": "diagram", "path": "plugin/commands/diagram.md:1" },
+      { "name": "diagram-calls", "path": "plugin/commands/diagram-calls.md:1" },
+      { "name": "diagram-git", "path": "plugin/commands/diagram-git.md:1" },
+      { "name": "diagram-imports", "path": "plugin/commands/diagram-imports.md:1" },
+      { "name": "diagram-infra", "path": "plugin/commands/diagram-infra.md:1" },
+      { "name": "diagram-schema", "path": "plugin/commands/diagram-schema.md:1" },
+      { "name": "diagram-tree", "path": "plugin/commands/diagram-tree.md:1" },
+      { "name": "diagram-types", "path": "plugin/commands/diagram-types.md:1" }
+    ]
+  },
+  "plugin": {
+    "manifest": "plugin/.claude-plugin/plugin.json:1",
+    "mcp_config": "plugin/.mcp.json:1",
+    "server_launcher": "plugin/server.mjs:1",
+    "marketplace": ".claude-plugin/marketplace.json:1",
+    "repo_mcp_config": ".mcp.json:1"
+  },
+  "agents": [
+    { "name": "dep-vetter", "path": ".claude/agents/dep-vetter.md:1" },
+    { "name": "explorer", "path": ".claude/agents/explorer.md:1" },
+    { "name": "fixture-builder", "path": ".claude/agents/fixture-builder.md:1" },
+    { "name": "reviewer", "path": ".claude/agents/reviewer.md:1" },
+    { "name": "test-writer", "path": ".claude/agents/test-writer.md:1" }
+  ],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "script": "scripts/hooks/session-start.mjs:1",
+      "configured_at": ".claude/settings.json:32"
+    },
+    {
+      "event": "PreToolUse (Write|Edit|MultiEdit|NotebookEdit)",
+      "script": "scripts/hooks/guard-write.mjs:1",
+      "configured_at": ".claude/settings.json:42"
+    },
+    {
+      "event": "PostToolUse (Write|Edit|MultiEdit)",
+      "script": "scripts/hooks/post-edit.mjs:1",
+      "configured_at": ".claude/settings.json:53"
+    },
+    {
+      "event": "Stop",
+      "script": "scripts/hooks/stop-check.mjs:1",
+      "configured_at": ".claude/settings.json:65"
+    },
+    {
+      "event": "SubagentStop",
+      "script": "scripts/hooks/subagent-stop.mjs:1",
+      "configured_at": ".claude/settings.json:76"
+    },
+    {
+      "event": "(helper, not an event)",
+      "script": "scripts/hooks/guard-bash.mjs:1; scripts/hooks/lib.mjs:1",
+      "configured_at": "not in .claude/settings.json"
+    }
+  ],
+  "settings": {
+    "permissions": ".claude/settings.json:2",
+    "sandbox": ".claude/settings.json:87",
+    "network_guard": "scripts/no-network.cjs:1"
+  },
+  "test_folders": {
+    "root": "test",
+    "files_total": 344,
+    "folders": [
+      { "path": "test/docs-guards", "files": 10 },
+      { "path": "test/dogfood", "files": 1 },
+      { "path": "test/e2e", "files": 18 },
+      { "path": "test/evals", "files": 1 },
+      { "path": "test/explicit-use", "files": 6 },
+      { "path": "test/fixtures", "files": 5 },
+      { "path": "test/fs", "files": 2 },
+      { "path": "test/fuzz", "files": 1 },
+      { "path": "test/gallery", "files": 1 },
+      { "path": "test/golden", "files": 148 },
+      { "path": "test/graph", "files": 3 },
+      { "path": "test/harness", "files": 6 },
+      { "path": "test/helpers", "files": 23 },
+      { "path": "test/imports", "files": 5 },
+      { "path": "test/layer-stack", "files": 1 },
+      { "path": "test/layout", "files": 1 },
+      { "path": "test/line-style", "files": 5 },
+      { "path": "test/m10", "files": 1 },
+      { "path": "test/m11", "files": 6 },
+      { "path": "test/m12", "files": 1 },
+      { "path": "test/m13", "files": 2 },
+      { "path": "test/m5", "files": 4 },
+      { "path": "test/m6", "files": 10 },
+      { "path": "test/m7a", "files": 10 },
+      { "path": "test/m7b", "files": 7 },
+      { "path": "test/m9", "files": 5 },
+      { "path": "test/mermaid", "files": 4 },
+      { "path": "test/parse", "files": 1 },
+      { "path": "test/render", "files": 3 },
+      { "path": "test/security", "files": 4 },
+      { "path": "test/trace", "files": 15 },
+      { "path": "test/trial", "files": 9 },
+      { "path": "test/trials", "files": 15 },
+      { "path": "test/unit", "files": 4 },
+      { "path": "test/wide-graphs", "files": 6 }
+    ],
+    "config": "vitest.config.ts:1",
+    "note": "line is 1 for folders; counts are files per folder including subfolders. Several folder names carry milestone codes."
+  },
+  "other_dirs": [
+    {
+      "path": "scripts",
+      "purpose": "Dev scripts: gates, ledger, showcase, trial, trace, docs guards, hooks.",
+      "files": 84,
+      "path_line": "scripts/run-guarded.mjs:1"
+    },
+    {
+      "path": "scripts/docs",
+      "purpose": "Docs-site guards (preflight, budget, scope, leaks, lock, claims, stale, gate) and prompts.",
+      "files": 24,
+      "path_line": "scripts/docs/gate.ts:1"
+    },
+    {
+      "path": "schema",
+      "purpose": "Exported JSON Schema of the Graph IR.",
+      "files": 1,
+      "path_line": "schema/graph-ir.schema.json:1"
+    },
+    {
+      "path": "assets/fonts",
+      "purpose": "Bundled DejaVu fonts for local text measurement and PNG.",
+      "files": 4,
+      "path_line": "assets/fonts/README-DejaVu.md:1"
+    },
+    {
+      "path": "bin",
+      "purpose": "CLI launcher for the built server.",
+      "files": 1,
+      "path_line": "bin/diagram-mcp.mjs:1"
+    }
+  ]
+}

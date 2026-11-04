@@ -1,0 +1,1 @@
+Could not show the dispatch: registerAll calls each register function through a loop variable (dynamic receiver), so the analyzer drew only the entry node with no edges. The entry is given relative to the analyzed root (index.ts#registerAll).

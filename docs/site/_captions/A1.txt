@@ -1,0 +1,1 @@
+Containers: the client talks stdio to one server process; all file reads and writes pass through the sandbox.

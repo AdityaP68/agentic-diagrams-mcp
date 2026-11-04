@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q1",
+      "kind": "where",
+      "question": "Where is the Graph IR (the contract between analyzers and renderers) defined?",
+      "answer": "As zod schemas in src/ir/schema.ts (NodeSchema, EdgeSchema, GroupSchema, GraphSchema); the JSON Schema is derived by graphJsonSchema() in the same file.",
+      "source": "src/ir/schema.ts:1"
+    },
+    {
+      "id": "Q2",
+      "kind": "where",
+      "question": "Where are the MCP tools registered with the server?",
+      "answer": "registerAll() in src/tools/index.ts calls each tool module's register(ctx); createServer() in src/server.ts invokes it.",
+      "source": "src/tools/index.ts:14"
+    },
+    {
+      "id": "Q3",
+      "kind": "where",
+      "question": "Where is the McpServer instance created?",
+      "answer": "createServer(config) in src/server.ts builds McpServer named 'diagram-mcp' (version 0.1.0) and registers all tools.",
+      "source": "src/server.ts:10"
+    },
+    {
+      "id": "Q4",
+      "kind": "where",
+      "question": "Where is the configuration (config file plus DIAGRAM_MCP_* env vars) loaded?",
+      "answer": "loadConfig() in src/config.ts.",
+      "source": "src/config.ts:76"
+    },
+    {
+      "id": "Q5",
+      "kind": "where",
+      "question": "Where are the filename patterns for files treated as secrets defined?",
+      "answer": "SECRET_NAME, SECRET_DIRS and SECRET_PATHS in src/sandbox.ts, applied by isSecretPath().",
+      "source": "src/sandbox.ts:35"
+    },
+    {
+      "id": "Q6",
+      "kind": "where",
+      "question": "Where does the server actually write output files?",
+      "answer": "Sandbox.writeOutFile() in src/sandbox.ts, the only write path, restricted to a plain filename in the output dir.",
+      "source": "src/sandbox.ts:472"
+    },
+    {
+      "id": "Q7",
+      "kind": "where",
+      "question": "Where is the runtime network guard implemented?",
+      "answer": "scripts/no-network.cjs, loaded via NODE_OPTIONS --require; it throws ENETBLOCKED for non-loopback network attempts.",
+      "source": "scripts/no-network.cjs:1"
+    },
+    {
+      "id": "Q8",
+      "kind": "where",
+      "question": "Where is the structured error type with codes like PATH_DENIED defined?",
+      "answer": "DiagramError and the ErrorCode union in src/errors.ts.",
+      "source": "src/errors.ts:24"
+    },
+    {
+      "id": "Q9",
+      "kind": "where",
+      "question": "Where are the checks against look-alike dots/slashes and control characters in input paths?",
+      "answer": "The LOOKALIKES and CONTROL regexes at the top of src/sandbox.ts, used by resolveReadPath().",
+      "source": "src/sandbox.ts:29"
+    },
+    {
+      "id": "Q10",
+      "kind": "where",
+      "question": "Where is untrusted graph input validated against the configured node and edge limits?",
+      "answer": "parseGraph() in src/tools/context.ts (count pre-check, GraphSchema parse, then assertGraphLimits).",
+      "source": "src/tools/context.ts:38"
+    },
+    {
+      "id": "Q11",
+      "kind": "how",
+      "question": "How do the env vars and the config file combine for read roots?",
+      "answer": "DIAGRAM_MCP_READ_ROOTS, if non-empty, is used; otherwise file.readRoots (default '.'). Env wins over file.",
+      "source": "src/config.ts:124"
+    },
+    {
+      "id": "Q12",
+      "kind": "how",
+      "question": "How does GraphSchema detect cycles in the group hierarchy?",
+      "answer": "A linear walk over the parent forest with per-group state (1 = on current path, 2 = known acyclic); groups on a repeated path are marked cyclic.",
+      "source": "src/ir/schema.ts:120"
+    },
+    {
+      "id": "Q13",
+      "kind": "how",
+      "question": "How does Sandbox.readFile avoid following symlinks or blocking on a FIFO?",
+      "answer": "It opens with O_RDONLY | O_NOFOLLOW | O_NONBLOCK, then checks fstat is a regular file and enforces the size cap on the open fd.",
+      "source": "src/sandbox.ts:233"
+    },
+    {
+      "id": "Q14",
+      "kind": "how",
+      "question": "How do tool handlers turn thrown errors into results?",
+      "answer": "safe() wraps the handler in try/catch, runs it under withRequestSignal, and converts errors with toToolResult.",
+      "source": "src/tools/context.ts:27"
+    },
+    {
+      "id": "Q15",
+      "kind": "how",
+      "question": "How does the 'daily' output layout choose its folder?",
+      "answer": "day() formats the local date as YYYY-MM-DD from the injected or real clock, and caches it in the request store so a call uses one folder.",
+      "source": "src/sandbox.ts:135"
+    },
+    {
+      "id": "Q16",
+      "kind": "how",
+      "question": "How does writeOutFile reject hard-linked targets and swapped folders?",
+      "answer": "After opening, it throws if fstat nlink > 1, and checks the real parent dir still equals outDir/day, unlinking the target if not.",
+      "source": "src/sandbox.ts:489"
+    },
+    {
+      "id": "Q17",
+      "kind": "how",
+      "question": "How does readOutFile find a file given a bare filename in the daily layout?",
+      "answer": "It tries today's folder, then up to 60 older day folders (newest first), then the flat outDir; 'day/file' names a folder explicitly.",
+      "source": "src/sandbox.ts:401"
+    },
+    {
+      "id": "Q18",
+      "kind": "how",
+      "question": "How does the IR reject attribute names like __proto__?",
+      "answer": "A z.preprocess on the raw input pushes an issue for any own key in FORBIDDEN_KEYS, because z.record would silently drop __proto__.",
+      "source": "src/ir/schema.ts:34"
+    },
+    {
+      "id": "Q19",
+      "kind": "how",
+      "question": "How does parseGraph treat edges written with from/to?",
+      "answer": "applyEdgeAliases() reads them as source/target and records fixups; if validation then fails, the error message notes the aliasing.",
+      "source": "src/tools/context.ts:45"
+    },
+    {
+      "id": "Q20",
+      "kind": "how",
+      "question": "How does resolveReadPath handle a missing path that sits under a symlink pointing outside the roots?",
+      "answer": "On ENOENT/ENOTDIR it resolves the longest existing prefix with realPrefix; if that is outside the roots it reports PATH_DENIED, else NOT_FOUND, so outside existence is not leaked.",
+      "source": "src/sandbox.ts:204"
+    },
+    {
+      "id": "Q21",
+      "kind": "why",
+      "question": "What is the default node limit and the hard maximum?",
+      "answer": "Default maxNodes is 2,000 (config); the hard schema cap MAX_NODES is 50,000.",
+      "source": "src/config.ts:12"
+    },
+    {
+      "id": "Q22",
+      "kind": "why",
+      "question": "What is the default max size of a file an analyzer reads?",
+      "answer": "maxFileBytes defaults to 2,000,000 bytes, configurable up to 50,000,000.",
+      "source": "src/config.ts:15"
+    },
+    {
+      "id": "Q23",
+      "kind": "why",
+      "question": "What is the default per-call timeout and its ceiling?",
+      "answer": "timeoutMs defaults to 30,000 ms with a maximum of 600,000 ms.",
+      "source": "src/config.ts:16"
+    },
+    {
+      "id": "Q24",
+      "kind": "why",
+      "question": "Why can a diagram-mcp.config.json in the working directory not widen access?",
+      "answer": "It may come from an untrusted repo, so readRoots and outDir must stay inside its directory unless the file is named by DIAGRAM_MCP_CONFIG or env vars are used.",
+      "source": "src/config.ts:71"
+    },
+    {
+      "id": "Q25",
+      "kind": "why",
+      "question": "What limit applies to the size of the config file itself?",
+      "answer": "MAX_CONFIG_BYTES is 64 KiB; larger files raise LIMIT_EXCEEDED.",
+      "source": "src/config.ts:8"
+    },
+    {
+      "id": "Q26",
+      "kind": "why",
+      "question": "How deep may IR groups nest?",
+      "answer": "MAX_GROUP_DEPTH is 32; deeper nesting is a validation issue.",
+      "source": "src/ir/schema.ts:8"
+    },
+    {
+      "id": "Q27",
+      "kind": "why",
+      "question": "What per-file limits apply when parsing imports?",
+      "answer": "At most 5,000 imports per file, 1,000 characters per specifier, and a 4,000 ms parse timeout per file.",
+      "source": "src/parse/types.ts:57"
+    },
+    {
+      "id": "Q28",
+      "kind": "why",
+      "question": "Why does failures.jsonl stop growing at 1 MB?",
+      "answer": "So a loop of bad calls cannot fill the disk; appendLine skips writing once the file reaches MAX_FAILURES_BYTES (1,000,000).",
+      "source": "src/sandbox.ts:115"
+    },
+    {
+      "id": "Q29",
+      "kind": "why",
+      "question": "Which output file extensions and name shapes are allowed?",
+      "answer": "Extensions .svg .png .pdf .dot .mmd .d2 .json .md; names match /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/ and may not contain '..'.",
+      "source": "src/sandbox.ts:47"
+    },
+    {
+      "id": "Q30",
+      "kind": "why",
+      "question": "Why does dotted() rebuild names from identifier tokens instead of copying node.text?",
+      "answer": "So comments, whitespace or other file text inside a syntax node cannot reach an id or label; non-identifier content yields undefined.",
+      "source": "src/parse/symbols.ts:71"
+    }
+  ]
+}

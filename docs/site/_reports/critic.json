@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "id": "O1",
+      "pass": true,
+      "reason": "Layer stack fits the layering question, 9 boxes, readable, highlighted Graph IR row matches the caption."
+    },
+    {
+      "id": "O2",
+      "pass": true,
+      "reason": "Context flow of 5 nodes with no network box matches the caption; very wide so text is small at page width, but legible."
+    },
+    {
+      "id": "O3",
+      "pass": true,
+      "reason": "Sequence diagram is the right kind for one call, 5 lifelines, clear, and matches the caption's check-then-render-then-write order."
+    },
+    {
+      "id": "A1",
+      "pass": false,
+      "reason": "About 20 boxes in a 2100px-wide image so text shrinks to unreadable at page width, and long looping edges with duplicate 'write' labels make flows hard to follow."
+    },
+    {
+      "id": "A2",
+      "pass": false,
+      "reason": "31 nodes and 130 edges form an unreadable hairball with overlapping red cycle edges, and the 'm7a' milestone-code node name conflicts with the naming rules."
+    },
+    {
+      "id": "A3",
+      "pass": false,
+      "reason": "Shows a single 'registerAll' box with no edges, so it does not answer a call-graph question; the caption admits the failure."
+    },
+    {
+      "id": "A4",
+      "pass": false,
+      "reason": "A class diagram of 20 disconnected boxes with only 2 arrows and no members conveys almost no structure, though the caption is honest about it."
+    },
+    {
+      "id": "A5",
+      "pass": true,
+      "reason": "Sequence diagram of 6 lifelines is the right kind for the analyze-render-write flow, readable, and matches the caption."
+    },
+    {
+      "id": "A6",
+      "pass": true,
+      "reason": "Flowchart of 11 nodes fits the pool, queue and exits question and matches the caption; wide image makes text small but it stays legible."
+    },
+    {
+      "id": "A7",
+      "pass": false,
+      "reason": "30 type boxes with edges routing through other boxes and many isolated nodes are hard to read, and it contains the 'm7a' milestone-code cluster; weak answer to the caption's question."
+    },
+    {
+      "id": "P1",
+      "pass": true,
+      "reason": "Folder tree with size bars is the right kind for a one-level src listing, about 30 rows, readable, and matches the caption."
+    },
+    {
+      "id": "P2",
+      "pass": true,
+      "reason": "Treemap suits LOC per folder and matches the caption; a few small cells have truncated labels but the large ones read clearly."
+    },
+    {
+      "id": "P3",
+      "pass": false,
+      "reason": "Bar chart labels only 6 of about 35 bars on the x-axis, so readers cannot tell which folder the tall spike is, and bars have no value labels."
+    },
+    {
+      "id": "P4",
+      "pass": false,
+      "reason": "A pie with one 88% slice and five unlabeled slivers adds little, and the legend text 'EPL-2.0 OR...' is cut off; a sorted bar or table would suit better."
+    }
+  ]
+}

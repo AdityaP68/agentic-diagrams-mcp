@@ -1,0 +1,45 @@
+{
+  "id": "m8-config-types",
+  "turns_hint": 1,
+  "nodes": [
+    {
+      "id": "LimitsSchema",
+      "at": "src/config.ts:10",
+      "fields": ["maxNodes", "maxEdges", "maxFiles", "maxFileBytes", "timeoutMs"]
+    },
+    {
+      "id": "FileConfigSchema",
+      "at": "src/config.ts:26",
+      "fields": ["readRoots?", "outDir?", "outLayout?", "style?", "limits?"]
+    },
+    {
+      "id": "Config",
+      "at": "src/config.ts:34",
+      "fields": ["readRoots", "outDir", "outLayout?", "style?", "limits"]
+    },
+    { "id": "LoadOptions", "at": "src/config.ts:46", "fields": ["cwd?", "env?"] },
+    { "id": "loadConfig", "at": "src/config.ts:76", "fields": ["(opts: LoadOptions) => Config"] }
+  ],
+  "edges": [
+    {
+      "source": "FileConfigSchema",
+      "target": "LimitsSchema",
+      "kind": "field limits",
+      "at": "src/config.ts:31"
+    },
+    {
+      "source": "Config",
+      "target": "LimitsSchema",
+      "kind": "field limits (z.infer)",
+      "at": "src/config.ts:43"
+    },
+    { "source": "loadConfig", "target": "LoadOptions", "kind": "param", "at": "src/config.ts:76" },
+    { "source": "loadConfig", "target": "Config", "kind": "returns", "at": "src/config.ts:76" },
+    {
+      "source": "loadConfig",
+      "target": "FileConfigSchema",
+      "kind": "parses file with",
+      "at": "src/config.ts:116"
+    }
+  ]
+}

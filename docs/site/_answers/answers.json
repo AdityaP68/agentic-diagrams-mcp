@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "answers": [
+    {
+      "id": "Q1",
+      "answer": "In src/ir/schema.ts, defined once with zod; a JSON Schema is exported from the same definition (structural only).",
+      "page": "architecture/ir.md"
+    },
+    {
+      "id": "Q2",
+      "answer": "In registerAll in src/tools/index.ts:14, which loops over a fixed list of register functions; each tool file calls server.registerTool. createServer (src/server.ts:12) calls it. Some tools are registered in src/tools/m6.ts, m7a.ts, m8.ts.",
+      "page": "architecture/blocks.md"
+    },
+    {
+      "id": "Q3",
+      "answer": "In createServer in src/server.ts (McpServer at src/server.ts:11, named from the SERVER_NAME constant 'diagram-mcp').",
+      "page": "parts/modules.md"
+    },
+    {
+      "id": "Q4",
+      "answer": "loadConfig in src/config.ts:76 (optional diagram-mcp.config.json plus DIAGRAM_MCP_* env overrides). It is called from src/index.ts before the server is created.",
+      "page": "parts/config-and-scripts.md"
+    },
+    {
+      "id": "Q5",
+      "answer": "In src/sandbox.ts: SECRET_DIRS (line 44) for directories like .ssh, and isSecretPath (line 53) matches secret file names by pattern (e.g. .env, *.pem, id_rsa). The exact pattern list is not in docs.",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q6",
+      "answer": "Only into the configured output directory, through Sandbox.writeOutFile (src/sandbox.ts:472), with publishOut (src/sandbox.ts:558) writing groups of files.",
+      "page": "architecture/context.md"
+    },
+    {
+      "id": "Q7",
+      "answer": "scripts/no-network.cjs (throws ENETBLOCKED for non-loopback attempts, line 13). It is loaded by the launcher bin/diagram-mcp.mjs before dependencies. Described as defense in depth, patching JS-level calls.",
+      "page": "architecture/context.md"
+    },
+    {
+      "id": "Q8",
+      "answer": "not in docs. The pages mention error codes (LIMIT_EXCEEDED, TIMEOUT, CANCELLED, INTERNAL) and that a loose src file covers errors, but PATH_DENIED and the error type's file are not named.",
+      "page": null
+    },
+    {
+      "id": "Q9",
+      "answer": "In Sandbox.resolveReadPath (src/sandbox.ts:180) for reads; the check refuses control characters, look-alike dot or slash characters, percent-encoded separators, backslashes and .. segments.",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q10",
+      "answer": "assertGraphLimits, used in src/tools/render-graph.ts:24 when a saved graph is reloaded; also assertWithin in src/sandbox.ts:596 throws LIMIT_EXCEEDED with a hint to collapse or filter.",
+      "page": "architecture/ir.md"
+    },
+    {
+      "id": "Q11",
+      "answer": "Environment values win over the file. DIAGRAM_MCP_READ_ROOTS is a list split on the platform path separator and replaces the file's readRoots (1 to 32 entries; default current folder). A config merely found in the working directory is untrusted: its readRoots must stay inside its own folder; a file named by DIAGRAM_MCP_CONFIG or env vars are trusted.",
+      "page": "parts/config-and-scripts.md"
+    },
+    {
+      "id": "Q12",
+      "answer": "not in docs (mechanism). Only stated: GraphSchema (src/ir/schema.ts:98) enforces that the group tree has no cycles, and nesting is capped at 32.",
+      "page": "architecture/ir.md"
+    },
+    {
+      "id": "Q13",
+      "answer": "Files are opened with O_NOFOLLOW (src/sandbox.ts:233), so a symlink in the last path part is not followed, and the size cap is checked on the open file. FIFO handling is not in docs.",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q14",
+      "answer": "Handlers are written so they never throw; failures become structured results (src/server.ts:1). The conversion mechanism itself is not detailed in docs.",
+      "page": "overview/index.md"
+    },
+    {
+      "id": "Q15",
+      "answer": "The daily layout (default outLayout) writes into a folder per date, e.g. diagram-out/2026-11-04/. How the date is chosen is not detailed; the sandbox clock can be injected (src/sandbox.ts:139).",
+      "page": "parts/config-and-scripts.md"
+    },
+    {
+      "id": "Q16",
+      "answer": "Target refused if it is a symlink or has more than one hard link (nlink check, src/sandbox.ts:489); the folder is re-checked after opening so a swap during the write is caught.",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q17",
+      "answer": "not in docs. Only that saved graphs are reloaded by name from the output directory (src/tools/render-graph.ts:23); the daily-layout bare-filename lookup (readOutFile) is not described.",
+      "page": null
+    },
+    {
+      "id": "Q18",
+      "answer": "The names __proto__, constructor and prototype are listed in FORBIDDEN_KEYS (src/ir/schema.ts:27) and rejected as attribute names; attribute values are flat scalars.",
+      "page": "architecture/ir.md"
+    },
+    {
+      "id": "Q19",
+      "answer": "not in docs (parseGraph and from/to edges are not mentioned; IR edges use source and target, unknown keys rejected by strict objects).",
+      "page": null
+    },
+    {
+      "id": "Q20",
+      "answer": "not in docs. Only that containment is checked both as written and after symlink resolution (src/sandbox.ts:221); the missing-path-under-symlink case is not described.",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q21",
+      "answer": "Default configured limit 2,000 nodes (src/config.ts:12); hard schema cap 50,000 (src/ir/schema.ts:5).",
+      "page": "architecture/ir.md"
+    },
+    {
+      "id": "Q22",
+      "answer": "2,000,000 bytes (limits.maxFileBytes).",
+      "page": "parts/config-and-scripts.md"
+    },
+    {
+      "id": "Q23",
+      "answer": "Default 30,000 ms (limits.timeoutMs, src/config.ts:16). The ceiling is not stated in docs, only that DIAGRAM_MCP_TIMEOUT_MS is checked against the same bounds as limits.timeoutMs.",
+      "page": "parts/config-and-scripts.md"
+    },
+    {
+      "id": "Q24",
+      "answer": "A config in the working directory may come from an untrusted repository, so it can only narrow access: its readRoots and outDir must stay inside the folder that holds it (src/config.ts:72).",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q25",
+      "answer": "64 KiB (MAX_CONFIG_BYTES, src/config.ts:8).",
+      "page": "architecture/concepts.md"
+    },
+    {
+      "id": "Q26",
+      "answer": "At most 32 deep (MAX_GROUP_DEPTH, src/ir/schema.ts:8).",
+      "page": "architecture/ir.md"
+    },
+    { "id": "Q27", "answer": "not in docs.", "page": null },
+    { "id": "Q28", "answer": "not in docs.", "page": null },
+    {
+      "id": "Q29",
+      "answer": "A plain file name with no path, and an extension from the fixed allow list: .svg .png .pdf .dot .mmd .d2 .json .md (OUT_EXT, src/sandbox.ts:47). Other name-shape rules are not in docs.",
+      "page": "architecture/concepts.md"
+    },
+    { "id": "Q30", "answer": "not in docs. The pages do not mention dotted().", "page": null }
+  ]
+}

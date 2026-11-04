@@ -1,0 +1,52 @@
+[
+  {
+    "id": "P1",
+    "tool": "analyze_filesystem",
+    "arguments": { "path": "src", "render": "tree", "collapseBelow": 1, "name": "parts-src-tree" },
+    "file": "diagram-out/2026-11-04/parts-src-tree-fs-tree-1eea4911f1d1.svg",
+    "caption": "Folder tree of src/, one level deep",
+    "alt": "Tree of the src folder showing its sub-folders and loose files, 32 nodes.",
+    "analyzer": "analyze_filesystem"
+  },
+  {
+    "id": "P2",
+    "tool": "analyze_filesystem",
+    "arguments": {
+      "path": "src",
+      "render": "treemap",
+      "metric": "loc",
+      "collapseBelow": 1,
+      "name": "parts-src-loc"
+    },
+    "file": "diagram-out/2026-11-04/parts-src-loc-fs-treemap-cf98659b79b9.svg",
+    "caption": "Lines of code per src folder (35,605 total)",
+    "alt": "Treemap of src where each box is a folder sized by lines of code.",
+    "analyzer": "analyze_filesystem"
+  },
+  {
+    "id": "P3",
+    "tool": "render_diagram",
+    "arguments": {
+      "kind": "bar",
+      "name": "parts-tests-per-folder",
+      "note": "categories and values from facts.json test_folders (35 folders)"
+    },
+    "file": "diagram-out/2026-11-04/parts-tests-per-folder-bar-69805d6c8c8c.svg",
+    "caption": "Test files per test folder (344 total)",
+    "alt": "Bar chart of test file counts for 35 folders; golden is largest at 148.",
+    "analyzer": null
+  },
+  {
+    "id": "P4",
+    "tool": "render_diagram",
+    "arguments": {
+      "kind": "pie",
+      "name": "parts-licenses",
+      "note": "slices tallied from license ids in docs/evidence/sbom.cdx.json"
+    },
+    "file": "diagram-out/2026-11-04/parts-licenses-pie-ce8e07f56109.svg",
+    "caption": "Licenses of the 110 dependency components",
+    "alt": "Pie chart: 97 MIT, 8 ISC, 2 BSD-3-Clause, 1 each BSD-2-Clause, MPL-2.0 and EPL-2.0 OR GPL-3.0-or-later.",
+    "analyzer": null
+  }
+]

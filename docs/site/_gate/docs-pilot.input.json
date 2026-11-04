@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "phase": "docs-pilot",
+  "metrics": [
+    {
+      "id": "M1",
+      "name": "fact accuracy: confirmed/(confirmed+wrong), 6 unverifiable excluded",
+      "value": 0.931,
+      "n": 145,
+      "op": ">=",
+      "target": 0.97
+    },
+    {
+      "id": "M2",
+      "name": "coverage of tools+config keys by mention (upper bound, not claim-verified)",
+      "value": 1,
+      "n": 32,
+      "op": ">=",
+      "target": 1
+    },
+    {
+      "id": "M2b",
+      "name": "coverage of src folders by mention (upper bound)",
+      "value": 1,
+      "n": 21,
+      "op": ">=",
+      "target": 0.9
+    },
+    {
+      "id": "M3",
+      "name": "newcomer answerability (orchestrator-graded, 17 of 30)",
+      "value": 0.567,
+      "n": 30,
+      "op": ">=",
+      "target": 0.85
+    },
+    {
+      "id": "M4",
+      "name": "lowest lay-reader clarity (parts 3 of 5)",
+      "value": 0.6,
+      "n": 2,
+      "op": ">=",
+      "target": 0.8
+    },
+    {
+      "id": "M5",
+      "name": "diagram fit, first critic (7 of 14); repeat critic 10 of 14",
+      "value": 0.5,
+      "n": 14,
+      "op": ">=",
+      "target": 0.9,
+      "noise": 0.357
+    },
+    {
+      "id": "M7",
+      "name": "cost: output tokens used / estimate",
+      "value": 0.201,
+      "n": 12,
+      "op": "<=",
+      "target": 1.4
+    },
+    {
+      "id": "M7b",
+      "name": "failed diagram-mcp calls / calls",
+      "value": 0.156,
+      "n": 32,
+      "op": "<",
+      "target": 0.05
+    },
+    {
+      "id": "M8",
+      "name": "structures where analyzer wins or ties the reader",
+      "value": 0.5,
+      "n": 6,
+      "op": ">=",
+      "target": 0.5
+    },
+    {
+      "id": "M10",
+      "name": "tool fit: right / labelled calls",
+      "value": 0.96,
+      "n": 418,
+      "op": ">=",
+      "target": 0.85
+    },
+    {
+      "id": "M11",
+      "name": "tool payoff (no delivered list built; not measured)",
+      "value": 0,
+      "n": 0,
+      "op": ">=",
+      "target": 0.6
+    },
+    {
+      "id": "M12",
+      "name": "redundancy: top-5 patterns tokens / all tokens (lower bound)",
+      "value": 0.123,
+      "n": 423,
+      "op": "<",
+      "target": 0.1
+    },
+    {
+      "id": "M13",
+      "name": "review tokens / generation tokens (trace tokens)",
+      "value": 0.54,
+      "n": 5,
+      "op": "<",
+      "target": 0.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "owner": "workflow",
+      "title": "5 wrong security-relevant body sentences (guard caveat, single write path, sandbox-only fs, secrets in listings, appendLine)",
+      "status": "open"
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "Bash used 11 times by page and lay writers despite the no-Bash prompt; tool limits only in prompts, no agent definitions",
+      "status": "open"
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "isolation.json gaps: ToolSearch, SubagentHandback, transform_graph, diagram-out reads, orchestrator reads; 63 hits, 5 real reads outside lists",
+      "status": "open"
+    },
+    {
+      "id": "F4",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "M3 0.57: pages cover a narrow slice of the code; question bank also narrow (12 files read)",
+      "status": "open"
+    },
+    {
+      "id": "F5",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "M4: parts section 3 of 5, about 60 undefined terms, milestone codes (m7a) appear in pages and diagrams",
+      "status": "open"
+    },
+    {
+      "id": "F6",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "critics disagree on 5 of 14 diagrams; M5 rubric needs sharpening before the number means anything",
+      "status": "open"
+    },
+    {
+      "id": "F7",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "analyze_calls cannot follow registerAll loop-variable dispatch: one node, no edges (A3)",
+      "status": "open"
+    },
+    {
+      "id": "F8",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "analyze_types finds 0 types in the zod-defined IR and needs a directory path; A4 and A7 are not the intended types",
+      "status": "open"
+    },
+    {
+      "id": "F9",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "render readability: 130-edge hairball (A2), 6 of 35 bar labels (P3), truncated pie legend (P4), wide small-text C4 (A1)",
+      "status": "open"
+    },
+    {
+      "id": "F10",
+      "severity": "LOW",
+      "owner": "mcp",
+      "title": "5 failed diagram-mcp calls of 32 from spec-shape errors (pie slices, bar categories/series, group id collision, directory path)",
+      "status": "open"
+    },
+    {
+      "id": "F11",
+      "severity": "LOW",
+      "owner": "workflow",
+      "title": "leak scan false positives on graph file names (5 hits); allowlist by hash or shorten names",
+      "status": "open"
+    },
+    {
+      "id": "F12",
+      "severity": "LOW",
+      "owner": "workflow",
+      "title": "per-agent budgets overrun (question writer 1.5x, inventory 1.4x) while total is 0.20 of limit",
+      "status": "open"
+    }
+  ],
+  "cost": {
+    "estimate": 1000000,
+    "used": 200877
+  },
+  "banks": [
+    "docs/site/_questions/bank.json"
+  ],
+  "manifest": "docs/site/manifest.json",
+  "isolationReport": "docs/site/_trace/isolation.txt",
+  "diagrams": [
+    "docs/site/img/O1.png",
+    "docs/site/img/O2.png",
+    "docs/site/img/O3.png",
+    "docs/site/img/A1.png",
+    "docs/site/img/A2.png",
+    "docs/site/img/A3.png",
+    "docs/site/img/A4.png",
+    "docs/site/img/A5.png",
+    "docs/site/img/A6.png",
+    "docs/site/img/A7.png",
+    "docs/site/img/P1.png",
+    "docs/site/img/P2.png",
+    "docs/site/img/P3.png",
+    "docs/site/img/P4.png"
+  ],
+  "overrides": []
+}
