@@ -66,6 +66,7 @@ function main(): void {
       '--input',
       '--out',
       '--seed',
+      '--require',
     ]);
     const root = rootOf(a);
     const phase = a.values.get('--phase');
@@ -95,6 +96,16 @@ function main(): void {
         noise: m.noise === undefined ? undefined : num(m.noise, 'noise'),
       };
     });
+    if (metrics.length === 0) fail('R12', 'no metrics: an empty gate input proves nothing');
+    const required = a.values.get('--require');
+    if (required !== undefined) {
+      const ids = required.split(',');
+      if (ids.some((x) => !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(x)))
+        fail('R12', 'bad --require list');
+      const have = new Set(metrics.map((m) => m.id));
+      const missing = ids.filter((x) => !have.has(x));
+      if (missing.length) fail('R12', `required metric missing: ${clean(missing.join(','), 120)}`);
+    }
     const findings: Finding[] = (Array.isArray(j.findings) ? j.findings : []).map((f: unknown) => {
       if (!isObj(f)) return fail(R, 'bad finding');
       if (f.owner !== 'mcp' && f.owner !== 'workflow')

@@ -218,7 +218,13 @@ function main(): void {
         }
         total++;
         if (!isObj(c) || typeof c.role !== 'string' || typeof c.tool !== 'string') continue;
-        if (!norm(c.role).includes(me)) continue;
+        const r = norm(c.role);
+        if (!r.includes(me)) continue;
+        // "page writer <section>": a role with a section suffix belongs to that section only.
+        if (section) {
+          const suffix = r.slice(r.indexOf(me) + me.length).trim();
+          if (suffix !== '' && !` ${suffix} `.includes(` ${norm(section)} `)) continue;
+        }
         seen++;
         if (NETWORK_TOOL(c.tool)) lines.push(`R4 network or foreign tool ${clean(c.tool, 60)}`);
         if (PATH_TOOLS.has(c.tool)) {

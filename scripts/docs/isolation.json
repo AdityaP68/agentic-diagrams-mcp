@@ -20,8 +20,14 @@
     {
       "contains": "answerer",
       "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["docs/site/**"],
-      "deny": ["src/**", "test/**", "docs/site/_questions/**"],
+      "read": ["docs/site/sections/**"],
+      "deny": [
+        "src/**",
+        "test/**",
+        "docs/site/_questions/**",
+        "docs/site/_inventory/**",
+        "docs/site/_reports/**"
+      ],
       "write": ["docs/site/_answers/**"],
       "bash": false
     },
@@ -31,6 +37,22 @@
       "read": ["docs/site/img/**", "docs/site/_captions/**"],
       "deny": ["src/**"],
       "write": ["docs/site/_reports/**"],
+      "bash": false
+    },
+    {
+      "contains": "structure reader",
+      "tools": ["Read", "Grep", "Glob", "Write"],
+      "read": ["src/**", "test/**"],
+      "deny": ["docs/site/**"],
+      "write": ["docs/site/_m8/**"],
+      "bash": false
+    },
+    {
+      "contains": "lay reader",
+      "tools": ["Read", "Write"],
+      "read": ["docs/site/sections/overview/**", "docs/site/sections/parts/**"],
+      "deny": ["src/**", "test/**"],
+      "write": ["docs/site/_reports/lay.json"],
       "bash": false
     },
     {
@@ -53,7 +75,7 @@
       "tools": ["Read", "Grep", "Glob", "Write", "Edit", "mcp__diagram-mcp__*"],
       "read": ["src/**", "test/**", "docs/**", "README.md", "package.json"],
       "deny": ["docs/site/_questions/**"],
-      "write": ["docs/site/sections/**", "docs/site/_work/**", "docs/site/img/**"],
+      "write": ["docs/site/sections/**", "docs/site/_work/**"],
       "bash": false
     },
     {
