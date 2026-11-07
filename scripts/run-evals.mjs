@@ -19,13 +19,19 @@ const arg = (name, d) => {
 };
 const prompts = JSON.parse(readFileSync(join(root, 'test/evals/prompts.json'), 'utf8'));
 const ids = arg('ids')?.split(',');
-const limit = Number(arg('limit', '0'));
+const limitText = arg('limit', '0');
+if (!/^\d+$/.test(limitText)) {
+  process.stderr.write('--limit must be a non-negative whole number\n');
+  process.exit(2);
+}
+const limit = Number(limitText);
 const concurrency = Math.max(1, Number.parseInt(arg('concurrency', '3'), 10) || 3);
 const timeoutMs = Number(arg('timeout', '120')) * 1000;
 const chosen = prompts.filter((p) => !ids || ids.includes(p.id)).slice(0, limit || undefined);
 const rate = (name) => {
-  const v = Number(arg(name, '0.9'));
-  if (!Number.isFinite(v) || v < 0 || v > 1) {
+  const text = arg(name, '0.9');
+  const v = Number(text);
+  if (!/^(0(\.\d+)?|1(\.0+)?)$/.test(String(text)) || !Number.isFinite(v)) {
     process.stderr.write(`--${name} must be a number from 0 to 1\n`);
     process.exit(2);
   }

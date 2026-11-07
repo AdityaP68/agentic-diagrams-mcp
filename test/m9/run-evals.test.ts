@@ -97,6 +97,28 @@ describe('scripts/run-evals.mjs', () => {
     expect(runIds(right, 'imp-cycles', ['--min-positive', '1']).status).toBe(0);
   });
 
+  it('thresholds fail a partial pass rate and apply to negatives too (review M2)', () => {
+    // imp-cycles expects analyze_imports; the second positive id gets the same call and (probably) fails
+    const right = fakeClaude('half', 'mcp__diagram-mcp__analyze_imports');
+    const ids = 'imp-cycles,neg-sql';
+    // neg-sql fails (a diagram tool is used), so with the default 0.9 the run fails ...
+    expect(runIds(right, ids).status).toBe(1);
+    // ... and lowering only the negative threshold lets it pass, so it is parsed and honored
+    expect(runIds(right, ids, ['--min-negative', '0']).status).toBe(0);
+    // raising the positive threshold on a wrong call fails
+    const wrong = fakeClaude('wrong3', 'mcp__diagram-mcp__render_data_structure');
+    expect(runIds(wrong, 'imp-cycles', ['--min-positive', '0.5']).status).toBe(1);
+    expect(runIds(wrong, 'imp-cycles', ['--min-negative', '1.5']).status).toBe(2);
+  });
+
+  it('empty or non-decimal thresholds and bad --limit are rejected (review L1, L2)', () => {
+    const p = fakeClaude('any3');
+    expect(runIds(p, 'imp-cycles', ['--min-positive', '']).status).toBe(2);
+    expect(runIds(p, 'imp-cycles', ['--min-positive', '0x1']).status).toBe(2);
+    expect(runIds(p, 'imp-cycles', ['--limit', '-1']).status).toBe(2);
+    expect(runIds(p, 'imp-cycles', ['--limit', 'abc']).status).toBe(2);
+  });
+
   it('an empty selection is rejected, not reported as success', () => {
     const r = runIds(fakeClaude('any'), 'no-such-id');
     expect(r.status).toBe(2);

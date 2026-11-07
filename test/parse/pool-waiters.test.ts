@@ -71,6 +71,25 @@ describe('parse slot waiters', () => {
     expect(out[0]?.parse.status).toBe('timeout');
   });
 
+  it('a release and an abort in the same tick still wake the live waiter behind (review M1)', async () => {
+    const big = await ParsePool.open({ workers: 3, deadlineAt: Date.now() + 60_000 });
+    const one = await ParsePool.open({ workers: 1, deadlineAt: Date.now() + 60_000 });
+    held.push(big);
+    const ac = new AbortController();
+    const a = codeOf(
+      withRequestSignal(ac.signal, () =>
+        ParsePool.open({ workers: 1, deadlineAt: Date.now() + 10_000 }),
+      ),
+    );
+    const t0 = Date.now();
+    const b = ParsePool.open({ workers: 1, deadlineAt: Date.now() + 10_000 });
+    one.close(); // wakes A first ...
+    ac.abort(); // ... which is canceled before it resumes
+    expect(await a).toBe('CANCELLED');
+    held.push(await b);
+    expect(Date.now() - t0).toBeLessThan(1_000);
+  });
+
   it('a waiter that times out leaves no stale callback behind', async () => {
     const holder = await ParsePool.open({ workers: 4, deadlineAt: Date.now() + 60_000 });
     held.push(holder);

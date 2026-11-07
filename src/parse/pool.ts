@@ -22,7 +22,13 @@ async function acquireSlots(want: number, deadlineAt: number): Promise<number> {
   for (;;) {
     // a canceled request never takes a slot, free or not; an expired deadline only matters while no slot is free
     // (with a free slot the pool opens and reports its items as timed out, which is the partial-result path)
-    throwIfCancelled();
+    try {
+      throwIfCancelled();
+    } catch (e) {
+      // this waiter may have been woken by a release it will now not use: pass the wake-up on
+      if (slotsInUse < MAX_SLOTS) slotWaiters.shift()?.();
+      throw e;
+    }
     if (slotsInUse < MAX_SLOTS) break;
     if (deadlineAt - Date.now() <= 0)
       throw new DiagramError('TIMEOUT', 'no parse worker became free within the time budget', {

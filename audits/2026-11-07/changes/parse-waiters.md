@@ -23,3 +23,9 @@ Not changed: the render and format-analysis pools (`src/render/pool.ts`, `src/m7
 ## Design practice learned
 
 Every way a wait can end must undo what the wait registered, in one place. And a "stricter" check at a boundary can silently remove a documented degraded-mode contract: run the neighbouring suites before keeping it.
+
+## Independent review (Opus, read-only)
+
+- M1 (fixed): a release woke waiter A, A's abort fired before it resumed, and the freed slot was not passed on, so live waiter B waited its whole deadline. `acquireSlots` now passes the wake-up on before throwing CANCELLED. Regression test: release and abort in one tick (red before the fix: B waited 10 s).
+- L5 (accepted): the queue is not strictly first-in-first-out (a new caller can take a slot in the same tick as a release); nothing is lost and the deadline bounds the wait. L6 (accepted): the waiter queue is bounded by concurrent requests and each waiter by its deadline.
+- Sound per review: single settlement, no timer/listener leak, slots released once, expired-deadline contract.

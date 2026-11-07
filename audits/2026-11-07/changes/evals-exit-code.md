@@ -23,3 +23,10 @@ Real model runs stay owner-run (`npm run evals`); the tests use a shell stand-in
 ## Design practice learned
 
 A gate is only as strong as the weakest exit path: test the scored-failure path separately from the infrastructure-failure path.
+
+## Independent review (Opus, read-only)
+
+- M2 (fixed): the threshold tests only covered exit 0. Added: partial pass fails by default, `--min-negative` honored and range-checked, `--min-positive 0.5` on a wrong call still fails.
+- L1 (fixed): `--min-positive ""` and `0x1` were accepted by `Number()`; thresholds must now be a decimal 0..1.
+- L2 (partly fixed): `--limit` must be a whole number (exit 2). Unknown ids and misspelled flags are still ignored (accepted, owner-run script).
+- L3/L4 (accepted): a category with no prompts is not scored; a crash after scoring exits 1, not 2.
