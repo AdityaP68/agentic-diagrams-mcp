@@ -34,11 +34,11 @@ Per task, the audit workflow requires a learning document `audits/2026-11-07/cha
 
 ## Task 2: URL query secrets stay out of graph artifacts (F2)
 
-**Policy.** For any URL-like text that reaches an id, label or attribute: keep scheme, host and path; drop userinfo (already done), the query string, the fragment, and `;params`. A dropped part is marked by a fixed `?…` suffix so a reader knows something was removed, without echoing it. Path segments that look like long opaque tokens (24+ characters of `[A-Za-z0-9_-]`, containing a digit and a letter) in `/…/` form are replaced by `…` (signed-URL path style), with a test showing normal paths (`/v1/users/{id}`) untouched. The same policy applies in one place, `redactUrl` in `src/m7a/text.ts`, and every id is built from the redacted text.
+**Policy (owner chose an allowlist, option B).** For any URL-like text that reaches an id, label or attribute: keep scheme, host and path; drop userinfo (already done), the fragment and `;params` always. Keep a query pair only when BOTH hold: the key, after percent-decoding and lowercasing, is on a fixed short allowlist (`ref`, `version`, `v`, `rev`, `tag`, `branch`, `depth`, `subdir`, `format`), AND the value is short (at most 64 characters) and made only of `[A-Za-z0-9._/-]` (so a pasted token, a base64 blob or an encoded value is dropped even under an allowed key). Every other pair is dropped, and the result ends with a fixed `?…` marker if anything was dropped. Path segments that look like long opaque tokens (24+ characters of `[A-Za-z0-9_-]` containing a digit and a letter, signed-URL style) are replaced by `…`; normal paths (`/v1/users/{id}`) are untouched. One place, `redactUrl` in `src/m7a/text.ts`; every id is built from the redacted text. Known tradeoff, accepted by the owner: a secret placed under an allowed key with a short plain value is kept, so the allowlist stays small, is changed only with a test, and the hostile-input test below includes every key on it.
 
 **Scope check before editing.** `redactUrl` has 10 call sites (OpenAPI `$ref`, Terraform module sources, Helm repository, Compose image, k8s image, CI `uses`). Each already passes through `redactUrl`; the fix is therefore in the function plus one audit step: grep for URL-bearing fields that do not go through it (OpenAPI `servers`, `externalDocs`, Terraform `source` in other attributes, Compose `build.context`, git remote) and list them in the learning document; fix those found, record the rest.
 
-**Tests first** (`test/m7a/units-goldens.test.ts` additions plus an artifact-level test): synthetic `?token=SECRET123`, `#access_token=...`, `?X-Amz-Signature=...`, and `;jsessionid=...` in an OpenAPI unresolved ref and a Terraform module source: run the real analyzer path to the published IR and assert that the secret strings appear in no id, label or attr. Existing expectations (`https://example.com/a@b` unchanged, userinfo removed) stay. Goldens: if a golden contains a query string it changes only through `npm run snapshots:update -- --reason "..."`.
+**Tests first** (`test/m7a/units-goldens.test.ts` additions plus an artifact-level test): allowed keys kept (`?ref=v1.2`, `?version=2`), unknown keys dropped (`sig`, `key`, `auth`, `token`, `X-Amz-Signature`), encoded key names (`%74oken`), repeated keys, an allowed key with a long or encoded value dropped, case variants (`REF`); synthetic `?token=SECRET123`, `#access_token=...`, `?X-Amz-Signature=...`, and `;jsessionid=...` in an OpenAPI unresolved ref and a Terraform module source: run the real analyzer path to the published IR and assert that the secret strings appear in no id, label or attr. Existing expectations (`https://example.com/a@b` unchanged, userinfo removed) stay. Goldens: if a golden contains a query string it changes only through `npm run snapshots:update -- --reason "..."`.
 
 ## Order, cost, model
 
@@ -48,7 +48,7 @@ Per task, the audit workflow requires a learning document `audits/2026-11-07/cha
 
 Audit tasks 3 to 12 (parse-pool cancellation, evals exit code, clean packaging, release checks, catalog metadata, export pruning, renaming, refactors). Each gets its own short plan after this round.
 
-## Decisions for the owner
+## Decisions taken
 
-1. Is "no hostile local process during a call" an acceptable documented boundary for the residual check/open race, or do you want the platform-specific directory-descriptor route investigated?
-2. URL policy: drop the whole query (proposed) or keep a fixed allowlist of harmless keys (e.g. `ref`, `version`)? The allowlist keeps more structure but is exactly the kind of list that leaks later.
+1. Residual check/open race: documented boundary, no hostile local process modifies the output folder's parents during a call (owner agreed).
+2. URL queries: allowlist of harmless keys with value-shape check (owner chose option B).
