@@ -129,7 +129,40 @@ function noteFile(f: RecordedFile): void {
 }
 
 export class Sandbox {
-  constructor(private readonly cfg: SandboxConfig) {}
+  /**
+   * The output directory as it resolved when the server started (symlinks in any ancestor followed once, here).
+   * Every later use must still resolve to exactly this path: an ancestor replaced by a symlink afterwards is
+   * refused, never followed (audit finding F1).
+   */
+  private readonly outCanon: string;
+
+  constructor(private readonly cfg: SandboxConfig) {
+    let canon = resolve(cfg.outDir);
+    try {
+      canon = realPrefix(canon);
+    } catch {
+      // unresolvable now: keep the lexical path; every use below still compares against it
+    }
+    this.outCanon = canon;
+  }
+
+  /** The output directory, after checking it still resolves to the path fixed at start. */
+  private outRoot(): string {
+    const root = this.cfg.outDir;
+    try {
+      if (lstatSync(root).isSymbolicLink()) throw denied('output directory is a symlink');
+    } catch (e) {
+      if (e instanceof DiagramError) throw e;
+    }
+    let now: string;
+    try {
+      now = realPrefix(this.outCanon);
+    } catch {
+      throw denied('output directory cannot be resolved');
+    }
+    if (now !== this.outCanon) throw denied('output directory changed since the server started');
+    return this.outCanon;
+  }
 
   /** The day folder of the current call ('' in the flat layout): fixed at the call's first use. */
   private day(): string {
@@ -145,12 +178,7 @@ export class Sandbox {
 
   /** The directory output goes to: the output directory, or its folder for `day`. A symlink there is refused. */
   protected outBase(day: string): string {
-    const root = this.cfg.outDir;
-    try {
-      if (lstatSync(root).isSymbolicLink()) throw denied('output directory is a symlink');
-    } catch (e) {
-      if (e instanceof DiagramError) throw e;
-    }
+    const root = this.outRoot();
     if (!day) return root;
     const dir = join(root, day);
     try {
@@ -378,7 +406,7 @@ export class Sandbox {
     const found: string[] = [];
     let dir;
     try {
-      dir = opendirSync(this.cfg.outDir);
+      dir = opendirSync(this.outRoot());
     } catch {
       return found; // no output directory yet
     }
@@ -425,6 +453,7 @@ export class Sandbox {
    * regular files only, O_NOFOLLOW, size-capped on the open fd. Never reaches outside outDir.
    */
   readOutFile(name: unknown, maxBytes = this.cfg.maxFileBytes ?? 2_000_000): Buffer {
+    this.outRoot(); // a changed output directory is an error, not 'not found'
     let fd: number | undefined;
     for (const [day, file, explicit] of this.readCandidates(name)) {
       let target: string;
@@ -488,7 +517,7 @@ export class Sandbox {
       if (!st.isFile()) throw denied('output target is not a regular file');
       if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
       // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
-      if (realpathSync(dirname(target)) !== join(realpathSync(this.cfg.outDir), this.day())) {
+      if (realpathSync(dirname(target)) !== join(this.outCanon, this.day())) {
         try {
           unlinkSync(target);
         } catch {
