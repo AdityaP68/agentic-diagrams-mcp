@@ -33,7 +33,7 @@
 - After each task run `npm run check:changed` (typecheck, lint, format, tests related to the changed files, against `main`); run the full `npm run check` once before a commit and tag, on a quiet machine (`uptime`). Shared-state tests (invariants, goldens, context budget, hooks) need the full run after edits to shared files. This replaces the "run after each task" line in CLAUDE.md.
 
 - The repo path has spaces: quote it everywhere (`NODE_OPTIONS=--require="/abs path/x.cjs"`); compare `import.meta.url` with `pathToFileURL(realpathSync(argv[1]))`.
-- The Bash guard hook is off (`docs/decisions.md`); writes outside the workspace are still blocked by the write guard. Run vitest through npm scripts.
+- Write guard, budget deny and sandbox are paused for development (`docs/plans/paused-restrictions.md`): the protected-file rules hold by convention. Run vitest through npm scripts.
 - Write/format hooks rewrite unicode escapes in literals: build such strings with `String.fromCodePoint`. Test files that import other tests re-register suites: share fixtures from `test/helpers/`.
 - Tests run in parallel files: do not assert on shared temp dirs without polling; timing tests need generous timeouts.
 - Ledger `fresh` tokens include cache re-creation: judge budget by output tokens plus subagent reports.
