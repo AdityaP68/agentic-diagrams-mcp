@@ -10,7 +10,7 @@ The Graph IR (intermediate representation) is a JSON document describing a graph
 ## Shape and limits
 
 - `version` must be 1 (`src/ir/schema.ts:4`).
-- Hard caps in the schema: 50,000 nodes, 200,000 edges, 20,000 groups, groups nested at most 32 deep (`src/ir/schema.ts:5` to `src/ir/schema.ts:8`). Most drawing tools apply a tighter configured limit (default 2,000 nodes). Exceptions: `analyze_calls` and `analyze_types` default to 5,000 nodes through their own parameter (`src/tools/analyze-calls.ts:85`), and `analyze_imports`, `query_graph` and `transform_graph` use only the hard caps (`src/imports/build.ts:357`, `src/graph/io.ts:17`).
+- Hard caps in the schema: 50,000 nodes, 200,000 edges, 20,000 groups, groups nested at most 32 deep (`src/ir/schema.ts:5` to `src/ir/schema.ts:8`). Most drawing tools apply a tighter configured limit (default 2,000 nodes). Drawing also has engine caps: Graphviz 1,000 nodes and 2,000 edges, ELK 200 nodes and 500 edges (`src/render/index.ts:64`). Exceptions: `analyze_calls` and `analyze_types` default to 5,000 nodes through their own parameter (`src/tools/analyze-calls.ts:85`), and `analyze_imports`, `query_graph` and `transform_graph` use only the hard caps (`src/imports/build.ts:357`, `src/graph/io.ts:17`).
 - Ids are 1 to 512 characters with no control characters (`src/ir/schema.ts:13`). Labels and string attribute values are at most 2,000 characters.
 - Attribute values are flat: string, number, boolean or null (`src/ir/schema.ts:26`). The names `__proto__`, `constructor` and `prototype` are rejected (`src/ir/schema.ts:27`).
 - Objects are strict: an unknown key is an error, so typos are visible (`src/ir/schema.ts:49`).

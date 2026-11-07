@@ -112,7 +112,7 @@
       "id": "F1",
       "severity": "HIGH",
       "owner": "workflow",
-      "title": "Round 2 fact-check found 11 wrong claims in rewritten text, many on security: reads outside the sandbox (record.ts .git), git temp copy outside the output folder, node default limits (5,000 for analyze_calls and analyze_types, hard cap for analyze_imports), 7th env var. Corrected against the code, not independently re-checked",
+      "title": "Round 2 fact-check found 11 wrong claims in rewritten text, many on security: reads outside the sandbox (record.ts .git), git temp copy outside the output folder, node default limits (5,000 for analyze_calls and analyze_types, hard cap for analyze_imports), 7th env var. Re-check 1: 9 of 14 of the corrected claims confirmed, 4 still wrong (git history reader vs daily record, git temp folder), fixed. Re-check 2 of those fixes: 2 confirmed, 3 wrong or imprecise (missing remote branches, shallow list, wrong citations for fonts and WebAssembly), fixed; fixes of re-check 2 not independently re-checked. Rewritten security text keeps being wrong after each correction, so this stays open",
       "status": "open"
     },
     {

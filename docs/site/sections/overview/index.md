@@ -21,7 +21,7 @@ Claude Code sends a tool call to the server. The server hands it to the matching
 - **Local only.** The launcher installs a guard before any dependency loads. When it is loaded, the guard makes most attempts to reach a non-loopback network address throw an error. It works at the JavaScript level only, so it cannot stop native add-ons; it is a safety net, and the operating-system sandbox is the hard proof. Graphviz and PNG drawing use WebAssembly (compiled code that runs inside Node.js) and the ELK layout engine is plain JavaScript, so no separate programs are needed.
 - **Read-only analysis.** A sandbox limits reading to allowed folders and writing to one output directory.
 - **Honest gaps.** Anything an analyzer cannot resolve is kept and marked unresolved instead of being dropped.
-- **Settings.** An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables set the folders, output directory and size limits. Most drawing tools cap a graph at 2,000 nodes by default; `analyze_calls` and `analyze_types` default to 5,000, and `analyze_imports`, `query_graph` and `transform_graph` apply only the hard cap of 50,000 nodes.
+- **Settings.** An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables set the folders, output directory and size limits. Most drawing tools cap a graph at 2,000 nodes by default (and the layout engines draw fewer: Graphviz 1,000, ELK 200); `analyze_calls` and `analyze_types` default to 5,000, and `analyze_imports`, `query_graph` and `transform_graph` apply only the hard cap of 50,000 nodes.
 
 ## What it is not
 
@@ -45,7 +45,7 @@ The last four points come from the catalog's not-supported list and the project 
 - **Mermaid:** a text notation for diagrams that many websites can draw.
 - **WebAssembly (WASM):** compact code that runs inside Node.js, so no separate program has to be installed.
 - **Loopback:** the computer talking to itself; it is the one kind of network use the guard allows.
-- **Sandbox:** the code that checks every path a user or a repository supplies, so the server reads only allowed folders and writes only to its output folder. Exceptions: the server reads its own settings file and its working folder's `.git` files directly, and `analyze_git` writes a small private git folder (settings and checked branch list, not a copy of the history) in the system's temporary folder and deletes it afterwards.
+- **Sandbox:** the code that checks every path a user or a repository supplies, so the server reads only allowed folders and writes only to its output folder. Exceptions: the server reads its own shipped files (fonts, WebAssembly, syntax notes), its settings file and its working folder's `.git` files directly, and `analyze_git` writes a small private git folder (a clean settings file, HEAD, the checked list of branches, tags and remote branches; not a copy of the history) in the system's temporary folder and deletes it afterwards.
 - **Native add-on:** compiled code that plugs into Node.js and can bypass JavaScript-level checks.
 - **Environment variable:** a named setting passed to a program from outside, for example `DIAGRAM_MCP_OUT_DIR`.
 - **Zod:** a library that checks that data has the expected shape.
