@@ -1,0 +1,39 @@
+{
+  "diagram": "bar",
+  "spec": {
+    "title": "Tests per area",
+    "categories": [
+      "analyzers",
+      "renderers",
+      "sandbox",
+      "charts",
+      "harness",
+      "tools"
+    ],
+    "series": [
+      {
+        "name": "unit",
+        "values": [
+          820,
+          640,
+          310,
+          450,
+          280,
+          670
+        ]
+      },
+      {
+        "name": "e2e",
+        "values": [
+          120,
+          60,
+          90,
+          40,
+          70,
+          150
+        ]
+      }
+    ],
+    "stacked": true
+  }
+}

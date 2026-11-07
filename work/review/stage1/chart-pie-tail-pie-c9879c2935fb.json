@@ -1,0 +1,56 @@
+{
+  "diagram": "pie",
+  "spec": {
+    "title": "Lines of code by folder",
+    "slices": [
+      {
+        "label": "render",
+        "value": 12000
+      },
+      {
+        "label": "analyzers",
+        "value": 9000
+      },
+      {
+        "label": "tools",
+        "value": 5200
+      },
+      {
+        "label": "parse",
+        "value": 3100
+      },
+      {
+        "label": "infra",
+        "value": 2100
+      },
+      {
+        "label": "ir",
+        "value": 900
+      },
+      {
+        "label": "charts",
+        "value": 700
+      },
+      {
+        "label": "git",
+        "value": 500
+      },
+      {
+        "label": "openapi",
+        "value": 300
+      },
+      {
+        "label": "bpmn",
+        "value": 200
+      },
+      {
+        "label": "catalog",
+        "value": 150
+      },
+      {
+        "label": "misc",
+        "value": 90
+      }
+    ]
+  }
+}

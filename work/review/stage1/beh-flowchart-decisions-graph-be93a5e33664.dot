@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Request arrives", width=1.7639, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="s"];
+  n1 [label="Authenticated?", width=1.7083, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="auth"];
+  n2 [label="Redirect to login", width=1.8333, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="login"];
+  n3 [label="Under rate limit?", width=1.8611, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="rl"];
+  n4 [label="Return 429", width=1.3472, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="429"];
+  n5 [label="In cache?", width=1.1944, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="cache"];
+  n6 [label="Serve cached response", width=2.4444, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="hit"];
+  n7 [label="Query database", width=1.7778, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="db"];
+  n8 [label="Store in cache (TTL 60 s)", width=2.5972, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="store"];
+  n9 [label="Respond", width=1.1250, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="e"];
+  n0 -> n1;
+  n1 -> n2 [label="no"];
+  n1 -> n3 [label="yes"];
+  n3 -> n4 [label="no"];
+  n3 -> n5 [label="yes"];
+  n5 -> n6 [label="yes"];
+  n5 -> n7 [label="no"];
+  n7 -> n8;
+  n8 -> n9;
+  n6 -> n9;
+  n4 -> n9;
+  n2 -> n9;
+}

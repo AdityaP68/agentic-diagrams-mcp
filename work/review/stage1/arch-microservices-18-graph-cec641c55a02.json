@@ -1,0 +1,429 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "DOWN",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "n16",
+      "width": 131,
+      "height": 33
+    },
+    {
+      "id": "n17",
+      "width": 163,
+      "height": 33
+    },
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,59)"
+      },
+      "labels": [
+        {
+          "text": "Edge",
+          "width": 30.19921875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n0",
+          "width": 133,
+          "height": 33
+        },
+        {
+          "id": "n1",
+          "width": 106,
+          "height": 33
+        },
+        {
+          "id": "n2",
+          "width": 112,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,94)"
+      },
+      "labels": [
+        {
+          "text": "Commerce",
+          "width": 65.396484375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n3",
+          "width": 119,
+          "height": 33
+        },
+        {
+          "id": "n4",
+          "width": 139,
+          "height": 33
+        },
+        {
+          "id": "n5",
+          "width": 137,
+          "height": 33
+        },
+        {
+          "id": "n6",
+          "width": 132,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,105)"
+      },
+      "labels": [
+        {
+          "text": "Engagement",
+          "width": 76.541015625,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n7",
+          "width": 157,
+          "height": 33
+        },
+        {
+          "id": "n8",
+          "width": 120,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,143)"
+      },
+      "labels": [
+        {
+          "text": "Data and reporting",
+          "width": 114.328125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n9",
+          "width": 197,
+          "height": 33
+        },
+        {
+          "id": "n10",
+          "width": 134,
+          "height": 33
+        },
+        {
+          "id": "n11",
+          "width": 115,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,157)"
+      },
+      "labels": [
+        {
+          "text": "Shared infrastructure",
+          "width": 128.49609375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n12",
+          "width": 199,
+          "height": 33
+        },
+        {
+          "id": "n13",
+          "width": 130,
+          "height": 33
+        },
+        {
+          "id": "n14",
+          "width": 103,
+          "height": 33
+        },
+        {
+          "id": "n15",
+          "width": 110,
+          "height": 33
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n17"
+      ],
+      "targets": [
+        "n0"
+      ],
+      "labels": [
+        {
+          "text": "HTTPS",
+          "width": 42,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n1"
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n2"
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n8"
+      ]
+    },
+    {
+      "id": "e5",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n4"
+      ]
+    },
+    {
+      "id": "e6",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e7",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n6"
+      ]
+    },
+    {
+      "id": "e8",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n16"
+      ],
+      "labels": [
+        {
+          "text": "REST",
+          "width": 35,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e9",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n13"
+      ],
+      "labels": [
+        {
+          "text": "OrderPlaced",
+          "width": 74,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n13"
+      ],
+      "labels": [
+        {
+          "text": "PaymentCaptured",
+          "width": 106,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "sources": [
+        "n6"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e12",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n7"
+      ]
+    },
+    {
+      "id": "e13",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n10"
+      ]
+    },
+    {
+      "id": "e14",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n11"
+      ]
+    },
+    {
+      "id": "e15",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e16",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n12"
+      ]
+    },
+    {
+      "id": "e17",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n12"
+      ]
+    },
+    {
+      "id": "e18",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n14"
+      ]
+    },
+    {
+      "id": "e19",
+      "sources": [
+        "n8"
+      ],
+      "targets": [
+        "n15"
+      ]
+    },
+    {
+      "id": "e20",
+      "sources": [
+        "n9"
+      ],
+      "targets": [
+        "n15"
+      ]
+    },
+    {
+      "id": "e21",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n12"
+      ]
+    },
+    {
+      "id": "e22",
+      "sources": [
+        "n10"
+      ],
+      "targets": [
+        "n12"
+      ]
+    }
+  ]
+}

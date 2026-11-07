@@ -1,0 +1,64 @@
+{
+  "diagram": "bar",
+  "spec": {
+    "title": "Install size by package (kB), 24 packages",
+    "categories": [
+      "@modelcontextprotocol/sdk",
+      "zod",
+      "elkjs",
+      "@viz-js/viz",
+      "@resvg/resvg-wasm",
+      "@vscode/tree-sitter-wasm",
+      "fast-xml-parser",
+      "yaml",
+      "ignore",
+      "typescript-eslint-parser-long-name",
+      "vitest",
+      "prettier",
+      "eslint",
+      "tsx",
+      "esbuild",
+      "@types/node",
+      "picomatch",
+      "semver",
+      "minimatch",
+      "chalk",
+      "commander",
+      "debug",
+      "glob",
+      "lru-cache"
+    ],
+    "series": [
+      {
+        "name": "size",
+        "values": [
+          4020,
+          2020,
+          1353,
+          1020,
+          820,
+          687,
+          591,
+          520,
+          464,
+          420,
+          384,
+          353,
+          328,
+          306,
+          287,
+          270,
+          255,
+          242,
+          231,
+          220,
+          210,
+          202,
+          194,
+          187
+        ]
+      }
+    ],
+    "unit": "kB"
+  }
+}

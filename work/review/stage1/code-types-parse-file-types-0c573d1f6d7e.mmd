@@ -1,0 +1,230 @@
+classDiagram
+    direction TB
+    namespace g0 {
+        class n0["Collector"]
+        class n1["Literal"]
+    }
+    namespace g1 {
+        class n2["TreeSitter"]
+    }
+    namespace g2 {
+        class n3["ParsePool"]
+        class n4["Pending"]
+        class n5["PoolStats"]
+        class n6["Slot"]
+    }
+    namespace g3 {
+        class n7["Ctx"]
+        class n8["State"]
+    }
+    namespace g4 {
+        class n9["FileParse"]
+        class n10["FileSymbols"]
+        class n11["ParseItem"]
+        class n12["ParseOutcome"]
+        class n13["RawImport"]
+        class n14["SymBinding"]
+        class n15["SymCall"]
+        class n16["SymFn"]
+        class n17["SymJsx"]
+        class n18["SymMember"]
+        class n19["SymParam"]
+        class n20["SymReexport"]
+        class n21["SymType"]
+    }
+    namespace g5 {
+        class n22["BatchMessage"]
+    }
+    n0 : +RawImport[] list
+    n0 : +truncated
+    n0 : +add(i: RawImport) void
+    <<interface>> n1
+    n1 : +string null spec
+    n1 : +boolean tooLong
+    <<interface>> n2
+    n2 : +Parser
+    n2 : +typeof Language Language
+    n3 : -Slot[] slots
+    n3 : -Pending[] queue
+    n3 : -nextId
+    n3 : -closed
+    n3 : -number granted
+    n3 : -NodeJS.Timeout undefined deadlineTimer
+    n3 : +PoolStats stats
+    n3 : -number batchTimeoutMs
+    n3 : -constructor(granted: number, deadlineAt: number, batchTimeoutMs: number)
+    n3 : +open(opts) Promise~ParsePool~
+    n3 : +size() number
+    n3 : +submit(items: ParseItem[]) Promise~ParseOutcome[]~
+    n3 : -pump() void
+    n3 : -spawn(slot: Slot) Worker
+    n3 : -run(slot: Slot, job: Pending) void
+    n3 : -finish(slot: Slot) void
+    n3 : -lose(slot: Slot, status) void
+    n3 : -expire() void
+    n3 : +close() void
+    <<interface>> n4
+    n4 : +number id
+    n4 : +ParseItem[] items
+    n4 : +resolve
+    n4 : +reject
+    <<interface>> n5
+    n5 : +number respawns
+    n5 : +number watchdogKills
+    n5 : +number outOfMemory
+    n5 : +boolean deadlineHit
+    <<interface>> n6
+    n6 : +Worker undefined worker
+    n6 : +Pending current
+    n6 : +NodeJS.Timeout timer
+    n6 : +number generation
+    <<interface>> n7
+    n7 : +number fn
+    n7 : +number ty
+    n7 : +string self
+    n7 : +boolean anon
+    n8 : +SymType[] types
+    n8 : +SymFn[] fns
+    n8 : +calls
+    n8 : +bindings
+    n8 : +reexports
+    n8 : +jsx
+    n8 : +dropped
+    n8 : +Map localMap
+    n8 : +Map syntheticCtor
+    n8 : +Map marks
+    n8 : +string undefined pkg
+    n8 : +string undefined defaultName
+    n8 : +incomplete
+    n8 : +number deadline
+    n8 : +constructor()
+    n8 : +addType(t) number
+    n8 : +addMember(ty: number, m: SymMember) void
+    n8 : +addFn(f) number
+    n8 : +ctorOf(ty: number) number
+    n8 : -realCtorOf(ty: number) number
+    n8 : +setLocal(fn: number, name: string, type: string undefined) void
+    n8 : +declName(n: Node null undefined) string undefined
+    n8 : +addCall(c) void
+    n8 : +addBinding(b) void
+    n8 : +finish() FileSymbols
+    <<interface>> n9
+    n9 : +ParseStatus status
+    n9 : +RawImport[] imports
+    n9 : +number loc
+    n9 : +boolean importsTruncated
+    n9 : +string pkg
+    n9 : +string[] types
+    n9 : +string[] used
+    n9 : +FileSymbols symbols
+    <<interface>> n10
+    n10 : +string pkg
+    n10 : +SymType[] types
+    n10 : +SymFn[] fns
+    n10 : +SymCall[] calls
+    n10 : +SymBinding[] bindings
+    n10 : +SymReexport[] reexports
+    n10 : +SymJsx[] jsx
+    n10 : +SymParam[] locals
+    n10 : +string defaultName
+    n10 : +dropped
+    n10 : +boolean incomplete
+    <<interface>> n11
+    n11 : +number index
+    n11 : +Grammar grammar
+    n11 : +Uint8Array bytes
+    n11 : +SymbolMode mode
+    <<interface>> n12
+    n12 : +number index
+    n12 : +FileParse parse
+    <<interface>> n13
+    n13 : +string null spec
+    n13 : +ImportKind kind
+    n13 : +boolean typeOnly
+    n13 : +number line
+    n13 : +string[] names
+    n13 : +boolean wildcard
+    n13 : +boolean isStatic
+    n13 : +boolean tooLong
+    <<interface>> n14
+    n14 : +string local
+    n14 : +string spec
+    n14 : +string name
+    n14 : +boolean isStatic
+    n14 : +boolean wildcard
+    n14 : +number line
+    <<interface>> n15
+    n15 : +number fn
+    n15 : +number line
+    n15 : +CallForm form
+    n15 : +string name
+    n15 : +string[] recv
+    n15 : +string recvType
+    n15 : +number argc
+    <<interface>> n16
+    n16 : +string name
+    n16 : +number owner
+    n16 : +FnKind kind
+    n16 : +number line
+    n16 : +Visibility vis
+    n16 : +boolean static
+    n16 : +boolean
+    n16 : +boolean synthetic
+    n16 : +SymParam[] params
+    n16 : +number paramsDropped
+    n16 : +string ret
+    n16 : +SymParam[] locals
+    n16 : +string[] nested
+    <<interface>> n17
+    n17 : +number fn
+    n17 : +string name
+    n17 : +number line
+    <<interface>> n18
+    n18 : +string name
+    n18 : +kind
+    n18 : +Visibility vis
+    n18 : +boolean static
+    n18 : +string type
+    n18 : +boolean inferred
+    n18 : +number line
+    <<interface>> n19
+    n19 : +string name
+    n19 : +string type
+    <<interface>> n20
+    n20 : +string spec
+    n20 : +names
+    <<interface>> n21
+    n21 : +string name
+    n21 : +number outer
+    n21 : +TypeKind kind
+    n21 : +number line
+    n21 : +boolean
+    n21 : +string[] bases
+    n21 : +string[] impls
+    n21 : +string[] marks
+    n21 : +SymMember[] members
+    n21 : +number membersDropped
+    <<interface>> n22
+    n22 : +number id
+    n22 : +ParseItem[] items
+    n0 --> n13
+    n3 --> n4
+    n3 --> n5
+    n3 --> n6
+    n4 --> n11
+    n6 --> n4
+    n8 --> n16
+    n8 --> n21
+    n9 --> n10
+    n9 --> n13
+    n10 --> n14
+    n10 --> n15
+    n10 --> n16
+    n10 --> n17
+    n10 --> n19
+    n10 --> n20
+    n10 --> n21
+    n12 --> n9
+    n16 --> n19
+    n21 --> n18
+    n22 --> n11

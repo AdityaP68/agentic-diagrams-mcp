@@ -96,3 +96,4 @@
 - Commit messages carry no Co-Authored-By trailer (owner, 2026-11-04); this overrides the CLAUDE.md Git line.
 - 2026-11-07 owner: Claude's own WebSearch/WebFetch must stay allowed; only the diagram server is zero-network at runtime. "Remove it for now" meant remove the restriction, not keep it.
 - 2026-11-07 owner: the context harness targets diagram-mcp first, then a second project to prove the kit generalises; Nomura (Spring, Camunda, Solace, federation) comes only once imported into the company environment. Do not plan or judge harness work against the Nomura setting yet.
+- 2026-11-08 owner: diagram-mcp is not code-only. Diagrams the agent authors (architecture block diagrams, business logic, processes), optionally grounded in code, must be as good as the code-derived ones, with what each kind must show and how to fit each audience built into the MCP. Plans and positioning must treat both as equal pillars.

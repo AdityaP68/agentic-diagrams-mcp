@@ -1,0 +1,10 @@
+C4Container
+    Person(e0, "Developer")
+    System(e1, "Claude Code")
+    Boundary(b0, "diagram-mcp") {
+        Container(e2, "diagram-mcp server")
+        ContainerDb(e3, "Output folder")
+    }
+    Rel(e0, e1, "asks")
+    Rel(e1, e2, "MCP stdio")
+    Rel(e2, e3, "writes SVG/PNG")

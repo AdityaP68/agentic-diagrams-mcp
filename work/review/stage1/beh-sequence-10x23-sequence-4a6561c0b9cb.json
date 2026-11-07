@@ -1,0 +1,192 @@
+{
+  "diagram": "sequence",
+  "spec": {
+    "title": "Login, full path with rate limiting, flags, audit and e-mail",
+    "participants": [
+      {
+        "id": "p0",
+        "label": "Browser"
+      },
+      {
+        "id": "p1",
+        "label": "CDN"
+      },
+      {
+        "id": "p2",
+        "label": "Gateway"
+      },
+      {
+        "id": "p3",
+        "label": "Auth"
+      },
+      {
+        "id": "p4",
+        "label": "Session store"
+      },
+      {
+        "id": "p5",
+        "label": "User service"
+      },
+      {
+        "id": "p6",
+        "label": "Audit log"
+      },
+      {
+        "id": "p7",
+        "label": "Email"
+      },
+      {
+        "id": "p8",
+        "label": "Rate limiter"
+      },
+      {
+        "id": "p9",
+        "label": "Feature flags"
+      }
+    ],
+    "messages": [
+      {
+        "from": "p0",
+        "to": "p1",
+        "text": "GET /login"
+      },
+      {
+        "from": "p1",
+        "to": "p0",
+        "text": "cached HTML",
+        "kind": "reply"
+      },
+      {
+        "from": "p0",
+        "to": "p2",
+        "text": "POST /api/session with credentials and device fingerprint"
+      },
+      {
+        "from": "p2",
+        "to": "p8",
+        "text": "check quota for client IP"
+      },
+      {
+        "from": "p8",
+        "to": "p2",
+        "text": "allowed (17 of 20 per minute)",
+        "kind": "reply"
+      },
+      {
+        "from": "p2",
+        "to": "p9",
+        "text": "is passwordless login enabled for this tenant?"
+      },
+      {
+        "from": "p9",
+        "to": "p2",
+        "text": "false",
+        "kind": "reply"
+      },
+      {
+        "from": "p2",
+        "to": "p3",
+        "text": "authenticate(email, password)"
+      },
+      {
+        "from": "p3",
+        "to": "p5",
+        "text": "load user by normalized email"
+      },
+      {
+        "from": "p5",
+        "to": "p3",
+        "text": "user, hash, mfa settings",
+        "kind": "reply"
+      },
+      {
+        "from": "p3",
+        "to": "p3",
+        "text": "argon2id verify (cost 3, 64 MiB)"
+      },
+      {
+        "from": "p3",
+        "to": "p6",
+        "text": "login attempt recorded",
+        "kind": "async"
+      },
+      {
+        "from": "p3",
+        "to": "p4",
+        "text": "create session, TTL 12h"
+      },
+      {
+        "from": "p4",
+        "to": "p3",
+        "text": "session id",
+        "kind": "reply"
+      },
+      {
+        "from": "p3",
+        "to": "p7",
+        "text": "new device notification",
+        "kind": "async"
+      },
+      {
+        "from": "p3",
+        "to": "p2",
+        "text": "200 + Set-Cookie (HttpOnly, Secure, SameSite=Lax)",
+        "kind": "reply"
+      },
+      {
+        "from": "p2",
+        "to": "p0",
+        "text": "200 OK",
+        "kind": "reply"
+      },
+      {
+        "from": "p0",
+        "to": "p2",
+        "text": "GET /api/me"
+      },
+      {
+        "from": "p2",
+        "to": "p4",
+        "text": "lookup session"
+      },
+      {
+        "from": "p4",
+        "to": "p2",
+        "text": "user id 42",
+        "kind": "reply"
+      },
+      {
+        "from": "p2",
+        "to": "p5",
+        "text": "get profile"
+      },
+      {
+        "from": "p5",
+        "to": "p2",
+        "text": "profile",
+        "kind": "reply"
+      },
+      {
+        "from": "p2",
+        "to": "p0",
+        "text": "profile JSON",
+        "kind": "reply"
+      }
+    ],
+    "notes": [
+      {
+        "over": [
+          "p2",
+          "p3"
+        ],
+        "text": "all calls carry the request id",
+        "after": 7
+      },
+      {
+        "over": "p3",
+        "text": "locked after 5 failures",
+        "after": 11
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "diagram": "sankey",
+  "spec": {
+    "title": "Tool calls: where requests go",
+    "nodes": [
+      "Model",
+      "render_diagram",
+      "render_graph",
+      "analyze_imports",
+      "analyze_calls",
+      "catalog lookups",
+      "OK",
+      "INVALID_INPUT",
+      "retry OK"
+    ],
+    "links": [
+      {
+        "source": "Model",
+        "target": "render_diagram",
+        "value": 40
+      },
+      {
+        "source": "Model",
+        "target": "render_graph",
+        "value": 25
+      },
+      {
+        "source": "Model",
+        "target": "analyze_imports",
+        "value": 15
+      },
+      {
+        "source": "Model",
+        "target": "analyze_calls",
+        "value": 10
+      },
+      {
+        "source": "Model",
+        "target": "catalog lookups",
+        "value": 18
+      },
+      {
+        "source": "render_diagram",
+        "target": "OK",
+        "value": 31
+      },
+      {
+        "source": "render_diagram",
+        "target": "INVALID_INPUT",
+        "value": 9
+      },
+      {
+        "source": "render_graph",
+        "target": "OK",
+        "value": 23
+      },
+      {
+        "source": "render_graph",
+        "target": "INVALID_INPUT",
+        "value": 2
+      },
+      {
+        "source": "analyze_imports",
+        "target": "OK",
+        "value": 15
+      },
+      {
+        "source": "analyze_calls",
+        "target": "OK",
+        "value": 8
+      },
+      {
+        "source": "analyze_calls",
+        "target": "INVALID_INPUT",
+        "value": 2
+      },
+      {
+        "source": "INVALID_INPUT",
+        "target": "retry OK",
+        "value": 11
+      }
+    ]
+  }
+}

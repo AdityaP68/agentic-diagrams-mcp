@@ -1,0 +1,436 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "RIGHT",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(121,40)"
+      },
+      "labels": [
+        {
+          "text": "calls/analyze.ts",
+          "width": 92.115234375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n0",
+          "width": 106,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(104,40)"
+      },
+      "labels": [
+        {
+          "text": "fs/analyze.ts",
+          "width": 75.720703125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n1",
+          "width": 144,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(128,40)"
+      },
+      "labels": [
+        {
+          "text": "gitlog/analyze.ts",
+          "width": 99.193359375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n2",
+          "width": 94,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(93,40)"
+      },
+      "labels": [
+        {
+          "text": "graph/io.ts",
+          "width": 64.6171875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n3",
+          "width": 95,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(140,40)"
+      },
+      "labels": [
+        {
+          "text": "imports/analyze.ts",
+          "width": 111.1171875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n4",
+          "width": 125,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(94,40)"
+      },
+      "labels": [
+        {
+          "text": "m7a/run.ts",
+          "width": 65.63671875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n5",
+          "width": 111,
+          "height": 33
+        },
+        {
+          "id": "n6",
+          "width": 97,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(120,40)"
+      },
+      "labels": [
+        {
+          "text": "render/index.ts",
+          "width": 91.7109375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n7",
+          "width": 106,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(94,40)"
+      },
+      "labels": [
+        {
+          "text": "sandbox.ts",
+          "width": 65.66015625,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g12",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(81,40)"
+          },
+          "labels": [
+            {
+              "text": "Sandbox",
+              "width": 52.25390625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n8",
+              "width": 156,
+              "height": 33
+            },
+            {
+              "id": "n9",
+              "width": 164,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g8",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(189,40)"
+      },
+      "labels": [
+        {
+          "text": "tools/analyze-filesystem.ts",
+          "width": 160.20703125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n10",
+          "width": 75,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(160,40)"
+      },
+      "labels": [
+        {
+          "text": "tools/analyze-types.ts",
+          "width": 131.607421875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n11",
+          "width": 75,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(175,40)"
+      },
+      "labels": [
+        {
+          "text": "tools/transform-graph.ts",
+          "width": 146.28515625,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n12",
+          "width": 75,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(127,40)"
+      },
+      "labels": [
+        {
+          "text": "types/analyze.ts",
+          "width": 98.302734375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n13",
+          "width": 113,
+          "height": 33
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n6"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n8"
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n8"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n10"
+      ],
+      "targets": [
+        "n1"
+      ]
+    },
+    {
+      "id": "e5",
+      "sources": [
+        "n11"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e6",
+      "sources": [
+        "n12"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e7",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e8",
+      "sources": [
+        "n13"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e9",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e10",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e11",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e12",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e13",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n3"
+      ]
+    }
+  ]
+}
