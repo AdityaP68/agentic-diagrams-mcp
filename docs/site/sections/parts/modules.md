@@ -17,7 +17,7 @@ Where does each kind of code live? Each box is one folder, or one loose file at 
 
 In plain words, the folders fall into groups:
 
-- **The front door.** A few loose files start the program, read the settings, and guard which folders the program may look at. One of them, the "sandbox", checks every folder path that a user supplies; the program reads its own shipped files, the settings file and, for git history, the repository's `.git` files directly (`src/record.ts:320`).
+- **The front door.** A few loose files start the program, read the settings, and guard which folders the program may look at. One of them, the "sandbox", checks every folder path that a user supplies; the program reads its own shipped files, the settings file and, to note the branch and commit in its daily record, the working folder's `.git` files directly (`src/record.ts:320`).
 - **Tools.** One file per tool (or per small group of tools) lists everything the assistant can ask for. A registry gathers them all in one place.
 - **The shared description.** One folder defines the Graph IR, the agreed format that analyzers write and drawing code reads.
 - **Readers ("analyzers").** These look at a project and describe it: its folders, which file uses which, who calls whom, what types exist, database layouts, deployment files, process diagrams, web-service descriptions and the history of changes. A shared parsing folder understands source code in several languages.

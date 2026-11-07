@@ -45,7 +45,7 @@ The last four points come from the catalog's not-supported list and the project 
 - **Mermaid:** a text notation for diagrams that many websites can draw.
 - **WebAssembly (WASM):** compact code that runs inside Node.js, so no separate program has to be installed.
 - **Loopback:** the computer talking to itself; it is the one kind of network use the guard allows.
-- **Sandbox:** the code that checks every path a user or a repository supplies, so the server reads only allowed folders and writes only to its output folder. One exception: `analyze_git` makes a temporary copy of a repository's git data in the system's temporary folder.
+- **Sandbox:** the code that checks every path a user or a repository supplies, so the server reads only allowed folders and writes only to its output folder. Exceptions: the server reads its own settings file and its working folder's `.git` files directly, and `analyze_git` writes a small private git folder (settings and checked branch list, not a copy of the history) in the system's temporary folder and deletes it afterwards.
 - **Native add-on:** compiled code that plugs into Node.js and can bypass JavaScript-level checks.
 - **Environment variable:** a named setting passed to a program from outside, for example `DIAGRAM_MCP_OUT_DIR`.
 - **Zod:** a library that checks that data has the expected shape.

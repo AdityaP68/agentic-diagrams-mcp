@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "status": "complete",
+  "source": "docs-fact-checker re-check of the 8 items in docs/site/_work/recheck.md; file written by the orchestrator from the agent's hand-back",
+  "totals": { "checked": 14, "confirmed": 9, "wrong": 4, "unverifiable": 1 },
+  "wrong": [
+    {
+      "page": "overview/index.md",
+      "what": "glossary Sandbox: 'temporary copy' and 'one exception'",
+      "evidence": "src/gitlog/exec.ts:62-80, src/config.ts:102, src/record.ts:320-398",
+      "fixed": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "what": "the git history reader was named; it is the daily record (src/record.ts)",
+      "evidence": "src/record.ts:1-4, :284",
+      "fixed": true
+    },
+    {
+      "page": "architecture/context.md",
+      "what": "analyze_git 'temporary copy of the git data'; it is a small private git folder, history read in place",
+      "evidence": "src/gitlog/exec.ts:3-5, :62-80, :113",
+      "fixed": true
+    },
+    {
+      "page": "parts/modules.md",
+      "what": "front door: .git reads are for the daily record, not git history",
+      "evidence": "src/record.ts:1-4",
+      "fixed": true
+    }
+  ],
+  "unverifiable": [
+    {
+      "page": "architecture/concepts.md",
+      "what": "shipped-file reads cited at src/render/index.ts:3 and src/authoring/guides.ts:3 (outside the named files)"
+    }
+  ],
+  "confirmed": [
+    "ir.md node limits",
+    "overview settings node limits",
+    "concepts config file read",
+    "context writeOutFile/appendLine",
+    "context claim row",
+    "seven env vars",
+    "about 26 sub-folders",
+    "modules two coded folders",
+    "blocks two coded folders"
+  ]
+}
