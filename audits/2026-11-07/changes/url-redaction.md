@@ -32,3 +32,6 @@ Redact at the single function every id and label passes through, and prove it wi
 - **L1 (fixed):** userinfo removal now runs to the last `@` before the first `/`, `\`, `?` or `#`, covers `//user:pass@host` and `:\\`, and is idempotent.
 - **L2 (fixed):** `;params` and `&k=v` runs inside a path are removed also for inputs without `://` (`git@host:org/repo.git;token=…`).
 - Tradeoff recorded: a secret that is short, lowercase and contains no digit mix, in a path segment, is not recognised; only the structure rules above can catch it.
+
+## Merge review (Opus, whole branch)
+- L1 (fixed): OpenAPI refs starting with `#` skipped `redactUrl`, so `#/components/schemas/X?token=SECRET` reached the label and id. All refs now go through `redactUrl` (plain pointers are unchanged); regression test in `url-redaction.e2e.test.ts`.

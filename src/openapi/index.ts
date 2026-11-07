@@ -167,9 +167,10 @@ export function analyzeOpenapi(
     };
     const inProgress = new Set<string>();
     const placeholder = (ref: string, reason: string): Target => {
-      // a local pointer ("#/components/...") holds no secret: keep it whole; anything else is redacted, and when
-      // redaction removed something the id carries a short hash so different refs never merge into one node
-      const safe = ref.startsWith('#') ? ref : redactUrl(ref);
+      // every ref goes through redactUrl (a plain local pointer "#/components/..." survives unchanged; a tail with
+      // a query or odd characters becomes "#…"); when redaction removed something the id carries a short hash so
+      // different refs never merge into one node
+      const safe = redactUrl(ref);
       const id = mkId('unresolved', 'ref', f.path, safe, ...(safe.includes('…') ? [sha(ref)] : []));
       const shown = clean(safe, 120);
       b.unresolvedNode(id, {

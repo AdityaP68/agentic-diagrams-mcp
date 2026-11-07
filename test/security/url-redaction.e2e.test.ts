@@ -39,6 +39,35 @@ describe('URL secrets stay out of published graphs', () => {
     }
   });
 
+  it('OpenAPI local refs with a query-like tail (review L1)', async () => {
+    const tmp = makeTmp('url-openapi-local');
+    try {
+      const dir = tmp.put('api', {
+        'openapi.yaml': [
+          'openapi: 3.0.0',
+          'info: {title: t, version: "1"}',
+          'paths:',
+          '  /pets:',
+          '    get:',
+          '      responses:',
+          '        "200":',
+          '          description: ok',
+          '          content:',
+          '            application/json:',
+          '              schema:',
+          '                $ref: "#/components/schemas/Missing?token=SECRET123"',
+          '',
+        ].join('\n'),
+      });
+      const c = await connect({ outDir: tmp.newOut(), roots: tmp.inDir });
+      const r = await call(c, 'analyze_openapi', { path: dir });
+      expect(r.isError, JSON.stringify(r)).toBeFalsy();
+      expect(JSON.stringify(r) + readIr(r).text).not.toContain('SECRET123');
+    } finally {
+      tmp.cleanup();
+    }
+  });
+
   it('Terraform remote module sources', async () => {
     const tmp = makeTmp('url-tf');
     try {
