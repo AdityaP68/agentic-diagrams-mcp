@@ -19,7 +19,7 @@ A settings file that was merely found in the working folder can only narrow acce
 
 ## Environment variables
 
-Environment variables beat the settings file. Six are read:
+Environment variables beat the settings file. Seven are read (the seventh, `DIAGRAM_MCP_GIT`, names the git program and is read in `src/gitlog/exec.ts:33`):
 
 - `DIAGRAM_MCP_CONFIG`: path of the settings file.
 - `DIAGRAM_MCP_READ_ROOTS`: the list of readable folders, separated by the system's list separator (`:` on macOS and Linux, `;` on Windows).

@@ -5,7 +5,7 @@
 
 ## The short version
 
-The project is a program that draws diagrams when an AI assistant asks it to. Its code sits in one folder called `src/`. It holds 188 files written in TypeScript (a programming language) and about 35,600 lines of code, spread over 27 sub-folders plus a few loose files at the top.
+The project is a program that draws diagrams when an AI assistant asks it to. Its code sits in one folder called `src/`. It holds 188 files written in TypeScript (a programming language) and about 35,600 lines of code, spread over about 26 sub-folders plus a few loose files at the top.
 
 The design rule that shapes the folders is simple: the parts that read your code never draw anything, the parts that draw never read your code, and a shared plain description of a graph (the "Graph IR", explained below) is the only thing passed between them.
 
@@ -17,7 +17,7 @@ Where does each kind of code live? Each box is one folder, or one loose file at 
 
 In plain words, the folders fall into groups:
 
-- **The front door.** A few loose files start the program, read the settings, and guard which folders the program may look at. One of them, the "sandbox", checks every folder path that a user supplies; the program reads its own shipped files and the settings file directly.
+- **The front door.** A few loose files start the program, read the settings, and guard which folders the program may look at. One of them, the "sandbox", checks every folder path that a user supplies; the program reads its own shipped files, the settings file and, for git history, the repository's `.git` files directly (`src/record.ts:320`).
 - **Tools.** One file per tool (or per small group of tools) lists everything the assistant can ask for. A registry gathers them all in one place.
 - **The shared description.** One folder defines the Graph IR, the agreed format that analyzers write and drawing code reads.
 - **Readers ("analyzers").** These look at a project and describe it: its folders, which file uses which, who calls whom, what types exist, database layouts, deployment files, process diagrams, web-service descriptions and the history of changes. A shared parsing folder understands source code in several languages.
@@ -25,7 +25,7 @@ In plain words, the folders fall into groups:
 - **Drawers ("renderers").** One draws graphs (using Graphviz, ELK and a PNG converter), one draws chart-like pictures from a short description, one draws data structures and step-by-step algorithm runs, and one writes Mermaid text.
 - **Guidance.** One folder holds the help text the assistant can read before it draws, and one holds flags saying which diagram types are available.
 
-A few more folders still carry old build-stage codes in their names (one inside the drawing code, plus the availability flags). The project has a plan to rename them.
+Two folders still carry old build-stage codes in their names (`src/m7a` and `src/render/m5`); other folders only have files with such codes. The project has a plan to rename them.
 
 ## Which parts are biggest?
 

@@ -250,7 +250,7 @@
       "cited": [
         {
           "path": "docs/STATE.md",
-          "sha256": "e921818d112787ca41e7c740c3e50aba13fb638ac7f7bd7f567488e0d6289e4e"
+          "sha256": "958fa266fce8198d2ae3c02d34d6ff9b7ec5d86cf1acc6b8454446de15e63384"
         },
         {
           "path": "docs/evidence/sbom.cdx.json",
@@ -271,7 +271,7 @@
       "cited": [
         {
           "path": "docs/STATE.md",
-          "sha256": "e921818d112787ca41e7c740c3e50aba13fb638ac7f7bd7f567488e0d6289e4e"
+          "sha256": "958fa266fce8198d2ae3c02d34d6ff9b7ec5d86cf1acc6b8454446de15e63384"
         },
         {
           "path": "src/tools/analyze-calls.ts",

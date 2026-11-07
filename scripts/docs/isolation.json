@@ -58,7 +58,14 @@
     {
       "contains": "lay reader",
       "tools": ["Read", "Write"],
-      "read": ["docs/site/sections/overview/**", "docs/site/sections/parts/**"],
+      "read": [
+        "docs/site/sections/overview/**",
+        "docs/site/sections/parts/**",
+        "docs/site/img/**",
+        "docs/site/_captions/**",
+        "docs/site/sections/overview",
+        "docs/site/sections/parts"
+      ],
       "deny": ["src/**", "test/**"],
       "write": ["docs/site/_reports/lay.json"],
       "bash": false
@@ -122,7 +129,8 @@
         "test",
         "bin/**",
         "package.json",
-        "vitest.config.ts"
+        "vitest.config.ts",
+        "scripts/**"
       ],
       "deny": ["docs/site/_questions/**"],
       "write": ["docs/site/_reports/**"],
