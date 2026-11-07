@@ -31,6 +31,7 @@
     "docs:stale": "tsx scripts/docs/stale.ts",
     "docs:gate": "tsx scripts/docs/gate.ts",
     "build": "node scripts/build.mjs",
+    "release:check": "node scripts/release-check.mjs",
     "start": "node bin/diagram-mcp.mjs",
     "schema:export": "tsx scripts/export-schema.ts",
     "schema:check": "tsx scripts/export-schema.ts --check",
