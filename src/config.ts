@@ -41,6 +41,11 @@ export interface Config {
   /** `classic` (default) or `line`: the monochrome line-art style (pill nodes, dotted groups, one accent). */
   style?: 'classic' | 'line';
   limits: z.infer<typeof LimitsSchema>;
+  /**
+   * Set when the roots came from a config file found in the working directory: secret paths are judged from this
+   * directory too, so narrowing a root into `.ssh` does not remove the `.ssh` segment from the check.
+   */
+  secretAnchor?: string;
 }
 
 export interface LoadOptions {
@@ -185,5 +190,12 @@ export function loadConfig(opts: LoadOptions = {}): Config {
   const style = z.enum(['classic', 'line']).safeParse(rawStyle);
   if (!style.success) throw invalidInput(style.error, rawStyle, 'DIAGRAM_MCP_STYLE');
 
-  return { readRoots, outDir, outLayout: layout.data, style: style.data, limits };
+  return {
+    readRoots,
+    outDir,
+    outLayout: layout.data,
+    style: style.data,
+    limits,
+    secretAnchor: containment,
+  };
 }

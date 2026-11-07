@@ -96,7 +96,7 @@ export interface DirListing {
   timedOut: boolean;
 }
 
-export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir'> {
+export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir' | 'secretAnchor'> {
   maxFileBytes?: number;
   /** The configured graph limits, for code that draws a graph it did not parse itself. */
   limits?: Pick<Config['limits'], 'maxNodes' | 'maxEdges'>;
@@ -222,7 +222,7 @@ export class Sandbox {
     const root = this.cfg.readRoots.find((r) => inside(r, abs));
     const hint = 'see the configured readRoots';
     if (!root) throw denied('path is outside the allowed read roots', hint);
-    if (isSecretPath(relative(root, abs))) throw denied('secret files are never read');
+    if (this.isSecret(root, abs)) throw denied('secret files are never read');
 
     let real: string;
     try {
@@ -247,7 +247,7 @@ export class Sandbox {
     }
     const realRoot = this.cfg.readRoots.find((r) => inside(r, real));
     if (!realRoot) throw denied('path resolves (via symlink) outside the allowed read roots', hint);
-    if (isSecretPath(relative(realRoot, real))) throw denied('secret files are never read');
+    if (this.isSecret(realRoot, real)) throw denied('secret files are never read');
     return real;
   }
 
@@ -309,6 +309,13 @@ export class Sandbox {
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   }
 
+  /** Secret judged below the read root AND below the configured anchor, so narrowing a root cannot hide a segment. */
+  private isSecret(root: string, abs: string): boolean {
+    if (isSecretPath(relative(root, abs))) return true;
+    const a = this.cfg.secretAnchor;
+    return a !== undefined && inside(a, abs) && isSecretPath(relative(a, abs));
+  }
+
   /** True when an already-resolved path (from resolveReadPath) is a directory. */
   isDirectory(resolved: string): boolean {
     return statSync(resolved).isDirectory();
@@ -330,7 +337,6 @@ export class Sandbox {
   listDirDetailed(input: string, endMs?: number): DirListing {
     const real = this.resolveReadPath(input);
     const root = this.cfg.readRoots.find((r) => inside(r, real)) ?? real;
-    const relDir = relative(root, real);
     let dirents;
     try {
       dirents = readdirSync(real, { withFileTypes: true });
@@ -348,7 +354,7 @@ export class Sandbox {
         break;
       }
       // judged by the path below the read root, so e.g. ".config/gh" is secret even when ".config" is the root's child
-      if (isSecretPath(join(relDir, e.name))) {
+      if (this.isSecret(root, join(real, e.name))) {
         hiddenSecret++;
         continue;
       }
