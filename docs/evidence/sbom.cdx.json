@@ -14,7 +14,7 @@
       "bom-ref": "diagram-mcp",
       "type": "application",
       "name": "diagram-mcp",
-      "version": "0.0.0"
+      "version": "0.1.0"
     }
   },
   "components": [
