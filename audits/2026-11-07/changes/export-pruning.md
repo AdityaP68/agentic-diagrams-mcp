@@ -23,3 +23,8 @@ The counter is textual (word match), so a same-named identifier elsewhere hides 
 ## Design practice learned
 
 Measure before pruning: the audit list was partly stale, and the useful output was a guard against regrowth, not a deletion.
+
+## Independent review (Opus, read-only), tasks 5 to 8 together
+
+- Fixed: the guard now also reads `export { a, b as c }` lists. Still textual: any occurrence of the name (comment, string, same-named local) counts as a reference, so a dead export with a common name (`run`, `Status`) cannot be flagged; `export const a = 1, b = 2` checks only `a`.
+- Correction to my wording: `graph-preview.ts` and `svg-to-png.mjs` are documented only in their own headers and `docs/plans/cleanup-audit.md`; they are manual aids, kept by the audit's rule, not documented ones.

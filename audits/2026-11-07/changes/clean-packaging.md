@@ -23,3 +23,7 @@ The real-dist test only reads `dist/` (it does not rebuild, because tests run in
 ## Design practice learned
 
 Detect drift against a manifest derived from the source, in the step that consumes the output, not by cleaning once.
+
+## Independent review (Opus, read-only), tasks 5 to 8 together
+
+- Fixed: the manifest compared only `.js`, so a stale `.map` or asset would still be packed (now every file in `dist/` is compared); `.mts` maps to `.mjs`, `.cts` to `.cjs`, `.d.ts` sources expect nothing. Regression tests added.

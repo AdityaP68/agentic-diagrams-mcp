@@ -42,6 +42,18 @@ describe('dist manifest', () => {
     });
   });
 
+  it('any stale file counts, not only .js; declaration sources and .mts map correctly (review)', () => {
+    const root = tree({
+      'src/a.ts': '',
+      'src/t.d.ts': '',
+      'src/m.mts': '',
+      'dist/a.js': '',
+      'dist/a.js.map': '',
+      'dist/m.mjs': '',
+    });
+    expect(staleDist(root, join(root, 'dist'))).toEqual({ stale: ['a.js.map'], missing: [] });
+  });
+
   it('a matching tree is clean', () => {
     const root = tree({ 'src/a.ts': '', 'dist/a.js': '' });
     expect(staleDist(root, join(root, 'dist'))).toEqual({ stale: [], missing: [] });

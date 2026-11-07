@@ -26,13 +26,25 @@ describe('exports and scripts', () => {
     );
     const decl =
       /^export\s+(?:declare\s+)?(?:async\s+)?(?:function\*?|const|let|class|interface|type|enum)\s+([A-Za-z0-9_$]+)/gm;
+    const list = /^export\s+(?:type\s+)?\{([^}]*)\}\s*;?$/gm; // export { a, b as c } without 'from'
     const dead: string[] = [];
     for (const f of src) {
-      for (const m of all.get(f)!.matchAll(decl)) {
-        const word = new RegExp(`\\b${m[1]!.replace(/\$/g, '\\$')}\\b`, 'g');
+      const text = all.get(f)!;
+      const names = [...text.matchAll(decl)].map((m) => m[1]!);
+      for (const m of text.matchAll(list))
+        for (const part of m[1]!.split(',')) {
+          const n = part
+            .trim()
+            .split(/\s+as\s+/)
+            .pop()!
+            .replace(/^type\s+/, '');
+          if (/^[A-Za-z0-9_$]+$/.test(n) && n !== 'default') names.push(n);
+        }
+      for (const name of names) {
+        const word = new RegExp(`\\b${name.replace(/\$/g, '\\$')}\\b`, 'g');
         let uses = 0;
         for (const [g, t] of all) uses += (t.match(word) ?? []).length - (g === f ? 1 : 0);
-        if (uses === 0) dead.push(`${f.slice(root.length + 1)}: ${m[1]}`);
+        if (uses === 0) dead.push(`${f.slice(root.length + 1)}: ${name}`);
       }
     }
     expect(dead).toEqual([]);

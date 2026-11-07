@@ -23,3 +23,8 @@ Planned rows' engines are still a plan (only existence of `V` is checked), and w
 ## Design practice learned
 
 Live metadata needs a contract test against the code it describes; a plan-era constant becomes a public lie once the plan changes.
+
+## Independent review (Opus, read-only), tasks 5 to 8 together
+
+- Sound: no import cycle (nothing under `src/render` imports the catalog), tool-surface hash unaffected (only the tool result changed), lockfile root and manifests agree.
+- Accepted, not fixed: `docs/evidence/sbom.cdx.json` still says 0.0.0 (generated evidence, regenerate at release), `docs/plans/company-rollout.md` and `docs/plans/cleanup-audit.md` mention the old version; importing `render/index` adds roughly 70 ms to importing the catalog.

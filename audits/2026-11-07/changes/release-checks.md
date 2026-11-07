@@ -23,3 +23,11 @@ Not done, owner decisions: install the coverage and mutation tools, widen `stryk
 ## Design practice learned
 
 A gate that can be silently skipped is not a gate: make the verdict string carry the omissions.
+
+## Independent review (Opus, read-only), tasks 5 to 8 together
+
+- HIGH, fixed: the main guard compared a symlink-resolved URL with an unresolved argv path, so a run through a symlinked path printed nothing and exited 0 (a CI wrapper would read PASS); now `realpathSync(argv[1])`, tested through a symlink.
+- HIGH, fixed: git failures gave an empty dirty list, so a tarball or broken `.git` counted as clean; git calls are now injected, and a failing git exits 2 "NOT EVIDENCE" with nothing run.
+- MEDIUM, fixed: untracked files were ignored, so an untracked `src/x.ts` was built and tested as if it were HEAD; the dirty check now includes untracked files (side effect: other sessions' untracked files make the verdict "not evidence" until committed, stashed or ignored).
+- MEDIUM, fixed by removing `docs:preflight` from the required steps: its branch (`main`), load-average and tag-history rules made the verdict depend on the machine, and it re-ran `npm run check`. The tool-surface hash stays covered by `test/docs-guards/preflight.test.ts` inside `test:unit`.
+- Accepted: the stale packed copy `plugin/runtime/dist` is rebuilt by `plugin:pack`, nothing compares it with `dist/` afterwards.
