@@ -50,7 +50,7 @@ Diagram A4 shows the interface types of `src/graph`. The Graph IR types themselv
 | createServer builds the server and registers tools                    | `src/server.ts:10`                   | createServer      |
 | render_graph is registered under that name                            | `src/tools/render-graph.ts:31`       | render_graph      |
 | A render_graph call is limited to 12 items                            | `src/tools/render-graph.ts:9`        | MAX_ITEMS         |
-| The Sandbox class is the file gate                                    | `src/sandbox.ts:131`                 | Sandbox           |
+| The Sandbox class is the file gate                                    | `src/sandbox.ts:134`                 | Sandbox           |
 | SlotPool bounds concurrent worker work                                | `src/worker-slots.ts:22`             | SlotPool          |
 | The graph validation entry is GraphSchema                             | `src/ir/schema.ts:98`                | GraphSchema       |
 | runInWorker runs a render job in a worker                             | `src/render/pool.ts:22`              | runInWorker       |

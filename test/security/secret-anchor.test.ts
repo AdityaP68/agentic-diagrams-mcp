@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadConfig } from '../../src/config.ts';
 import { DiagramError } from '../../src/errors.ts';
-import { Sandbox } from '../../src/sandbox.ts';
+import { Sandbox, isSecretPath } from '../../src/sandbox.ts';
 
 let repo: string;
 
@@ -66,5 +66,17 @@ describe('secret policy survives narrowing readRoots in a repository config', ()
       env: { DIAGRAM_MCP_READ_ROOTS: join(repo, 'src') },
     });
     expect(cfg.secretAnchor).toBeUndefined();
+  });
+
+  it('submodule and worktree git configs are secret (review L4)', () => {
+    expect(isSecretPath('.git/modules/sub/config')).toBe(true);
+    expect(isSecretPath('.git/modules/a/b/config')).toBe(true);
+    expect(isSecretPath('.git/config.worktree')).toBe(true);
+    expect(isSecretPath('.git/HEAD')).toBe(false);
+  });
+
+  it('listDir hides secrets by path when a root is narrowed (review L3)', () => {
+    const sb = sandboxFor(['.git']);
+    expect(sb.listDir(join(repo, '.git')).map((e) => e.name)).not.toContain('config');
   });
 });

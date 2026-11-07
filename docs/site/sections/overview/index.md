@@ -70,11 +70,11 @@ The last four points come from the catalog's not-supported list and the project 
 | The plugin starts the server through a Node launcher file                    | plugin/.mcp.json:5           | server.mjs           |
 | The Graph IR is the only contract between analyzers and renderers            | src/ir/schema.ts:1           | contract             |
 | Default node limit is 2,000                                                  | src/config.ts:12             | maxNodes             |
-| Config loading is one function, with an optional file and env overrides      | src/config.ts:76             | loadConfig           |
-| The config file can be named by an environment variable                      | src/config.ts:80             | DIAGRAM_MCP_CONFIG   |
+| Config loading is one function, with an optional file and env overrides      | src/config.ts:81             | loadConfig           |
+| The config file can be named by an environment variable                      | src/config.ts:77             | DIAGRAM_MCP_CONFIG   |
 | The config file may set only readRoots, outDir, outLayout, style and limits  | src/config.ts:26             | strictObject         |
 | render_graph accepts a batch of at most 12 graphs                            | src/tools/render-graph.ts:9  | MAX_ITEMS            |
 | render_graph picks ELK for grouped graphs and Graphviz otherwise             | src/tools/render-graph.ts:61 | ELK                  |
-| Writing goes through a sandbox method that refuses links                     | src/sandbox.ts:472           | writeOutFile         |
+| Writing goes through a sandbox method that refuses links                     | src/sandbox.ts:516           | writeOutFile         |
 | PNG drawing uses a WebAssembly build of resvg                                | package.json:72              | @resvg/resvg-wasm    |
 | The project requires Node.js 24 or newer                                     | package.json:8               | node                 |

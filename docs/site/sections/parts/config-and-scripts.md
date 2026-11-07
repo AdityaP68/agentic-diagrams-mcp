@@ -68,12 +68,12 @@ Environment variables beat the settings file. Seven are read (the seventh, `DIAG
 | Unknown top-level config keys are rejected               | src/config.ts:26  | strictObject            |
 | readRoots accepts 1 to 32 entries                        | src/config.ts:27  | readRoots               |
 | outLayout is daily or flat                               | src/config.ts:29  | outLayout               |
-| The default config file name                             | src/config.ts:81  | diagram-mcp.config.json |
-| A named config file is read from DIAGRAM_MCP_CONFIG      | src/config.ts:80  | DIAGRAM_MCP_CONFIG      |
-| Roots can come from the environment                      | src/config.ts:124 | DIAGRAM_MCP_READ_ROOTS  |
-| The output directory can come from the environment       | src/config.ts:144 | DIAGRAM_MCP_OUT_DIR     |
-| The timeout can come from the environment                | src/config.ts:172 | DIAGRAM_MCP_TIMEOUT_MS  |
-| The style falls back to classic                          | src/config.ts:184 | DIAGRAM_MCP_STYLE       |
+| The default config file name                             | src/config.ts:86  | diagram-mcp.config.json |
+| A named config file is read from DIAGRAM_MCP_CONFIG      | src/config.ts:77  | DIAGRAM_MCP_CONFIG      |
+| Roots can come from the environment                      | src/config.ts:129 | DIAGRAM_MCP_READ_ROOTS  |
+| The output directory can come from the environment       | src/config.ts:149 | DIAGRAM_MCP_OUT_DIR     |
+| The timeout can come from the environment                | src/config.ts:177 | DIAGRAM_MCP_TIMEOUT_MS  |
+| The style falls back to classic                          | src/config.ts:189 | DIAGRAM_MCP_STYLE       |
 | The fast gate is typecheck, lint and unit tests          | package.json:16   | check                   |
 | The full gate adds build, schema, format and leak checks | package.json:17   | test:full               |
 | Goldens change only through one script                   | package.json:18   | snapshots:update        |

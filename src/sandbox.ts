@@ -42,7 +42,10 @@ const SECRET_NAME = [
   /^service[-_]?account.*\.json$/i,
 ];
 const SECRET_DIRS = new Set(['.ssh', '.gnupg', '.aws', '.kube', '.docker', '.azure', '.gcloud']);
-const SECRET_PATHS = [/(^|\/)\.config\/(gh|gcloud)(\/|$)/i, /(^|\/)\.git\/(config|credentials)$/i];
+const SECRET_PATHS = [
+  /(^|\/)\.config\/(gh|gcloud)(\/|$)/i,
+  /(^|\/)\.git\/(modules\/.+\/)?(config|config\.worktree|credentials)$/i,
+];
 
 const OUT_EXT = new Set(['.svg', '.png', '.pdf', '.dot', '.mmd', '.d2', '.json', '.md']);
 const OUT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
@@ -324,8 +327,14 @@ export class Sandbox {
   /** List a directory inside the roots; secret entries are omitted (never exposed, not even by name). */
   listDir(input: string): { name: string; isDir: boolean }[] {
     const real = this.resolveReadPath(input);
+    const root = this.cfg.readRoots.find((r) => inside(r, real)) ?? real;
     return readdirSync(real, { withFileTypes: true })
-      .filter((e) => !isSecretPath(e.name) && !LOOKALIKES.test(e.name) && !CONTROL.test(e.name))
+      .filter(
+        (e) =>
+          !this.isSecret(root, join(real, e.name)) &&
+          !LOOKALIKES.test(e.name) &&
+          !CONTROL.test(e.name),
+      )
       .map((e) => ({ name: e.name, isDir: e.isDirectory() }))
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   }
@@ -504,8 +513,36 @@ export class Sandbox {
   }
 
   /** Write an output file: no symlink following, no hard-linked targets, atomic enough for deterministic content. */
-  writeOutFile(name: string, data: string | Uint8Array): string {
+  writeOutFile(
+    name: string,
+    data: string | Uint8Array,
+    onCreate?: (id: { dev: number; ino: number }) => void,
+  ): string {
+    return this.writeOut(name, data, onCreate);
+  }
+
+  /** Remove `path` only if it is still the very file (device and inode) this call created: never a namesake elsewhere. */
+  private unlinkIfSame(path: string, id: { dev: number; ino: number }): void {
+    try {
+      const now = lstatSync(path);
+      if (now.dev === id.dev && now.ino === id.ino) unlinkSync(path);
+    } catch {
+      // gone already, or not ours
+    }
+  }
+
+  private writeOut(
+    name: string,
+    data: string | Uint8Array,
+    onCreate?: (id: { dev: number; ino: number }) => void,
+  ): string {
     const target = this.resolveOutPath(name);
+    let existed = true;
+    try {
+      lstatSync(target);
+    } catch {
+      existed = false;
+    }
     mkdirSync(dirname(target), { recursive: true });
     let fd: number;
     try {
@@ -522,13 +559,11 @@ export class Sandbox {
       const st = fstatSync(fd);
       if (!st.isFile()) throw denied('output target is not a regular file');
       if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
+      const id = { dev: st.dev, ino: st.ino };
+      if (!existed) onCreate?.(id);
       // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
       if (realpathSync(dirname(target)) !== join(this.outCanon, this.day())) {
-        try {
-          unlinkSync(target);
-        } catch {
-          // gone already
-        }
+        if (!existed) this.unlinkIfSame(target, id);
         throw denied('output folder changed during the write');
       }
       ftruncateSync(fd, 0);
@@ -561,9 +596,16 @@ export class Sandbox {
     if (this.cfg.outLayout !== 'daily') return;
     try {
       const dir = this.outBase(this.day());
+      const path = join(dir, file);
+      let existed = true;
+      try {
+        lstatSync(path);
+      } catch {
+        existed = false;
+      }
       mkdirSync(dir, { recursive: true });
       const fd = openSync(
-        join(dir, file),
+        path,
         constants.O_WRONLY |
           constants.O_CREAT |
           constants.O_APPEND |
@@ -574,6 +616,10 @@ export class Sandbox {
       try {
         const st = fstatSync(fd);
         if (!st.isFile() || st.nlink > 1 || st.size >= maxBytes) return;
+        if (realpathSync(dir) !== join(this.outCanon, this.day())) {
+          if (!existed) this.unlinkIfSame(path, st); // same check as writeOutFile: the folder must be the real one
+          return;
+        }
         const buf = Buffer.from(`${line}\n`);
         for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
       } finally {
@@ -591,7 +637,8 @@ export class Sandbox {
    */
   publishOut(files: { name: string; data: string | Uint8Array }[]): string[] {
     const targets = files.map((f) => this.resolveOutPath(f.name));
-    const created: string[] = [];
+    // path -> identity of the file this call created (null until known)
+    const created = new Map<string, { dev: number; ino: number } | null>();
     const paths: string[] = [];
     const noted = requestStore() ? [...requestStore()!.files] : undefined;
     try {
@@ -603,17 +650,26 @@ export class Sandbox {
           existed = false;
         }
         // registered before the write: a failure after the file was created (disk full) must remove it too
-        if (!existed) created.push(targets[i]!);
-        paths.push(this.writeOutFile(f.name, f.data));
+        if (!existed) created.set(targets[i]!, null);
+        paths.push(
+          this.writeOutFile(f.name, f.data, (id) => {
+            if (!existed) created.set(targets[i]!, id);
+          }),
+        );
       });
     } catch (e) {
       const st = requestStore();
       if (st && noted) st.files.splice(0, st.files.length, ...noted);
-      for (const p of created) {
-        try {
-          unlinkSync(p);
-        } catch {
-          // already gone
+      for (const [path, id] of created) {
+        if (id) this.unlinkIfSame(path, id);
+        else {
+          // identity unknown (the write failed before it was taken): remove only while the output folder is intact
+          try {
+            this.outRoot();
+            unlinkSync(path);
+          } catch {
+            // gone already, or the folder changed: leave it
+          }
         }
       }
       throw e;

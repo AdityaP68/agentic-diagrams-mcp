@@ -71,6 +71,18 @@ const QUERY_VALUE = /^[A-Za-z0-9._/-]{1,64}$/;
 const POINTER = /^\/[A-Za-z0-9._~/{}%-]*$/;
 const OPAQUE = /^[A-Za-z0-9_-]{24,}$/;
 
+/** A long run of letters and digits (signed URL id, API token, one part of a JWT). */
+const opaque = (p: string): boolean =>
+  (OPAQUE.test(p) && /\d/.test(p) && /[a-z]/.test(p) && /[A-Z]/.test(p)) || // random base62 / base64url
+  /^[0-9a-f]{32,}$/.test(p) || // long hex id or hash
+  /^eyJ[A-Za-z0-9_-]{8,}$/.test(p); // JWT parts start with eyJ
+/** Mask opaque parts of one path segment; a segment is judged part by part so `<jwt>.zip` and `a.b.c` are covered. */
+const maskSegment = (seg: string): string =>
+  seg
+    .split('.')
+    .map((p) => (opaque(p) ? '…' : p))
+    .join('.');
+
 /** A query string reduced to allowlisted keys with short plain values; anything else becomes a single "…". */
 function safeQuery(q: string): string {
   const kept: string[] = [];
@@ -91,18 +103,19 @@ function safeQuery(q: string): string {
 }
 
 /**
- * Remove secrets from URL-like text: userinfo (`scheme://user:pass@host`), the fragment (kept only as a plain JSON
- * pointer such as `#/components/schemas/Pet`), path parameters (`;jsessionid=...`), opaque signed-URL path
- * segments, and every query pair except allowlisted keys with short plain values. Dropped query parts show as "…".
+ * Remove secrets from URL-like text: userinfo (everything up to the last "@" before the first "/", "\\", "?" or
+ * "#"), the fragment (kept only as a plain JSON pointer, with opaque segments masked; a dropped one leaves "#…"),
+ * path parameters (`;jsessionid=...`) and `&key=value` runs inside a path, opaque signed-URL path segments, and
+ * every query pair except allowlisted keys with short plain values. Dropped query parts show as "…".
  */
 export function redactUrl(s: string): string {
-  let out = s.replace(/(:\/\/)[^/\s@]*@/g, '$1');
+  let out = s.replace(/(:\/\/|:\\\\|^\/\/)[^/\\?#]*@/g, '$1');
   const hash = out.indexOf('#');
   let frag = '';
   if (hash >= 0) {
     const f = out.slice(hash + 1);
     out = out.slice(0, hash);
-    if (POINTER.test(f)) frag = `#${f}`;
+    frag = POINTER.test(f) ? `#${f.split('/').map(maskSegment).join('/')}` : '#…';
   }
   const q = out.indexOf('?');
   let query = '';
@@ -110,17 +123,15 @@ export function redactUrl(s: string): string {
     query = safeQuery(out.slice(q + 1));
     out = out.slice(0, q);
   }
-  if (out.includes('://')) {
-    out = out
-      .split('/')
-      .map((seg) => {
-        const semi = seg.indexOf(';');
-        const part = semi < 0 ? seg : seg.slice(0, semi);
-        return OPAQUE.test(part) && /\d/.test(part) && /[A-Za-z]/.test(part) ? '…' : part;
-      })
-      .join('/');
-  }
-  return `${out}${q >= 0 ? `?${query}` : ''}${frag}`.replace(/\?$/, '');
+  const url = out.includes('://');
+  out = out
+    .split('/')
+    .map((seg) => {
+      const part = seg.split(';')[0]!.split('&')[0]!; // ";params" and "&k=v" are never part of a name we keep
+      return url ? maskSegment(part) : part;
+    })
+    .join('/');
+  return `${out}${q >= 0 && query ? `?${query}` : ''}${frag}`;
 }
 
 const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);

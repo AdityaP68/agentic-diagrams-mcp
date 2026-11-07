@@ -40,9 +40,11 @@ describe('redactUrl: query allowlist', () => {
   });
 
   it('drops fragments and path params always', () => {
-    expect(redactUrl('https://example.com/a#access_token=SECRET123')).toBe('https://example.com/a');
+    expect(redactUrl('https://example.com/a#access_token=SECRET123')).toBe(
+      'https://example.com/a#…',
+    );
     expect(redactUrl('https://example.com/a;jsessionid=SECRET123')).toBe('https://example.com/a');
-    expect(redactUrl('https://example.com/a?ref=v1#frag')).toBe('https://example.com/a?ref=v1');
+    expect(redactUrl('https://example.com/a?ref=v1#frag')).toBe('https://example.com/a?ref=v1#…');
   });
 
   it('keeps userinfo removal and ordinary paths', () => {
@@ -67,5 +69,36 @@ describe('redactUrl: query allowlist', () => {
   it('is idempotent', () => {
     const once = redactUrl('https://u:p@example.com/a?ref=v1&token=SECRET123#f');
     expect(redactUrl(once)).toBe(once);
+  });
+});
+
+describe('redactUrl: independent review findings', () => {
+  it('removes userinfo with odd characters, several @ and other separators (L1)', () => {
+    expect(redactUrl('https://u:p ss@host/x')).toBe('https://host/x');
+    expect(redactUrl('https://user:p@ss@host/x')).toBe('https://host/x');
+    expect(redactUrl('//u:p@host/x')).toBe('//host/x');
+    const once = redactUrl('https://user:p@ss@host/x');
+    expect(redactUrl(once)).toBe(once);
+  });
+
+  it('removes ;params and &k=v runs also without a scheme (L2)', () => {
+    expect(redactUrl('https://h/p&token=SECRETAMP')).toBe('https://h/p');
+    expect(redactUrl('git@github.com:org/repo.git;token=abc')).toBe('git@github.com:org/repo.git');
+    expect(redactUrl('./pet.yaml;jsessionid=abc')).toBe('./pet.yaml');
+  });
+
+  it('masks dotted tokens, JWT parts and tokens inside a pointer fragment (M2)', () => {
+    const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0abcdefghij.c2lnbmF0dXJlMTIzNDU2Nzg5';
+    expect(redactUrl(`https://h/dl/${jwt}`)).toBe('https://h/dl/….….…');
+    expect(redactUrl('https://h/p#/ghp_16C7e42F292c6912E7710c838347Ae178B4a')).toBe(
+      'https://h/p#/…',
+    );
+    expect(redactUrl('https://h/files/release-notes-for-version-2.3.4.zip')).toBe(
+      'https://h/files/release-notes-for-version-2.3.4.zip',
+    );
+  });
+
+  it('a dropped fragment leaves a marker so refs never become empty (M1)', () => {
+    expect(redactUrl('#/components/schemas/Caf\u00e9')).toBe('#…');
   });
 });

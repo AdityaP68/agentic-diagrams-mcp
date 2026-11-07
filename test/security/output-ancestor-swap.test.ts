@@ -4,6 +4,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   realpathSync,
   renameSync,
@@ -99,5 +100,38 @@ describe('ancestor of the output directory replaced after start', () => {
     const { sb } = swappable('daily');
     sb.writeOutFile('a.json', '{"ok":true}');
     expect(sb.readOutFile('a.json').toString()).toBe('{"ok":true}');
+  });
+
+  it('rollback never deletes a namesake outside the output directory (review H1)', () => {
+    const { sb, swap } = swappable('flat');
+    writeFileSync(join(outside, 'out', 'a.svg'), 'VICTIM_A');
+    writeFileSync(join(outside, 'out', 'b.svg'), 'VICTIM_B');
+    const first = {
+      name: 'a.svg',
+      get data() {
+        swap(); // the ancestor is replaced while the first file is being written
+        return '<svg/>';
+      },
+    };
+    expect(code(() => sb.publishOut([first, { name: 'b.svg', data: '<svg/>' }]))).toBe(
+      'PATH_DENIED',
+    );
+    expect(outsideFiles()).toEqual(['a.svg', 'b.svg', 'secret.json']);
+    expect(readFileSync(join(outside, 'out', 'a.svg'), 'utf8')).toBe('VICTIM_A');
+    expect(readFileSync(join(outside, 'out', 'b.svg'), 'utf8')).toBe('VICTIM_B');
+  });
+
+  it('writeOutFile mismatch branch does not delete a namesake (review H1)', () => {
+    const { sb, swap } = swappable('flat');
+    writeFileSync(join(outside, 'out', 'a.json'), 'VICTIM');
+    const data = {
+      get length() {
+        return 0;
+      },
+    };
+    void data;
+    swap();
+    expect(code(() => sb.writeOutFile('a.json', '{}'))).toBe('PATH_DENIED');
+    expect(readFileSync(join(outside, 'out', 'a.json'), 'utf8')).toBe('VICTIM');
   });
 });

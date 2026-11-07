@@ -39,9 +39,9 @@ Diagram A6 shows how a render waits for and uses a slot.
 
 | Claim                                                        | Source                    | Identifier             |
 | ------------------------------------------------------------ | ------------------------- | ---------------------- |
-| Read paths are resolved and checked by resolveReadPath       | `src/sandbox.ts:180`      | resolveReadPath        |
-| publishOut validates all names before writing the first byte | `src/sandbox.ts:558`      | resolveOutPath         |
-| On a failed write, files created by the call are removed     | `src/sandbox.ts:579`      | unlinkSync             |
+| Read paths are resolved and checked by resolveReadPath       | `src/sandbox.ts:211`      | resolveReadPath        |
+| publishOut validates all names before writing the first byte | `src/sandbox.ts:539`      | resolveOutPath         |
+| On a failed write, files created by the call are removed     | `src/sandbox.ts:528`      | unlinkSync             |
 | The pool has 2 slots and a queue of 4                        | `src/worker-slots.ts:119` | workerSlots            |
 | A full queue fails immediately                               | `src/worker-slots.ts:43`  | maxQueue               |
 | A nested hold reuses the held slot                           | `src/worker-slots.ts:93`  | heldBy                 |
