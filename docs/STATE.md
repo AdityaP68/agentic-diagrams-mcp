@@ -19,7 +19,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`), reviewed, findings fixed with tests. Tool cost is now 8,788 tokens (rest is structure, see `docs/plans/tool-surface.md`).
 
-**Next: docs site** (`docs/plans/docs-site.md`): pilot on `docs-pilot`; round 2 done (tag `docs-round-2`, gate packet `docs/site/_gate/docs-pilot.md`: FAIL, owner decides). Fixed: guards, agent files, lay clarity 4/5, critics agree. Open: 11 wrong claims fixed but not re-checked (F1), 7/14 diagrams fail (F14), M3 0.567. Docs dashboard: static HTML from the stdio server, no HTTP (MCP track, later).
+**Docs pilot: checkpoint 1** (tag `docs-pilot-checkpoint-1`, branch `docs-pilot`; decisions in `docs/plans/docs-pilot-checkpoint.md`). Gate FAIL on purpose; about 845k of 1.0M tokens used. Parked until the MCP track is done: F1 (wrong security sentences after two re-checks, stop rule: no round 3 without the owner), F14 (7/14 diagrams), M3 0.567, F13 terms. **Now: MCP track**, starting with the audit's fixes (`audits/2026-11-07/REVIEW.md`: output confinement, URL secrets). Docs dashboard: static HTML from the stdio server, no HTTP (MCP track, later).
 
 ## Where we left off (2026-11-02)
 
