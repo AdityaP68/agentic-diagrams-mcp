@@ -3,73 +3,157 @@
   "verdicts": [
     {
       "id": "O1",
-      "pass": true,
-      "reason": "Clean layered stack with 9 boxes, readable, caption matches the highlighted Graph IR row."
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Layer stack shows layering and the highlighted Graph IR row; clean."
     },
     {
       "id": "O2",
-      "pass": true,
-      "reason": "Simple 5-node context flow that answers the question and matches the caption; very wide so text is small but legible."
+      "kind_fits": true,
+      "nodes": 5,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 1939 px exceeds 1600."
     },
     {
       "id": "O3",
-      "pass": false,
-      "reason": "About 13 nodes but drawn about 2100px wide with long looping write/read edges and duplicate write labels, so text is tiny at page width and the edge routing is confusing."
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence diagram fits a request-to-result flow; all labels readable."
     },
     {
       "id": "A1",
-      "pass": true,
-      "reason": "Sequence diagram is the right kind for one call, 5 lifelines, readable, caption matches."
+      "kind_fits": true,
+      "nodes": 11,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Flow of main parts matches caption; labels clear."
     },
     {
       "id": "A2",
-      "pass": false,
-      "reason": "31 nodes is within limit but 130 crossing edges form a hairball about 2400px wide; labels are tiny at page width and cycle highlights are hard to follow."
+      "kind_fits": true,
+      "nodes": 19,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Dependency graph with counts; dense but no overlapping labels found."
     },
     {
       "id": "A3",
-      "pass": false,
-      "reason": "Shows a single node with no edges, so it does not answer the dispatch question; the caption admits this, but the image carries no information."
+      "kind_fits": true,
+      "nodes": 7,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Registry fan-out matches caption; clean."
     },
     {
       "id": "A4",
-      "pass": true,
-      "reason": "20 readable interface boxes with 2 association arrows matches the caption, though mostly disconnected."
+      "kind_fits": false,
+      "nodes": 20,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Mostly unconnected type boxes; a plain list would answer as well."
     },
     {
       "id": "A5",
-      "pass": true,
-      "reason": "Sequence diagram with 6 lifelines is the right kind for the call flow, readable, and matches the caption."
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence of one call across six participants; labels clear."
     },
     {
       "id": "A6",
-      "pass": true,
-      "reason": "Flow diagram of 12 nodes with labeled branches shows the pool, queue and exits as captioned; wide but legible."
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 2400 px exceeds 1600."
     },
     {
       "id": "A7",
-      "pass": true,
-      "reason": "30 nodes grouped by folder is readable and matches the honest caption, though some orthogonal edges overlap and a few boxes are unconnected."
+      "kind_fits": false,
+      "nodes": 38,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Group labelled m7a is a milestone code; mostly disconnected sample adds little."
     },
     {
       "id": "P1",
-      "pass": true,
-      "reason": "Folder tree with size bars is the right kind, about 30 rows, readable, caption matches."
+      "kind_fits": true,
+      "nodes": 29,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Folder row m7a (8 files) shows a milestone code."
     },
     {
       "id": "P2",
-      "pass": true,
-      "reason": "Treemap suits lines of code per folder and matches the caption; the smallest tiles have truncated labels but the main ones are readable."
+      "kind_fits": true,
+      "nodes": 32,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": false,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Labels cut off (catalo..., openapi (1..., erro...); m7a box visible."
     },
     {
       "id": "P3",
-      "pass": false,
-      "reason": "About 35 bars but only 8 x-axis labels are shown, so most folders cannot be identified; the caption's per-folder claim is not readable from the picture."
+      "kind_fits": true,
+      "nodes": 9,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Bar chart answers spread question; labels clear."
     },
     {
       "id": "P4",
-      "pass": true,
-      "reason": "Pie with legend and counts shows license shares clearly; legend label EPL-2.0 OR... is truncated but minor, and the caption matches."
+      "kind_fits": true,
+      "nodes": 3,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": false,
+      "clean_ok": true,
+      "reason": "Caption says Other (3) but picture shows Other (4)."
     }
   ]
 }

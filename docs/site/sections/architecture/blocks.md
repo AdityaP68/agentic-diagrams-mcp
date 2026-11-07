@@ -23,7 +23,7 @@ A "module" below means a folder under `src/`. The source tree has 188 files and 
 | Renderers          | `src/render`, `src/diagrams`, `src/ds`, `src/mermaid`                                                                 | Graphviz and ELK layout, resvg PNG, custom SVG kit, Mermaid export                 |
 | Concurrency        | `src/worker-slots.ts`, `src/render/pool.ts`                                                                           | limit and time-box worker threads                                                  |
 
-Two folders carry milestone codes in their names (`src/m7a`, `src/render/m5`); the project plans to rename them.
+Two folders have build-stage codes in their names (their paths are in the claim table below); the project plans to rename them.
 
 ![A2: import graph of src, collapsed by folder](diagrams/A2)
 

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "status": "in-progress",
+  "claims": [
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Settings file diagram-mcp.config.json is looked up in the start folder; DIAGRAM_MCP_CONFIG overrides and must exist",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:80",
+      "security": true,
+      "note": "line 81 default name, line 89 explicit missing => NOT_FOUND"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Config file must be JSON and smaller than 64 KB",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:99",
+      "security": true,
+      "note": "size > 64*1024 rejected (exactly 64 KiB is allowed); JSON.parse at :112"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Unknown top-level key rejected; unknown key inside limits silently ignored and default applies",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:26",
+      "security": true,
+      "note": "strictObject at :26; LimitsSchema is z.object (strips unknown) at :10"
+    }
+  ]
+}

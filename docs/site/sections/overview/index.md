@@ -33,6 +33,24 @@ Claude Code sends a tool call to the server. The server hands it to the matching
 
 The last four points come from the catalog's not-supported list and the project brief.
 
+## Glossary
+
+- **MCP (Model Context Protocol):** a standard way for an AI assistant to call tools offered by another program.
+- **stdio:** "standard input and output", the plain text channel two programs on one computer use to talk, with no network involved.
+- **Node.js:** the program that runs the JavaScript and TypeScript code of this project.
+- **Graph IR (intermediate representation):** the one shared file format for "boxes and arrows" that every analyzer produces and every drawing step reads.
+- **Analyzer / renderer:** an analyzer reads code and describes it as boxes and arrows; a renderer turns such a description into a picture.
+- **SVG / PNG:** two picture formats; SVG is sharp at any size, PNG is a plain bitmap.
+- **Graphviz, ELK:** two layout engines, programs that decide where boxes and arrows go on the page.
+- **Mermaid:** a text notation for diagrams that many websites can draw.
+- **WebAssembly (WASM):** compact code that runs inside Node.js, so no separate program has to be installed.
+- **Loopback:** the computer talking to itself; it is the one kind of network use the guard allows.
+- **Sandbox:** the code that checks every path a user or a repository supplies, so the server reads only allowed folders and writes only to its output folder.
+- **Native add-on:** compiled code that plugs into Node.js and can bypass JavaScript-level checks.
+- **Environment variable:** a named setting passed to a program from outside, for example `DIAGRAM_MCP_OUT_DIR`.
+- **Zod:** a library that checks that data has the expected shape.
+- **Tool / handler:** a tool is one action the assistant can request; its handler is the code that carries it out.
+
 ## At a glance
 
 - Language and runtime: TypeScript on Node.js 24 or newer.

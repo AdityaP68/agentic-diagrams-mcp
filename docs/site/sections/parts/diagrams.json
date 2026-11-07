@@ -1,52 +1,89 @@
 [
   {
     "id": "P1",
-    "tool": "analyze_filesystem",
-    "arguments": { "path": "src", "render": "tree", "collapseBelow": 1, "name": "parts-src-tree" },
-    "file": "diagram-out/2026-11-04/parts-src-tree-fs-tree-1eea4911f1d1.svg",
-    "caption": "Folder tree of src/, one level deep",
-    "alt": "Tree of the src folder showing its sub-folders and loose files, 32 nodes.",
-    "analyzer": "analyze_filesystem"
+    "tool": "mcp__diagram-mcp__analyze_filesystem",
+    "arguments": {
+      "path": "src",
+      "render": "tree",
+      "collapseBelow": 1,
+      "name": "parts-src-tree",
+      "format": "png",
+      "preview": false
+    },
+    "file": "diagram-out/2026-11-05/parts-src-tree-fs-tree-3527904c633d.png",
+    "caption": "Where does each kind of code live? Each box is one folder, or one loose file at the top, of the program's source; read the names to see which folder holds analyzers, drawing code or tool definitions.",
+    "alt": "Tree of the source folder showing its sub-folders and the loose files at the top."
   },
   {
     "id": "P2",
-    "tool": "analyze_filesystem",
+    "tool": "mcp__diagram-mcp__analyze_filesystem",
     "arguments": {
       "path": "src",
       "render": "treemap",
       "metric": "loc",
       "collapseBelow": 1,
-      "name": "parts-src-loc"
+      "name": "parts-src-loc",
+      "format": "png",
+      "preview": false
     },
-    "file": "diagram-out/2026-11-04/parts-src-loc-fs-treemap-cf98659b79b9.svg",
-    "caption": "Lines of code per src folder (35,605 total)",
-    "alt": "Treemap of src where each box is a folder sized by lines of code.",
-    "analyzer": "analyze_filesystem"
+    "file": "diagram-out/2026-11-05/parts-src-loc-fs-treemap-1f679b93ac9a.png",
+    "caption": "Which parts are biggest? Each box is a folder, and its area is its number of lines of code (35,623 lines in all); larger boxes hold more code.",
+    "alt": "Treemap of the source folder where each box is a folder sized by lines of code."
   },
   {
     "id": "P3",
-    "tool": "render_diagram",
+    "tool": "mcp__diagram-mcp__render_diagram",
     "arguments": {
       "kind": "bar",
       "name": "parts-tests-per-folder",
-      "note": "categories and values from facts.json test_folders (35 folders)"
+      "format": "png",
+      "preview": false,
+      "spec": {
+        "title": "Test files per test folder (344 total)",
+        "width": 1000,
+        "height": 400,
+        "yLabel": "Files",
+        "categories": [
+          "golden",
+          "helpers",
+          "end-to-end",
+          "trace",
+          "trials",
+          "docs-guards",
+          "trial",
+          "build-stage folders",
+          "other folders"
+        ],
+        "series": [{ "name": "Files", "values": [148, 23, 18, 15, 15, 10, 9, 46, 60] }]
+      }
     },
-    "file": "diagram-out/2026-11-04/parts-tests-per-folder-bar-69805d6c8c8c.svg",
-    "caption": "Test files per test folder (344 total)",
-    "alt": "Bar chart of test file counts for 35 folders; golden is largest at 148.",
-    "analyzer": null
+    "file": "diagram-out/2026-11-05/parts-tests-per-folder-bar-d61c04c55f90.png",
+    "caption": "How are the 344 test files spread over folders? The golden folder (saved reference outputs) towers over the rest; 'build-stage folders' and 'other folders' each add up several small folders. The bar tool has no horizontal option, so the bars are vertical with short labels.",
+    "alt": "Bar chart of test file counts in nine groups; golden is largest at 148, other folders 60, build-stage folders 46."
   },
   {
     "id": "P4",
-    "tool": "render_diagram",
+    "tool": "mcp__diagram-mcp__render_diagram",
     "arguments": {
       "kind": "pie",
       "name": "parts-licenses",
-      "note": "slices tallied from license ids in docs/evidence/sbom.cdx.json"
+      "format": "png",
+      "preview": false,
+      "spec": {
+        "title": "Licenses of the 110 dependency components",
+        "otherBelow": 2,
+        "slices": [
+          { "label": "MIT", "value": 97 },
+          { "label": "ISC", "value": 8 },
+          { "label": "BSD-3-Clause", "value": 2 },
+          { "label": "BSD-2-Clause", "value": 1 },
+          { "label": "MPL-2.0", "value": 1 },
+          { "label": "EPL-2.0 OR GPL-3.0-or-later", "value": 1 }
+        ]
+      }
     },
-    "file": "diagram-out/2026-11-04/parts-licenses-pie-ce8e07f56109.svg",
-    "caption": "Licenses of the 110 dependency components",
-    "alt": "Pie chart: 97 MIT, 8 ISC, 2 BSD-3-Clause, 1 each BSD-2-Clause, MPL-2.0 and EPL-2.0 OR GPL-3.0-or-later.",
-    "analyzer": null
+    "file": "diagram-out/2026-11-05/parts-licenses-pie-c28d86c7a744.png",
+    "caption": "Under which licenses do the project's 110 borrowed components come? Almost all are MIT; the three single-component licenses are merged into 'Other (3)' and named in the text.",
+    "alt": "Pie chart: 97 MIT, 8 ISC, 2 BSD-3-Clause and a slice labelled Other (4) holding the 5 components with rarer licenses."
   }
 ]

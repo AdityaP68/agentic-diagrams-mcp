@@ -1,34 +1,59 @@
-# Modules: the src folders
+# What is inside the program's source folder
 
-**Who this is for:** a developer who has just opened `src/` and wants to know what lives where.
+**Who this is for:** anyone, programmer or not, who wants to know what the project's main code folder holds and where each kind of work happens.
 **Last verified commit:** `abf08cd`
 
-## What is in src/
+## The short version
 
-`src/` holds 188 TypeScript files and about 35,600 lines (counts from `analyze_filesystem` and `analyze_imports`; see `docs/site/_inventory/facts.json`). It has 27 folders plus a handful of loose files at the top.
+The project is a program that draws diagrams when an AI assistant asks it to. Its code sits in one folder called `src/`. It holds 188 files written in TypeScript (a programming language) and about 35,600 lines of code, spread over 27 sub-folders plus a few loose files at the top.
 
-The loose files are the spine of the server. `index.ts` is the process entry: it reads the config and starts a stdio MCP server. `server.ts` builds the server and hands it to the tool registry. `config.ts` loads settings. `sandbox.ts` is the gate for every user-supplied path; the server reads its own shipped files and the config file directly. Other loose files cover errors, request context, worker slots, tool-call recording and the diagram catalog.
+The design rule that shapes the folders is simple: the parts that read your code never draw anything, the parts that draw never read your code, and a shared plain description of a graph (the "Graph IR", explained below) is the only thing passed between them.
 
-The rule that shapes the folders: analyzers never draw, renderers never parse code, and the Graph IR in `src/ir` is the only contract between them.
+## Where does each kind of code live?
 
-- **Tools:** `src/tools` has one file per tool (or per group) plus a registry. Every MCP tool is registered here.
-- **Contract:** `src/ir` holds the Graph IR schema.
-- **Graph helpers:** `src/graph` loads and saves IR files, runs queries and transforms, and starts a render.
-- **Analyzers (read code or config, emit IR):** `fs`, `imports`, `calls`, `types`, `symbols` (shared symbol table), `parse` (Tree-sitter WASM, TypeScript, JavaScript, Python, Java), `schema` (SQL), `infra`, `bpmn`, `openapi`, `gitlog`.
-- **Shared analyzer pipeline:** `src/m7a` (file discovery, worker pool, safe YAML). The name carries a milestone code that the project wants to remove (`docs/plans/naming-cleanup.md`).
-- **Renderers:** `render` (Graphviz WASM, ELK, resvg PNG), `diagrams` (custom SVG kinds such as charts, sequence, gantt), `ds` (data structures and algorithm traces), `mermaid` (Mermaid export and validator).
-- **Guidance:** `authoring` (guides behind `diagram_catalog` and `validate_diagram`) and `catalog-status` (per-area availability flags).
+![Tree of the source folder showing its sub-folders and the loose files at the top.](../../img/P1.png)
 
-Two other folders hold milestone codes in their names: `src/render/m5` and the files in `src/catalog-status`.
+Where does each kind of code live? Each box is one folder, or one loose file at the top, of the program's source; read the names to see which folder holds analyzers, drawing code or tool definitions.
 
-## Diagrams
+In plain words, the folders fall into groups:
 
-- P1, folder tree of `src/`, one level deep (32 nodes): `diagram-out/2026-11-04/parts-src-tree-fs-tree-1eea4911f1d1.svg`.
-- P2, lines of code per folder as a treemap: `diagram-out/2026-11-04/parts-src-loc-fs-treemap-cf98659b79b9.svg`.
+- **The front door.** A few loose files start the program, read the settings, and guard which folders the program may look at. One of them, the "sandbox", checks every folder path that a user supplies; the program reads its own shipped files and the settings file directly.
+- **Tools.** One file per tool (or per small group of tools) lists everything the assistant can ask for. A registry gathers them all in one place.
+- **The shared description.** One folder defines the Graph IR, the agreed format that analyzers write and drawing code reads.
+- **Readers ("analyzers").** These look at a project and describe it: its folders, which file uses which, who calls whom, what types exist, database layouts, deployment files, process diagrams, web-service descriptions and the history of changes. A shared parsing folder understands source code in several languages.
+- **A shared workshop for readers.** One folder, whose name is an old build-stage code, finds files, runs work in parallel and reads configuration files safely. The project plans to rename it.
+- **Drawers ("renderers").** One draws graphs (using Graphviz, ELK and a PNG converter), one draws chart-like pictures from a short description, one draws data structures and step-by-step algorithm runs, and one writes Mermaid text.
+- **Guidance.** One folder holds the help text the assistant can read before it draws, and one holds flags saying which diagram types are available.
 
-Folders at depth 1 are folded into one box each so the pictures stay readable.
+A few more folders still carry old build-stage codes in their names (one inside the drawing code, plus the availability flags). The project has a plan to rename them.
 
-## Claims
+## Which parts are biggest?
+
+![Treemap of the source folder where each box is a folder sized by lines of code.](../../img/P2.png)
+
+Which parts are biggest? Each box is a folder, and its area is its number of lines of code (35,623 lines in all); larger boxes hold more code.
+
+Counts come from the project's own folder-analysis tool; folders are folded into one box each so the picture stays readable.
+
+## Glossary
+
+- **TypeScript:** a programming language that adds checks on top of JavaScript.
+- **Source folder:** the folder that holds the code people write, as opposed to generated or test files.
+- **Tool (MCP tool):** one action the assistant can ask the program to do, such as "draw this".
+- **MCP server:** a program that offers tools to an AI assistant through a standard protocol.
+- **stdio:** the program talks to the assistant through its standard input and output, like a text conversation, not over the network.
+- **Analyzer:** code that reads a project and describes it without changing anything.
+- **Renderer:** code that turns a description into a picture.
+- **Graph IR:** a plain list of items and the links between them; the only format shared between analyzers and renderers.
+- **Sandbox:** a gatekeeper that only lets the program read folders you have allowed.
+- **Tree-sitter:** a tool that understands the structure of source code.
+- **WebAssembly (WASM):** a compact format that lets programs written in other languages run inside this one without installing extra software.
+- **Worker pool:** a small set of helpers that do jobs side by side.
+- **Registry:** a list that gathers every tool in one place.
+- **Graphviz, ELK:** two programs that decide where boxes and arrows go in a diagram.
+- **Mermaid:** a text format for diagrams that many websites can draw.
+
+## For maintainers
 
 | Claim                                                             | Source                    | Identifier            |
 | ----------------------------------------------------------------- | ------------------------- | --------------------- |

@@ -1,43 +1,64 @@
-# Config keys, environment variables and npm scripts
+# Settings, environment variables and npm commands
 
-**Who this is for:** someone setting up the server for their own repo, or a contributor looking for the right npm script.
+**Who this is for:** someone who wants to set the program up for their own project, or a contributor looking for the right command to run.
 **Last verified commit:** `abf08cd`
 
-## Config file
+## The settings file
 
-The server looks for `diagram-mcp.config.json` in the working directory. If `DIAGRAM_MCP_CONFIG` names a file, that file is used instead and must exist. The file must be JSON, under 64 KB, and may only use known keys (an unknown top-level key is rejected; an unknown key inside `limits` is silently ignored and the default applies, `src/config.ts:10`).
+The program looks for a settings file named `diagram-mcp.config.json` in the folder it was started from. If the environment variable `DIAGRAM_MCP_CONFIG` names a file, that file is used instead and it must exist. The file must be JSON, smaller than 64 KB, and may only use known keys: an unknown key at the top level is rejected, but an unknown key inside `limits` is silently ignored and the default applies.
 
-| Key         | Meaning                                                                                                          |
+| Key         | What it does                                                                                                     |
 | ----------- | ---------------------------------------------------------------------------------------------------------------- |
-| `readRoots` | Directories analyzers may read (1 to 32 entries; default is the current folder).                                 |
-| `outDir`    | Where renders are written (default `diagram-out`).                                                               |
-| `outLayout` | `daily` (a folder per date, default) or `flat`.                                                                  |
-| `style`     | `classic` (default) or `line`.                                                                                   |
+| `readRoots` | Folders the program may read (1 to 32 entries; the default is the current folder).                               |
+| `outDir`    | Where pictures are saved (default `diagram-out`).                                                                |
+| `outLayout` | `daily` (a new folder per date, the default) or `flat` (everything in one folder).                               |
+| `style`     | Look of the drawings: `classic` (default) or `line`.                                                             |
 | `limits`    | `maxNodes` (2,000), `maxEdges` (20,000), `maxFiles` (100,000), `maxFileBytes` (2,000,000), `timeoutMs` (30,000). |
 
-Trust rule: a config file merely found in the working directory can only narrow access. Its `readRoots` and `outDir` must stay inside the folder that holds it. A file named with `DIAGRAM_MCP_CONFIG`, or an environment variable, is trusted.
+A settings file that was merely found in the working folder can only narrow access: its `readRoots` and `outDir` must stay inside the folder that holds it. A file named through `DIAGRAM_MCP_CONFIG`, or an environment variable, is trusted.
 
 ## Environment variables
 
-Environment values win over the file. Six are read: `DIAGRAM_MCP_CONFIG` (path of the config file), `DIAGRAM_MCP_READ_ROOTS` (list of roots, split on the platform list delimiter, `:` or `;`), `DIAGRAM_MCP_OUT_DIR`, `DIAGRAM_MCP_TIMEOUT_MS` (digits only, checked against the same bounds as `limits.timeoutMs`), `DIAGRAM_MCP_OUT_LAYOUT` and `DIAGRAM_MCP_STYLE`.
+Environment variables beat the settings file. Six are read:
 
-## npm scripts
+- `DIAGRAM_MCP_CONFIG`: path of the settings file.
+- `DIAGRAM_MCP_READ_ROOTS`: the list of readable folders, separated by the system's list separator (`:` on macOS and Linux, `;` on Windows).
+- `DIAGRAM_MCP_OUT_DIR`: where pictures go.
+- `DIAGRAM_MCP_TIMEOUT_MS`: time limit in milliseconds; digits only, held to the same bounds as `limits.timeoutMs`.
+- `DIAGRAM_MCP_OUT_LAYOUT` and `DIAGRAM_MCP_STYLE`: the same as the `outLayout` and `style` keys.
 
-`package.json` defines 47 scripts. The ones most people need:
+## The npm commands
 
-- `npm run check`: typecheck, lint and unit tests. `npm run check:changed` does a changed-files version.
-- `npm run test:full`: check, build, schema check, format check and the docs leak check.
-- `npm run build` compiles with `tsconfig.build.json`; `npm start` runs `bin/diagram-mcp.mjs`.
-- `npm run snapshots:update`: the only way to change golden files.
-- `npm run schema:export` and `schema:check`: write or verify the Graph IR JSON Schema.
-- `npm run showcase`, `gallery`, `trace`: produce sample output.
-- `npm run tools:cost`: measure the size of the tool definitions.
-- `npm run evidence`, `clean-clone`, `net:capture`: evidence and no-network proofs.
-- `npm run docs:preflight`, `docs:budget`, `docs:scope`, `docs:leaks`, `docs:lock`, `docs:claims`, `docs:stale`, `docs:gate`: the docs-site guards.
-- `npm run trial:*`: the agent trial harness (setup, probe, run, report, sheet, rescore, pictures).
+`package.json` defines 47 scripts (commands you run as `npm run <name>`). The ones most people need:
+
+- `check`: the quick safety gate: type checks, style checks and the fast tests. `check:changed` runs only what the latest changes touch.
+- `test:full`: the quick gate plus the build, the schema check, the formatting check and a check that the docs leak nothing.
+- `build` compiles the program; `npm start` launches it.
+- `snapshots:update`: the only allowed way to change saved reference outputs (golden files).
+- `schema:export` and `schema:check`: write, or verify, the written description of the Graph IR format.
+- `showcase`, `gallery`, `trace`: produce sample output.
+- `tools:cost`: measures how large the tool definitions are.
+- `evidence`, `clean-clone`, `net:capture`: produce proofs, including that the program does not use the network.
+- `docs:*` (preflight, budget, scope, leaks, lock, claims, stale, gate): guards for this documentation site.
+- `trial:*`: the harness that tests the program with real AI assistants.
 - `plugin:pack` and `plugin:validate`: package and check the Claude Code plugin.
 
-## Claims
+## Glossary
+
+- **Config (settings) file:** a text file that holds choices for how the program behaves.
+- **JSON:** a plain-text format for structured data, with names and values in braces.
+- **Environment variable:** a named setting handed to a program by the system it runs in, not stored in a project file.
+- **Working directory:** the folder a program was started from.
+- **Read roots:** the folders the program is allowed to read.
+- **Timeout:** the longest time the program will work before giving up.
+- **Millisecond (ms):** one thousandth of a second.
+- **npm script:** a named shortcut command defined in `package.json`.
+- **Type check, lint:** automatic checks that find mistakes and style problems in code without running it.
+- **Golden file:** a saved correct output that tests compare against; changing one is a deliberate act.
+- **Graph IR:** the shared plain format, a list of items and links, used between readers and drawers.
+- **Plugin:** an add-on package for Claude Code.
+
+## For maintainers
 
 | Claim                                                    | Source            | Identifier              |
 | -------------------------------------------------------- | ----------------- | ----------------------- |

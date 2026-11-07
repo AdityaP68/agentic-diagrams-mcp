@@ -1,0 +1,1102 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "page": "overview/index.md",
+      "claim": "Process entry connects server to stdio transport",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:16",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Server built by one factory createServer",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:10",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Handlers never throw; failures become structured results",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:1",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "All tools registered by registerAll",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:14",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Server registers 18 tools",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:15-26 (4 single + m4:3, m5:2, m6:1, m7a:5, m7b:2, m8:1)",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Launcher loads the zero-network guard before server code",
+      "verdict": "confirmed",
+      "evidence": "bin/diagram-mcp.mjs:6",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Guard raises ENETBLOCKED for non-loopback attempts",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:13",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "The guard throws on ANY attempt to reach a non-loopback address",
+      "verdict": "wrong",
+      "evidence": "scripts/no-network.cjs:6",
+      "security": true,
+      "note": "Overstated: the guard only patches JS-level APIs and by its own header cannot stop native addons or process.binding. context.md states this correctly; overview drops the caveat."
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Layout and PNG drawing use WebAssembly rather than separate programs",
+      "verdict": "wrong",
+      "evidence": "package.json:75",
+      "security": false,
+      "note": "Graphviz (@viz-js/viz) and resvg are WASM, but ELK layout is elkjs, which is plain JavaScript, not WASM. No separate programs is correct."
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Plugin starts the server through a Node launcher file",
+      "verdict": "confirmed",
+      "evidence": "plugin/.mcp.json:5; plugin/server.mjs:44 imports bin/diagram-mcp.mjs so the guard also applies",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Graph IR is the only contract between analyzers and renderers",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:1",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Default node limit is 2,000",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:12",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "A graph is capped at 2,000 nodes by default (all graphs)",
+      "verdict": "wrong",
+      "evidence": "src/graph/io.ts:17",
+      "security": true,
+      "note": "query_graph and transform_graph deliberately apply only the hard IR caps (50,000 nodes), not the 2,000 tool default; the 2,000 default applies to rendering/analyzers."
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "loadConfig is one function with optional file and env overrides",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:76",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Config file can be named by DIAGRAM_MCP_CONFIG",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:80",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Config file may set only readRoots, outDir, outLayout, style, limits",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:26-32",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "render_graph accepts a batch of at most 12 graphs",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:9",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "render_graph picks ELK for grouped graphs, Graphviz otherwise",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:61",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Writing goes through a sandbox method that refuses links",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:472-489",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "PNG drawing uses WASM resvg",
+      "verdict": "confirmed",
+      "evidence": "package.json:72",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Requires Node.js 24 or newer",
+      "verdict": "confirmed",
+      "evidence": "package.json:8",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Sandbox limits reading to allowed folders, writing to one output dir",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:2-4",
+      "security": true
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Databases are read from DDL files only",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m7a.ts:112",
+      "security": false
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "No network access at run time (absolute)",
+      "verdict": "unverifiable",
+      "evidence": "scripts/no-network.cjs:6",
+      "security": true,
+      "note": "Project rule plus a JS-level guard; dependencies were not audited here and the guard itself is described as not a proof."
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "188 source files, about 35,600 lines",
+      "verdict": "unverifiable",
+      "evidence": "docs/site/_inventory/facts.json",
+      "security": false,
+      "note": "Taken from the docs inventory, not checkable without listing tools."
+    },
+
+    {
+      "page": "architecture/context.md",
+      "claim": "stdout is the protocol; logs only to stderr",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:1",
+      "security": false
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Config loaded before server is created",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:10",
+      "security": false
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Config error prints to stderr and exits with code 2",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:13-14",
+      "security": false
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Server name is a constant diagram-mcp",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:7",
+      "security": false
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Tools are registered once in createServer",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:12",
+      "security": false
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Reads allowed only inside configured roots",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:194-196,220-221",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Writes go to one output directory through one function (writeOutFile)",
+      "verdict": "wrong",
+      "evidence": "src/sandbox.ts:525",
+      "security": true,
+      "note": "Mostly true (publishOut calls writeOutFile), but Sandbox.appendLine writes index.jsonl/failures.jsonl directly with openSync (still in outDir, O_NOFOLLOW, nlink check), not through writeOutFile."
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Guard described as in-process defense in depth",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:2",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Non-loopback attempts throw ENETBLOCKED",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:13",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Loopback host names are on an allow list",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:24",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Guard patches sockets, DNS, HTTP, TLS, UDP, fetch",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:41,62,78,93,100,109",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Guard cannot stop native add-ons; OS sandbox is the hard proof",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:6-7",
+      "security": true
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Worker threads run in the same process",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:2",
+      "security": false
+    },
+
+    {
+      "page": "architecture/blocks.md",
+      "claim": "registerAll is the single place tools are registered",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:14",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Each register function is called with the same context in a loop",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:27",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "createServer builds the server and registers tools",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:10-12",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "render_graph registered under that name",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:31",
+      "security": false,
+      "note": "Body text cites :32; the name is on :31."
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "A render_graph call is limited to 12 items",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:9,57",
+      "security": true
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Sandbox class is the file gate",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:131",
+      "security": true
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "SlotPool bounds concurrent worker work",
+      "verdict": "confirmed",
+      "evidence": "src/worker-slots.ts:22",
+      "security": true
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Graph validation entry is GraphSchema",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:98",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "runInWorker runs a render job in a worker",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:22",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Graph render step uses strongly connected components to find cycles",
+      "verdict": "confirmed",
+      "evidence": "src/graph/render.ts:2-3,17",
+      "security": false
+    },
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Analysis found 2 cycles over 6 files; 447 unresolved dynamic-receiver call sites",
+      "verdict": "unverifiable",
+      "evidence": "n/a (tool run output)",
+      "security": false,
+      "note": "Results of a documentation run, not code facts."
+    },
+
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Read paths are resolved and checked by resolveReadPath before open",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:180,228",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "publishOut validates all names before writing any file",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:558",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "On failed write, files created by the call are removed; existing kept",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:554,571,579",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Pool has 2 slots and a queue of 4",
+      "verdict": "confirmed",
+      "evidence": "src/worker-slots.ts:119",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Full queue fails immediately with LIMIT_EXCEEDED",
+      "verdict": "confirmed",
+      "evidence": "src/worker-slots.ts:43-46",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Nested hold reuses the held slot",
+      "verdict": "confirmed",
+      "evidence": "src/worker-slots.ts:93",
+      "security": false
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Deadline passing while queued gives TIMEOUT",
+      "verdict": "confirmed",
+      "evidence": "src/worker-slots.ts:72-81",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "A new worker is started per render job",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:51",
+      "security": false
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Worker heap limited to 1024 MB",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:53",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Timer set to time left in the call; TIMEOUT on fire",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:39,64-75",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Cancelled request terminates worker with CANCELLED",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:50,76-77",
+      "security": false
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Worker terminated before slot is released",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:62",
+      "security": true
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "Worker failures logged to stderr; client gets short INTERNAL",
+      "verdict": "confirmed",
+      "evidence": "src/render/pool.ts:83-84",
+      "security": false
+    },
+    {
+      "page": "architecture/runtime.md",
+      "claim": "publishOut is error-safe, not crash-safe",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:555",
+      "security": false
+    },
+
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Sandbox is deny-by-default; analyzers and renderers touch the filesystem only through it",
+      "verdict": "wrong",
+      "evidence": "src/render/index.ts:3",
+      "security": true,
+      "note": "True for user/repo data, but code reads its own package files directly (render/index.ts imports readFileSync and createRequire for WASM/fonts; authoring/guides.ts:3 reads shipped syntax notes). Should say 'all user-supplied paths'."
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Read path checks: non-empty, max length, control chars, look-alikes, percent-encoding, backslash, '..'",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:181-191",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Secret directories such as .ssh denied",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:44",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Secret file names matched by pattern (.env, *.pem, id_rsa)",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:35-43,53",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Secret files are not even named in listings",
+      "verdict": "wrong",
+      "evidence": "src/sandbox.ts:262",
+      "security": true,
+      "note": "listDir and listDirDetailed hide them (293, 323), but Sandbox.listKinds returns raw unfiltered entry names (documented 'nothing filtered or hidden', used for the git object store check). Claim should be limited to the listing methods used for output."
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Parent-directory segments refused",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:190-191",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Containment re-checked after symlink resolution",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:220-221",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Files opened with O_NOFOLLOW; size cap checked on open fd",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:233,238-240",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Output extension allow list fixed (.svg .png .pdf .dot .mmd .d2 .json .md)",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:47",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Output name must be a plain file name, no path",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:48,354-357",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Symlinked output target refused",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:369,480",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Hard-linked output target refused",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:489",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Folder re-checked after opening to catch a swap",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:491-498",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Working-directory config is untrusted and can only narrow",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:72-74,130-160",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Listings sorted by code unit; clock injectable",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:139,295,349",
+      "security": false
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "withTimeout cannot interrupt synchronous work; deadline() for loops",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:605,629",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Directory listing stops at deadline and sets timedOut",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:315-320",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Defaults: 2,000 nodes, 20,000 edges, 100,000 files, 2,000,000 bytes, 30,000 ms",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:12-16",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "assertWithin throws LIMIT_EXCEEDED with collapse/filter hint",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:596-601",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Config file may not exceed 64 KiB",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:8,99",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "IR marks unresolved with flag and reason",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:56-57",
+      "security": false
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Network guard is not a proof",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:7",
+      "security": true
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Every loop and wait has a cap and a deadline",
+      "verdict": "unverifiable",
+      "evidence": "docs/rules.md",
+      "security": true,
+      "note": "Project rule; not checkable across all code in budget."
+    },
+
+    {
+      "page": "architecture/ir.md",
+      "claim": "IR version constant is 1",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:4",
+      "security": false
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Hard caps 50,000 nodes / 200,000 edges / 20,000 groups / depth 32",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:5-8",
+      "security": true
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Ids 1-512 chars, no control characters",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:13-24",
+      "security": true
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Labels and string attr values at most 2,000 chars",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:25-26",
+      "security": true
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Attr values flat scalars; reserved names rejected",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:26-27",
+      "security": true
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Objects strict (unknown key is error)",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:49",
+      "security": false
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Group id equal to node id rejected",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:109-113",
+      "security": false
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Edge endpoints must be nodes; group refs exist; no cycles",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:117-166",
+      "security": false
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "JSON Schema export is structural only",
+      "verdict": "confirmed",
+      "evidence": "src/ir/schema.ts:178-179",
+      "security": false
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Tools apply tighter configured limits (default 2,000 nodes)",
+      "verdict": "wrong",
+      "evidence": "src/graph/io.ts:17",
+      "security": true,
+      "note": "Not all tools: query_graph/transform_graph use the hard IR caps only."
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Saved graph reloaded from output dir and checked against configured limits before drawing",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:23-24; src/graph/io.ts:47",
+      "security": true
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Config keys readRoots, outDir, outLayout, style, limits",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:27-31",
+      "security": false
+    },
+
+    {
+      "page": "parts/modules.md",
+      "claim": "Process entry loads config before starting server",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:10,16",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Server factory creates McpServer named from constants",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:11",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Sandbox is the only way code touches the filesystem",
+      "verdict": "wrong",
+      "evidence": "src/config.ts:2",
+      "security": true,
+      "note": "Overbroad: config.ts reads the config file, render/index.ts:3 and authoring/guides.ts:3 read package files directly. True for user/repo paths."
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "fs, calls, gitlog analyzers back their tools",
+      "verdict": "confirmed",
+      "evidence": "src/fs/analyze.ts:1; src/calls/analyze.ts:1; src/gitlog/analyze.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "src/m7a is the shared pipeline for several analyzers",
+      "verdict": "confirmed",
+      "evidence": "src/m7a/run.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "render folder orchestrates a graph render",
+      "verdict": "confirmed",
+      "evidence": "src/render/index.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Custom diagram kinds have one registry",
+      "verdict": "confirmed",
+      "evidence": "src/diagrams/index.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Data-structure code serves two tools",
+      "verdict": "confirmed",
+      "evidence": "src/ds/render.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Mermaid exporter validates before emitting",
+      "verdict": "confirmed",
+      "evidence": "src/mermaid/index.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Catalog guides back diagram_catalog",
+      "verdict": "confirmed",
+      "evidence": "src/authoring/guides.ts:1",
+      "security": false
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "src has 27 folders; parse covers TS/JS/Python/Java; catalog-status naming",
+      "verdict": "unverifiable",
+      "evidence": "n/a",
+      "security": false,
+      "note": "Needs directory listing; not checked."
+    },
+
+    {
+      "page": "parts/tools.md",
+      "claim": "registerAll calls ten register functions",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:15-26",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "diagram_catalog, validate_diagram, analyze_filesystem registered by name",
+      "verdict": "confirmed",
+      "evidence": "src/tools/diagram-catalog.ts:13-14; src/tools/validate-diagram.ts:10; src/tools/analyze-filesystem.ts:10",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "analyze_calls, analyze_types registered by name",
+      "verdict": "confirmed",
+      "evidence": "src/tools/analyze-calls.ts:33; src/tools/analyze-types.ts:10",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "render_data_structure, render_algorithm_trace registered by name",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-data-structure.ts:13; src/tools/render-algorithm-trace.ts:13",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "export_mermaid and render_diagram registered by name",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m8.ts:15; src/tools/m6.ts:46",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "analyze_schema/infra/bpmn/openapi via pipeline helper; analyze_git direct",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m7a.ts:110,129,147,159,184",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "render_diagram accepts 28 kinds (list as given)",
+      "verdict": "confirmed",
+      "evidence": "src/diagrams/index.ts:30-59",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "analyze_infra covers compose, k8s, Helm, Terraform, CI",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m7a.ts:134",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Specs strict; errors give path, expected, got",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m6.ts:13-38,52",
+      "security": false
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Tool definitions cost about 8,800 tokens",
+      "verdict": "confirmed",
+      "evidence": "docs/STATE.md:4",
+      "security": false
+    },
+
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Config files capped at 64 KB",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:8",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_CONFIG file must exist",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:89",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Unknown config keys rejected (top level)",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:26",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "File may only use known keys; unknown keys are rejected (incl. inside limits)",
+      "verdict": "wrong",
+      "evidence": "src/config.ts:10-11",
+      "security": true,
+      "note": "LimitsSchema is z.object (not strict): an unknown or misspelled key inside `limits` (e.g. maxNode) is silently stripped and the default applies."
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "readRoots 1 to 32 entries; default current folder",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:27,128",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "outDir default diagram-out",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:147",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "outLayout daily (default) or flat",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:29,180",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "style classic (default) or line",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:30,184",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Limits defaults 2,000 / 20,000 / 100,000 / 2,000,000 / 30,000",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:12-16",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Found config's readRoots/outDir must stay inside its folder; named file and env trusted",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:121-160",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Default config file name diagram-mcp.config.json",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:81",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Six env vars read; env wins over file",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:80,124,144,172,180,184",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_READ_ROOTS split on the platform path separator",
+      "verdict": "wrong",
+      "evidence": "src/config.ts:124",
+      "security": true,
+      "note": "Split on path.delimiter (':' on POSIX, ';' on Windows), the list delimiter, not the path separator ('/')."
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_TIMEOUT_MS digits only, same bounds as limits.timeoutMs",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:172-177",
+      "security": true
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "package.json defines 47 scripts",
+      "verdict": "confirmed",
+      "evidence": "package.json:11-57",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "check = typecheck, lint, unit",
+      "verdict": "confirmed",
+      "evidence": "package.json:16",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "test:full adds build, schema, format, docs leak",
+      "verdict": "confirmed",
+      "evidence": "package.json:17",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "snapshots:update script exists",
+      "verdict": "confirmed",
+      "evidence": "package.json:18",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "build uses tsconfig.build.json; start runs bin launcher",
+      "verdict": "confirmed",
+      "evidence": "package.json:33-34",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "docs:* guard scripts and docs:gate",
+      "verdict": "confirmed",
+      "evidence": "package.json:25-32",
+      "security": false
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "evidence, clean-clone, net:capture, plugin:pack/validate, trial:* scripts",
+      "verdict": "confirmed",
+      "evidence": "package.json:43-57",
+      "security": false
+    },
+
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Tests are every test/**/*.test.ts",
+      "verdict": "confirmed",
+      "evidence": "vitest.config.ts:5",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Node environment",
+      "verdict": "confirmed",
+      "evidence": "vitest.config.ts:6",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Per-test timeout 30 s",
+      "verdict": "confirmed",
+      "evidence": "vitest.config.ts:10",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Unit tests run through scripts/run-guarded.mjs",
+      "verdict": "confirmed",
+      "evidence": "package.json:14",
+      "security": true
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Nine runtime deps, exact pinned (sdk, resvg-wasm, viz, tree-sitter-wasm, elkjs, fast-xml-parser, ignore, yaml, zod)",
+      "verdict": "confirmed",
+      "evidence": "package.json:70-80",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Nine dev dependencies incl. vitest",
+      "verdict": "confirmed",
+      "evidence": "package.json:59-69",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "SBOM is CycloneDX",
+      "verdict": "confirmed",
+      "evidence": "docs/evidence/sbom.cdx.json:3",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "resvg WASM is MPL-2.0",
+      "verdict": "confirmed",
+      "evidence": "docs/evidence/sbom.cdx.json:127,142",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "One EPL-2.0 OR GPL-3.0-or-later expression",
+      "verdict": "confirmed",
+      "evidence": "docs/evidence/sbom.cdx.json:624",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "One BSD-2-Clause component",
+      "verdict": "confirmed",
+      "evidence": "docs/evidence/sbom.cdx.json:1358",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "3,169 tests green, one Linux-only skipped",
+      "verdict": "confirmed",
+      "evidence": "docs/STATE.md:4",
+      "security": false
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "110 SBOM components and full license tally; 344 test files in 35 folders; per-folder counts",
+      "verdict": "unverifiable",
+      "evidence": "n/a",
+      "security": false,
+      "note": "Needs counting tools (no Bash/Grep); not checked."
+    }
+  ],
+  "summary": {
+    "confirmed": 135,
+    "wrong": 10,
+    "unverifiable": 6,
+    "unchecked": 6,
+    "unchecked_items": "overview: source file saved beside each render, Chromium later; tools.md: query_graph/transform_graph feature lists; blocks.md: src/m7a and src/render/m5 folder existence; modules.md: loose-file roles (tool-call recording, catalog)"
+  }
+}

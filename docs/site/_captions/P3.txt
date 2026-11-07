@@ -1,1 +1,1 @@
-Test files per test folder (344 total)
+How are the 344 test files spread over folders? The golden folder (saved reference outputs) towers over the rest; "build-stage folders" and "other folders" each add up several small folders. The bar tool has no horizontal option, so the bars are vertical with short labels.

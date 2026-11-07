@@ -1,1 +1,1 @@
-Import graph of src collapsed to one node per top-level folder (188 files to 31 nodes, 130 edges); cycles are highlighted. Made from analyze_imports(path src, externals false), named arch-imports.
+Which parts of the source depend on which? Each box is a folder (or group of folders) of the source; an arrow means files in one import files in the other, with the number of imports. Only the stronger links are drawn, and the pairs that import each other (drawing engine with data-structure and folder drawing, symbol finding with import analysis) show as two-way arrows.

@@ -32,7 +32,17 @@ describe('page lint', () => {
     for (const t of ['see m7a', 'M11 done', 'file (m5).', 'm5-svg']) {
       expect(lintText(t).length, t).toBe(1);
     }
-    for (const t of ['5m long', 'em dash', 'model', 'A1 and P3', 'm', 'x_m5']) {
+    for (const t of [
+      '| x | src/m7a/run.ts:1 |',
+      'src/tools/m6.ts',
+      'src/render/m5/x',
+      '5m long',
+      'em dash',
+      'model',
+      'A1 and P3',
+      'm',
+      'x_m5',
+    ]) {
       expect(lintText(t), t).toEqual([]);
     }
   });

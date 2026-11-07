@@ -4,42 +4,39 @@
     "tool": "render_graph",
     "arguments": {
       "name": "arch-containers",
-      "rankdir": "LR",
-      "graph": "inline Graph IR: 14 nodes, 15 edges, 4 groups"
+      "rankdir": "TB",
+      "graph": "inline Graph IR: 10 nodes, 10 edges (AI client, Launcher, Server, Sandbox, Analyzers, Graph IR, Renderers, Worker threads, repository, output folder)"
     },
-    "file": "diagram-out/2026-11-04/arch-containers-graph-1d0ff66ee753.png",
-    "caption": "Containers: the client talks stdio to one server process; all file reads and writes pass through the sandbox.",
-    "alt": "Boxes for client, launcher, server core, analyzers, Graph IR, renderers with worker threads, the read-only repository and the output directory, joined by arrows; read and write arrows pass through the sandbox.",
+    "file": "diagram-out/2026-11-05/arch-containers2-graph-88df8ccffd65.png",
+    "caption": "What are the main parts, top to bottom? The AI client starts the launcher, which runs the server over stdio; reads of your repository and writes to the output folder go through the sandbox, and drawing work runs in worker threads.",
+    "alt": "Top-to-bottom flow of ten boxes: AI client, launcher, server, analyzers and sandbox, then the repository, output folder, shared graph format, renderers and worker threads.",
     "analyzer": null
   },
   {
     "id": "A2",
-    "tool": "transform_graph",
+    "tool": "render_graph",
     "arguments": {
-      "graphFile": "arch-imports-imports-f696a13d0a24.json",
-      "operations": [{ "op": "collapse", "depth": 1 }],
-      "render": true,
-      "name": "arch-imports-folders"
+      "name": "arch-imports-layers",
+      "rankdir": "LR",
+      "graph": "inline Graph IR: 19 nodes, 35 edges, hand-merged from transform_graph(graphFile arch-imports-imports, collapse depth 1; 31 folder nodes, 130 edges, saved as arch-imports-folders2-transform-61a925a5a0e0.json). Kept edges with 2 or more imports, merged the SQL/infra/git/API/BPMN folders into one node, dropped the shared request-context and settings files. Edge labels are import counts."
     },
-    "file": "diagram-out/2026-11-04/arch-imports-folders-hlc1869c63-graph-db16b2918e1a.png",
-    "caption": "Import graph of src collapsed to one node per top-level folder (188 files to 31 nodes, 130 edges); cycles are highlighted. Made from analyze_imports(path src, externals false), named arch-imports.",
-    "alt": "Directed graph of 31 folder nodes with 130 import edges; nodes in import cycles are highlighted.",
+    "file": "diagram-out/2026-11-05/arch-imports-layers-graph-eb7cb4e6a029.png",
+    "caption": "Which parts of the source depend on which? Each box is a folder (or group of folders) of the source; an arrow means files in one import files in the other, with the number of imports. Only the stronger links are drawn, and the pairs that import each other (drawing engine with data-structure and folder drawing, symbol finding with import analysis) show as two-way arrows.",
+    "alt": "Left-to-right graph of 19 boxes: start-up and tool handlers on the left, analyzers and drawing modules in the middle, and the rendering engine, graph format, sandbox and error types on the right, joined by numbered arrows.",
     "analyzer": "analyze_imports"
   },
   {
     "id": "A3",
-    "tool": "analyze_calls",
+    "tool": "render_graph",
     "arguments": {
-      "path": "src/tools",
-      "mode": "forward",
-      "entry": "index.ts#registerAll",
-      "render": true,
-      "name": "arch-dispatch"
+      "name": "arch-dispatch2",
+      "rankdir": "LR",
+      "graph": "inline Graph IR: 8 nodes, 12 edges (registry, five tool groups, shared context, rendering engine and worker slots)"
     },
-    "file": "diagram-out/2026-11-04/arch-dispatch-graph-be1f848d32ff.png",
-    "caption": "Could not show the dispatch: registerAll calls each register function through a loop variable (dynamic receiver), so the analyzer drew only the entry node with no edges. The entry is given relative to the analyzed root (index.ts#registerAll).",
-    "alt": "A single node, registerAll, with no edges.",
-    "analyzer": "analyze_calls"
+    "file": "diagram-out/2026-11-05/arch-dispatch2-graph-d0a21d1969a4.png",
+    "caption": "How are tools registered? Drawn by reading src/tools (index.ts and the files it lists), not from the call analyzer, which cannot follow the loop that registers each tool. The registry hands one shared context to every tool group; drawing and code analyzers also use the rendering engine. The group-to-engine arrows were read from imports and not checked call by call.",
+    "alt": "Left-to-right flow from the tool registry to five tool groups, which all use a shared context; the drawing and code analyzer groups also use the rendering engine.",
+    "analyzer": null
   },
   {
     "id": "A4",

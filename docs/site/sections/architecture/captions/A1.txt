@@ -1,0 +1,1 @@
+What are the main parts, top to bottom? The AI client starts the launcher, which runs the server over stdio; reads of your repository and writes to the output folder go through the sandbox, and drawing work runs in worker threads.

@@ -16,8 +16,13 @@ export interface LintHit {
 export function lintText(text: string): LintHit[] {
   const hits: LintHit[] = [];
   text.split('\n').forEach((l, i) => {
-    for (const m of l.matchAll(MILESTONE_CODE))
+    for (const m of l.matchAll(MILESTONE_CODE)) {
+      // a real file path (src/m7a/run.ts) is checked by docs:claims and renamed by the naming cleanup
+      const before = l[m.index - 1];
+      const after = l.slice(m.index + m[0].length, m.index + m[0].length + 4);
+      if (before === '/' || /^(\/|\.(?:ts|mjs|js|json|md)\b)/.test(after)) continue;
       hits.push({ line: i + 1, kind: 'milestone-code', text: m[0] });
+    }
   });
   return hits;
 }
