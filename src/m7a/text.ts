@@ -56,9 +56,71 @@ export function mkId(scheme: string, ...parts: string[]): string {
   return full.length <= ID_PART_MAX ? full : `${full.slice(0, ID_PART_MAX - 10)}~${sha(full)}`;
 }
 
-/** Remove credentials from URL-like text (`scheme://user:pass@host` and `user:pass@host/path` after `://`). */
+const QUERY_KEYS = new Set([
+  'ref',
+  'version',
+  'v',
+  'rev',
+  'tag',
+  'branch',
+  'depth',
+  'subdir',
+  'format',
+]);
+const QUERY_VALUE = /^[A-Za-z0-9._/-]{1,64}$/;
+const POINTER = /^\/[A-Za-z0-9._~/{}%-]*$/;
+const OPAQUE = /^[A-Za-z0-9_-]{24,}$/;
+
+/** A query string reduced to allowlisted keys with short plain values; anything else becomes a single "…". */
+function safeQuery(q: string): string {
+  const kept: string[] = [];
+  let dropped = false;
+  for (const pair of q.split('&')) {
+    const eq = pair.indexOf('=');
+    let key: string;
+    try {
+      key = eq < 0 ? '' : decodeURIComponent(pair.slice(0, eq)).toLowerCase();
+    } catch {
+      key = '';
+    }
+    const value = eq < 0 ? '' : pair.slice(eq + 1);
+    if (QUERY_KEYS.has(key) && QUERY_VALUE.test(value)) kept.push(`${key}=${value}`);
+    else dropped = true; // includes the marker itself, so the result is stable when redacted again
+  }
+  return dropped ? [...kept, '…'].join('&') : kept.join('&');
+}
+
+/**
+ * Remove secrets from URL-like text: userinfo (`scheme://user:pass@host`), the fragment (kept only as a plain JSON
+ * pointer such as `#/components/schemas/Pet`), path parameters (`;jsessionid=...`), opaque signed-URL path
+ * segments, and every query pair except allowlisted keys with short plain values. Dropped query parts show as "…".
+ */
 export function redactUrl(s: string): string {
-  return s.replace(/(:\/\/)[^/\s@]*@/g, '$1');
+  let out = s.replace(/(:\/\/)[^/\s@]*@/g, '$1');
+  const hash = out.indexOf('#');
+  let frag = '';
+  if (hash >= 0) {
+    const f = out.slice(hash + 1);
+    out = out.slice(0, hash);
+    if (POINTER.test(f)) frag = `#${f}`;
+  }
+  const q = out.indexOf('?');
+  let query = '';
+  if (q >= 0) {
+    query = safeQuery(out.slice(q + 1));
+    out = out.slice(0, q);
+  }
+  if (out.includes('://')) {
+    out = out
+      .split('/')
+      .map((seg) => {
+        const semi = seg.indexOf(';');
+        const part = semi < 0 ? seg : seg.slice(0, semi);
+        return OPAQUE.test(part) && /\d/.test(part) && /[A-Za-z]/.test(part) ? '…' : part;
+      })
+      .join('/');
+  }
+  return `${out}${q >= 0 ? `?${query}` : ''}${frag}`.replace(/\?$/, '');
 }
 
 const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);
