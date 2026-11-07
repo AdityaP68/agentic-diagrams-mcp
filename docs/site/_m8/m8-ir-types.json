@@ -1,0 +1,71 @@
+{
+  "id": "m8-ir-types",
+  "turns_hint": 1,
+  "nodes": [
+    {
+      "id": "NodeSchema",
+      "at": "src/ir/schema.ts:49",
+      "fields": ["id", "label?", "kind?", "group?", "attrs", "unresolved?", "reason?"]
+    },
+    {
+      "id": "EdgeSchema",
+      "at": "src/ir/schema.ts:60",
+      "fields": ["id?", "source", "target", "kind?", "label?", "attrs", "unresolved?", "reason?"]
+    },
+    {
+      "id": "GroupSchema",
+      "at": "src/ir/schema.ts:71",
+      "fields": ["id", "label?", "parent?", "attrs"]
+    },
+    {
+      "id": "ProvenanceSchema",
+      "at": "src/ir/schema.ts:78",
+      "fields": ["analyzer?", "version?", "notes?"]
+    },
+    {
+      "id": "GraphBase",
+      "at": "src/ir/schema.ts:84",
+      "fields": ["version(1)", "directed", "nodes", "edges", "groups", "meta", "provenance?"]
+    },
+    {
+      "id": "GraphSchema",
+      "at": "src/ir/schema.ts:98",
+      "fields": ["GraphBase + referential-integrity superRefine"]
+    },
+    { "id": "Graph", "at": "src/ir/schema.ts:174", "fields": ["z.infer of GraphSchema"] },
+    { "id": "GraphNode", "at": "src/ir/schema.ts:175", "fields": ["z.infer of NodeSchema"] },
+    { "id": "GraphEdge", "at": "src/ir/schema.ts:176", "fields": ["z.infer of EdgeSchema"] }
+  ],
+  "edges": [
+    {
+      "source": "GraphBase",
+      "target": "NodeSchema",
+      "kind": "contains nodes[]",
+      "at": "src/ir/schema.ts:87"
+    },
+    {
+      "source": "GraphBase",
+      "target": "EdgeSchema",
+      "kind": "contains edges[]",
+      "at": "src/ir/schema.ts:88"
+    },
+    {
+      "source": "GraphBase",
+      "target": "GroupSchema",
+      "kind": "contains groups[]",
+      "at": "src/ir/schema.ts:89"
+    },
+    {
+      "source": "GraphBase",
+      "target": "ProvenanceSchema",
+      "kind": "contains provenance",
+      "at": "src/ir/schema.ts:91"
+    },
+    {
+      "source": "GraphSchema",
+      "target": "GraphBase",
+      "kind": "refines",
+      "at": "src/ir/schema.ts:98"
+    }
+  ]
+}

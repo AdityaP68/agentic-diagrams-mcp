@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkCommand } from '../../scripts/hooks/guard-bash.mjs';
+import { onlyFile } from '../../scripts/hooks/post-edit.mjs';
+import { fingerprint } from '../../scripts/hooks/stop-check.mjs';
 import { checkPath } from '../../scripts/hooks/guard-write.mjs';
 
 const R = '/repo';
@@ -82,6 +84,10 @@ describe('guard-write', () => {
     '.env',
     '/etc/passwd',
     'k.pem',
+    '.claude/settings.json',
+    '.claude/agents/reviewer.md',
+    'scripts/hooks/guard-write.mjs',
+    'test/harness/context-budget.test.ts',
   ])
     it(`blocks: ${f}`, () => expect(checkPath(f, R, R)).toBeTruthy());
   it('resolves relative paths against cwd but protects relative to the root', () => {
@@ -119,5 +125,25 @@ describe('hook scripts run as processes (path spaces, symlinks, fail-closed)', (
     expect(f({ file_path: 'package-lock.json' })).toBe(2);
     expect(f({ notebook_path: 'package-lock.json' })).toBe(2);
     expect(f({ file_path: 'src/a.ts' })).toBe(0);
+  });
+});
+
+describe('hook output stays small', () => {
+  const tsc = [
+    'src/a.ts(3,5): error TS2322: Type x.',
+    '  Type y is not assignable.',
+    'src/b.ts(1,1): error TS2304: Cannot find name.',
+    'src/a.ts(9,2): error TS1005: Expected.',
+  ].join('\n');
+  it('post-edit keeps only the edited file and its continuation lines', () => {
+    expect(onlyFile(tsc, 'src/a.ts').split('\n')).toEqual([
+      'src/a.ts(3,5): error TS2322: Type x.',
+      '  Type y is not assignable.',
+      'src/a.ts(9,2): error TS1005: Expected.',
+    ]);
+    expect(onlyFile(tsc, 'src/c.ts')).toBe('');
+  });
+  it('stop-check fingerprint is stable for an unchanged tree', () => {
+    expect(fingerprint(process.cwd())).toBe(fingerprint(process.cwd()));
   });
 });

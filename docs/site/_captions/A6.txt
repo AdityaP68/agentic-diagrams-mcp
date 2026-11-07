@@ -1,0 +1,1 @@
+Worker pool: 2 active slots, a queue of 4, a worker with a 1024 MB heap, and the TIMEOUT, CANCELLED and LIMIT_EXCEEDED exits.

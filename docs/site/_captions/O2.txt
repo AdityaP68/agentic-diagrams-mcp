@@ -1,0 +1,1 @@
+Follow the arrows from the user to the file system. The only outward arrow from the server goes to local files; there is no network box.

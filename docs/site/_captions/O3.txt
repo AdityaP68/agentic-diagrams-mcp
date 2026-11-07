@@ -1,0 +1,1 @@
+One render_graph call from request to result. The handler checks the input first, renders in memory, and only then writes files through the sandbox.

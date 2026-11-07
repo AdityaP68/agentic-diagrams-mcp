@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "id": "O1",
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Layer stack shows layering and the highlighted Graph IR row; clean."
+    },
+    {
+      "id": "O2",
+      "kind_fits": true,
+      "nodes": 5,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 1939 px exceeds 1600."
+    },
+    {
+      "id": "O3",
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence diagram fits a request-to-result flow; all labels readable."
+    },
+    {
+      "id": "A1",
+      "kind_fits": true,
+      "nodes": 11,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Flow of main parts matches caption; labels clear."
+    },
+    {
+      "id": "A2",
+      "kind_fits": true,
+      "nodes": 19,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Dependency graph with counts; dense but no overlapping labels found."
+    },
+    {
+      "id": "A3",
+      "kind_fits": true,
+      "nodes": 7,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Registry fan-out matches caption; clean."
+    },
+    {
+      "id": "A4",
+      "kind_fits": false,
+      "nodes": 20,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Mostly unconnected type boxes; a plain list would answer as well."
+    },
+    {
+      "id": "A5",
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence of one call across six participants; labels clear."
+    },
+    {
+      "id": "A6",
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 2400 px exceeds 1600."
+    },
+    {
+      "id": "A7",
+      "kind_fits": false,
+      "nodes": 38,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Group labelled m7a is a milestone code; mostly disconnected sample adds little."
+    },
+    {
+      "id": "P1",
+      "kind_fits": true,
+      "nodes": 29,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Folder row m7a (8 files) shows a milestone code."
+    },
+    {
+      "id": "P2",
+      "kind_fits": true,
+      "nodes": 32,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": false,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Labels cut off (catalo..., openapi (1..., erro...); m7a box visible."
+    },
+    {
+      "id": "P3",
+      "kind_fits": true,
+      "nodes": 9,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Bar chart answers spread question; labels clear."
+    },
+    {
+      "id": "P4",
+      "kind_fits": true,
+      "nodes": 3,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": false,
+      "clean_ok": true,
+      "reason": "Caption says Other (3) but picture shows Other (4)."
+    }
+  ]
+}

@@ -372,3 +372,27 @@ describe('trace --assert-isolation fail closed (exit 2)', () => {
     expect(outsideUnchanged(t, before)).toBe(true);
   });
 });
+
+describe('harness tools', () => {
+  it('SubagentHandback, ToolSearch and the plan tools pass for any role', () => {
+    const t = setup();
+    const r = assertIso(t, [
+      call('answerer', 'SubagentHandback', null),
+      call('critic', 'ToolSearch', null),
+      call('orchestrator', 'mcp__ccd_turn__update_plan', null),
+      call('orchestrator', 'mcp__ccd_turn__wrap_up', null),
+    ]);
+    expect(r.status).toBe(0);
+  });
+  it('other foreign tools, Bash and lookalike names still fail', () => {
+    const t = setup();
+    const r = assertIso(t, [
+      call('answerer', 'Bash', null),
+      call('answerer', 'mcp__ccd_turn__other', null),
+      call('answerer', 'ToolSearchX', null),
+      call('answerer', 'WebFetch', null),
+    ]);
+    expect(r.status).toBe(1);
+    expect(lines(r.stdout).filter((l) => /^R[46] /.test(l))).toHaveLength(4);
+  });
+});

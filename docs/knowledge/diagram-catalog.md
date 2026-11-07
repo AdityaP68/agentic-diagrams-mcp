@@ -8,9 +8,9 @@ Supported: 95. Planned (not supported yet): 14.
 
 | type | category | engines | tools | guide | evidence | note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `folder-tree` | code | CV | `analyze_filesystem` | `analyzers` | `test/golden/fs.tree.size.svg` |  |
-| `treemap` | code | CV | `analyze_filesystem` | `analyzers` | `test/golden/fs.treemap.size.svg` |  |
-| `sunburst` | code | CV | `analyze_filesystem` | `analyzers` | `test/golden/fs.sunburst.size.svg` |  |
+| `folder-tree` | code | C | `analyze_filesystem` | `analyzers` | `test/golden/fs.tree.size.svg` |  |
+| `treemap` | code | C | `analyze_filesystem` | `analyzers` | `test/golden/fs.treemap.size.svg` |  |
+| `sunburst` | code | C | `analyze_filesystem` | `analyzers` | `test/golden/fs.sunburst.size.svg` |  |
 | `import-graph` | code | G | `analyze_imports` | `analyzers` | `test/golden/m4.imports.ts-repo.ir.txt` |  |
 | `call-graph` | code | G | `analyze_calls` | `analyzers` | `test/golden/m7b.calls.ts.ir.txt` |  |
 | `class-diagram` | code | GM | `analyze_types`, `export_mermaid` | `analyzers` | `test/golden/m7b.types.ts.ir.txt`, `test/golden/m8.class-diagram.mmd` |  |
@@ -85,22 +85,22 @@ Supported: 95. Planned (not supported yet): 14.
 | `user-journey` | people | CM | `export_mermaid` | `mermaid-user-journey` | `test/golden/m8.user-journey.mmd` |  |
 | `family-tree` | people | G | `render_graph` | `graph-ir` | `test/m9/graph-types.test.ts` | drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape |
 | `relationship-network` | people | G | `render_graph` | `graph-ir` | `test/m9/graph-types.test.ts` | drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape |
-| `bar` | chart | V | `render_diagram` | `bar` | `test/golden/m11.bar.light.svg` |  |
-| `line` | chart | V | `render_diagram` | `line` | `test/golden/m11.line.light.svg` |  |
-| `area` | chart | V | `render_diagram` | `area` | `test/golden/m11.area.light.svg` |  |
-| `scatter` | chart | V | `render_diagram` | `scatter` | `test/golden/m11.scatter.light.svg` |  |
-| `pie` | chart | V | `render_diagram` | `pie` | `test/golden/m11.pie.light.svg` |  |
-| `donut` | chart | V | `render_diagram` | `donut` | `test/golden/m11.donut.light.svg` |  |
-| `heatmap` | chart | V | `render_diagram` | `heatmap` | `test/golden/m11.heatmap.light.svg` |  |
-| `histogram` | chart | V | `render_diagram` | `histogram` | `test/golden/m11.histogram.light.svg` |  |
-| `boxplot` | chart | V | `render_diagram` | `boxplot` | `test/golden/m11.boxplot.light.svg` |  |
-| `radar` | chart | V | `render_diagram` | `radar` | `test/golden/m11.radar.light.svg` |  |
-| `chart-treemap` | chart | V | `render_diagram` | `chart-treemap` | `test/golden/m11.chart-treemap.light.svg` |  |
-| `chart-sunburst` | chart | V | `render_diagram` | `chart-sunburst` | `test/golden/m11.chart-sunburst.light.svg` |  |
-| `sankey` | chart | V | `render_diagram` | `sankey` | `test/golden/m11.sankey.light.svg` |  |
-| `chord` | chart | V | `render_diagram` | `chord` | `test/golden/m11.chord.light.svg` |  |
-| `waterfall` | chart | V | `render_diagram` | `waterfall` | `test/golden/m11.waterfall.light.svg` |  |
-| `chart-funnel` | chart | V | `render_diagram` | `chart-funnel` | `test/golden/m11.chart-funnel.light.svg` |  |
+| `bar` | chart | C | `render_diagram` | `bar` | `test/golden/m11.bar.light.svg` |  |
+| `line` | chart | C | `render_diagram` | `line` | `test/golden/m11.line.light.svg` |  |
+| `area` | chart | C | `render_diagram` | `area` | `test/golden/m11.area.light.svg` |  |
+| `scatter` | chart | C | `render_diagram` | `scatter` | `test/golden/m11.scatter.light.svg` |  |
+| `pie` | chart | C | `render_diagram` | `pie` | `test/golden/m11.pie.light.svg` |  |
+| `donut` | chart | C | `render_diagram` | `donut` | `test/golden/m11.donut.light.svg` |  |
+| `heatmap` | chart | C | `render_diagram` | `heatmap` | `test/golden/m11.heatmap.light.svg` |  |
+| `histogram` | chart | C | `render_diagram` | `histogram` | `test/golden/m11.histogram.light.svg` |  |
+| `boxplot` | chart | C | `render_diagram` | `boxplot` | `test/golden/m11.boxplot.light.svg` |  |
+| `radar` | chart | C | `render_diagram` | `radar` | `test/golden/m11.radar.light.svg` |  |
+| `chart-treemap` | chart | C | `render_diagram` | `chart-treemap` | `test/golden/m11.chart-treemap.light.svg` |  |
+| `chart-sunburst` | chart | C | `render_diagram` | `chart-sunburst` | `test/golden/m11.chart-sunburst.light.svg` |  |
+| `sankey` | chart | C | `render_diagram` | `sankey` | `test/golden/m11.sankey.light.svg` |  |
+| `chord` | chart | C | `render_diagram` | `chord` | `test/golden/m11.chord.light.svg` |  |
+| `waterfall` | chart | C | `render_diagram` | `waterfall` | `test/golden/m11.waterfall.light.svg` |  |
+| `chart-funnel` | chart | C | `render_diagram` | `chart-funnel` | `test/golden/m11.chart-funnel.light.svg` |  |
 | `taxonomy-tree` | education | GC | `render_graph` | `graph-ir` | `test/m9/graph-types.test.ts` | drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape |
 | `learning-path` | education | GC | `render_graph` | `graph-ir` | `test/m9/graph-types.test.ts` | drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape |
 

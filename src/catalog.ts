@@ -1,7 +1,8 @@
-// Diagram catalog (brief §5). Engines: G Graphviz/ELK, C custom SVG kit, V Vega-Lite, M Mermaid text export.
+// Diagram catalog (brief §5). Engines: G Graphviz/ELK, C custom SVG kit (also all charts), M Mermaid text export. No Vega engine ships.
 import { SUPPORTED } from './catalog-status/index.ts';
+import { RENDER_LIMITS } from './render/index.ts';
 // Status is `planned` until the owning milestone ships a renderer; diagram_catalog reports it honestly.
-export type Engine = 'G' | 'C' | 'V' | 'M';
+export type Engine = 'G' | 'C' | 'M';
 export type Status = 'planned' | 'supported';
 
 export interface CatalogEntry {
@@ -32,7 +33,7 @@ function rows(
 }
 
 export const CATALOG: CatalogEntry[] = [
-  ...rows('code', ['C', 'V'], 'M3', ['folder-tree', 'treemap', 'sunburst']),
+  ...rows('code', ['C'], 'M3', ['folder-tree', 'treemap', 'sunburst']),
   ...rows('code', ['G'], 'M4', [
     'import-graph',
     'package-dependency-tree',
@@ -42,7 +43,7 @@ export const CATALOG: CatalogEntry[] = [
   ...rows('code', ['G'], 'M7', ['call-graph']),
   ...rows('code', ['G', 'M'], 'M7', ['class-diagram']),
   ...rows('code', ['C', 'M'], 'M7', ['git-graph']),
-  ...rows('code', ['V'], 'M7', ['churn-heatmap']),
+  ...rows('code', ['C'], 'M7', ['churn-heatmap']),
   ...rows('architecture', ['C'], 'layer-stack', ['layer-stack']),
   ...rows('architecture', ['G'], 'M2', [
     'layered-architecture',
@@ -103,7 +104,7 @@ export const CATALOG: CatalogEntry[] = [
   ...rows('business', ['G'], 'M2', ['org-chart', 'process-flow']),
   ...rows('business', ['C', 'M'], 'M6', ['kanban']),
   ...rows('business', ['C'], 'M6', ['raci', 'stakeholder-map']),
-  ...rows('business', ['C', 'V'], 'M6', ['value-chain', 'funnel']),
+  ...rows('business', ['C'], 'M6', ['value-chain', 'funnel']),
   ...rows('thinking', ['G', 'M'], 'M2', ['mind-map']),
   ...rows('thinking', ['G'], 'M2', ['concept-map']),
   ...rows('thinking', ['C'], 'M6', [
@@ -119,7 +120,7 @@ export const CATALOG: CatalogEntry[] = [
   ...rows('people', ['C', 'M'], 'M6', ['user-journey']),
   ...rows('people', ['G'], 'M2', ['family-tree', 'relationship-network']),
   ...rows('people', ['C'], 'M6', ['storyboard']),
-  ...rows('chart', ['V'], 'M3', [
+  ...rows('chart', ['C'], 'M3', [
     'bar',
     'line',
     'area',
@@ -149,5 +150,5 @@ export const NOT_SUPPORTED = [
   'interactive pan/zoom (static output only)',
   'live DB introspection (DDL files only)',
   'live profiling and flamegraphs (v2)',
-  'graphs above ~2,000 nodes drawn in full (summarized and clustered)',
+  `graphs above the render caps are summarized or must be reduced first (Graphviz ${RENDER_LIMITS.graphviz.nodes.toLocaleString('en-US')} nodes / ${RENDER_LIMITS.graphviz.edges.toLocaleString('en-US')} edges, ELK ${RENDER_LIMITS.elk.nodes.toLocaleString('en-US')} nodes / ${RENDER_LIMITS.elk.edges.toLocaleString('en-US')} edges)`,
 ];

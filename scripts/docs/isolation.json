@@ -6,13 +6,21 @@
       "tools": ["*"],
       "read": ["**"],
       "deny": [],
-      "write": ["docs/**", "scripts/docs/**", "test/**"],
-      "bash": true
+      "write": [
+        "docs/**",
+        "scripts/docs/**",
+        "test/**",
+        "scripts/**",
+        "package.json",
+        ".claude/agents/**"
+      ],
+      "bash": true,
+      "readOutsideRoot": true
     },
     {
       "contains": "question writer",
       "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["src/**", "test/**", "docs/knowledge/**", "README.md"],
+      "read": ["src/**", "test/**", "docs/knowledge/**", "README.md", "src", "test"],
       "deny": ["docs/site/**"],
       "write": ["docs/site/_questions/**"],
       "bash": false
@@ -20,8 +28,14 @@
     {
       "contains": "answerer",
       "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["docs/site/**"],
-      "deny": ["src/**", "test/**", "docs/site/_questions/**"],
+      "read": ["docs/site/sections/**"],
+      "deny": [
+        "src/**",
+        "test/**",
+        "docs/site/_questions/**",
+        "docs/site/_inventory/**",
+        "docs/site/_reports/**"
+      ],
       "write": ["docs/site/_answers/**"],
       "bash": false
     },
@@ -34,6 +48,29 @@
       "bash": false
     },
     {
+      "contains": "structure reader",
+      "tools": ["Read", "Grep", "Glob", "Write"],
+      "read": ["src/**", "test/**", "src", "test"],
+      "deny": ["docs/site/**"],
+      "write": ["docs/site/_m8/**"],
+      "bash": false
+    },
+    {
+      "contains": "lay reader",
+      "tools": ["Read", "Write"],
+      "read": [
+        "docs/site/sections/overview/**",
+        "docs/site/sections/parts/**",
+        "docs/site/img/**",
+        "docs/site/_captions/**",
+        "docs/site/sections/overview",
+        "docs/site/sections/parts"
+      ],
+      "deny": ["src/**", "test/**"],
+      "write": ["docs/site/_reports/lay.json"],
+      "bash": false
+    },
+    {
       "contains": "inventory",
       "tools": [
         "Read",
@@ -41,9 +78,18 @@
         "Glob",
         "Write",
         "mcp__diagram-mcp__analyze_*",
-        "mcp__diagram-mcp__query_graph"
+        "mcp__diagram-mcp__query_graph",
+        "mcp__diagram-mcp__transform_graph"
       ],
-      "read": ["src/**", "test/**", "docs/knowledge/**", "package.json"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/knowledge/**",
+        "package.json",
+        "src",
+        "test",
+        "diagram-out/**"
+      ],
       "deny": ["docs/site/sections/**"],
       "write": ["docs/site/_inventory/**"],
       "bash": false
@@ -51,15 +97,41 @@
     {
       "contains": "page writer",
       "tools": ["Read", "Grep", "Glob", "Write", "Edit", "mcp__diagram-mcp__*"],
-      "read": ["src/**", "test/**", "docs/**", "README.md", "package.json"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/**",
+        "README.md",
+        "package.json",
+        "scripts/no-network.cjs",
+        "plugin/**",
+        "diagram-out/**",
+        "src",
+        "test",
+        "scripts/tool-cost.mjs"
+      ],
       "deny": ["docs/site/_questions/**"],
-      "write": ["docs/site/sections/**", "docs/site/_work/**", "docs/site/img/**"],
+      "write": ["docs/site/sections/**", "docs/site/_work/**"],
       "bash": false
     },
     {
       "contains": "fact-check",
-      "tools": ["Read", "Grep", "Glob", "Write"],
-      "read": ["src/**", "test/**", "docs/**", "README.md"],
+      "tools": ["Read", "Grep", "Glob", "Write", "Edit"],
+      "read": [
+        "src/**",
+        "test/**",
+        "docs/**",
+        "README.md",
+        "scripts/no-network.cjs",
+        "plugin/**",
+        "diagram-out/**",
+        "src",
+        "test",
+        "bin/**",
+        "package.json",
+        "vitest.config.ts",
+        "scripts/**"
+      ],
       "deny": ["docs/site/_questions/**"],
       "write": ["docs/site/_reports/**"],
       "bash": false

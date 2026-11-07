@@ -374,6 +374,26 @@ describe('docs:gate refusals (exit 2, nothing written)', () => {
     expect(r.stderr).toMatch(/^R12 cannot run/m);
   });
 
+  it.each([[[]], [undefined]])('empty or missing metrics is refused (R12): %j', (m) => {
+    const r = refuse(
+      base((i) => {
+        (i as unknown as Record<string, unknown>).metrics = m;
+      }),
+    );
+    expect(r.stderr).toMatch(/^R12 cannot run: no metrics/m);
+  });
+
+  it('--require refuses a missing metric id and accepts present ones', () => {
+    const t = env();
+    const missing = gateRun(t.t, t.input, ['--require', 'M1,M9']);
+    expect(missing.status).toBe(2);
+    expect(missing.stderr).toMatch(/^R12 cannot run: required metric missing/m);
+    const t2 = env();
+    expect(gateRun(t2.t, t2.input, ['--require', 'M1']).status).toBe(0);
+    const t3 = env();
+    expect(gateRun(t3.t, t3.input, ['--require', '']).status).toBe(2);
+  });
+
   it('a metric without a value or id', () => {
     refuse(base((i) => (i.metrics = [{ id: 'M1', name: 'x', n: 3, op: '>=', target: 1 }])));
     refuse(base((i) => (i.metrics = [{ name: 'x', value: 1, n: 3, op: '>=', target: 1 }])));

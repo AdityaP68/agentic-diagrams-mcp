@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "section": "overview",
+      "clarity": 4,
+      "jargon": 3,
+      "explainable": 4,
+      "comment": "Opening is clear and the three pictures (O1 layers, O2 who talks to whom, O3 one call) help a lot. Jargon builds up in the 'Local only' bullet (non-loopback, JavaScript level, native add-ons, operating-system sandbox) and in the Claims table, which I skipped as maintainer-style. This page has no glossary, so MCP, stdio, WebAssembly, Graphviz, ELK, DDL, Mermaid, zod, resvg and Node.js rely on inline definitions or none. O1 mixes file names and code names (createServer, registerAll, .mcp.json) into boxes. 'Sandbox' sits at the bottom of O1 as if it were a layer under the renderers, which confused me. The 'last four points' sentence is hard to match to the list."
+    },
+    {
+      "section": "parts",
+      "clarity": 4,
+      "jargon": 4,
+      "explainable": 4,
+      "comment": "The four pages are friendly and have glossaries; the 'who this is for' lines and plain-words grouping help. Problems: (1) P4 picture does not match its caption or text. The picture shows MIT 97, ISC 8, 'Other (4)' = 5, but the text says BSD-3 is a separate slice and 'Other (3)'. (2) P1 says 27 sub-folders and 32 boxes, but the picture lists about 20 folders and 9 loose files, so the numbers are hard to verify. (3) P2 treemap is crowded, with truncated labels at the bottom right. (4) 'Build-stage codes' and m7a/m6/m8 are used without saying what they were. (5) tools.md names some tools only by identifier and lists 28 diagram kinds as bare words (fishbone, railroad, sankey, chord) with no explanation. (6) config page: 'narrow access' and 'trusted' are explained poorly. (7) The 47 npm scripts list is long, with acronyms like net:capture and clean-clone left unexplained."
+    }
+  ],
+  "undefined_terms": [
+    { "term": "non-loopback network address", "page": "overview" },
+    { "term": "native add-ons", "page": "overview" },
+    { "term": "operating-system sandbox", "page": "overview" },
+    { "term": "DDL", "page": "overview" },
+    { "term": "Node.js", "page": "overview" },
+    { "term": "slash commands / skill / launcher", "page": "overview" },
+    { "term": "handler", "page": "overview" },
+    { "term": "Graphviz", "page": "overview" },
+    { "term": "ELK", "page": "overview" },
+    { "term": "Mermaid", "page": "overview" },
+    {
+      "term": "MCP / stdio / WebAssembly / Graph IR (inline only, no glossary)",
+      "page": "overview"
+    },
+    { "term": "zod", "page": "overview" },
+    { "term": "resvg", "page": "overview" },
+    { "term": "SVG kit / SVG", "page": "overview" },
+    { "term": "dispatch", "page": "overview" },
+    { "term": "loopback", "page": "overview" },
+    { "term": "env overrides (DIAGRAM_MCP_*)", "page": "overview" },
+    { "term": "Chromium", "page": "overview" },
+    { "term": "build-stage codes (m7a etc.)", "page": "modules" },
+    { "term": "treemap / loc", "page": "modules" },
+    { "term": "slash command", "page": "modules" },
+    {
+      "term": "fishbone, swot, venn, railroad, sankey, chord, boxplot, waterfall and other picture kinds",
+      "page": "tools"
+    },
+    { "term": "JSON schema / unknown fields rejected", "page": "tools" },
+    { "term": "sequence diagram, gantt", "page": "tools" },
+    { "term": "daily / flat layout, classic / line style", "page": "config-and-scripts" },
+    { "term": "npm, build, compile", "page": "config-and-scripts" },
+    {
+      "term": "net:capture, clean-clone, trial harness, gallery, trace",
+      "page": "config-and-scripts"
+    },
+    { "term": "snapshots", "page": "config-and-scripts" },
+    {
+      "term": "pinned dependency types (dev vs runtime) like eslint, prettier, fast-check, tsx",
+      "page": "tests-and-deps"
+    },
+    { "term": "XML, YAML, VS Code Tree-sitter bundle, viz-js", "page": "tests-and-deps" },
+    { "term": "dual license expression (EPL-2.0 OR GPL-3.0-or-later)", "page": "tests-and-deps" },
+    { "term": "Linux-only test skipped", "page": "tests-and-deps" },
+    { "term": "Tree-sitter (modules glossary only; not on overview)", "page": "overview" }
+  ]
+}

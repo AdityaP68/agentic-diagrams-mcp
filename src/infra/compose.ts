@@ -66,6 +66,7 @@ export function analyzeCompose(
         )
         .filter(Boolean);
       const build = get(svc, 'build');
+      const buildContext = typeof build === 'string' ? build : str(get(build, 'context'));
       const image = str(get(svc, 'image'));
       const vols = arr(get(svc, 'volumes'));
       let bind = 0;
@@ -90,7 +91,7 @@ export function analyzeCompose(
               : /:[^/@]*@/.test(image)
                 ? '(redacted)'
                 : clean(redactUrl(image), 200),
-          build: typeof build === 'string' ? build : str(get(build, 'context')),
+          build: buildContext === undefined ? undefined : clean(redactUrl(buildContext), 200),
           ports: ports.length ? ports.slice(0, 20).join(',') : undefined,
           envCount: envNames.length,
           envNames: envNames.length ? envNames.slice(0, 20).join(',') : undefined,

@@ -140,38 +140,79 @@ export function renderReport(
 }
 
 const cell = (v: string | number | null): string =>
-  v === null ? "n/a" : String(v).replace(/[|\r\n]/g, " ");
+  v === null ? 'n/a' : String(v).replace(/[|\r\n]/g, ' ');
 const rate = (v: number): string => `${Math.round(v * 100)}%`;
 
 function benchSections(b: Benchmark): string[] {
-  const out: string[] = ["## Performance", ""];
-  if (b.byTool.length === 0) out.push("no calls", "");
+  const out: string[] = ['## Performance', ''];
+  if (b.byTool.length === 0) out.push('no calls', '');
   else
     out.push(
       ...table(
-        ["tool", "calls", "fail rate", "p50 ms", "p95 ms", "max ms", "server p50", "server p95", "overhead", "bytes p50", "tokens/call"],
+        [
+          'tool',
+          'calls',
+          'fail rate',
+          'p50 ms',
+          'p95 ms',
+          'max ms',
+          'server p50',
+          'server p95',
+          'overhead',
+          'bytes p50',
+          'tokens/call',
+        ],
         b.byTool.map((r) => [
-          cell(r.tool), r.calls, rate(r.failRate), r.p50Ms, r.p95Ms, r.maxMs,
-          cell(r.serverP50Ms), cell(r.serverP95Ms),
-          r.overheadShare === null ? "n/a" : rate(r.overheadShare),
-          r.p50Bytes, r.tokensPerCall,
+          cell(r.tool),
+          r.calls,
+          rate(r.failRate),
+          r.p50Ms,
+          r.p95Ms,
+          r.maxMs,
+          cell(r.serverP50Ms),
+          cell(r.serverP95Ms),
+          r.overheadShare === null ? 'n/a' : rate(r.overheadShare),
+          r.p50Bytes,
+          r.tokensPerCall,
         ]),
       ),
-      "",
+      '',
     );
-  out.push("## Task classes", "");
-  if (b.byClass.length === 0) out.push("no tasks", "");
+  out.push('## Task classes', '');
+  if (b.byClass.length === 0) out.push('no tasks', '');
   else
     out.push(
       ...table(
-        ["class", "size", "tasks", "delivered", "retried", "abandoned", "no diagram", "success rate", "p50 s", "p95 s", "tokens/task", "calls/task"],
+        [
+          'class',
+          'size',
+          'tasks',
+          'delivered',
+          'retried',
+          'abandoned',
+          'no diagram',
+          'success rate',
+          'p50 s',
+          'p95 s',
+          'tokens/task',
+          'calls/task',
+        ],
         b.byClass.map((r) => [
-          cell(r.taskClass), r.size, r.tasks, r.delivered, r.retried, r.abandoned, r.noDiagram,
-          rate(r.successRate), Math.round(r.p50TaskMs / 1000), Math.round(r.p95TaskMs / 1000),
-          r.tokensPerTask, r.callsPerTask,
+          cell(r.taskClass),
+          r.size,
+          r.tasks,
+          r.delivered,
+          r.retried,
+          r.abandoned,
+          r.noDiagram,
+          rate(r.successRate),
+          Math.round(r.p50TaskMs / 1000),
+          Math.round(r.p95TaskMs / 1000),
+          r.tokensPerTask,
+          r.callsPerTask,
         ]),
       ),
-      "",
+      '',
     );
   return out;
 }

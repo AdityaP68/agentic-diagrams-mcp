@@ -56,9 +56,82 @@ export function mkId(scheme: string, ...parts: string[]): string {
   return full.length <= ID_PART_MAX ? full : `${full.slice(0, ID_PART_MAX - 10)}~${sha(full)}`;
 }
 
-/** Remove credentials from URL-like text (`scheme://user:pass@host` and `user:pass@host/path` after `://`). */
+const QUERY_KEYS = new Set([
+  'ref',
+  'version',
+  'v',
+  'rev',
+  'tag',
+  'branch',
+  'depth',
+  'subdir',
+  'format',
+]);
+const QUERY_VALUE = /^[A-Za-z0-9._/-]{1,64}$/;
+const POINTER = /^\/[A-Za-z0-9._~/{}%-]*$/;
+const OPAQUE = /^[A-Za-z0-9_-]{24,}$/;
+
+/** A long run of letters and digits (signed URL id, API token, one part of a JWT). */
+const opaque = (p: string): boolean =>
+  (OPAQUE.test(p) && /\d/.test(p) && /[a-z]/.test(p) && /[A-Z]/.test(p)) || // random base62 / base64url
+  /^[0-9a-f]{32,}$/.test(p) || // long hex id or hash
+  /^eyJ[A-Za-z0-9_-]{8,}$/.test(p); // JWT parts start with eyJ
+/** Mask opaque parts of one path segment; a segment is judged part by part so `<jwt>.zip` and `a.b.c` are covered. */
+const maskSegment = (seg: string): string =>
+  seg
+    .split('.')
+    .map((p) => (opaque(p) ? '…' : p))
+    .join('.');
+
+/** A query string reduced to allowlisted keys with short plain values; anything else becomes a single "…". */
+function safeQuery(q: string): string {
+  const kept: string[] = [];
+  let dropped = false;
+  for (const pair of q.split('&')) {
+    const eq = pair.indexOf('=');
+    let key: string;
+    try {
+      key = eq < 0 ? '' : decodeURIComponent(pair.slice(0, eq)).toLowerCase();
+    } catch {
+      key = '';
+    }
+    const value = eq < 0 ? '' : pair.slice(eq + 1);
+    if (QUERY_KEYS.has(key) && QUERY_VALUE.test(value)) kept.push(`${key}=${value}`);
+    else dropped = true; // includes the marker itself, so the result is stable when redacted again
+  }
+  return dropped ? [...kept, '…'].join('&') : kept.join('&');
+}
+
+/**
+ * Remove secrets from URL-like text: userinfo (everything up to the last "@" before the first "/", "\\", "?" or
+ * "#"), the fragment (kept only as a plain JSON pointer, with opaque segments masked; a dropped one leaves "#…"),
+ * path parameters (`;jsessionid=...`) and `&key=value` runs inside a path, opaque signed-URL path segments, and
+ * every query pair except allowlisted keys with short plain values. Dropped query parts show as "…".
+ */
 export function redactUrl(s: string): string {
-  return s.replace(/(:\/\/)[^/\s@]*@/g, '$1');
+  let out = s.replace(/(:\/\/|:\\\\|^\/\/)[^/\\?#]*@/g, '$1');
+  const hash = out.indexOf('#');
+  let frag = '';
+  if (hash >= 0) {
+    const f = out.slice(hash + 1);
+    out = out.slice(0, hash);
+    frag = POINTER.test(f) ? `#${f.split('/').map(maskSegment).join('/')}` : '#…';
+  }
+  const q = out.indexOf('?');
+  let query = '';
+  if (q >= 0) {
+    query = safeQuery(out.slice(q + 1));
+    out = out.slice(0, q);
+  }
+  const url = out.includes('://');
+  out = out
+    .split('/')
+    .map((seg) => {
+      const part = seg.split(';')[0]!.split('&')[0]!; // ";params" and "&k=v" are never part of a name we keep
+      return url ? maskSegment(part) : part;
+    })
+    .join('/');
+  return `${out}${q >= 0 && query ? `?${query}` : ''}${frag}`;
 }
 
 const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);

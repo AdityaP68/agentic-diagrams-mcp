@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "phase": "docs-pilot",
+  "metrics": [
+    {
+      "id": "M1",
+      "name": "fact accuracy, round 2 changed claims, first pass: confirmed/(confirmed+wrong), 2 unverifiable excluded",
+      "value": 0.833,
+      "n": 66,
+      "op": ">=",
+      "target": 0.97
+    },
+    {
+      "id": "M2",
+      "name": "coverage of tools+config keys by mention (upper bound, not claim-verified)",
+      "value": 1,
+      "n": 34,
+      "op": ">=",
+      "target": 1
+    },
+    {
+      "id": "M2b",
+      "name": "coverage of src folders by mention (upper bound; catalog-status not mentioned)",
+      "value": 0.952,
+      "n": 21,
+      "op": ">=",
+      "target": 0.9
+    },
+    {
+      "id": "M3",
+      "name": "newcomer answerability: round 1 value carried, answerer not re-run in round 2 (17 of 30)",
+      "value": 0.567,
+      "n": 30,
+      "op": ">=",
+      "target": 0.85
+    },
+    {
+      "id": "M4",
+      "name": "lay-reader clarity, lowest section (overview 4, parts 4 of 5; jargon 3 and 4; 31 undefined terms)",
+      "value": 0.8,
+      "n": 2,
+      "op": ">=",
+      "target": 0.8
+    },
+    {
+      "id": "M5",
+      "name": "diagram fit: both critics pass 7 of 14; disagreement 0 of 14 on all six criteria",
+      "value": 0.5,
+      "n": 14,
+      "op": ">=",
+      "target": 0.9
+    },
+    {
+      "id": "M7",
+      "name": "cost: used / estimate (cumulative, 674k of 1.0M)",
+      "value": 0.674,
+      "n": 12,
+      "op": "<=",
+      "target": 1.4
+    },
+    {
+      "id": "M7b",
+      "name": "failed diagram-mcp calls / diagrams drawn (0 of 13)",
+      "value": 0,
+      "n": 13,
+      "op": "<",
+      "target": 0.05
+    },
+    {
+      "id": "M8",
+      "name": "analyzer value: round 1 value carried, not re-run (3 of 6)",
+      "value": 0.5,
+      "n": 6,
+      "op": ">=",
+      "target": 0.5
+    },
+    {
+      "id": "M10",
+      "name": "tool fit: calls not labelled in round 2",
+      "value": 0,
+      "n": 0,
+      "op": ">=",
+      "target": 0.85
+    },
+    {
+      "id": "M11",
+      "name": "tool payoff: not measured in round 2",
+      "value": 0,
+      "n": 0,
+      "op": ">=",
+      "target": 0.6
+    },
+    {
+      "id": "M12",
+      "name": "redundancy: not measured in round 2",
+      "value": 0,
+      "n": 0,
+      "op": "<",
+      "target": 0.1
+    },
+    {
+      "id": "M13",
+      "name": "review economics: not measured in round 2",
+      "value": 0,
+      "n": 0,
+      "op": "<",
+      "target": 0.5
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "owner": "workflow",
+      "title": "Round 2 fact-check found 11 wrong claims in rewritten text, many on security: reads outside the sandbox (record.ts .git), git temp copy outside the output folder, node default limits (5,000 for analyze_calls and analyze_types, hard cap for analyze_imports), 7th env var. Re-check 1: 9 of 14 of the corrected claims confirmed, 4 still wrong (git history reader vs daily record, git temp folder), fixed. Re-check 2 of those fixes: 2 confirmed, 3 wrong or imprecise (missing remote branches, shallow list, wrong citations for fonts and WebAssembly), fixed; fixes of re-check 2 not independently re-checked. Rewritten security text keeps being wrong after each correction, so this stays open",
+      "status": "open"
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "Agent definitions with tool allowlists: 8 files; 0 Bash calls in round 2",
+      "status": "closed"
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "isolation.json gaps closed (63 hits down to 12 whole-tree searches by the fact-checker)",
+      "status": "closed"
+    },
+    {
+      "id": "F4",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "M3 0.567: pages cover a narrow slice of the code; question bank also narrow; not addressed in round 2 (owner decision)",
+      "status": "open"
+    },
+    {
+      "id": "F5",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "Lay clarity now 4 of 5 for both sections; milestone codes gone from page prose",
+      "status": "closed"
+    },
+    {
+      "id": "F6",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "Critic rubric sharpened: disagreement 0 of 14 on all six criteria (was 5 of 14)",
+      "status": "closed"
+    },
+    {
+      "id": "F7",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "analyze_calls cannot follow registerAll loop-variable dispatch: A3 drawn from reading the registry",
+      "status": "open"
+    },
+    {
+      "id": "F8",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "analyze_types finds 0 types in the zod-defined IR and needs a directory path; A4 and A7 are not the intended types",
+      "status": "open"
+    },
+    {
+      "id": "F9",
+      "severity": "MEDIUM",
+      "owner": "mcp",
+      "title": "Render readability: hairball, 6 of 35 bar labels, truncated pie: addressed by skill text and the otherBelow pie option; A2 and P3 now pass",
+      "status": "closed"
+    },
+    {
+      "id": "F10",
+      "severity": "LOW",
+      "owner": "mcp",
+      "title": "Failed diagram-mcp calls: 0 of 13 in round 2",
+      "status": "closed"
+    },
+    {
+      "id": "F11",
+      "severity": "LOW",
+      "owner": "workflow",
+      "title": "Leak scan false positives on generated file names: exempted by exact shape, with a test",
+      "status": "closed"
+    },
+    {
+      "id": "F12",
+      "severity": "LOW",
+      "owner": "workflow",
+      "title": "Per-agent budgets: fact-checker used about 91k against a 48k cap (1.9x); others within caps",
+      "status": "open"
+    },
+    {
+      "id": "F13",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "31 terms still undefined on the pages (overview before its glossary, picture kinds, config and script names)",
+      "status": "open"
+    },
+    {
+      "id": "F14",
+      "severity": "MEDIUM",
+      "owner": "workflow",
+      "title": "7 of 14 diagrams fail the critic: O2 and A6 too wide, A4 and A7 wrong kind, m7a visible in P1, P2 and A7 (real folder names), P2 cut labels",
+      "status": "open"
+    },
+    {
+      "id": "F15",
+      "severity": "LOW",
+      "owner": "workflow",
+      "title": "Fact-checker searched the whole repository root 12 times despite its prompt",
+      "status": "open"
+    }
+  ],
+  "cost": {
+    "estimate": 1000000,
+    "used": 674065
+  },
+  "banks": [
+    "docs/site/_questions/bank.json"
+  ],
+  "manifest": "docs/site/manifest.json",
+  "isolationReport": "docs/site/_trace/isolation.txt",
+  "diagrams": [
+    "docs/site/img/O1.png",
+    "docs/site/img/O2.png",
+    "docs/site/img/O3.png",
+    "docs/site/img/A1.png",
+    "docs/site/img/A2.png",
+    "docs/site/img/A3.png",
+    "docs/site/img/A4.png",
+    "docs/site/img/A5.png",
+    "docs/site/img/A6.png",
+    "docs/site/img/A7.png",
+    "docs/site/img/P1.png",
+    "docs/site/img/P2.png",
+    "docs/site/img/P3.png",
+    "docs/site/img/P4.png"
+  ],
+  "overrides": []
+}

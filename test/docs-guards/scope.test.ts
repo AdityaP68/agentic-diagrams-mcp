@@ -247,6 +247,32 @@ describe('docs:scope --calls', () => {
     expect(r.stdout).toMatch(/^R4 /m);
   });
 
+  it('a call by "page writer b" is not judged against section a (per-section roles)', () => {
+    const { t, head } = repo();
+    put(
+      t.root,
+      'calls.jsonl',
+      callsJsonl([
+        { role: 'page writer a', tool: 'Write', target: 'docs/site/sections/a/x.md' },
+        { role: 'page writer b', tool: 'Write', target: 'docs/site/sections/b/x.md' },
+      ]),
+    );
+    const r = scope(t, [...pw(head, 'a'), '--calls', 'calls.jsonl']);
+    expect(r.status, both(r)).toBe(0);
+  });
+
+  it('a call by "page writer a" writing into section b is still R4', () => {
+    const { t, head } = repo();
+    put(
+      t.root,
+      'calls.jsonl',
+      callsJsonl([{ role: 'page writer a', tool: 'Write', target: 'docs/site/sections/b/x.md' }]),
+    );
+    const r = scope(t, [...pw(head, 'a'), '--calls', 'calls.jsonl']);
+    expect(r.status).toBe(1);
+    expect(r.stdout).toMatch(/^R4 /m);
+  });
+
   it('Write inside the globs passes, also given as an absolute path under the root', () => {
     const { t, head } = repo();
     const r = calls(

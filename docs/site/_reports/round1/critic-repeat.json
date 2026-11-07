@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "id": "O1",
+      "pass": true,
+      "reason": "Clean layered stack with 9 boxes, readable, caption matches the highlighted Graph IR row."
+    },
+    {
+      "id": "O2",
+      "pass": true,
+      "reason": "Simple 5-node context flow that answers the question and matches the caption; very wide so text is small but legible."
+    },
+    {
+      "id": "O3",
+      "pass": false,
+      "reason": "About 13 nodes but drawn about 2100px wide with long looping write/read edges and duplicate write labels, so text is tiny at page width and the edge routing is confusing."
+    },
+    {
+      "id": "A1",
+      "pass": true,
+      "reason": "Sequence diagram is the right kind for one call, 5 lifelines, readable, caption matches."
+    },
+    {
+      "id": "A2",
+      "pass": false,
+      "reason": "31 nodes is within limit but 130 crossing edges form a hairball about 2400px wide; labels are tiny at page width and cycle highlights are hard to follow."
+    },
+    {
+      "id": "A3",
+      "pass": false,
+      "reason": "Shows a single node with no edges, so it does not answer the dispatch question; the caption admits this, but the image carries no information."
+    },
+    {
+      "id": "A4",
+      "pass": true,
+      "reason": "20 readable interface boxes with 2 association arrows matches the caption, though mostly disconnected."
+    },
+    {
+      "id": "A5",
+      "pass": true,
+      "reason": "Sequence diagram with 6 lifelines is the right kind for the call flow, readable, and matches the caption."
+    },
+    {
+      "id": "A6",
+      "pass": true,
+      "reason": "Flow diagram of 12 nodes with labeled branches shows the pool, queue and exits as captioned; wide but legible."
+    },
+    {
+      "id": "A7",
+      "pass": true,
+      "reason": "30 nodes grouped by folder is readable and matches the honest caption, though some orthogonal edges overlap and a few boxes are unconnected."
+    },
+    {
+      "id": "P1",
+      "pass": true,
+      "reason": "Folder tree with size bars is the right kind, about 30 rows, readable, caption matches."
+    },
+    {
+      "id": "P2",
+      "pass": true,
+      "reason": "Treemap suits lines of code per folder and matches the caption; the smallest tiles have truncated labels but the main ones are readable."
+    },
+    {
+      "id": "P3",
+      "pass": false,
+      "reason": "About 35 bars but only 8 x-axis labels are shown, so most folders cannot be identified; the caption's per-folder claim is not readable from the picture."
+    },
+    {
+      "id": "P4",
+      "pass": true,
+      "reason": "Pie with legend and counts shows license shares clearly; legend label EPL-2.0 OR... is truncated but minor, and the caption matches."
+    }
+  ]
+}

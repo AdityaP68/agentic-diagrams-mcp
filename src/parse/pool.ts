@@ -19,28 +19,35 @@ const slotWaiters: (() => void)[] = [];
 
 /** Take between 1 and `want` slots, waiting until at least one is free. */
 async function acquireSlots(want: number, deadlineAt: number): Promise<number> {
-  while (slotsInUse >= MAX_SLOTS) {
-    throwIfCancelled();
-    const left = deadlineAt - Date.now();
-    if (left <= 0)
+  for (;;) {
+    // a canceled request never takes a slot, free or not; an expired deadline only matters while no slot is free
+    // (with a free slot the pool opens and reports its items as timed out, which is the partial-result path)
+    try {
+      throwIfCancelled();
+    } catch (e) {
+      // this waiter may have been woken by a release it will now not use: pass the wake-up on
+      if (slotsInUse < MAX_SLOTS) slotWaiters.shift()?.();
+      throw e;
+    }
+    if (slotsInUse < MAX_SLOTS) break;
+    if (deadlineAt - Date.now() <= 0)
       throw new DiagramError('TIMEOUT', 'no parse worker became free within the time budget', {
         hint: 'other analyses are running; retry',
       });
     const signal = currentSignal();
     await new Promise<void>((resolve) => {
-      const wake = () => {
+      // one idempotent settlement for all three ways a wait ends (release, timeout, cancellation): it always
+      // removes itself from the queue, so a dead waiter can never absorb a later release
+      const settle = () => {
         clearTimeout(timer);
-        signal?.removeEventListener('abort', wake);
+        signal?.removeEventListener('abort', settle);
+        const k = slotWaiters.indexOf(settle);
+        if (k >= 0) slotWaiters.splice(k, 1);
         resolve();
       };
-      signal?.addEventListener('abort', wake, { once: true });
-      const timer = setTimeout(() => {
-        signal?.removeEventListener('abort', wake);
-        const i = slotWaiters.indexOf(wake);
-        if (i >= 0) slotWaiters.splice(i, 1);
-        resolve();
-      }, left);
-      slotWaiters.push(wake);
+      const timer = setTimeout(settle, deadlineAt - Date.now());
+      signal?.addEventListener('abort', settle, { once: true });
+      slotWaiters.push(settle);
     });
   }
   const n = Math.min(want, MAX_SLOTS - slotsInUse);

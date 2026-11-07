@@ -10,6 +10,9 @@ const PROTECTED = [
   [/^docs\/ledger\/tasks\.jsonl$/i, 'tasks.jsonl is written only by scripts/ledger.ts'],
   [/(^|\/)\.env/i, 'secret files are off limits'],
   [/\.pem$/i, 'secret files are off limits'],
+  [/^\.claude\/(?!worktrees\/)/i, 'harness config (.claude/) is changed by the owner only'],
+  [/^scripts\/hooks\//i, 'hook scripts are changed by the owner only'],
+  [/^test\/harness\/context-budget\.test\.ts$/i, 'the context budget is raised by the owner only'],
 ];
 
 /** `file` is resolved against `base` (the payload cwd); protection is relative to the workspace root. */

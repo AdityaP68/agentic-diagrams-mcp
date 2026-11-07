@@ -47,7 +47,9 @@ describe.each(['graphviz', 'elk'] as const)('feedback edge (%s)', (engine) => {
 
 /** Text x and y of a node, by label. */
 function posOf(svg: string, id: string): { x: number; y: number } {
-  const m = new RegExp(`<text [^>]*?\\bx="(-?[\\d.]+)"[^>]*?\\by="(-?[\\d.]+)"[^>]*>${id}</text>`).exec(svg);
+  const m = new RegExp(
+    `<text [^>]*?\\bx="(-?[\\d.]+)"[^>]*?\\by="(-?[\\d.]+)"[^>]*>${id}</text>`,
+  ).exec(svg);
   if (!m) throw new Error(`node ${id} not in svg`);
   return { x: Number(m[1]), y: Number(m[2]) };
 }
@@ -76,16 +78,20 @@ describe.each(['graphviz', 'elk'] as const)('acyclic graph with a group (%s)', (
   it.each([
     ['LR', 'x'],
     ['TB', 'y'],
-  ] as const)('every edge points forward in %s', async (rankdir, axis) => {
-    const svg = await renderSvg(sb, g, { engine, rankdir });
-    for (const [s, t] of [
-      ['client', 'api'],
-      ['api', 'orders'],
-      ['api', 'payments'],
-      ['orders', 'db'],
-      ['payments', 'db'],
-      ['payments', 'ext'],
-    ] as const)
-      expect(posOf(svg, t)[axis]).toBeGreaterThan(posOf(svg, s)[axis]);
-  }, T);
+  ] as const)(
+    'every edge points forward in %s',
+    async (rankdir, axis) => {
+      const svg = await renderSvg(sb, g, { engine, rankdir });
+      for (const [s, t] of [
+        ['client', 'api'],
+        ['api', 'orders'],
+        ['api', 'payments'],
+        ['orders', 'db'],
+        ['payments', 'db'],
+        ['payments', 'ext'],
+      ] as const)
+        expect(posOf(svg, t)[axis]).toBeGreaterThan(posOf(svg, s)[axis]);
+    },
+    T,
+  );
 });

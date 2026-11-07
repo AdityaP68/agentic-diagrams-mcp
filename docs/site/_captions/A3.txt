@@ -1,0 +1,1 @@
+How are tools registered? Drawn by reading src/tools (index.ts and the files it lists), not from the call analyzer, which cannot follow the loop that registers each tool. The registry hands one shared context to every tool group; drawing and code analyzers also use the rendering engine. The group-to-engine arrows were read from imports and not checked call by call.

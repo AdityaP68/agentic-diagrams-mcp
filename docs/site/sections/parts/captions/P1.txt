@@ -1,0 +1,1 @@
+Where does each kind of code live? Each box is one folder, or one loose file at the top, of the program's source; read the names to see which folder holds analyzers, drawing code or tool definitions.

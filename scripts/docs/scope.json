@@ -21,11 +21,27 @@
         "docs/site/_work/page-writer/{section}/**"
       ]
     },
-    "fact-checker": { "write": ["docs/site/_reports/**"] },
-    "question writer": { "write": ["docs/site/_questions/**"] },
-    "answerer": { "write": ["docs/site/_answers/**"] },
-    "critic": { "write": ["docs/site/_reports/**"] },
-    "orchestrator": { "write": ["docs/site/**", "docs/plans/**", "docs/ledger/**"] }
+    "fact-checker": {
+      "write": ["docs/site/_reports/**"]
+    },
+    "question writer": {
+      "write": ["docs/site/_questions/**"]
+    },
+    "answerer": {
+      "write": ["docs/site/_answers/**"]
+    },
+    "critic": {
+      "write": ["docs/site/_reports/**"]
+    },
+    "orchestrator": {
+      "write": ["docs/site/**", "docs/plans/**", "docs/ledger/**"]
+    },
+    "structure reader": {
+      "write": ["docs/site/_m8/**"]
+    },
+    "lay reader": {
+      "write": ["docs/site/_reports/**"]
+    }
   },
   "tracks": {
     "mcp": ["src/**", "plugin/**", "bin/**"],

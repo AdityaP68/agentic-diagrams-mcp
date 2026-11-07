@@ -141,7 +141,9 @@ export const analyze = (name = 'analyze_imports'): Step => ({
 
 let counter = 0;
 /** Build a TraceCall directly (for modules that take calls, not transcripts). */
-export type CallInit = Partial<Omit<TraceCall, "tokens">> & { tokens?: Partial<TraceCall["tokens"]> };
+export type CallInit = Partial<Omit<TraceCall, 'tokens'>> & {
+  tokens?: Partial<TraceCall['tokens']>;
+};
 export function mkCall(p: CallInit = {}): TraceCall {
   const { tokens, ...rest } = p;
   const seq = rest.seq ?? counter++;

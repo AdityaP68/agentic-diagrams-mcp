@@ -1,0 +1,1 @@
+Interfaces of src/graph (20 types, 2 associations). The IR types themselves are zod-inferred and the first run on src/ir found 0 types, so this is the nearest drawable view; see ir.md.

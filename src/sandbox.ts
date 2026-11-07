@@ -42,7 +42,10 @@ const SECRET_NAME = [
   /^service[-_]?account.*\.json$/i,
 ];
 const SECRET_DIRS = new Set(['.ssh', '.gnupg', '.aws', '.kube', '.docker', '.azure', '.gcloud']);
-const SECRET_PATHS = [/(^|\/)\.config\/(gh|gcloud)(\/|$)/i, /(^|\/)\.git\/(config|credentials)$/i];
+const SECRET_PATHS = [
+  /(^|\/)\.config\/(gh|gcloud)(\/|$)/i,
+  /(^|\/)\.git\/(modules\/.+\/)?(config|config\.worktree|credentials)$/i,
+];
 
 const OUT_EXT = new Set(['.svg', '.png', '.pdf', '.dot', '.mmd', '.d2', '.json', '.md']);
 const OUT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
@@ -96,7 +99,7 @@ export interface DirListing {
   timedOut: boolean;
 }
 
-export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir'> {
+export interface SandboxConfig extends Pick<Config, 'readRoots' | 'outDir' | 'secretAnchor'> {
   maxFileBytes?: number;
   /** The configured graph limits, for code that draws a graph it did not parse itself. */
   limits?: Pick<Config['limits'], 'maxNodes' | 'maxEdges'>;
@@ -129,7 +132,40 @@ function noteFile(f: RecordedFile): void {
 }
 
 export class Sandbox {
-  constructor(private readonly cfg: SandboxConfig) {}
+  /**
+   * The output directory as it resolved when the server started (symlinks in any ancestor followed once, here).
+   * Every later use must still resolve to exactly this path: an ancestor replaced by a symlink afterwards is
+   * refused, never followed (audit finding F1).
+   */
+  private readonly outCanon: string;
+
+  constructor(private readonly cfg: SandboxConfig) {
+    let canon = resolve(cfg.outDir);
+    try {
+      canon = realPrefix(canon);
+    } catch {
+      // unresolvable now: keep the lexical path; every use below still compares against it
+    }
+    this.outCanon = canon;
+  }
+
+  /** The output directory, after checking it still resolves to the path fixed at start. */
+  private outRoot(): string {
+    const root = this.cfg.outDir;
+    try {
+      if (lstatSync(root).isSymbolicLink()) throw denied('output directory is a symlink');
+    } catch (e) {
+      if (e instanceof DiagramError) throw e;
+    }
+    let now: string;
+    try {
+      now = realPrefix(this.outCanon);
+    } catch {
+      throw denied('output directory cannot be resolved');
+    }
+    if (now !== this.outCanon) throw denied('output directory changed since the server started');
+    return this.outCanon;
+  }
 
   /** The day folder of the current call ('' in the flat layout): fixed at the call's first use. */
   private day(): string {
@@ -145,12 +181,7 @@ export class Sandbox {
 
   /** The directory output goes to: the output directory, or its folder for `day`. A symlink there is refused. */
   protected outBase(day: string): string {
-    const root = this.cfg.outDir;
-    try {
-      if (lstatSync(root).isSymbolicLink()) throw denied('output directory is a symlink');
-    } catch (e) {
-      if (e instanceof DiagramError) throw e;
-    }
+    const root = this.outRoot();
     if (!day) return root;
     const dir = join(root, day);
     try {
@@ -194,7 +225,7 @@ export class Sandbox {
     const root = this.cfg.readRoots.find((r) => inside(r, abs));
     const hint = 'see the configured readRoots';
     if (!root) throw denied('path is outside the allowed read roots', hint);
-    if (isSecretPath(relative(root, abs))) throw denied('secret files are never read');
+    if (this.isSecret(root, abs)) throw denied('secret files are never read');
 
     let real: string;
     try {
@@ -219,7 +250,7 @@ export class Sandbox {
     }
     const realRoot = this.cfg.readRoots.find((r) => inside(r, real));
     if (!realRoot) throw denied('path resolves (via symlink) outside the allowed read roots', hint);
-    if (isSecretPath(relative(realRoot, real))) throw denied('secret files are never read');
+    if (this.isSecret(realRoot, real)) throw denied('secret files are never read');
     return real;
   }
 
@@ -281,6 +312,13 @@ export class Sandbox {
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   }
 
+  /** Secret judged below the read root AND below the configured anchor, so narrowing a root cannot hide a segment. */
+  private isSecret(root: string, abs: string): boolean {
+    if (isSecretPath(relative(root, abs))) return true;
+    const a = this.cfg.secretAnchor;
+    return a !== undefined && inside(a, abs) && isSecretPath(relative(a, abs));
+  }
+
   /** True when an already-resolved path (from resolveReadPath) is a directory. */
   isDirectory(resolved: string): boolean {
     return statSync(resolved).isDirectory();
@@ -289,8 +327,14 @@ export class Sandbox {
   /** List a directory inside the roots; secret entries are omitted (never exposed, not even by name). */
   listDir(input: string): { name: string; isDir: boolean }[] {
     const real = this.resolveReadPath(input);
+    const root = this.cfg.readRoots.find((r) => inside(r, real)) ?? real;
     return readdirSync(real, { withFileTypes: true })
-      .filter((e) => !isSecretPath(e.name) && !LOOKALIKES.test(e.name) && !CONTROL.test(e.name))
+      .filter(
+        (e) =>
+          !this.isSecret(root, join(real, e.name)) &&
+          !LOOKALIKES.test(e.name) &&
+          !CONTROL.test(e.name),
+      )
       .map((e) => ({ name: e.name, isDir: e.isDirectory() }))
       .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   }
@@ -302,7 +346,6 @@ export class Sandbox {
   listDirDetailed(input: string, endMs?: number): DirListing {
     const real = this.resolveReadPath(input);
     const root = this.cfg.readRoots.find((r) => inside(r, real)) ?? real;
-    const relDir = relative(root, real);
     let dirents;
     try {
       dirents = readdirSync(real, { withFileTypes: true });
@@ -320,7 +363,7 @@ export class Sandbox {
         break;
       }
       // judged by the path below the read root, so e.g. ".config/gh" is secret even when ".config" is the root's child
-      if (isSecretPath(join(relDir, e.name))) {
+      if (this.isSecret(root, join(real, e.name))) {
         hiddenSecret++;
         continue;
       }
@@ -378,7 +421,7 @@ export class Sandbox {
     const found: string[] = [];
     let dir;
     try {
-      dir = opendirSync(this.cfg.outDir);
+      dir = opendirSync(this.outRoot());
     } catch {
       return found; // no output directory yet
     }
@@ -425,6 +468,7 @@ export class Sandbox {
    * regular files only, O_NOFOLLOW, size-capped on the open fd. Never reaches outside outDir.
    */
   readOutFile(name: unknown, maxBytes = this.cfg.maxFileBytes ?? 2_000_000): Buffer {
+    this.outRoot(); // a changed output directory is an error, not 'not found'
     let fd: number | undefined;
     for (const [day, file, explicit] of this.readCandidates(name)) {
       let target: string;
@@ -469,8 +513,36 @@ export class Sandbox {
   }
 
   /** Write an output file: no symlink following, no hard-linked targets, atomic enough for deterministic content. */
-  writeOutFile(name: string, data: string | Uint8Array): string {
+  writeOutFile(
+    name: string,
+    data: string | Uint8Array,
+    onCreate?: (id: { dev: number; ino: number }) => void,
+  ): string {
+    return this.writeOut(name, data, onCreate);
+  }
+
+  /** Remove `path` only if it is still the very file (device and inode) this call created: never a namesake elsewhere. */
+  private unlinkIfSame(path: string, id: { dev: number; ino: number }): void {
+    try {
+      const now = lstatSync(path);
+      if (now.dev === id.dev && now.ino === id.ino) unlinkSync(path);
+    } catch {
+      // gone already, or not ours
+    }
+  }
+
+  private writeOut(
+    name: string,
+    data: string | Uint8Array,
+    onCreate?: (id: { dev: number; ino: number }) => void,
+  ): string {
     const target = this.resolveOutPath(name);
+    let existed = true;
+    try {
+      lstatSync(target);
+    } catch {
+      existed = false;
+    }
     mkdirSync(dirname(target), { recursive: true });
     let fd: number;
     try {
@@ -487,13 +559,11 @@ export class Sandbox {
       const st = fstatSync(fd);
       if (!st.isFile()) throw denied('output target is not a regular file');
       if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
+      const id = { dev: st.dev, ino: st.ino };
+      if (!existed) onCreate?.(id);
       // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
-      if (realpathSync(dirname(target)) !== join(realpathSync(this.cfg.outDir), this.day())) {
-        try {
-          unlinkSync(target);
-        } catch {
-          // gone already
-        }
+      if (realpathSync(dirname(target)) !== join(this.outCanon, this.day())) {
+        if (!existed) this.unlinkIfSame(target, id);
         throw denied('output folder changed during the write');
       }
       ftruncateSync(fd, 0);
@@ -526,9 +596,16 @@ export class Sandbox {
     if (this.cfg.outLayout !== 'daily') return;
     try {
       const dir = this.outBase(this.day());
+      const path = join(dir, file);
+      let existed = true;
+      try {
+        lstatSync(path);
+      } catch {
+        existed = false;
+      }
       mkdirSync(dir, { recursive: true });
       const fd = openSync(
-        join(dir, file),
+        path,
         constants.O_WRONLY |
           constants.O_CREAT |
           constants.O_APPEND |
@@ -539,6 +616,10 @@ export class Sandbox {
       try {
         const st = fstatSync(fd);
         if (!st.isFile() || st.nlink > 1 || st.size >= maxBytes) return;
+        if (realpathSync(dir) !== join(this.outCanon, this.day())) {
+          if (!existed) this.unlinkIfSame(path, st); // same check as writeOutFile: the folder must be the real one
+          return;
+        }
         const buf = Buffer.from(`${line}\n`);
         for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
       } finally {
@@ -556,7 +637,8 @@ export class Sandbox {
    */
   publishOut(files: { name: string; data: string | Uint8Array }[]): string[] {
     const targets = files.map((f) => this.resolveOutPath(f.name));
-    const created: string[] = [];
+    // path -> identity of the file this call created (null until known)
+    const created = new Map<string, { dev: number; ino: number } | null>();
     const paths: string[] = [];
     const noted = requestStore() ? [...requestStore()!.files] : undefined;
     try {
@@ -568,17 +650,26 @@ export class Sandbox {
           existed = false;
         }
         // registered before the write: a failure after the file was created (disk full) must remove it too
-        if (!existed) created.push(targets[i]!);
-        paths.push(this.writeOutFile(f.name, f.data));
+        if (!existed) created.set(targets[i]!, null);
+        paths.push(
+          this.writeOutFile(f.name, f.data, (id) => {
+            if (!existed) created.set(targets[i]!, id);
+          }),
+        );
       });
     } catch (e) {
       const st = requestStore();
       if (st && noted) st.files.splice(0, st.files.length, ...noted);
-      for (const p of created) {
-        try {
-          unlinkSync(p);
-        } catch {
-          // already gone
+      for (const [path, id] of created) {
+        if (id) this.unlinkIfSame(path, id);
+        else {
+          // identity unknown (the write failed before it was taken): remove only while the output folder is intact
+          try {
+            this.outRoot();
+            unlinkSync(path);
+          } catch {
+            // gone already, or the folder changed: leave it
+          }
         }
       }
       throw e;

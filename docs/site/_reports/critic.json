@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "verdicts": [
+    {
+      "id": "O1",
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Layer stack with highlighted Graph IR row; readable, no clipping."
+    },
+    {
+      "id": "O2",
+      "kind_fits": true,
+      "nodes": 5,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 1939 px exceeds 1600 limit."
+    },
+    {
+      "id": "O3",
+      "kind_fits": true,
+      "nodes": 10,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence diagram shows validate, render, then sandbox write clearly."
+    },
+    {
+      "id": "A1",
+      "kind_fits": true,
+      "nodes": 11,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Flow from client to worker threads matches caption; labels clear."
+    },
+    {
+      "id": "A2",
+      "kind_fits": true,
+      "nodes": 19,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Dependency graph with counts; two-way arrows visible; labels do not collide."
+    },
+    {
+      "id": "A3",
+      "kind_fits": true,
+      "nodes": 7,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Registry fans out to tool groups and shared context as described."
+    },
+    {
+      "id": "A4",
+      "kind_fits": false,
+      "nodes": 20,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Caption poses no question; 20 bare names and 2 arrows, a sentence would do."
+    },
+    {
+      "id": "A5",
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Sequence shows sandbox read, slot, worker, publishOut as captioned."
+    },
+    {
+      "id": "A6",
+      "kind_fits": true,
+      "nodes": 12,
+      "nodes_ok": true,
+      "size_ok": false,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Width 2400 px exceeds 1600 limit."
+    },
+    {
+      "id": "A7",
+      "kind_fits": false,
+      "nodes": 30,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Milestone code m7a visible as group label; caption poses no question."
+    },
+    {
+      "id": "P1",
+      "kind_fits": true,
+      "nodes": 32,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Folder m7a (milestone code) visible in tree."
+    },
+    {
+      "id": "P2",
+      "kind_fits": true,
+      "nodes": 31,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": false,
+      "caption_ok": true,
+      "clean_ok": false,
+      "reason": "Labels cut off (catalog-too..., symbols 4...); m7a milestone code visible."
+    },
+    {
+      "id": "P3",
+      "kind_fits": true,
+      "nodes": 9,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": true,
+      "clean_ok": true,
+      "reason": "Bar chart matches caption; labels clear."
+    },
+    {
+      "id": "P4",
+      "kind_fits": true,
+      "nodes": 3,
+      "nodes_ok": true,
+      "size_ok": true,
+      "labels_ok": true,
+      "caption_ok": false,
+      "clean_ok": true,
+      "reason": "Caption says Other (3) but picture shows Other (4)."
+    }
+  ]
+}

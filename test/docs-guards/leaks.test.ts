@@ -2,6 +2,7 @@
 import { mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { hostname, userInfo } from 'node:os';
 import { describe, expect, it } from 'vitest';
+import { isServerFileName } from '../../scripts/docs/leaksLib.ts';
 import {
   BIDI,
   C0,
@@ -345,5 +346,25 @@ describe('docs:leaks cannot verify (exit 2)', () => {
     const before = snapshot(t.base);
     leaks(t);
     expect(snapshot(t.base)).toEqual(before);
+  });
+});
+
+describe('docs:leaks server file names', () => {
+  const name = 'diagram-out/2026-11-04/types-src-types-311986c9b635';
+  it.each(['json', 'svg', 'png', 'dot', 'mmd', 'md'])('a generated .%s name passes', (ext) => {
+    const t = mkTree();
+    expect(seeded(t, `see \`${name}.${ext}\`\n`).status).toBe(0);
+  });
+  it('only the exact generated shape is exempt', () => {
+    const ok = (tok: string, rest = '.json') => isServerFileName(tok, rest);
+    expect(ok(name)).toBe(true);
+    expect(ok(name, '.exe')).toBe(false);
+    expect(ok(name, '')).toBe(false);
+    expect(ok(name.replace('diagram-out', 'other'))).toBe(false);
+    expect(ok(name.replace('types-src', 'Types-Src'))).toBe(false);
+    expect(ok(name.slice(0, -1))).toBe(false);
+    const key = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
+    expect(ok(`diagram-out/2026-11-04/${key}-311986c9b635`)).toBe(false);
+    expect(ok(`diagram-out/2026-11-04/${'w'.repeat(25)}-311986c9b635`)).toBe(false);
   });
 });

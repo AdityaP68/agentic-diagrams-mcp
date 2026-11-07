@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "status": "complete",
+  "claims": [
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Settings file diagram-mcp.config.json is looked up in the start folder; DIAGRAM_MCP_CONFIG overrides and must exist",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:80",
+      "security": true,
+      "note": "line 81 default name, line 89 explicit missing => NOT_FOUND"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Config file must be JSON and smaller than 64 KB",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:99",
+      "security": true,
+      "note": "size > 64*1024 rejected (exactly 64 KiB is allowed); JSON.parse at :112"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Unknown top-level key rejected; unknown key inside limits silently ignored and default applies",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:26",
+      "security": true,
+      "note": "strictObject at :26; LimitsSchema is z.object (strips unknown) at :10"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "readRoots: 1 to 32 entries; default is the current folder",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:27",
+      "security": true,
+      "note": "default ['.'] at :128 is resolved against the config file's folder when a file was loaded (baseDir, :119); equals the start folder unless DIAGRAM_MCP_CONFIG names a file elsewhere"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "outDir default diagram-out",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:147",
+      "security": true,
+      "note": ""
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "outLayout daily (default) or flat",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:180",
+      "security": false,
+      "note": "enum at :29"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "style classic (default) or line",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:184",
+      "security": false,
+      "note": "enum at :30"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "limits defaults maxNodes 2,000, maxEdges 20,000, maxFiles 100,000, maxFileBytes 2,000,000, timeoutMs 30,000",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:12",
+      "security": true,
+      "note": "lines 12-16"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "A config file merely found in the working folder can only narrow access: readRoots and outDir must stay inside its folder; a file named via DIAGRAM_MCP_CONFIG or env vars is trusted",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:121",
+      "security": true,
+      "note": "containment checks at :130 and :156; env roots/outDir skip containment"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Environment variables beat the settings file",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:1",
+      "security": true,
+      "note": "env first at :126, :147, :172, :180, :184"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Six environment variables are read",
+      "verdict": "wrong",
+      "evidence": "src/gitlog/exec.ts:33",
+      "security": true,
+      "note": "config.ts reads six, but DIAGRAM_MCP_GIT (absolute path of a git binary, used by analyze_git) is also read at src/gitlog/exec.ts:33; seven runtime variables in src/. DIAGRAM_MCP_NET_LOG is read by the guard script (scripts/no-network.cjs:8)"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_READ_ROOTS is split on the system list separator (: or ;)",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:124",
+      "security": true,
+      "note": "path.delimiter"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_OUT_DIR sets where pictures go",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:144",
+      "security": true,
+      "note": ""
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_TIMEOUT_MS digits only, same bounds as limits.timeoutMs",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:174",
+      "security": true,
+      "note": "1-9 digits, then the timeoutMs schema (positive int, max 600,000) at :175"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "DIAGRAM_MCP_OUT_LAYOUT and DIAGRAM_MCP_STYLE map to outLayout and style",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:180",
+      "security": false,
+      "note": ":184 for style"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "package.json defines 47 scripts",
+      "verdict": "confirmed",
+      "evidence": "package.json:11",
+      "security": false,
+      "note": "lines 11-57"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "check is type checks, style checks and fast tests",
+      "verdict": "confirmed",
+      "evidence": "package.json:16",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "check:changed runs only what the latest changes touch",
+      "verdict": "confirmed",
+      "evidence": "scripts/check-changed.mjs:1",
+      "security": false,
+      "note": "imprecise: it checks what differs from a base ref (default main) plus the working tree, not only the latest change"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "test:full is check plus build, schema check, format check and docs leak check",
+      "verdict": "confirmed",
+      "evidence": "package.json:17",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "build compiles; npm start launches the bin launcher",
+      "verdict": "confirmed",
+      "evidence": "package.json:33",
+      "security": false,
+      "note": "start at :34"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "snapshots:update is the only way to change goldens",
+      "verdict": "confirmed",
+      "evidence": "package.json:18",
+      "security": false,
+      "note": "exclusivity is a project rule (CLAUDE.md); the script exists"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "schema:export and schema:check write or verify the Graph IR schema",
+      "verdict": "confirmed",
+      "evidence": "package.json:35",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "showcase, gallery, trace, tools:cost, evidence, clean-clone, net:capture, docs:* (8 names), trial:*, plugin:pack, plugin:validate exist",
+      "verdict": "confirmed",
+      "evidence": "package.json:21",
+      "security": false,
+      "note": "docs:* at :25-32, trial:* at :50-57, plugin at :48-49; script purposes not individually audited"
+    },
+    {
+      "page": "parts/config-and-scripts.md",
+      "claim": "Maintainer table rows (config.ts:8,12,16,26,27,29,80,81,124,144,172,184; package.json:16,17,18,32,34)",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:8",
+      "security": true,
+      "note": "every cited line holds the named identifier"
+    },
+
+    {
+      "page": "parts/modules.md",
+      "claim": "src/ holds 188 TypeScript files and about 35,600 lines (35,623)",
+      "verdict": "confirmed",
+      "evidence": "src/parse/symbols.ts:1",
+      "security": false,
+      "note": "rg count over src: 188 files, 35,623 lines (all lines, including blanks and comments, so 'lines of code' is loose)"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "27 sub-folders",
+      "verdict": "wrong",
+      "evidence": "src/render/custom/index.ts:1",
+      "security": false,
+      "note": "file listing shows 21 top-level folders plus 5 nested (ds/build, ds/trace, fs/render, render/m5, render/custom) = 26; an empty or ignored folder would not show"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Front door: the sandbox checks every folder path a user supplies; the program reads its own shipped files and the settings file directly",
+      "verdict": "wrong",
+      "evidence": "src/record.ts:320",
+      "security": true,
+      "note": "incomplete list of direct reads: record.ts reads .git/HEAD, refs and packed-refs of the working directory outside Sandbox and follows a gitdir: path taken from a repository file (:328-331); values are pattern-checked before output"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "One file per tool or small group; a registry gathers them",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:14",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Analyzers: folders, imports, calls, types, database layouts, deployment files, processes, web services, history; shared parsing folder for several languages",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m7a.ts:110",
+      "security": false,
+      "note": "src/fs, imports, calls, types, schema, infra, bpmn, openapi, gitlog; src/parse"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Shared workshop folder (old build-stage code name) finds files, runs work in parallel, reads config files safely",
+      "verdict": "confirmed",
+      "evidence": "src/m7a/run.ts:1",
+      "security": false,
+      "note": "files.ts, pool.ts, safe-yaml.ts"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Renderers: graphs (Graphviz, ELK, PNG), charts from a description, data structures and algorithm traces, Mermaid text",
+      "verdict": "confirmed",
+      "evidence": "src/render/index.ts:1",
+      "security": false,
+      "note": "src/render, src/diagrams, src/ds, src/mermaid"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Guidance: help text folder and availability flags folder",
+      "verdict": "confirmed",
+      "evidence": "src/authoring/guides.ts:1",
+      "security": false,
+      "note": "src/catalog-status holds the flags"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "A few more folders carry build-stage codes (one inside the drawing code, plus the availability flags)",
+      "verdict": "wrong",
+      "evidence": "src/catalog-status/m3.ts:1",
+      "security": false,
+      "note": "only src/m7a and src/render/m5 are folders with codes (matches blocks.md 'two folders'); src/catalog-status has a plain name, its files (m3.ts, m4.ts, ...) carry the codes, as do src/tools/m4.ts..m8.ts and src/render/custom/m5.ts, m6.ts"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Treemap total 35,623 lines",
+      "verdict": "confirmed",
+      "evidence": "src/parse/symbols.ts:1",
+      "security": false,
+      "note": "same rg count"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Maintainer table rows (index.ts:3, server.ts:11, tools/index.ts:14, ir/schema.ts:1, fs/calls/gitlog analyze.ts:1, m7a/run.ts:1, render/index.ts:1, diagrams/index.ts:1, ds/render.ts:1, mermaid/index.ts:1, authoring/guides.ts:1)",
+      "verdict": "confirmed",
+      "evidence": "src/server.ts:11",
+      "security": false,
+      "note": "each cited line holds the named identifier or comment"
+    },
+    {
+      "page": "parts/modules.md",
+      "claim": "Every user-supplied path goes through the sandbox (src/sandbox.ts:1)",
+      "verdict": "wrong",
+      "evidence": "src/record.ts:328",
+      "security": true,
+      "note": "the cited comment says the Sandbox is 'the only way analyzers/renderers touch the filesystem', which is itself not true (render/font.ts:41, parse/loader.ts:29, gitlog/exec.ts:62 writes a temp shadow dir); record.ts follows a repo-supplied gitdir path without the Sandbox"
+    },
+
+    {
+      "page": "parts/tools.md",
+      "claim": "The program offers 18 tools",
+      "verdict": "confirmed",
+      "evidence": "src/tools/index.ts:15",
+      "security": false,
+      "note": "18 registerTool names across src/tools"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Results are file paths, summary numbers and a small preview image, never a huge block of drawing code",
+      "verdict": "confirmed",
+      "evidence": "src/tools/render-graph.ts:35",
+      "security": true,
+      "note": "inline graph IR only when nodes+edges <= 300 (src/graph/io.ts:14); not audited for every tool"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Reading tools save their findings as a Graph IR file next to the picture",
+      "verdict": "confirmed",
+      "evidence": "src/imports/analyze.ts:180",
+      "security": false,
+      "note": "also src/m7a/run.ts:2 and calls via saveGraph; analyze_filesystem not checked"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Tool list by purpose (diagram_catalog, validate_diagram, render_graph, query_graph, transform_graph, export_mermaid, 5 code analyzers, 4 file analyzers, render_diagram, render_data_structure, render_algorithm_trace)",
+      "verdict": "confirmed",
+      "evidence": "src/tools/query-graph.ts:85",
+      "security": false,
+      "note": "all names registered; per-tool behaviour descriptions not audited"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "render_diagram has 28 kinds, listed in this order",
+      "verdict": "confirmed",
+      "evidence": "src/diagrams/index.ts:30",
+      "security": false,
+      "note": "lines 31-58"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Unknown fields are rejected; errors say where, expected and got",
+      "verdict": "confirmed",
+      "evidence": "src/diagrams/index.ts:112",
+      "security": false,
+      "note": "strictObject used in all 20 kind files"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "About 8,800 tokens for all 18 tool definitions",
+      "verdict": "confirmed",
+      "evidence": "docs/STATE.md:4",
+      "security": false,
+      "note": "recorded figure, not re-measured"
+    },
+    {
+      "page": "parts/tools.md",
+      "claim": "Maintainer table rows (tools/index.ts:15; diagram-catalog.ts:13; validate-diagram.ts:10; analyze-filesystem.ts:10; analyze-calls.ts:33; analyze-types.ts:10; render-data-structure.ts:13; render-algorithm-trace.ts:13; m8.ts:15; m6.ts:46,51; m7a.ts:110,129,147,159,184)",
+      "verdict": "confirmed",
+      "evidence": "src/tools/m7a.ts:184",
+      "security": false,
+      "note": "each line holds the named identifier"
+    },
+
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "344 files under test/ in 35 folders",
+      "verdict": "unverifiable",
+      "evidence": "test/m5/golden.test.ts:1",
+      "security": false,
+      "note": "rg sees 347 text files now (binary goldens not counted); page was verified at abf08cd"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "test:unit runs vitest through a guard script; includes *.test.ts, node environment, 30 s per test",
+      "verdict": "confirmed",
+      "evidence": "vitest.config.ts:10",
+      "security": false,
+      "note": "package.json:14, vitest.config.ts:5-6"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "3,169 tests passing, one Linux-only test skipped on macOS",
+      "verdict": "confirmed",
+      "evidence": "docs/STATE.md:4",
+      "security": false,
+      "note": "recorded figure"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Test folder counts (golden 148, helpers 23, end-to-end 18, ...)",
+      "verdict": "unverifiable",
+      "evidence": "docs/site/_inventory/facts.json:1",
+      "security": false,
+      "note": "from the inventory, not recounted"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Nine direct runtime dependencies, all pinned exactly; nine dev dependencies; Node 24+",
+      "verdict": "confirmed",
+      "evidence": "package.json:70",
+      "security": true,
+      "note": "deps :71-79, devDeps :60-68, engines :8"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "SBOM lists 110 components: 97 MIT, 8 ISC, 2 BSD-3, 1 BSD-2, 1 MPL-2.0 (resvg WASM), 1 EPL-2.0 OR GPL-3.0-or-later",
+      "verdict": "confirmed",
+      "evidence": "docs/evidence/sbom.cdx.json:142",
+      "security": false,
+      "note": "110 license entries tallied; MPL at :142 under @resvg/resvg-wasm (:129); expression :624; BSD-2 :1358; CycloneDX :3"
+    },
+    {
+      "page": "parts/tests-and-deps.md",
+      "claim": "Maintainer table rows (vitest.config.ts:5,6,10; package.json:8,14,68,71-75,79; sbom :3,142,624,1358; STATE.md:4)",
+      "verdict": "confirmed",
+      "evidence": "vitest.config.ts:5",
+      "security": false,
+      "note": ""
+    },
+
+    {
+      "page": "overview/index.md",
+      "claim": "The launcher installs a guard before any dependency loads",
+      "verdict": "confirmed",
+      "evidence": "bin/diagram-mcp.mjs:6",
+      "security": true,
+      "note": ""
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Guard makes most non-loopback attempts throw; JavaScript level only, cannot stop native add-ons; OS sandbox is the hard proof",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:6",
+      "security": true,
+      "note": ":4, :7, :13"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Graphviz and PNG drawing use WebAssembly; ELK is plain JavaScript; no separate programs",
+      "verdict": "confirmed",
+      "evidence": "package.json:72",
+      "security": false,
+      "note": "@resvg/resvg-wasm :72, @viz-js/viz :73, elkjs :75; tree-sitter also WASM (:74). analyze_git does spawn an external git binary (src/gitlog/exec.ts:29), so 'no separate programs' holds for drawing only"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Config file and DIAGRAM_MCP_* env vars set folders, output directory and size limits",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:26",
+      "security": true,
+      "note": "env sets only timeout among limits (:172)"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Drawing and analysis tools cap a graph at 2,000 nodes by default; query_graph and transform_graph only the hard cap of 50,000",
+      "verdict": "wrong",
+      "evidence": "src/tools/analyze-calls.ts:85",
+      "security": true,
+      "note": "second half confirmed (src/graph/io.ts:17, src/ir/schema.ts:5). First half wrong: analyze_calls and analyze_types default maxNodes 5,000 (analyze-types.ts:60); analyze_imports caps its IR at the hard 50,000 (src/imports/build.ts:357). 2,000 applies to render_graph/export_mermaid (src/tools/context.ts:65, src/mermaid/index.ts:144) and m7a analyzers/analyze_git (src/m7a/run.ts:82, src/gitlog/analyze.ts:125)"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: MCP, stdio, Node.js, Graph IR, analyzer/renderer, SVG/PNG, Graphviz/ELK, Mermaid, tool/handler definitions",
+      "verdict": "confirmed",
+      "evidence": "src/index.ts:1",
+      "security": false,
+      "note": "general definitions consistent with src/ir/schema.ts:1 and src/server.ts:1"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: WebAssembly runs inside Node.js, so no separate program has to be installed",
+      "verdict": "confirmed",
+      "evidence": "src/render/jobs.ts:105",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: Loopback is the one kind of network use the guard allows",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:24",
+      "security": true,
+      "note": "unix-socket/pipe paths are also allowed (:5), which are local IPC, not network"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: Sandbox checks every path a user or repository supplies; server reads only allowed folders and writes only to its output folder",
+      "verdict": "wrong",
+      "evidence": "src/gitlog/exec.ts:62",
+      "security": true,
+      "note": "analyze_git writes a shadow git dir in the OS temp folder (mkdtemp + writeFileSync :62-80); src/record.ts:328 follows a repo-supplied gitdir path outside the Sandbox"
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: native add-on can bypass JavaScript-level checks",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:6",
+      "security": true,
+      "note": ""
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: environment variable example DIAGRAM_MCP_OUT_DIR",
+      "verdict": "confirmed",
+      "evidence": "src/config.ts:144",
+      "security": false,
+      "note": ""
+    },
+    {
+      "page": "overview/index.md",
+      "claim": "Glossary: Zod checks that data has the expected shape",
+      "verdict": "confirmed",
+      "evidence": "package.json:79",
+      "security": false,
+      "note": ""
+    },
+
+    {
+      "page": "architecture/blocks.md",
+      "claim": "Two folders have build-stage codes in their names (paths in the claim table below)",
+      "verdict": "confirmed",
+      "evidence": "src/m7a/run.ts:1",
+      "security": false,
+      "note": "src/m7a and src/render/m5; but blocks.md has no row naming m7a or render/m5, so the cross-reference points at nothing"
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Every path a user, a tool call or an analyzed repository supplies goes through the Sandbox; the server also reads its own shipped files and its config file directly",
+      "verdict": "wrong",
+      "evidence": "src/record.ts:328",
+      "security": true,
+      "note": "src/record.ts reads .git files of the working directory directly and follows a gitdir: path from a repository file (:320-331, :361-398) outside the Sandbox; values are regex-checked. Shipped-file citations hold (render/index.ts:3, authoring/guides.ts:34; also font.ts:41, parse/loader.ts:29, render/jobs.ts:105)"
+    },
+    {
+      "page": "architecture/concepts.md",
+      "claim": "Listing methods used for output hide secret files; listKinds returns every name unfiltered and is used only for the git object store",
+      "verdict": "confirmed",
+      "evidence": "src/sandbox.ts:262",
+      "security": true,
+      "note": "listDir filters :293, listDirDetailed :323; listKinds callers only src/gitlog/repo.ts:71,82,97"
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Writing allowed only in the output directory, only via writeOutFile and appendLine (index.jsonl, failures.jsonl); both refuse symlinks and hard links",
+      "verdict": "wrong",
+      "evidence": "src/gitlog/exec.ts:62",
+      "security": true,
+      "note": "writeOutFile :472 and appendLine :525 details confirmed (O_NOFOLLOW, nlink>1). But analyze_git creates and writes a temp shadow repo outside outDir (mkdtempSync(tmpdir()) :62, writeFileSync :66-80). publishOut :557 wraps writeOutFile and unlinks on failure"
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Guard makes most non-loopback attempts throw ENETBLOCKED; loopback allowed for stdio tooling; cannot stop native add-ons",
+      "verdict": "confirmed",
+      "evidence": "scripts/no-network.cjs:13",
+      "security": true,
+      "note": ":5-6, :24"
+    },
+    {
+      "page": "architecture/context.md",
+      "claim": "Table row: Writes go to one output directory through writeOutFile or appendLine (src/sandbox.ts:4)",
+      "verdict": "wrong",
+      "evidence": "src/gitlog/exec.ts:62",
+      "security": true,
+      "note": "cited line names only writeOutFile; temp shadow dir is a write outside outDir"
+    },
+    {
+      "page": "architecture/ir.md",
+      "claim": "Drawing and analysis tools apply tighter configured limits (default 2,000); query_graph and transform_graph use only hard caps (src/graph/io.ts:17)",
+      "verdict": "wrong",
+      "evidence": "src/tools/analyze-calls.ts:85",
+      "security": true,
+      "note": "same as overview: hard-cap half confirmed at src/graph/io.ts:17; analyze_calls/analyze_types default 5,000 (per-call param, not config), analyze_imports IR capped at 50,000 (src/imports/build.ts:357)"
+    }
+  ]
+}

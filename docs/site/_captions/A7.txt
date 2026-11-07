@@ -1,0 +1,1 @@
+A 30-type sample of the root files of src (the analyzer cut nodes, edges and members, and says so). Not the config types alone: a first run with path src/config.ts failed because the path must be a directory, and the retry could not narrow to one file.

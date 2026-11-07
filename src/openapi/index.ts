@@ -4,7 +4,7 @@
 import { finishResult, IrBuilder, Report } from '../m7a/ir.ts';
 import type { AnalysisResult, AnalyzeContext, InputFile } from '../m7a/ir.ts';
 import { parseJson, parseYaml } from '../m7a/safe-yaml.ts';
-import { arr, clean, cmp, get, isObj, keys, mkId, redactUrl, str } from '../m7a/text.ts';
+import { arr, clean, cmp, get, isObj, keys, mkId, redactUrl, sha, str } from '../m7a/text.ts';
 
 const METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
 /** Subtrees whose contents are data, not schema structure: never searched for `$ref`. */
@@ -167,8 +167,12 @@ export function analyzeOpenapi(
     };
     const inProgress = new Set<string>();
     const placeholder = (ref: string, reason: string): Target => {
-      const id = mkId('unresolved', 'ref', f.path, redactUrl(ref));
-      const shown = clean(redactUrl(ref), 120);
+      // every ref goes through redactUrl (a plain local pointer "#/components/..." survives unchanged; a tail with
+      // a query or odd characters becomes "#…"); when redaction removed something the id carries a short hash so
+      // different refs never merge into one node
+      const safe = redactUrl(ref);
+      const id = mkId('unresolved', 'ref', f.path, safe, ...(safe.includes('…') ? [sha(ref)] : []));
+      const shown = clean(safe, 120);
       b.unresolvedNode(id, {
         label: shown,
         kind: 'ref',

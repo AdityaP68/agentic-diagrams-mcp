@@ -1,0 +1,1 @@
+Read top to bottom. The highlighted Graph IR row is the only thing analyzers and renderers share; nothing crosses it any other way.

@@ -9,4 +9,4 @@ description: How to record per-task token usage and baseline estimates.
 - Fresh = input + cache write + output (incl. subagents). Cache reads are reported separately.
 - Baseline: `plan-time` until calibrated; then `actual * class_multiplier` (see `docs/ledger/calibration.md`).
 - Report: `npm run ledger:report`. No prices are hardcoded; convert at report time from the current price sheet.
-- Past 1.5x the estimate: stop and report why.
+- Past 1.4x the estimate: stop and report why.

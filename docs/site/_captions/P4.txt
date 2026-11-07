@@ -1,0 +1,1 @@
+Under which licenses do the project's 110 borrowed components come? Almost all are MIT; the four licenses with only a few components each are merged into "Other (4)", which counts 5 components, and are named in the text.

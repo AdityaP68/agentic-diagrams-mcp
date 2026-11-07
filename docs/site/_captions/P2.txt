@@ -1,0 +1,1 @@
+Which parts are biggest? Each box is a folder, and its area is its number of lines of code (35,623 lines in all); larger boxes hold more code.

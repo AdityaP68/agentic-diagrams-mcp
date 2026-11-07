@@ -1,0 +1,75 @@
+{
+  "id": "m8-calls",
+  "turns_hint": 3,
+  "note": "Dispatcher = registerAll in src/tools/index.ts. Level 2 expanded only for analyze-filesystem.ts and m8.ts; the other 8 register functions were not read.",
+  "nodes": [
+    { "id": "createServer", "at": "src/server.ts:10" },
+    { "id": "registerAll", "at": "src/tools/index.ts:14", "level": 0 },
+    { "id": "diagramCatalog.register", "at": "src/tools/index.ts:4", "level": 1 },
+    { "id": "validateDiagram.register", "at": "src/tools/index.ts:12", "level": 1 },
+    { "id": "renderGraph.register", "at": "src/tools/index.ts:11", "level": 1 },
+    { "id": "analyzeFilesystem.register", "at": "src/tools/analyze-filesystem.ts:6", "level": 1 },
+    { "id": "m4.register", "at": "src/tools/index.ts:5", "level": 1 },
+    { "id": "m5.register", "at": "src/tools/index.ts:6", "level": 1 },
+    { "id": "m6.register", "at": "src/tools/index.ts:7", "level": 1 },
+    { "id": "m7a.register", "at": "src/tools/index.ts:8", "level": 1 },
+    { "id": "m7b.register", "at": "src/tools/index.ts:9", "level": 1 },
+    { "id": "m8.register", "at": "src/tools/m8.ts:11", "level": 1 },
+    { "id": "server.registerTool", "at": "src/tools/analyze-filesystem.ts:9", "level": 2 },
+    { "id": "safe", "at": "src/tools/analyze-filesystem.ts:59", "level": 2 },
+    { "id": "ok", "at": "src/tools/analyze-filesystem.ts:62", "level": 2 },
+    { "id": "analyzeFilesystem", "at": "src/tools/analyze-filesystem.ts:60", "level": 2 },
+    { "id": "exportMermaid", "at": "src/tools/m8.ts:44", "level": 2 },
+    { "id": "sandbox.resolveOutPath", "at": "src/tools/m8.ts:46", "level": 2 },
+    { "id": "sandbox.writeOutFile", "at": "src/tools/m8.ts:47", "level": 2 },
+    { "id": "createContext", "at": "src/server.ts:12", "level": 0 }
+  ],
+  "edges": [
+    { "source": "createServer", "target": "createContext", "at": "src/server.ts:12" },
+    { "source": "createServer", "target": "registerAll", "at": "src/server.ts:12" },
+    { "source": "registerAll", "target": "diagramCatalog.register", "at": "src/tools/index.ts:16" },
+    {
+      "source": "registerAll",
+      "target": "validateDiagram.register",
+      "at": "src/tools/index.ts:17"
+    },
+    { "source": "registerAll", "target": "renderGraph.register", "at": "src/tools/index.ts:18" },
+    {
+      "source": "registerAll",
+      "target": "analyzeFilesystem.register",
+      "at": "src/tools/index.ts:19"
+    },
+    { "source": "registerAll", "target": "m4.register", "at": "src/tools/index.ts:20" },
+    { "source": "registerAll", "target": "m5.register", "at": "src/tools/index.ts:21" },
+    { "source": "registerAll", "target": "m6.register", "at": "src/tools/index.ts:22" },
+    { "source": "registerAll", "target": "m7a.register", "at": "src/tools/index.ts:23" },
+    { "source": "registerAll", "target": "m7b.register", "at": "src/tools/index.ts:24" },
+    { "source": "registerAll", "target": "m8.register", "at": "src/tools/index.ts:25" },
+    {
+      "source": "analyzeFilesystem.register",
+      "target": "server.registerTool",
+      "at": "src/tools/analyze-filesystem.ts:9"
+    },
+    {
+      "source": "analyzeFilesystem.register",
+      "target": "safe",
+      "at": "src/tools/analyze-filesystem.ts:59"
+    },
+    {
+      "source": "analyzeFilesystem.register",
+      "target": "analyzeFilesystem",
+      "at": "src/tools/analyze-filesystem.ts:60"
+    },
+    {
+      "source": "analyzeFilesystem.register",
+      "target": "ok",
+      "at": "src/tools/analyze-filesystem.ts:62"
+    },
+    { "source": "m8.register", "target": "server.registerTool", "at": "src/tools/m8.ts:14" },
+    { "source": "m8.register", "target": "safe", "at": "src/tools/m8.ts:43" },
+    { "source": "m8.register", "target": "exportMermaid", "at": "src/tools/m8.ts:44" },
+    { "source": "m8.register", "target": "sandbox.resolveOutPath", "at": "src/tools/m8.ts:46" },
+    { "source": "m8.register", "target": "sandbox.writeOutFile", "at": "src/tools/m8.ts:47" },
+    { "source": "m8.register", "target": "ok", "at": "src/tools/m8.ts:54" }
+  ]
+}

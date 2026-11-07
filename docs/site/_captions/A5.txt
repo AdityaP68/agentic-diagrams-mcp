@@ -1,0 +1,1 @@
+One call: the analyzer reads through the sandbox, a worker renders under a slot and timeout, and the handler writes through publishOut.

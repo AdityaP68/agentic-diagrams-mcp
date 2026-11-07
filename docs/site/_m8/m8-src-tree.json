@@ -1,0 +1,60 @@
+{
+  "id": "m8-src-tree",
+  "turns_hint": 0,
+  "source": "coordinator-supplied listing (188 files); counts below sum to 187, one file unaccounted for, treat counts as approximate",
+  "nodes": [
+    { "id": "src", "kind": "root", "at": "src/", "files": 188 },
+    { "id": "src/authoring", "files": 2 },
+    { "id": "src/bpmn", "files": 2 },
+    { "id": "src/calls", "files": 3 },
+    { "id": "src/catalog-status", "files": 10 },
+    { "id": "src/diagrams", "files": 25 },
+    {
+      "id": "src/ds",
+      "files": 20,
+      "children": ["ds/build (10)", "ds/trace (6)", "ds top-level files (4)"]
+    },
+    { "id": "src/ds/build", "files": 10 },
+    { "id": "src/ds/trace", "files": 6 },
+    { "id": "src/fs", "files": 9, "children": ["fs/render (5)", "fs top-level files (4)"] },
+    { "id": "src/fs/render", "files": 5 },
+    { "id": "src/gitlog", "files": 3 },
+    { "id": "src/graph", "files": 8 },
+    { "id": "src/imports", "files": 10 },
+    { "id": "src/infra", "files": 7 },
+    { "id": "src/ir", "files": 1 },
+    { "id": "src/m7a", "files": 8 },
+    { "id": "src/mermaid", "files": 6 },
+    { "id": "src/openapi", "files": 1 },
+    { "id": "src/parse", "files": 7 },
+    {
+      "id": "src/render",
+      "files": 25,
+      "children": ["render/custom (3)", "render/m5 (8)", "render top-level files (14)"]
+    },
+    { "id": "src/render/custom", "files": 3 },
+    { "id": "src/render/m5", "files": 8 },
+    { "id": "src/schema", "files": 3 },
+    { "id": "src/symbols", "files": 4 },
+    { "id": "src/tools", "files": 21 },
+    { "id": "src/types", "files": 2 },
+    {
+      "id": "src (top-level files)",
+      "files": 14,
+      "names": [
+        "catalog-tools",
+        "catalog",
+        "config",
+        "errors",
+        "index",
+        "record",
+        "request-context",
+        "sandbox",
+        "server",
+        "worker-slots"
+      ],
+      "note": "10 named; listing implies the rest"
+    }
+  ],
+  "edges": [{ "source": "src", "target": "each folder above", "kind": "contains" }]
+}
