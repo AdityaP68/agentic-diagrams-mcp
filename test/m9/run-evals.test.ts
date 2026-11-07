@@ -47,4 +47,64 @@ describe('scripts/run-evals.mjs', () => {
     const r = run(dirname(process.execPath), ['--concurrency', 'abc']);
     expect(summary(r.stdout).total).toBe(2);
   });
+
+  /** A claude stand-in that makes one decisive call (or none) and then ends the turn normally. */
+  function fakeClaude(name: string, toolUse?: string): string {
+    const bin = join(work, name);
+    mkdirSync(bin, { recursive: true });
+    const call = toolUse
+      ? `echo '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"${toolUse}","input":{}}]}}'\n`
+      : `echo '{"type":"result","is_error":false}'\n`;
+    writeFileSync(join(bin, 'claude'), `#!/bin/sh\n${call}`);
+    chmodSync(join(bin, 'claude'), 0o755);
+    return `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`;
+  }
+  function runIds(path: string, ids: string, extra: string[] = []) {
+    return spawnSync(
+      process.execPath,
+      [join(repo, 'scripts/run-evals.mjs'), '--ids', ids, '--timeout', '20', ...extra],
+      { encoding: 'utf8', env: { PATH: path, HOME: process.env.HOME ?? '' }, timeout: 90_000 },
+    );
+  }
+
+  it('a valid but WRONG decisive tool call is a scored failure: exit code 1 (audit F4)', () => {
+    const path = fakeClaude('wrong', 'mcp__diagram-mcp__render_data_structure');
+    const r = runIds(path, 'imp-cycles');
+    expect(summary(r.stdout)).toMatchObject({ total: 1, invalid: 0, passed: 0 });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/below/);
+  });
+
+  it('the expected tool passes: exit code 0', () => {
+    const path = fakeClaude('right', 'mcp__diagram-mcp__analyze_imports');
+    const r = runIds(path, 'imp-cycles');
+    expect(summary(r.stdout)).toMatchObject({ total: 1, passed: 1 });
+    expect(r.status).toBe(0);
+  });
+
+  it('a negative prompt that uses a diagram tool fails the negative threshold', () => {
+    const path = fakeClaude('neg-wrong', 'mcp__diagram-mcp__analyze_imports');
+    expect(runIds(path, 'neg-sql').status).toBe(1);
+    const ok = runIds(fakeClaude('neg-ok'), 'neg-sql');
+    expect(summary(ok.stdout)).toMatchObject({ total: 1, passed: 1 });
+    expect(ok.status).toBe(0);
+  });
+
+  it('explicit thresholds are honored in both directions', () => {
+    const path = fakeClaude('wrong2', 'mcp__diagram-mcp__render_data_structure');
+    expect(runIds(path, 'imp-cycles', ['--min-positive', '0']).status).toBe(0);
+    const right = fakeClaude('right2', 'mcp__diagram-mcp__analyze_imports');
+    expect(runIds(right, 'imp-cycles', ['--min-positive', '1']).status).toBe(0);
+  });
+
+  it('an empty selection is rejected, not reported as success', () => {
+    const r = runIds(fakeClaude('any'), 'no-such-id');
+    expect(r.status).toBe(2);
+    expect(r.stderr).toMatch(/no prompts/);
+  });
+
+  it('a malformed threshold is rejected', () => {
+    const r = runIds(fakeClaude('any2'), 'imp-cycles', ['--min-positive', '2']);
+    expect(r.status).toBe(2);
+  });
 });

@@ -4,6 +4,9 @@
 // costs about one model turn. Run sparingly (it uses your Claude account): --limit N, --ids a,b, --concurrency K.
 // Results: work/evals/results/<timestamp>.json. Positive prompts pass when one of the expected tools is called
 // before any other decisive tool; negative prompts pass when no diagram tool and no diagrams skill is used.
+// Exit codes: 0 = thresholds met; 1 = scored failure (positive or negative pass rate below its threshold,
+// --min-positive / --min-negative, default 0.9 each); 2 = the run is not evidence (runs that never reached the
+// model, an empty selection, a bad option).
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -20,6 +23,20 @@ const limit = Number(arg('limit', '0'));
 const concurrency = Math.max(1, Number.parseInt(arg('concurrency', '3'), 10) || 3);
 const timeoutMs = Number(arg('timeout', '120')) * 1000;
 const chosen = prompts.filter((p) => !ids || ids.includes(p.id)).slice(0, limit || undefined);
+const rate = (name) => {
+  const v = Number(arg(name, '0.9'));
+  if (!Number.isFinite(v) || v < 0 || v > 1) {
+    process.stderr.write(`--${name} must be a number from 0 to 1\n`);
+    process.exit(2);
+  }
+  return v;
+};
+const minPositive = rate('min-positive');
+const minNegative = rate('min-negative');
+if (chosen.length === 0) {
+  process.stderr.write('no prompts selected (check --ids / --limit): nothing was evaluated\n');
+  process.exit(2);
+}
 
 const cwd = join(root, 'work', 'evals', 'cwd');
 mkdirSync(cwd, { recursive: true });
@@ -156,4 +173,14 @@ if (invalid > 0) {
     `${invalid} run(s) never reached the model (api_error): run this from a terminal where claude -p works\n`,
   );
   process.exit(2);
+}
+// a scored failure is a failure: a wrong but valid answer must not look like success to a script or a gate
+const below = [];
+if (pos.length > 0 && summary.positive.passed / pos.length < minPositive)
+  below.push(`positive ${summary.positive.passed}/${pos.length} below ${minPositive}`);
+if (neg.length > 0 && summary.negative.passed / neg.length < minNegative)
+  below.push(`negative ${summary.negative.passed}/${neg.length} below ${minNegative}`);
+if (below.length > 0) {
+  process.stderr.write(`eval failed: ${below.join('; ')}\n`);
+  process.exit(1);
 }
