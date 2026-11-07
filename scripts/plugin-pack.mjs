@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { staleDist } from './dist-manifest.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dest = join(root, 'plugin', 'runtime');
@@ -15,6 +16,16 @@ for (const need of ['dist/index.js', 'node_modules', 'bin/diagram-mcp.mjs']) {
   if (!existsSync(join(root, need))) {
     process.stderr.write(
       `plugin-pack: ${need} is missing; run npm ci --ignore-scripts && npm run build\n`,
+    );
+    process.exit(2);
+  }
+}
+
+{
+  const { stale, missing } = staleDist(root, join(root, 'dist'));
+  if (stale.length > 0 || missing.length > 0) {
+    process.stderr.write(
+      `plugin-pack: dist differs from src (stale: ${stale.join(', ') || 'none'}; missing: ${missing.join(', ') || 'none'}); run npm run build\n`,
     );
     process.exit(2);
   }
