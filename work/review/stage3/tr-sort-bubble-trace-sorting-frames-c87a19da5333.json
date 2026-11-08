@@ -1,0 +1,472 @@
+{
+ "version": 1,
+ "tool": "render_algorithm_trace",
+ "kind": "sorting-frames",
+ "params": {
+  "algorithm": "bubble",
+  "values": [
+   38,
+   27,
+   43,
+   3,
+   9,
+   82,
+   10,
+   55,
+   14,
+   71,
+   21,
+   6
+  ]
+ },
+ "summary": {
+  "comparisons": 66,
+  "moves": 34,
+  "sorted": [
+   3,
+   6,
+   9,
+   10,
+   14,
+   21,
+   27,
+   38,
+   43,
+   55,
+   71,
+   82
+  ]
+ },
+ "warnings": [],
+ "model": {
+  "kind": "sorting-frames",
+  "algorithm": "bubble"
+ },
+ "frames": [
+  {
+   "index": 0,
+   "values": [
+    38,
+    27,
+    43,
+    3,
+    9,
+    82,
+    10,
+    55,
+    14,
+    71,
+    21,
+    6
+   ],
+   "caption": "input",
+   "sorted": [],
+   "swap": [],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 1,
+   "values": [
+    27,
+    38,
+    3,
+    9,
+    43,
+    10,
+    55,
+    14,
+    71,
+    21,
+    6,
+    82
+   ],
+   "caption": "pass 1: 9 swaps",
+   "sorted": [
+    11
+   ],
+   "swap": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 2,
+   "values": [
+    27,
+    3,
+    9,
+    38,
+    10,
+    43,
+    14,
+    55,
+    21,
+    6,
+    71,
+    82
+   ],
+   "caption": "pass 2: 6 swaps",
+   "sorted": [
+    10,
+    11
+   ],
+   "swap": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 3,
+   "values": [
+    3,
+    9,
+    27,
+    10,
+    38,
+    14,
+    43,
+    21,
+    6,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 3: 6 swaps",
+   "sorted": [
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 4,
+   "values": [
+    3,
+    9,
+    10,
+    27,
+    14,
+    38,
+    21,
+    6,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 4: 4 swaps",
+   "sorted": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 5,
+   "values": [
+    3,
+    9,
+    10,
+    14,
+    27,
+    21,
+    6,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 5: 3 swaps",
+   "sorted": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 6,
+   "values": [
+    3,
+    9,
+    10,
+    14,
+    21,
+    6,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 6: 2 swaps",
+   "sorted": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    4,
+    5,
+    6
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 7,
+   "values": [
+    3,
+    9,
+    10,
+    14,
+    6,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 7: 1 swap",
+   "sorted": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    4,
+    5
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 8,
+   "values": [
+    3,
+    9,
+    10,
+    6,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 8: 1 swap",
+   "sorted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    3,
+    4
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 9,
+   "values": [
+    3,
+    9,
+    6,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 9: 1 swap",
+   "sorted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    2,
+    3
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 10,
+   "values": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 10: 1 swap",
+   "sorted": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [
+    1,
+    2
+   ],
+   "pivot": -1,
+   "range": null
+  },
+  {
+   "index": 11,
+   "values": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ],
+   "caption": "pass 11: 0 swaps",
+   "sorted": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "swap": [],
+   "pivot": -1,
+   "range": null
+  }
+ ],
+ "selection": {
+  "mode": "spread",
+  "maxFrames": 12,
+  "indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ }
+}

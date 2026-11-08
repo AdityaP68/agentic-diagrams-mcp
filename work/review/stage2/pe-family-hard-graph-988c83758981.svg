@@ -1,0 +1,377 @@
+<svg width="1158pt" height="491pt"
+ viewBox="0.00 0.00 1158.00 491.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 468.99)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-468.99 1136.6,-468.99 1136.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M530.5,-447.39C530.5,-447.39 422.5,-447.39 422.5,-447.39 417,-447.39 411.5,-441.89 411.5,-436.39 411.5,-436.39 411.5,-425.39 411.5,-425.39 411.5,-419.89 417,-414.39 422.5,-414.39 422.5,-414.39 530.5,-414.39 530.5,-414.39 536,-414.39 541.5,-419.89 541.5,-425.39 541.5,-425.39 541.5,-436.39 541.5,-436.39 541.5,-441.89 536,-447.39 530.5,-447.39"/>
+<text xml:space="preserve" text-anchor="middle" x="476.5" y="-426.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Elsa Lind (1931)</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="g2k0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M444,-369.39C444,-369.39 339,-369.39 339,-369.39 333.5,-369.39 328,-363.89 328,-358.39 328,-358.39 328,-347.39 328,-347.39 328,-341.89 333.5,-336.39 339,-336.39 339,-336.39 444,-336.39 444,-336.39 449.5,-336.39 455,-341.89 455,-347.39 455,-347.39 455,-358.39 455,-358.39 455,-363.89 449.5,-369.39 444,-369.39"/>
+<text xml:space="preserve" text-anchor="middle" x="391.5" y="-348.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 1 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M458.89,-414.14C446.55,-403.11 429.89,-388.21 416.22,-375.99"/>
+<polygon fill="#475569" stroke="#475569" points="418.34,-374.13 410.51,-370.89 414.61,-378.31 418.34,-374.13"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="g2k1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M846,-369.39C846,-369.39 741,-369.39 741,-369.39 735.5,-369.39 730,-363.89 730,-358.39 730,-358.39 730,-347.39 730,-347.39 730,-341.89 735.5,-336.39 741,-336.39 741,-336.39 846,-336.39 846,-336.39 851.5,-336.39 857,-341.89 857,-347.39 857,-347.39 857,-358.39 857,-358.39 857,-363.89 851.5,-369.39 846,-369.39"/>
+<text xml:space="preserve" text-anchor="middle" x="793.5" y="-348.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 2 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M541.8,-414.23C593.8,-401.77 666.56,-384.32 720.48,-371.4"/>
+<polygon fill="#475569" stroke="#475569" points="721.04,-374.14 728.17,-369.55 719.74,-368.69 721.04,-374.14"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="g2k2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M645,-369.39C645,-369.39 540,-369.39 540,-369.39 534.5,-369.39 529,-363.89 529,-358.39 529,-358.39 529,-347.39 529,-347.39 529,-341.89 534.5,-336.39 540,-336.39 540,-336.39 645,-336.39 645,-336.39 650.5,-336.39 656,-341.89 656,-347.39 656,-347.39 656,-358.39 656,-358.39 656,-363.89 650.5,-369.39 645,-369.39"/>
+<text xml:space="preserve" text-anchor="middle" x="592.5" y="-348.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 3 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M500.82,-413.96C518.14,-402.61 541.6,-387.24 560.45,-374.89"/>
+<polygon fill="#475569" stroke="#475569" points="561.79,-377.36 566.95,-370.63 558.72,-372.67 561.79,-377.36"/>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M689,-447.39C689,-447.39 582,-447.39 582,-447.39 576.5,-447.39 571,-441.89 571,-436.39 571,-436.39 571,-425.39 571,-425.39 571,-419.89 576.5,-414.39 582,-414.39 582,-414.39 689,-414.39 689,-414.39 694.5,-414.39 700,-419.89 700,-425.39 700,-425.39 700,-436.39 700,-436.39 700,-441.89 694.5,-447.39 689,-447.39"/>
+<text xml:space="preserve" text-anchor="middle" x="635.5" y="-426.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Karl Lind (1929)</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M584.05,-413.86C545.45,-401.84 492.48,-385.34 451.87,-372.69"/>
+<polygon fill="#475569" stroke="#475569" points="452.79,-370.05 444.32,-370.34 451.13,-375.39 452.79,-370.05"/>
+</g>
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M668.62,-413.96C692.77,-402.34 725.66,-386.52 751.63,-374.03"/>
+<polygon fill="#475569" stroke="#475569" points="752.79,-376.58 758.79,-370.59 750.36,-371.53 752.79,-376.58"/>
+</g>
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M626.59,-414.14C620.69,-403.71 612.84,-389.84 606.16,-378.03"/>
+<polygon fill="#475569" stroke="#475569" points="608.67,-376.78 602.29,-371.19 603.79,-379.54 608.67,-376.78"/>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="spg2k0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M336.5,-279.19C336.5,-279.19 162.5,-279.19 162.5,-279.19 157,-279.19 151.5,-273.69 151.5,-268.19 151.5,-268.19 151.5,-257.19 151.5,-257.19 151.5,-251.69 157,-246.19 162.5,-246.19 162.5,-246.19 336.5,-246.19 336.5,-246.19 342,-246.19 347.5,-251.69 347.5,-257.19 347.5,-257.19 347.5,-268.19 347.5,-268.19 347.5,-273.69 342,-279.19 336.5,-279.19"/>
+<text xml:space="preserve" text-anchor="middle" x="249.5" y="-258.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Spouse of Child 1 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M362.66,-335.85C351.21,-329.35 337.99,-321.67 326.19,-314.39 310.98,-305 294.39,-294.13 280.55,-284.86"/>
+<polygon fill="#475569" stroke="#475569" points="282.21,-282.6 274.01,-280.45 279.08,-287.24 282.21,-282.6"/>
+<text xml:space="preserve" text-anchor="middle" x="347.85" y="-304.49" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="g3k3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M175,-201.19C175,-201.19 70,-201.19 70,-201.19 64.5,-201.19 59,-195.69 59,-190.19 59,-190.19 59,-179.19 59,-179.19 59,-173.69 64.5,-168.2 70,-168.2 70,-168.2 175,-168.2 175,-168.2 180.5,-168.2 186,-173.69 186,-179.19 186,-179.19 186,-190.19 186,-190.19 186,-195.69 180.5,-201.19 175,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="122.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 4 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M327.52,-351.8C269.18,-348.06 185.06,-332.81 137.5,-279.19 121.19,-260.8 118.81,-231.99 119.66,-211.21"/>
+<polygon fill="#475569" stroke="#475569" points="122.45,-211.42 120.19,-203.25 116.87,-211.05 122.45,-211.42"/>
+</g>
+<g id="node8" class="node">
+<title>n7</title>
+<g id="a_node8"><a xlink:title="g3k4">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M367,-201.19C367,-201.19 262,-201.19 262,-201.19 256.5,-201.19 251,-195.69 251,-190.19 251,-190.19 251,-179.19 251,-179.19 251,-173.69 256.5,-168.2 262,-168.2 262,-168.2 367,-168.2 367,-168.2 372.5,-168.2 378,-173.69 378,-179.19 378,-179.19 378,-190.19 378,-190.19 378,-195.69 372.5,-201.19 367,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="314.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 5 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>n2&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M388.98,-336.15C385.16,-314.87 376.66,-276.15 361.5,-246.19 354.67,-232.69 344.63,-219.25 335.58,-208.47"/>
+<polygon fill="#475569" stroke="#475569" points="337.87,-206.83 330.52,-202.61 333.63,-210.5 337.87,-206.83"/>
+</g>
+<g id="node12" class="node">
+<title>n11</title>
+<g id="a_node12"><a xlink:title="spg2k1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1022.5,-279.19C1022.5,-279.19 848.5,-279.19 848.5,-279.19 843,-279.19 837.5,-273.69 837.5,-268.19 837.5,-268.19 837.5,-257.19 837.5,-257.19 837.5,-251.69 843,-246.19 848.5,-246.19 848.5,-246.19 1022.5,-246.19 1022.5,-246.19 1028,-246.19 1033.5,-251.69 1033.5,-257.19 1033.5,-257.19 1033.5,-268.19 1033.5,-268.19 1033.5,-273.69 1028,-279.19 1022.5,-279.19"/>
+<text xml:space="preserve" text-anchor="middle" x="935.5" y="-258.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Spouse of Child 2 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<title>n3&#45;&gt;n11</title>
+<path fill="none" stroke="#475569" d="M819.22,-335.92C842.44,-321.49 876.75,-300.18 902.09,-284.44"/>
+<polygon fill="#475569" stroke="#475569" points="903.37,-286.94 908.69,-280.34 900.42,-282.19 903.37,-286.94"/>
+<text xml:space="preserve" text-anchor="middle" x="894.66" y="-304.49" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node13" class="node">
+<title>n12</title>
+<g id="a_node13"><a xlink:title="g3k7">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M922,-201.19C922,-201.19 817,-201.19 817,-201.19 811.5,-201.19 806,-195.69 806,-190.19 806,-190.19 806,-179.19 806,-179.19 806,-173.69 811.5,-168.2 817,-168.2 817,-168.2 922,-168.2 922,-168.2 927.5,-168.2 933,-173.69 933,-179.19 933,-179.19 933,-190.19 933,-190.19 933,-195.69 927.5,-201.19 922,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="869.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 8 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<title>n3&#45;&gt;n12</title>
+<path fill="none" stroke="#475569" d="M796.13,-335.81C800.04,-314.48 808.58,-276.05 823.5,-246.19 830.16,-232.86 839.9,-219.52 848.7,-208.77"/>
+<polygon fill="#475569" stroke="#475569" points="850.61,-210.85 853.62,-202.93 846.32,-207.24 850.61,-210.85"/>
+</g>
+<g id="node14" class="node">
+<title>n13</title>
+<g id="a_node14"><a xlink:title="g3k8">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1104,-201.19C1104,-201.19 999,-201.19 999,-201.19 993.5,-201.19 988,-195.69 988,-190.19 988,-190.19 988,-179.19 988,-179.19 988,-173.69 993.5,-168.2 999,-168.2 999,-168.2 1104,-168.2 1104,-168.2 1109.5,-168.2 1115,-173.69 1115,-179.19 1115,-179.19 1115,-190.19 1115,-190.19 1115,-195.69 1109.5,-201.19 1104,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="1051.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 9 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<title>n3&#45;&gt;n13</title>
+<path fill="none" stroke="#475569" d="M857.48,-342.23C924.73,-330.65 1024.01,-309 1047.5,-279.19 1062.61,-260.02 1061.36,-231.16 1057.75,-210.58"/>
+<polygon fill="#475569" stroke="#475569" points="1060.55,-210.26 1056.22,-202.98 1055.06,-211.37 1060.55,-210.26"/>
+</g>
+<g id="node18" class="node">
+<title>n17</title>
+<g id="a_node18"><a xlink:title="spg2k2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M679.5,-279.19C679.5,-279.19 505.5,-279.19 505.5,-279.19 500,-279.19 494.5,-273.69 494.5,-268.19 494.5,-268.19 494.5,-257.19 494.5,-257.19 494.5,-251.69 500,-246.19 505.5,-246.19 505.5,-246.19 679.5,-246.19 679.5,-246.19 685,-246.19 690.5,-251.69 690.5,-257.19 690.5,-257.19 690.5,-268.19 690.5,-268.19 690.5,-273.69 685,-279.19 679.5,-279.19"/>
+<text xml:space="preserve" text-anchor="middle" x="592.5" y="-258.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Spouse of Child 3 of gen 2</text>
+</a>
+</g>
+</g>
+<g id="edge27" class="edge">
+<title>n4&#45;&gt;n17</title>
+<path fill="none" stroke="#475569" d="M592.5,-336.12C592.5,-323.03 592.5,-304.17 592.5,-288.98"/>
+<polygon fill="#475569" stroke="#475569" points="595.3,-289.13 592.5,-281.13 589.7,-289.13 595.3,-289.13"/>
+<text xml:space="preserve" text-anchor="middle" x="614.15" y="-304.49" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node19" class="node">
+<title>n18</title>
+<g id="a_node19"><a xlink:title="g3k11">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M568.5,-201.19C568.5,-201.19 454.5,-201.19 454.5,-201.19 449,-201.19 443.5,-195.69 443.5,-190.19 443.5,-190.19 443.5,-179.19 443.5,-179.19 443.5,-173.69 449,-168.2 454.5,-168.2 454.5,-168.2 568.5,-168.2 568.5,-168.2 574,-168.2 579.5,-173.69 579.5,-179.19 579.5,-179.19 579.5,-190.19 579.5,-190.19 579.5,-195.69 574,-201.19 568.5,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="511.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 12 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge28" class="edge">
+<title>n4&#45;&gt;n18</title>
+<path fill="none" stroke="#475569" d="M548.84,-335.9C523.98,-324.29 494.99,-305.88 480.5,-279.19 468.36,-256.84 480.79,-228.89 493.34,-209.4"/>
+<polygon fill="#475569" stroke="#475569" points="495.61,-211.05 497.81,-202.86 490.99,-207.89 495.61,-211.05"/>
+</g>
+<g id="node20" class="node">
+<title>n19</title>
+<g id="a_node20"><a xlink:title="g3k12">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M749.5,-201.19C749.5,-201.19 635.5,-201.19 635.5,-201.19 630,-201.19 624.5,-195.69 624.5,-190.19 624.5,-190.19 624.5,-179.19 624.5,-179.19 624.5,-173.69 630,-168.2 635.5,-168.2 635.5,-168.2 749.5,-168.2 749.5,-168.2 755,-168.2 760.5,-173.69 760.5,-179.19 760.5,-179.19 760.5,-190.19 760.5,-190.19 760.5,-195.69 755,-201.19 749.5,-201.19"/>
+<text xml:space="preserve" text-anchor="middle" x="692.5" y="-180.79" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 13 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge30" class="edge">
+<title>n4&#45;&gt;n19</title>
+<path fill="none" stroke="#475569" d="M636.17,-335.9C661.02,-324.29 690.01,-305.88 704.5,-279.19 716.03,-257.96 710.27,-230.13 703.33,-210.36"/>
+<polygon fill="#475569" stroke="#475569" points="706.01,-209.53 700.55,-203.05 700.78,-211.53 706.01,-209.53"/>
+</g>
+<g id="edge9" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M222.88,-245.76C203.74,-234.31 177.77,-218.77 157.04,-206.36"/>
+<polygon fill="#475569" stroke="#475569" points="158.69,-204.09 150.39,-202.38 155.81,-208.89 158.69,-204.09"/>
+</g>
+<g id="edge11" class="edge">
+<title>n5&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M262.97,-245.94C272.15,-235.22 284.45,-220.83 294.73,-208.81"/>
+<polygon fill="#475569" stroke="#475569" points="296.77,-210.73 299.84,-202.83 292.51,-207.09 296.77,-210.73"/>
+</g>
+<g id="node9" class="node">
+<title>n8</title>
+<g id="a_node9"><a xlink:title="spg3k3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M209.5,-111C209.5,-111 35.5,-111 35.5,-111 30,-111 24.5,-105.5 24.5,-100 24.5,-100 24.5,-89 24.5,-89 24.5,-83.5 30,-78 35.5,-78 35.5,-78 209.5,-78 209.5,-78 215,-78 220.5,-83.5 220.5,-89 220.5,-89 220.5,-100 220.5,-100 220.5,-105.5 215,-111 209.5,-111"/>
+<text xml:space="preserve" text-anchor="middle" x="122.5" y="-90.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Partner of Child 4 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>n6&#45;&gt;n8</title>
+<path fill="none" stroke="#475569" d="M122.5,-167.93C122.5,-154.84 122.5,-135.98 122.5,-120.78"/>
+<polygon fill="#475569" stroke="#475569" points="125.3,-120.94 122.5,-112.94 119.7,-120.94 125.3,-120.94"/>
+<text xml:space="preserve" text-anchor="middle" x="144.15" y="-136.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node10" class="node">
+<title>n9</title>
+<g id="a_node10"><a xlink:title="g4k5">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M116,-33C116,-33 11,-33 11,-33 5.5,-33 0,-27.5 0,-22 0,-22 0,-11 0,-11 0,-5.5 5.5,0 11,0 11,0 116,0 116,0 121.5,0 127,-5.5 127,-11 127,-11 127,-22 127,-22 127,-27.5 121.5,-33 116,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="63.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 6 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<title>n6&#45;&gt;n9</title>
+<path fill="none" stroke="#475569" d="M78.84,-167.71C53.98,-156.09 24.99,-137.68 10.5,-111 -2.88,-86.35 17.71,-58.42 37,-39.56"/>
+<polygon fill="#475569" stroke="#475569" points="38.68,-41.82 42.61,-34.32 34.85,-37.73 38.68,-41.82"/>
+</g>
+<g id="node11" class="node">
+<title>n10</title>
+<g id="a_node11"><a xlink:title="g4k6">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M282,-33C282,-33 177,-33 177,-33 171.5,-33 166,-27.5 166,-22 166,-22 166,-11 166,-11 166,-5.5 171.5,0 177,0 177,0 282,0 282,0 287.5,0 293,-5.5 293,-11 293,-11 293,-22 293,-22 293,-27.5 287.5,-33 282,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="229.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 7 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<title>n6&#45;&gt;n10</title>
+<path fill="none" stroke="#475569" d="M166.17,-167.71C191.02,-156.09 220.01,-137.68 234.5,-111 245.9,-90 242.57,-62.3 237.65,-42.51"/>
+<polygon fill="#475569" stroke="#475569" points="240.4,-41.93 235.58,-34.96 235,-43.41 240.4,-41.93"/>
+</g>
+<g id="edge14" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#475569" d="M110.28,-77.75C102.02,-67.12 90.99,-52.91 81.71,-40.95"/>
+<polygon fill="#475569" stroke="#475569" points="83.96,-39.28 76.84,-34.68 79.53,-42.72 83.96,-39.28"/>
+</g>
+<g id="edge16" class="edge">
+<title>n8&#45;&gt;n10</title>
+<path fill="none" stroke="#475569" d="M144.93,-77.56C160.77,-66.32 182.16,-51.12 199.47,-38.83"/>
+<polygon fill="#475569" stroke="#475569" points="200.96,-41.2 205.87,-34.29 197.72,-36.64 200.96,-41.2"/>
+</g>
+<g id="edge19" class="edge">
+<title>n11&#45;&gt;n12</title>
+<path fill="none" stroke="#475569" d="M921.83,-245.94C912.51,-235.22 900.02,-220.83 889.57,-208.81"/>
+<polygon fill="#475569" stroke="#475569" points="891.74,-207.03 884.38,-202.82 887.51,-210.7 891.74,-207.03"/>
+</g>
+<g id="edge21" class="edge">
+<title>n11&#45;&gt;n13</title>
+<path fill="none" stroke="#475569" d="M959.82,-245.76C977.14,-234.41 1000.6,-219.04 1019.45,-206.69"/>
+<polygon fill="#475569" stroke="#475569" points="1020.79,-209.16 1025.95,-202.43 1017.72,-204.48 1020.79,-209.16"/>
+</g>
+<g id="node15" class="node">
+<title>n14</title>
+<g id="a_node15"><a xlink:title="spg3k7">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M956.5,-111C956.5,-111 782.5,-111 782.5,-111 777,-111 771.5,-105.5 771.5,-100 771.5,-100 771.5,-89 771.5,-89 771.5,-83.5 777,-78 782.5,-78 782.5,-78 956.5,-78 956.5,-78 962,-78 967.5,-83.5 967.5,-89 967.5,-89 967.5,-100 967.5,-100 967.5,-105.5 962,-111 956.5,-111"/>
+<text xml:space="preserve" text-anchor="middle" x="869.5" y="-90.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Partner of Child 8 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge22" class="edge">
+<title>n12&#45;&gt;n14</title>
+<path fill="none" stroke="#475569" d="M869.5,-167.93C869.5,-154.84 869.5,-135.98 869.5,-120.78"/>
+<polygon fill="#475569" stroke="#475569" points="872.3,-120.94 869.5,-112.94 866.7,-120.94 872.3,-120.94"/>
+<text xml:space="preserve" text-anchor="middle" x="891.15" y="-136.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node16" class="node">
+<title>n15</title>
+<g id="a_node16"><a xlink:title="g4k9">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M874.5,-33C874.5,-33 760.5,-33 760.5,-33 755,-33 749.5,-27.5 749.5,-22 749.5,-22 749.5,-11 749.5,-11 749.5,-5.5 755,0 760.5,0 760.5,0 874.5,0 874.5,0 880,0 885.5,-5.5 885.5,-11 885.5,-11 885.5,-22 885.5,-22 885.5,-27.5 880,-33 874.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="817.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 10 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge23" class="edge">
+<title>n12&#45;&gt;n15</title>
+<path fill="none" stroke="#475569" d="M825.84,-167.71C800.98,-156.09 771.99,-137.68 757.5,-111 743.69,-85.57 766.68,-57.83 788.07,-39.22"/>
+<polygon fill="#475569" stroke="#475569" points="789.69,-41.52 794.05,-34.25 786.11,-37.21 789.69,-41.52"/>
+</g>
+<g id="node17" class="node">
+<title>n16</title>
+<g id="a_node17"><a xlink:title="g4k10">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1039.5,-33C1039.5,-33 925.5,-33 925.5,-33 920,-33 914.5,-27.5 914.5,-22 914.5,-22 914.5,-11 914.5,-11 914.5,-5.5 920,0 925.5,0 925.5,0 1039.5,0 1039.5,0 1045,0 1050.5,-5.5 1050.5,-11 1050.5,-11 1050.5,-22 1050.5,-22 1050.5,-27.5 1045,-33 1039.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="982.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 11 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<title>n12&#45;&gt;n16</title>
+<path fill="none" stroke="#475569" d="M913.06,-167.65C937.88,-156.02 966.86,-137.6 981.5,-111 992.94,-90.19 991.64,-62.63 988.41,-42.83"/>
+<polygon fill="#475569" stroke="#475569" points="991.17,-42.37 986.95,-35.02 985.67,-43.4 991.17,-42.37"/>
+</g>
+<g id="edge24" class="edge">
+<title>n14&#45;&gt;n15</title>
+<path fill="none" stroke="#475569" d="M858.73,-77.75C851.52,-67.22 841.91,-53.18 833.78,-41.3"/>
+<polygon fill="#475569" stroke="#475569" points="836.12,-39.76 829.29,-34.74 831.5,-42.92 836.12,-39.76"/>
+</g>
+<g id="edge26" class="edge">
+<title>n14&#45;&gt;n16</title>
+<path fill="none" stroke="#475569" d="M893.19,-77.56C910.06,-66.22 932.91,-50.85 951.28,-38.5"/>
+<polygon fill="#475569" stroke="#475569" points="952.51,-41.04 957.59,-34.25 949.39,-36.4 952.51,-41.04"/>
+</g>
+<g id="edge29" class="edge">
+<title>n17&#45;&gt;n18</title>
+<path fill="none" stroke="#475569" d="M575.72,-245.94C564.07,-235.01 548.37,-220.29 535.41,-208.13"/>
+<polygon fill="#475569" stroke="#475569" points="537.39,-206.15 529.64,-202.72 533.56,-210.23 537.39,-206.15"/>
+</g>
+<g id="edge31" class="edge">
+<title>n17&#45;&gt;n19</title>
+<path fill="none" stroke="#475569" d="M613.22,-245.94C628,-234.71 648.06,-219.47 664.3,-207.12"/>
+<polygon fill="#475569" stroke="#475569" points="665.58,-209.67 670.26,-202.6 662.19,-205.21 665.58,-209.67"/>
+</g>
+<g id="node21" class="node">
+<title>n20</title>
+<g id="a_node21"><a xlink:title="spg3k11">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M602.5,-111C602.5,-111 420.5,-111 420.5,-111 415,-111 409.5,-105.5 409.5,-100 409.5,-100 409.5,-89 409.5,-89 409.5,-83.5 415,-78 420.5,-78 420.5,-78 602.5,-78 602.5,-78 608,-78 613.5,-83.5 613.5,-89 613.5,-89 613.5,-100 613.5,-100 613.5,-105.5 608,-111 602.5,-111"/>
+<text xml:space="preserve" text-anchor="middle" x="511.5" y="-90.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Partner of Child 12 of gen 3</text>
+</a>
+</g>
+</g>
+<g id="edge32" class="edge">
+<title>n18&#45;&gt;n20</title>
+<path fill="none" stroke="#475569" d="M511.5,-167.93C511.5,-154.84 511.5,-135.98 511.5,-120.78"/>
+<polygon fill="#475569" stroke="#475569" points="514.3,-120.94 511.5,-112.94 508.7,-120.94 514.3,-120.94"/>
+<text xml:space="preserve" text-anchor="middle" x="533.15" y="-136.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">married</text>
+</g>
+<g id="node22" class="node">
+<title>n21</title>
+<g id="a_node22"><a xlink:title="g4k13">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M542.5,-33C542.5,-33 428.5,-33 428.5,-33 423,-33 417.5,-27.5 417.5,-22 417.5,-22 417.5,-11 417.5,-11 417.5,-5.5 423,0 428.5,0 428.5,0 542.5,0 542.5,0 548,0 553.5,-5.5 553.5,-11 553.5,-11 553.5,-22 553.5,-22 553.5,-27.5 548,-33 542.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="485.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 14 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge33" class="edge">
+<title>n18&#45;&gt;n21</title>
+<path fill="none" stroke="#475569" d="M465.44,-167.71C439.91,-156.21 410.4,-137.92 395.5,-111 388.4,-98.16 388.61,-90.94 395.5,-78 404.71,-60.72 421.28,-47.5 437.72,-37.88"/>
+<polygon fill="#475569" stroke="#475569" points="438.77,-40.5 444.42,-34.18 436.07,-35.6 438.77,-40.5"/>
+</g>
+<g id="node23" class="node">
+<title>n22</title>
+<g id="a_node23"><a xlink:title="g4k14">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M708.5,-33C708.5,-33 594.5,-33 594.5,-33 589,-33 583.5,-27.5 583.5,-22 583.5,-22 583.5,-11 583.5,-11 583.5,-5.5 589,0 594.5,0 594.5,0 708.5,0 708.5,0 714,0 719.5,-5.5 719.5,-11 719.5,-11 719.5,-22 719.5,-22 719.5,-27.5 714,-33 708.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="651.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Child 15 of gen 4</text>
+</a>
+</g>
+</g>
+<g id="edge35" class="edge">
+<title>n18&#45;&gt;n22</title>
+<path fill="none" stroke="#475569" d="M552.06,-167.69C577.35,-155.7 608.57,-136.9 627.5,-111 642.05,-91.09 647.8,-63.18 650.06,-43.04"/>
+<polygon fill="#475569" stroke="#475569" points="652.85,-43.31 650.8,-35.08 647.28,-42.79 652.85,-43.31"/>
+</g>
+<g id="edge34" class="edge">
+<title>n20&#45;&gt;n21</title>
+<path fill="none" stroke="#475569" d="M506.11,-77.75C502.62,-67.53 497.98,-53.99 494,-42.33"/>
+<polygon fill="#475569" stroke="#475569" points="496.7,-41.58 491.46,-34.92 491.4,-43.39 496.7,-41.58"/>
+</g>
+<g id="edge36" class="edge">
+<title>n20&#45;&gt;n22</title>
+<path fill="none" stroke="#475569" d="M540.85,-77.56C562.13,-66.01 591.08,-50.3 614.03,-37.84"/>
+<polygon fill="#475569" stroke="#475569" points="615.17,-40.41 620.86,-34.13 612.49,-35.49 615.17,-40.41"/>
+</g>
+</g>
+</svg>

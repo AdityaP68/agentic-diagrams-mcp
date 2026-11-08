@@ -1,0 +1,795 @@
+{
+  "version": 1,
+  "frozen": "2026-11-08",
+  "about": "Frozen scenario library for the product review (docs/plans/product-review.md W2). Used by W5 (bake-off), W6 (agent cost) and W10 and W13h (pictures and comprehension). Do not edit after freezing: add a new file version instead. Code scenarios name a repository; its commit is pinned once in docs/reviews/analyzer-truth.md when W4 clones the corpus, and the request and must-show lists stay as written. Authored scenarios carry every fact the picture needs in 'brief', so a picture can be checked against it; domains are made up, and the owner's work systems appear only as generic stand-ins.",
+  "pillars": {
+    "code": "the picture is computed from files by an analyzer",
+    "authored": "the agent designs the content (architecture, process, logic), optionally grounded in code",
+    "given-data": "the user supplies the data or the points; the tool lays it out (charts, data structures, frameworks)"
+  },
+  "audiences": ["exec", "business", "engineer", "newcomer", "ops", "external", "learner"],
+  "personas": {
+    "newcomer": "new engineer onboarding to a repository",
+    "reviewer": "reviewer or tech lead checking a change",
+    "architect": "architect writing a design doc",
+    "platform": "platform or infrastructure engineer",
+    "private": "security-sensitive company: private code, nothing may leave the machine",
+    "educator": "docs writer or educator",
+    "business": "non-engineer: product manager, business analyst, operations lead",
+    "exec": "executive, customer or partner audience"
+  },
+  "measures": [
+    "picture produced (yes or no)",
+    "correct against the code or the brief (wrong elements, wrong edges)",
+    "must-show items present (count of the list below)",
+    "usable as is in a doc or slide (yes, after edits, no)",
+    "calls, failed calls by code, tokens, wall time",
+    "for authored scenarios: comprehension score of the named audience (W13h)"
+  ],
+  "scenarios": [
+    {
+      "id": "code-repo-modules",
+      "persona": "newcomer",
+      "pillar": "code",
+      "kind": "import-graph",
+      "difficulty": "hard",
+      "request": "Show me how this repo's modules depend on each other.",
+      "input": { "repo": "diagram-mcp (this repository)", "path": "src" },
+      "audiences": ["newcomer"],
+      "keyQuestion": "Which parts of src depend on which, and are there cycles?",
+      "mustShow": [
+        "one node per top-level folder of src (at most about 40 nodes)",
+        "edges aggregated between folders, with direction",
+        "cycles marked, with type-only cycles told apart",
+        "external packages hidden or summarized",
+        "readable at doc width (800 px) without zooming"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-request-path",
+      "persona": "newcomer",
+      "pillar": "code",
+      "kind": "call-graph",
+      "difficulty": "easy",
+      "request": "What happens inside Flask when it handles a request? Draw the calls from wsgi_app.",
+      "input": { "repo": "pallets/flask", "path": "src/flask", "entry": "Flask.wsgi_app" },
+      "audiences": ["newcomer"],
+      "keyQuestion": "Which functions run, in what order of depth, when a request comes in?",
+      "mustShow": [
+        "wsgi_app as the root",
+        "request context push, full_dispatch_request, dispatch_request, finalize_request",
+        "error handling branch (handle_exception or handle_user_exception)",
+        "unresolved calls counted by reason"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-class-model",
+      "persona": "newcomer",
+      "pillar": "code",
+      "kind": "class-diagram",
+      "difficulty": "easy",
+      "request": "Class diagram of the petclinic domain model, with fields.",
+      "input": {
+        "repo": "spring-projects/spring-petclinic",
+        "path": "src/main/java/org/springframework/samples/petclinic"
+      },
+      "audiences": ["newcomer", "engineer"],
+      "keyQuestion": "What are the entities, what fields do they have, and how do they inherit and refer to each other?",
+      "mustShow": [
+        "BaseEntity, NamedEntity, Person, Owner, Pet, PetType, Visit, Vet, Specialty",
+        "fields in a compartment per class",
+        "inheritance with hollow-triangle arrowheads",
+        "associations with multiplicity or at least direction",
+        "framework classes (controllers, repositories) left out or grouped apart"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-layer-rule",
+      "persona": "reviewer",
+      "pillar": "code",
+      "kind": "import-graph",
+      "difficulty": "easy",
+      "request": "Check that nothing under src/render imports from src/tools, and show me any violation.",
+      "input": {
+        "repo": "diagram-mcp (this repository)",
+        "path": "src",
+        "layers": ["src/tools/**", "src/render/**"]
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "Is the layer rule broken, and by which import?",
+      "mustShow": [
+        "a yes or no answer with the count of violations",
+        "each violating import as file to file",
+        "a picture only if there are violations, focused on them"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "code-callers-impact",
+      "persona": "reviewer",
+      "pillar": "code",
+      "kind": "call-graph",
+      "difficulty": "hard",
+      "request": "I am changing the signature of the sandbox read function. Who calls it, directly and two levels up?",
+      "input": {
+        "repo": "diagram-mcp (this repository)",
+        "path": "src",
+        "entry": "Sandbox.read (or the sandbox read entry point)",
+        "mode": "reverse"
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "Which call sites must change, and which tools are affected?",
+      "mustShow": [
+        "the function as the sink",
+        "every direct caller with file",
+        "callers two levels up, grouped by file",
+        "ambiguous or dynamic calls listed with reasons"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "code-structure-diff",
+      "persona": "reviewer",
+      "pillar": "code",
+      "kind": "import-graph",
+      "difficulty": "hard",
+      "request": "What changed in the module structure between the layer-stack tag and now? Show added and removed dependencies.",
+      "input": {
+        "repo": "diagram-mcp (this repository)",
+        "path": "src",
+        "from": "tag layer-stack",
+        "to": "tag product-review-plan"
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "Which folder-level dependencies were added or removed?",
+      "mustShow": [
+        "added edges and removed edges told apart (colour plus line style or a legend)",
+        "unchanged edges muted",
+        "counts of added and removed"
+      ],
+      "bakeoff": null,
+      "note": "No diff operation exists today; this scenario measures the gap."
+    },
+    {
+      "id": "code-compose-stack",
+      "persona": "platform",
+      "pillar": "code",
+      "kind": "docker-compose",
+      "difficulty": "easy",
+      "request": "What talks to what in this docker-compose stack?",
+      "input": {
+        "repo": "docker/awesome-compose",
+        "path": "one multi-service sample with a database and a proxy (chosen and pinned in W4)"
+      },
+      "audiences": ["engineer", "ops"],
+      "keyQuestion": "Which services exist, which depend on which, and what is exposed?",
+      "mustShow": [
+        "every service",
+        "depends_on and network links",
+        "published ports or the entry point",
+        "volumes or databases as stores",
+        "no environment values"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-helm-objects",
+      "persona": "platform",
+      "pillar": "code",
+      "kind": "helm-topology",
+      "difficulty": "hard",
+      "request": "Draw the Kubernetes objects this Helm chart creates and how they connect.",
+      "input": {
+        "repo": "a public Helm chart with a deployment, service, ingress, configmap and secret (chosen and pinned in W4)",
+        "path": "chart root"
+      },
+      "audiences": ["ops"],
+      "keyQuestion": "What gets deployed and how does traffic reach the pods?",
+      "mustShow": [
+        "ingress to service to deployment to pods",
+        "configmaps and secrets mounted (names only)",
+        "service account and RBAC if present",
+        "templated names resolved or marked unresolved"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-ci-pipeline",
+      "persona": "platform",
+      "pillar": "code",
+      "kind": "ci-cd-dag",
+      "difficulty": "easy",
+      "request": "Our GitHub Actions pipeline as a DAG of jobs.",
+      "input": {
+        "repo": "a public repository with several workflows and needs: chains (chosen and pinned in W4)",
+        "path": ".github/workflows"
+      },
+      "audiences": ["engineer", "ops"],
+      "keyQuestion": "Which jobs run, in which order, on which trigger?",
+      "mustShow": [
+        "one group per workflow with its triggers",
+        "jobs with needs edges",
+        "reusable workflows marked unresolved or external"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "code-er-private",
+      "persona": "private",
+      "pillar": "code",
+      "kind": "er-diagram",
+      "difficulty": "hard",
+      "request": "ER diagram of our Postgres schema. Nothing may leave this machine.",
+      "input": {
+        "repo": "a public Postgres sample schema of 15 to 25 tables (for example a DVD rental schema; pinned in W4)",
+        "path": "the DDL file"
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "Which tables exist and how are they related?",
+      "mustShow": [
+        "every table with its key columns",
+        "foreign keys with crow's-foot cardinality",
+        "foreign-key cycles marked",
+        "no defaults, comments or data values",
+        "zero network traffic (verified)"
+      ],
+      "bakeoff": "code"
+    },
+    {
+      "id": "code-api-surface",
+      "persona": "private",
+      "pillar": "code",
+      "kind": "openapi-endpoint-tree",
+      "difficulty": "easy",
+      "request": "Map the endpoints of our internal API spec, grouped by resource.",
+      "input": {
+        "repo": "a public OpenAPI 3 document with 20 to 40 operations (for example the Petstore 3 sample; pinned in W4)",
+        "path": "the spec file"
+      },
+      "audiences": ["engineer", "external"],
+      "keyQuestion": "Which operations exist per resource, and which schemas do they use?",
+      "mustShow": [
+        "operations grouped by tag or path prefix, with method",
+        "schemas they reference",
+        "remote refs marked unresolved, never fetched"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "data-red-black-steps",
+      "persona": "educator",
+      "pillar": "given-data",
+      "kind": "red-black-tree",
+      "difficulty": "easy",
+      "request": "Show a red-black tree after inserting 10, 20, 30, 15, 25, 5, 1 in that order, for a lecture slide.",
+      "input": { "keys": [10, 20, 30, 15, 25, 5, 1] },
+      "audiences": ["learner"],
+      "keyQuestion": "What does the balanced tree look like and which nodes are red?",
+      "mustShow": ["correct shape and colours", "NIL leaves optional", "readable on a 16:9 slide"],
+      "bakeoff": null
+    },
+    {
+      "id": "data-edit-distance",
+      "persona": "educator",
+      "pillar": "given-data",
+      "kind": "dp-table",
+      "difficulty": "hard",
+      "request": "Draw the dynamic programming table for the edit distance between kitten and sitting, with the path to the answer.",
+      "input": { "a": "kitten", "b": "sitting" },
+      "audiences": ["learner"],
+      "keyQuestion": "How is each cell computed and what is the answer?",
+      "mustShow": [
+        "row and column headers as letters",
+        "every cell value",
+        "the answer cell (3) emphasised",
+        "the traceback path"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "data-revenue-regions",
+      "persona": "business",
+      "pillar": "given-data",
+      "kind": "bar",
+      "difficulty": "hard",
+      "request": "Bar chart of this year's revenue by region, 14 regions, sorted, for the quarterly review deck.",
+      "input": {
+        "unit": "EUR million",
+        "values": {
+          "Germany": 41.2,
+          "France": 33.8,
+          "United Kingdom": 31.5,
+          "Netherlands": 18.9,
+          "Spain": 15.1,
+          "Italy": 14.7,
+          "Nordics": 12.2,
+          "Poland": 9.8,
+          "Switzerland": 8.6,
+          "Austria": 6.1,
+          "Belgium and Luxembourg": 5.9,
+          "Ireland": 4.4,
+          "Portugal": 3.2,
+          "Czech Republic and Slovakia": 2.7
+        }
+      },
+      "audiences": ["exec", "business"],
+      "keyQuestion": "Which regions bring most revenue?",
+      "mustShow": [
+        "all 14 region names readable",
+        "sorted descending",
+        "values on or next to bars",
+        "unit in the title or axis",
+        "an action title"
+      ],
+      "bakeoff": "chart-framework"
+    },
+    {
+      "id": "data-swot-selfhosted",
+      "persona": "exec",
+      "pillar": "given-data",
+      "kind": "swot",
+      "difficulty": "easy",
+      "request": "Make a SWOT for moving our internal assistants to self-hosted models, from these points.",
+      "input": {
+        "strengths": [
+          "data stays in our network",
+          "predictable cost at high volume",
+          "can tune on internal documents"
+        ],
+        "weaknesses": [
+          "needs a GPU platform team",
+          "models lag the hosted frontier",
+          "upgrades are our job"
+        ],
+        "opportunities": [
+          "serve regulated business lines",
+          "reuse the platform for batch document work"
+        ],
+        "threats": ["hosted prices keep falling", "hardware lead times", "talent is scarce"]
+      },
+      "audiences": ["exec"],
+      "keyQuestion": "Is the move worth it, at a glance?",
+      "mustShow": ["four labelled quadrants", "all points, none cut", "a takeaway title"],
+      "bakeoff": "chart-framework"
+    },
+    {
+      "id": "auth-grocery-context",
+      "persona": "architect",
+      "pillar": "authored",
+      "kind": "system-context",
+      "difficulty": "easy",
+      "request": "System context of our online grocery platform: one view for the leadership offsite and one for the engineering design doc.",
+      "input": {
+        "brief": [
+          "System: FreshCart, an online grocery ordering platform.",
+          "People: shoppers (web and mobile app), store pickers (handheld app in stores), customer support agents (back-office web).",
+          "External systems: payment provider (card payments and refunds), delivery partner (drivers, route planning), loyalty program (points), store inventory system (stock levels, run by the stores' own IT), email and push notification service.",
+          "Flows: shoppers place and track orders; pickers receive pick lists and report substitutions; FreshCart charges and refunds through the payment provider; FreshCart books delivery slots and hands orders to the delivery partner, which sends status back; FreshCart reads stock from the inventory system every 5 minutes; FreshCart awards points in the loyalty program; FreshCart sends order updates through the notification service.",
+          "Takeaway for leadership: FreshCart depends on four outside partners for every order; the delivery partner is the riskiest."
+        ]
+      },
+      "audiences": ["exec", "engineer"],
+      "keyQuestion": "Who uses FreshCart and which outside systems does every order depend on?",
+      "mustShow": [
+        "FreshCart as one box",
+        "three user roles as people",
+        "five external systems, visibly external",
+        "one labelled line per relationship saying what flows",
+        "exec view: no protocols, at most 9 boxes, takeaway title",
+        "engineer view: protocol or sync/async on each line"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-self-containers",
+      "persona": "newcomer",
+      "pillar": "authored",
+      "kind": "architecture-block",
+      "difficulty": "hard",
+      "request": "Draw the architecture of diagram-mcp itself for the onboarding page, and a more detailed one for engineers. Check it against the code.",
+      "input": {
+        "brief": [
+          "Ground in this repository (src/). Main parts: MCP server and tool handlers; sandbox and config; analyzers (filesystem, imports, calls, types, schema, infra, git, bpmn, openapi); Graph IR schema; graph operations (query and transform); renderers (Graphviz WASM, ELK, custom SVG kit, charts, data structures); PNG via resvg WASM; Mermaid export; output writer.",
+          "Rules: analyzers never draw; renderers never parse code; the Graph IR is the only contract between them; nothing goes to the network.",
+          "Key flow to number: request from the agent, sandbox check, analyzer, IR file, transform or query, renderer, files written, result with preview returned."
+        ],
+        "grounding": "src/"
+      },
+      "audiences": ["newcomer", "engineer"],
+      "keyQuestion": "What are the parts of diagram-mcp and how does a request flow through them?",
+      "mustShow": [
+        "the agent outside the boundary",
+        "the IR as the contract in the middle",
+        "analyzers and renderers on opposite sides of it",
+        "the sandbox on the read path and the output writer on the write path",
+        "an offline boundary",
+        "the key flow numbered",
+        "newcomer view: plain names, at most about 12 boxes; engineer view: folders as refs",
+        "every drawn relation matches an import between the referenced folders"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-order-service",
+      "persona": "architect",
+      "pillar": "authored",
+      "kind": "architecture-block",
+      "difficulty": "hard",
+      "request": "Container view of the order platform for the design doc: services, stores, broker, workflow engine, and how an order flows.",
+      "input": {
+        "brief": [
+          "Stand-in for a typical enterprise Java estate; all names are made up.",
+          "Containers: web shop (React single-page app), API gateway, order service (Spring Boot), payment service (Spring Boot), inventory service (Spring Boot), workflow engine (BPMN engine running the order approval process), event broker (topic-based, guaranteed messaging), order database (PostgreSQL), inventory database (PostgreSQL), reporting warehouse.",
+          "External: payment provider, identity provider (OpenID Connect).",
+          "Sync: web shop to gateway (HTTPS); gateway to order service (REST); order service to workflow engine (REST, start process).",
+          "Async: order service publishes order.created; inventory service consumes it and publishes stock.reserved or stock.failed; payment service consumes stock.reserved, calls the payment provider (sync) and publishes payment.captured or payment.failed; order service consumes both outcomes.",
+          "Data: each service owns its database; a nightly batch copies order data to the warehouse.",
+          "Boundaries: public zone (web shop), DMZ (gateway), internal network (services, broker, engine, databases), external (providers).",
+          "Key flow to number: place order to payment captured, 7 steps."
+        ]
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "How does an order travel through the services, and what is sync versus async?",
+      "mustShow": [
+        "each container with type, technology and one-line responsibility",
+        "data stores as stores, broker as a queue or topic shape",
+        "sync and async lines told apart, with a legend",
+        "event names on async lines",
+        "network zones as boundaries",
+        "external systems marked",
+        "the 7-step key flow numbered"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-order-deployment",
+      "persona": "platform",
+      "pillar": "authored",
+      "kind": "deployment",
+      "difficulty": "hard",
+      "request": "Deployment diagram of the order platform for the operations runbook.",
+      "input": {
+        "brief": [
+          "Two regions: eu-west (primary) and eu-central (standby).",
+          "Each region: a Kubernetes cluster with three zones; namespaces shop, orders, platform.",
+          "orders namespace: order, payment and inventory services, 3 replicas each, horizontal autoscaling on CPU.",
+          "platform namespace: workflow engine (2 replicas), event broker cluster (3 nodes).",
+          "Managed PostgreSQL in each region: primary in eu-west, streaming replica in eu-central.",
+          "Event broker: eu-west and eu-central bridged; messages replicated.",
+          "Ingress: global CDN in front of a regional load balancer; failover by DNS health check.",
+          "Backups: nightly database snapshots to object storage in a third region."
+        ]
+      },
+      "audiences": ["ops"],
+      "keyQuestion": "What runs where, and what happens when eu-west fails?",
+      "mustShow": [
+        "two regions and their zones",
+        "clusters and namespaces as nested boundaries",
+        "replica counts and autoscaling notes",
+        "database primary and replica with replication direction",
+        "broker bridge",
+        "ingress path from CDN",
+        "failover path marked"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-clickstream-pipeline",
+      "persona": "private",
+      "pillar": "authored",
+      "kind": "data-flow",
+      "difficulty": "easy",
+      "request": "Data flow of our clickstream pipeline for the privacy review: mark where personal data goes.",
+      "input": {
+        "brief": [
+          "Sources: web and app tracking events (contain user id and IP address); marketing campaign tables (no personal data).",
+          "Ingest: events go to a streaming topic (about 50 million a day).",
+          "Stream job: drops the IP address, hashes the user id, sessionizes; writes to the raw zone of the lake every 5 minutes.",
+          "Batch job (nightly): joins sessions with campaign tables, writes the curated zone.",
+          "Sinks: BI dashboards (curated zone, aggregate only); data science sandbox (curated zone, hashed ids).",
+          "Owners: data platform team owns ingest and stream job; analytics team owns the batch job and dashboards.",
+          "Retention: raw zone 30 days, curated zone 2 years."
+        ]
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "Where does personal data enter, where is it removed, and who owns each step?",
+      "mustShow": [
+        "sources, steps and sinks in reading order",
+        "stream versus batch told apart",
+        "volume and frequency labels",
+        "personal data marked until the step that removes or hashes it",
+        "owners",
+        "retention on stores"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-event-mesh",
+      "persona": "platform",
+      "pillar": "authored",
+      "kind": "event-driven-map",
+      "difficulty": "hard",
+      "request": "Map of our event mesh: who publishes what, who consumes it, and where failed messages go. One for engineers, one for the operations on-call.",
+      "input": {
+        "brief": [
+          "Stand-in for a topic-based enterprise broker with guaranteed messaging; names made up.",
+          "Producers: order service (order/created, order/cancelled), payment service (payment/captured, payment/failed), inventory service (stock/reserved, stock/failed), shipping service (shipment/dispatched).",
+          "Consumers: inventory service (order/created, order/cancelled), payment service (stock/reserved), order service (payment/*, stock/failed, shipment/dispatched), notification service (order/*, shipment/dispatched), analytics loader (all topics, via a wildcard queue).",
+          "Each consumer has its own durable queue; 3 retries with backoff, then the message goes to that queue's dead-letter queue.",
+          "Ordering: per order id on order/* topics only.",
+          "On-call cares about: queues that back up, dead-letter queues that fill, and which business flow stops if a consumer is down."
+        ]
+      },
+      "audiences": ["engineer", "ops"],
+      "keyQuestion": "If a consumer stops, which flow breaks and where do its messages pile up?",
+      "mustShow": [
+        "producers, topics, queues, consumers as different shapes",
+        "event names on topics",
+        "retry and dead-letter path per queue",
+        "the wildcard subscription",
+        "ordering note",
+        "ops view: one row per consumer with what stops if it is down, broker details muted"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-checkout-sequence",
+      "persona": "architect",
+      "pillar": "authored",
+      "kind": "authored-sequence",
+      "difficulty": "hard",
+      "request": "Sequence diagram of checkout, including what happens when the payment fails and the retry.",
+      "input": {
+        "brief": [
+          "Participants: shopper (browser), web shop, API gateway, order service, payment service, payment provider, event broker.",
+          "Happy path: shopper clicks pay; web shop posts the order through the gateway; order service saves the order as PENDING and publishes order.created; replies 202 with the order id; payment service calls the provider (timeout 10 s); provider approves; payment service publishes payment.captured; order service marks PAID; web shop polls and shows confirmation.",
+          "Failure: provider declines; payment service publishes payment.failed; order service marks PAYMENT_FAILED; web shop shows 'payment declined, try another card'.",
+          "Timeout: provider does not answer in 10 s; payment service retries twice with backoff (1 s, 4 s); after that it publishes payment.failed with reason timeout."
+        ]
+      },
+      "audiences": ["engineer"],
+      "keyQuestion": "What happens, step by step, when the payment is declined or times out?",
+      "mustShow": [
+        "participants in order of first use",
+        "the trigger",
+        "the happy path",
+        "an alternative frame for decline and one for timeout",
+        "async messages marked",
+        "the retry loop with its count and backoff",
+        "the outcome for the shopper in each path"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-purchase-approval",
+      "persona": "business",
+      "pillar": "authored",
+      "kind": "business-process",
+      "difficulty": "hard",
+      "request": "Our purchase approval process with who does what. One version for the business process owners and one for the operations team that runs it.",
+      "input": {
+        "brief": [
+          "Stand-in for a BPMN process run by a workflow engine; names made up.",
+          "Lanes: requester, line manager, finance, procurement system.",
+          "Start: requester submits a purchase request (amount, supplier, cost centre).",
+          "System checks the budget of the cost centre. If over budget, the request goes back to the requester to revise (rework loop) or cancel.",
+          "Under 5,000 EUR: line manager approves or rejects. 5,000 EUR or more: line manager, then finance approves or rejects.",
+          "Each approval has an SLA of 2 working days; after that a reminder goes out, after 5 days the request escalates to the manager's manager.",
+          "Approved: the procurement system creates the purchase order and sends it to the supplier. End: purchase order sent.",
+          "Rejected: requester is notified. End: request rejected.",
+          "Operations view needs: where requests wait, the SLA timers, the escalation path and which system step can fail (purchase order creation; failed creations go to a manual queue)."
+        ]
+      },
+      "audiences": ["business", "ops"],
+      "keyQuestion": "Who approves what, how long can it wait, and what happens when it waits too long?",
+      "mustShow": [
+        "a start event and every end state",
+        "a lane per role or system",
+        "steps as verb plus object",
+        "the budget decision and the amount decision with every outcome labelled",
+        "the rework loop",
+        "SLA timers and the escalation",
+        "the manual queue for failed purchase orders (ops view)",
+        "business view: no system internals, at most about 12 steps"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-discount-rules",
+      "persona": "business",
+      "pillar": "authored",
+      "kind": "decision-logic",
+      "difficulty": "hard",
+      "request": "Write down our discount rules as a diagram: one for the commercial team and one for the developers who implement them.",
+      "input": {
+        "brief": [
+          "Inputs: customer tier (standard, silver, gold), basket total (EUR), promo code (present or not), first order (yes or no).",
+          "Rules, first match wins (priority order):",
+          "1. Promo code present and valid: the promo discount applies, nothing else.",
+          "2. First order: 10%.",
+          "3. Gold and basket of 100 EUR or more: 15%.",
+          "4. Gold: 10%.",
+          "5. Silver and basket of 100 EUR or more: 5%.",
+          "Default: no discount.",
+          "Known question from finance: can a gold first-time customer get 15%? (No: rule 2 matches first.)"
+        ]
+      },
+      "audiences": ["business", "engineer"],
+      "keyQuestion": "What discount does a given customer get, and which rule decides?",
+      "mustShow": [
+        "all four inputs",
+        "every rule with its outcome",
+        "the priority (first match wins) stated",
+        "the default case",
+        "a table rather than a tree (more than 3 conditions)",
+        "business view: plain words; engineer view: input names and value ranges"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-order-lifecycle",
+      "persona": "exec",
+      "pillar": "authored",
+      "kind": "lifecycle",
+      "difficulty": "easy",
+      "request": "Order status lifecycle for the partner integration guide, so partners know which statuses they will see.",
+      "input": {
+        "brief": [
+          "States: Pending, Paid, Payment failed, Picking, Ready, Out for delivery, Delivered, Cancelled, Refunded.",
+          "Transitions: Pending to Paid (payment captured); Pending to Payment failed (payment declined or timed out); Payment failed to Pending (shopper retries with another card, within 30 minutes); Payment failed to Cancelled (30 minutes without retry, by the system); Paid to Picking (store starts picking); Picking to Ready (all items picked or substituted); Ready to Out for delivery (driver collects); Out for delivery to Delivered (driver confirms); Paid or Picking to Cancelled (shopper cancels, triggers refund); Cancelled to Refunded (refund completed, if a payment was captured).",
+          "Partners see every state; only Delivered, Cancelled and Refunded are final."
+        ]
+      },
+      "audiences": ["external"],
+      "keyQuestion": "Which statuses can an order have, which are final, and what moves it between them?",
+      "mustShow": [
+        "a start point and the three final states marked",
+        "states as nouns or adjectives",
+        "every transition labelled with its event",
+        "who triggers it (shopper, system, store, driver) where stated",
+        "the 30-minute timeout",
+        "no internal service names"
+      ],
+      "bakeoff": "authored"
+    },
+    {
+      "id": "auth-return-blueprint",
+      "persona": "business",
+      "pillar": "authored",
+      "kind": "service-blueprint",
+      "difficulty": "hard",
+      "request": "Service blueprint for returning an item, with the pain points we heard in customer interviews.",
+      "input": {
+        "brief": [
+          "Stages: request return, pack and drop off, refund.",
+          "Customer actions: opens the order in the app and picks items and a reason; prints a label or shows a QR code; drops the parcel at a partner shop; waits for the refund.",
+          "Front stage: app return screen; partner shop counter; refund email.",
+          "Back stage: return label created by the carrier integration; warehouse receives and inspects the parcel (2 to 5 days); support agent handles disputes.",
+          "Support systems: order system, carrier API, payment provider (refund).",
+          "Pain points: no printer at home (stage 2); no update between drop-off and refund (stage 3, average 9 days); disputes need a phone call.",
+          "Opportunities: QR code by default; status push at warehouse receipt; refund on drop-off scan for trusted customers.",
+          "Owners: app team (stage 1), logistics (stage 2), finance (stage 3)."
+        ]
+      },
+      "audiences": ["business"],
+      "keyQuestion": "Where does the return experience hurt, and which team owns that stage?",
+      "mustShow": [
+        "stages as columns",
+        "customer actions, front stage, back stage and support systems as rows",
+        "the line of visibility",
+        "pain points and opportunities marked on their stage",
+        "owners per stage"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-bank-capabilities",
+      "persona": "exec",
+      "pillar": "authored",
+      "kind": "capability-map",
+      "difficulty": "easy",
+      "request": "Capability map of the retail bank for the strategy deck, coloured by how much we plan to invest.",
+      "input": {
+        "brief": [
+          "Level 1 and level 2 capabilities:",
+          "Customer management: onboarding and KYC (high investment), customer data (medium), complaints (low).",
+          "Products: current accounts (low), savings (low), cards (medium), personal loans (high), mortgages (medium).",
+          "Channels: mobile app (high), web banking (medium), branches (low), contact centre (medium).",
+          "Risk and compliance: credit risk (medium), fraud detection (high), regulatory reporting (medium).",
+          "Operations: payments processing (medium), collections (low), document management (low).",
+          "Takeaway: investment goes to onboarding, lending, mobile and fraud."
+        ]
+      },
+      "audiences": ["exec"],
+      "keyQuestion": "Where is the bank putting its money?",
+      "mustShow": [
+        "five level 1 blocks with their level 2 capabilities inside",
+        "a heat colour per capability with a legend (high, medium, low)",
+        "no process steps or systems",
+        "a takeaway title",
+        "fits a 16:9 slide"
+      ],
+      "bakeoff": "chart-framework"
+    },
+    {
+      "id": "auth-subscription-kpis",
+      "persona": "exec",
+      "pillar": "authored",
+      "kind": "kpi-tree",
+      "difficulty": "easy",
+      "request": "KPI tree for the subscription product: north star, its drivers, owners and where we stand against target.",
+      "input": {
+        "brief": [
+          "North star: weekly active subscribers, 182k now, target 220k.",
+          "Drivers: new subscribers per week (4.1k, target 5k, owner growth); retention at 90 days (71%, target 78%, owner product); reactivations per week (0.9k, target 1.2k, owner CRM).",
+          "Inputs under new subscribers: trial starts (12k, target 14k), trial conversion (34%, target 36%).",
+          "Inputs under retention: weekly sessions per subscriber (3.2, target 3.8), support tickets per 1k subscribers (14, target 10, lower is better).",
+          "Takeaway: retention is the biggest gap."
+        ]
+      },
+      "audiences": ["exec"],
+      "keyQuestion": "Which driver is furthest from target, and who owns it?",
+      "mustShow": [
+        "north star at the root",
+        "drivers and inputs as a tree",
+        "current against target on every node",
+        "status colour per node with a legend",
+        "owners",
+        "lower-is-better marked for support tickets",
+        "takeaway title"
+      ],
+      "bakeoff": "chart-framework"
+    },
+    {
+      "id": "auth-incident-raci",
+      "persona": "business",
+      "pillar": "authored",
+      "kind": "org-raci",
+      "difficulty": "easy",
+      "request": "RACI for our incident response, for the operations handbook.",
+      "input": {
+        "brief": [
+          "Roles: on-call engineer, incident commander, service owner, communications lead, head of operations.",
+          "Activities and assignments: detect and acknowledge (on-call R and A); open incident and set severity (incident commander A, on-call R); diagnose and mitigate (on-call R, service owner A, incident commander C); customer and status page updates (communications lead R, incident commander A, head of operations I); decide on rollback (service owner R, incident commander A); close incident (incident commander R and A, all others I); write the post-incident review (service owner R, incident commander A, head of operations I).",
+          "Rule: exactly one A per activity."
+        ]
+      },
+      "audiences": ["ops"],
+      "keyQuestion": "Who is accountable for each step of an incident?",
+      "mustShow": [
+        "roles as columns, activities as rows in order",
+        "R, A, C, I letters, visually distinct",
+        "exactly one A per row (checked)",
+        "a legend for the letters"
+      ],
+      "bakeoff": null
+    },
+    {
+      "id": "auth-https-learner",
+      "persona": "educator",
+      "pillar": "authored",
+      "kind": "authored-sequence",
+      "difficulty": "easy",
+      "request": "For a first-year class: what happens between typing a web address and seeing the page?",
+      "input": {
+        "brief": [
+          "Participants: browser, DNS resolver, web server.",
+          "Steps: browser asks the resolver for the address of the name; resolver answers with an IP address; browser opens a connection and does the TLS handshake (agree on keys, check the certificate); browser sends the HTTP request; server sends the HTML; browser asks for the images and styles it needs; browser draws the page.",
+          "Learner level: no jargon without a one-line explanation; at most 8 steps; numbered."
+        ]
+      },
+      "audiences": ["learner"],
+      "keyQuestion": "In what order do the browser, DNS and server talk, and why?",
+      "mustShow": [
+        "three participants",
+        "numbered steps, at most 8",
+        "each technical term explained on first use (DNS, TLS, HTTP)",
+        "the outcome: the page is drawn"
+      ],
+      "bakeoff": null
+    }
+  ]
+}

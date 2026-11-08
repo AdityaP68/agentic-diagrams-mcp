@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "doubly-linked-list",
+ "params": {
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 9,
+  "removed": []
+ },
+ "warnings": [],
+ "model": {
+  "kind": "doubly-linked-list",
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ }
+}

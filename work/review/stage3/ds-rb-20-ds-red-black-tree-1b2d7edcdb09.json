@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "red-black-tree",
+ "params": {
+  "keys": [
+   1,
+   8,
+   15,
+   22,
+   29,
+   36,
+   2,
+   9,
+   16,
+   23,
+   30,
+   37,
+   3,
+   10,
+   17,
+   24,
+   31,
+   38,
+   4,
+   11
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 20,
+  "height": 5,
+  "blackHeight": 3
+ },
+ "warnings": [],
+ "model": {
+  "kind": "red-black-tree",
+  "nodes": [
+   {
+    "key": 22,
+    "left": 1,
+    "right": 12,
+    "red": false
+   },
+   {
+    "key": 8,
+    "left": 2,
+    "right": 6,
+    "red": false
+   },
+   {
+    "key": 2,
+    "left": 3,
+    "right": 4,
+    "red": true
+   },
+   {
+    "key": 1,
+    "left": -1,
+    "right": -1,
+    "red": false
+   },
+   {
+    "key": 3,
+    "left": -1,
+    "right": 5,
+    "red": false
+   },
+   {
+    "key": 4,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 15,
+    "left": 7,
+    "right": 10,
+    "red": true
+   },
+   {
+    "key": 10,
+    "left": 8,
+    "right": 9,
+    "red": false
+   },
+   {
+    "key": 9,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 11,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 16,
+    "left": -1,
+    "right": 11,
+    "red": false
+   },
+   {
+    "key": 17,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 29,
+    "left": 13,
+    "right": 15,
+    "red": false
+   },
+   {
+    "key": 23,
+    "left": -1,
+    "right": 14,
+    "red": false
+   },
+   {
+    "key": 24,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 36,
+    "left": 16,
+    "right": 18,
+    "red": true
+   },
+   {
+    "key": 30,
+    "left": -1,
+    "right": 17,
+    "red": false
+   },
+   {
+    "key": 31,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 37,
+    "left": -1,
+    "right": 19,
+    "red": false
+   },
+   {
+    "key": 38,
+    "left": -1,
+    "right": -1,
+    "red": true
+   }
+  ],
+  "root": 0
+ }
+}

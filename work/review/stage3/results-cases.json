@@ -1,0 +1,1376 @@
+[
+ {
+  "id": "ot-gantt-hard",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 469,
+  "argBytes": 7837,
+  "textChars": 624,
+  "files": [
+   "ot-gantt-hard-gantt-b8c942c4ebdc.json",
+   "ot-gantt-hard-gantt-b8c942c4ebdc.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ot-gantt-hard-gantt-b8c942c4ebdc.png",
+    "w": 912,
+    "h": 2783
+   }
+  ],
+  "stats": {
+   "drawn": 72,
+   "width": 912,
+   "height": 2783,
+   "truncatedLabels": 0,
+   "pngWidth": 912,
+   "pngHeight": 2783,
+   "durationMs": 465
+  },
+  "text": "{\"kind\":\"gantt\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-gantt-hard-gantt-b8c942c4ebdc.svg\",\"bytes\":36579},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-gantt-hard-gantt-b8c942c4ebdc.json\",\"bytes\":13635},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-gantt-hard-gantt-b8c942c4ebdc.png\",\"bytes\":341051}],\"stats\":{\"drawn\":72,\"width\":912,\"height\":2783,\"truncatedLabels\":0,\"pngWidth\":912,\"pngHeight\":2783,\"durationMs\":465}}"
+ },
+ {
+  "id": "ot-timeline-hard",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 330,
+  "argBytes": 2700,
+  "textChars": 644,
+  "files": [
+   "ot-timeline-hard-timeline-f8843d0ec38f.json",
+   "ot-timeline-hard-timeline-f8843d0ec38f.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ot-timeline-hard-timeline-f8843d0ec38f.png",
+    "w": 542,
+    "h": 1186
+   }
+  ],
+  "stats": {
+   "drawn": 14,
+   "width": 542,
+   "height": 1186,
+   "truncatedLabels": 0,
+   "pngWidth": 542,
+   "pngHeight": 1186,
+   "durationMs": 329
+  },
+  "text": "{\"kind\":\"timeline\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-timeline-hard-timeline-f8843d0ec38f.svg\",\"bytes\":12092},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-timeline-hard-timeline-f8843d0ec38f.json\",\"bytes\":3183},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-timeline-hard-timeline-f8843d0ec38f.png\",\"bytes\":173747}],\"stats\":{\"drawn\":14,\"width\":542,\"height\":1186,\"truncatedLabels\":0,\"pngWidth\":542,\"pngHeight\":1186,\"durationMs\":329}}"
+ },
+ {
+  "id": "ot-railroad-hard",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 283,
+  "argBytes": 1274,
+  "textChars": 643,
+  "files": [
+   "ot-railroad-hard-railroad-3f14471ad3ca.json",
+   "ot-railroad-hard-railroad-3f14471ad3ca.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ot-railroad-hard-railroad-3f14471ad3ca.png",
+    "w": 1407,
+    "h": 386
+   }
+  ],
+  "stats": {
+   "drawn": 20,
+   "width": 1407,
+   "height": 386,
+   "truncatedLabels": 0,
+   "pngWidth": 1407,
+   "pngHeight": 386,
+   "durationMs": 282
+  },
+  "text": "{\"kind\":\"railroad\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-railroad-hard-railroad-3f14471ad3ca.svg\",\"bytes\":10468},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-railroad-hard-railroad-3f14471ad3ca.json\",\"bytes\":3877},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-railroad-hard-railroad-3f14471ad3ca.png\",\"bytes\":31031}],\"stats\":{\"drawn\":20,\"width\":1407,\"height\":386,\"truncatedLabels\":0,\"pngWidth\":1407,\"pngHeight\":386,\"durationMs\":282}}"
+ },
+ {
+  "id": "ot-roadmap-gantt",
+  "tool": "export_mermaid",
+  "ok": true,
+  "err": "",
+  "ms": 5,
+  "argBytes": 1446,
+  "textChars": 1147,
+  "files": [
+   "ot-roadmap-gantt-2f54b9d20a1b.mmd"
+  ],
+  "pngs": [],
+  "warnings": [
+   "12 text(s) had characters substituted (no escape in that context)"
+  ],
+  "truncated": [],
+  "stats": {
+   "sections": 2,
+   "tasks": 12
+  },
+  "text": "{\"type\":\"roadmap\",\"mermaidType\":\"gantt\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-roadmap-gantt-2f54b9d20a1b.mmd\",\"bytes\":1072,\"lines\":17,\"preview\":\"gantt\\n    title Platform program 2026\\n    dateFormat YYYY-MM-DD\\n    section Discovery and research\\n        Discovery workstream item 1 long task description :t0, 2026-01-05, 5d\\n        Discovery workstream item 2 long task description :t1, 2026-01-12, 8d\\n        Discovery workstream item 3 long task description :t2, 2026-01-19, 11d\\n        Discovery workstream item 4 long task description :t3, 2026-01-26, 14d\\n        Discovery workstream item 5 long task description :t4, 2026-02-02, 17d\\n        Discovery workstream item 6 long task description :t5, 2026-02-09, 20d\\n    section Platform engineering\\n        Platform workstream item 1 long task description :t6, 2026-01-13, 5d\\n...\",\"stats\":{\"sections\":2,\"tasks\":12},\"warnings\":[\"12 text(s) had characters substituted (no escape in that context)\"],\"truncated\":[],\"validate\":{\"ok\":true,\"checker\":\"structural-subset (not Mermaid itself; syntax pinned to Mermaid 11.4)\",\"issues\":[]}}"
+ },
+ {
+  "id": "ot-roadmap-tl",
+  "tool": "export_mermaid",
+  "ok": true,
+  "err": "",
+  "ms": 3,
+  "argBytes": 166,
+  "textChars": 521,
+  "files": [
+   "ot-roadmap-tl-203927c48131.mmd"
+  ],
+  "pngs": [],
+  "warnings": [
+   "1 text(s) had characters substituted (no escape in that context)"
+  ],
+  "truncated": [],
+  "stats": {
+   "events": 2
+  },
+  "text": "{\"type\":\"roadmap\",\"mermaidType\":\"timeline\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ot-roadmap-tl-203927c48131.mmd\",\"bytes\":83,\"lines\":4,\"preview\":\"timeline\\n    title History\\n    2021 : Kickoff\\n    Q3 2022 : Public beta with colon\\n\",\"stats\":{\"events\":2},\"warnings\":[\"1 text(s) had characters substituted (no escape in that context)\"],\"truncated\":[],\"validate\":{\"ok\":true,\"checker\":\"structural-subset (not Mermaid itself; syntax pinned to Mermaid 11.4)\",\"issues\":[]}}"
+ },
+ {
+  "id": "ds-array",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 193,
+  "argBytes": 191,
+  "textChars": 640,
+  "files": [
+   "ds-array-ds-array-2fd9d8c69494.json",
+   "ds-array-ds-array-2fd9d8c69494.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-array-ds-array-2fd9d8c69494.png",
+    "w": 512,
+    "h": 105
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 12,
+   "width": 512,
+   "height": 105,
+   "pngWidth": 512,
+   "pngHeight": 105,
+   "durationMs": 192
+  },
+  "summary": {
+   "size": 12,
+   "removed": []
+  },
+  "text": "{\"kind\":\"array\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-array-ds-array-2fd9d8c69494.svg\",\"bytes\":5287},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-array-ds-array-2fd9d8c69494.json\",\"bytes\":750},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-array-ds-array-2fd9d8c69494.png\",\"bytes\":5368}],\"summary\":{\"size\":12,\"removed\":[]},\"warnings\":[],\"stats\":{\"drawn\":12,\"width\":512,\"height\":105,\"pngWidth\":512,\"pngHeight\":105,\"durationMs\":192}}"
+ },
+ {
+  "id": "ds-sll",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 196,
+  "argBytes": 151,
+  "textChars": 682,
+  "files": [
+   "ds-sll-ds-singly-linked-list-0db12aebe5ac.json",
+   "ds-sll-ds-singly-linked-list-0db12aebe5ac.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-sll-ds-singly-linked-list-0db12aebe5ac.png",
+    "w": 638,
+    "h": 82
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 7,
+   "width": 638,
+   "height": 82,
+   "pngWidth": 638,
+   "pngHeight": 82,
+   "durationMs": 194
+  },
+  "summary": {
+   "size": 7,
+   "removed": []
+  },
+  "text": "{\"kind\":\"singly-linked-list\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-sll-ds-singly-linked-list-0db12aebe5ac.svg\",\"bytes\":4448},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-sll-ds-singly-linked-list-0db12aebe5ac.json\",\"bytes\":444},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-sll-ds-singly-linked-list-0db12aebe5ac.png\",\"bytes\":3597}],\"summary\":{\"size\":7,\"removed\":[]},\"warnings\":[],\"stats\":{\"drawn\":7,\"width\":638,\"height\":82,\"pngWidth\":638,\"pngHeight\":82,\"durationMs\":194}}"
+ },
+ {
+  "id": "ds-dll",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 207,
+  "argBytes": 85,
+  "textChars": 684,
+  "files": [
+   "ds-dll-ds-doubly-linked-list-db37e8c5fb3f.json",
+   "ds-dll-ds-doubly-linked-list-db37e8c5fb3f.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-dll-ds-doubly-linked-list-db37e8c5fb3f.png",
+    "w": 1020,
+    "h": 82
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 9,
+   "width": 1020,
+   "height": 82,
+   "pngWidth": 1020,
+   "pngHeight": 82,
+   "durationMs": 206
+  },
+  "summary": {
+   "size": 9,
+   "removed": []
+  },
+  "text": "{\"kind\":\"doubly-linked-list\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-dll-ds-doubly-linked-list-db37e8c5fb3f.svg\",\"bytes\":8655},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-dll-ds-doubly-linked-list-db37e8c5fb3f.json\",\"bytes\":366},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-dll-ds-doubly-linked-list-db37e8c5fb3f.png\",\"bytes\":5861}],\"summary\":{\"size\":9,\"removed\":[]},\"warnings\":[],\"stats\":{\"drawn\":9,\"width\":1020,\"height\":82,\"pngWidth\":1020,\"pngHeight\":82,\"durationMs\":206}}"
+ },
+ {
+  "id": "ds-cll",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 204,
+  "argBytes": 81,
+  "textChars": 692,
+  "files": [
+   "ds-cll-ds-circular-linked-list-444b393f24ae.json",
+   "ds-cll-ds-circular-linked-list-444b393f24ae.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-cll-ds-circular-linked-list-444b393f24ae.png",
+    "w": 560,
+    "h": 104
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 6,
+   "width": 560,
+   "height": 104,
+   "pngWidth": 560,
+   "pngHeight": 104,
+   "durationMs": 204
+  },
+  "summary": {
+   "size": 6,
+   "removed": []
+  },
+  "text": "{\"kind\":\"circular-linked-list\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-cll-ds-circular-linked-list-444b393f24ae.svg\",\"bytes\":4011},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-cll-ds-circular-linked-list-444b393f24ae.json\",\"bytes\":334},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-cll-ds-circular-linked-list-444b393f24ae.png\",\"bytes\":3429}],\"summary\":{\"size\":6,\"removed\":[]},\"warnings\":[],\"stats\":{\"drawn\":6,\"width\":560,\"height\":104,\"pngWidth\":560,\"pngHeight\":104,\"durationMs\":204}}"
+ },
+ {
+  "id": "ds-stack",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 189,
+  "argBytes": 131,
+  "textChars": 639,
+  "files": [
+   "ds-stack-ds-stack-7bf691950356.json",
+   "ds-stack-ds-stack-7bf691950356.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-stack-ds-stack-7bf691950356.png",
+    "w": 150,
+    "h": 158
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 4,
+   "width": 150,
+   "height": 158,
+   "pngWidth": 150,
+   "pngHeight": 158,
+   "durationMs": 189
+  },
+  "summary": {
+   "size": 4,
+   "removed": [
+    4
+   ]
+  },
+  "text": "{\"kind\":\"stack\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-stack-ds-stack-7bf691950356.svg\",\"bytes\":1531},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-stack-ds-stack-7bf691950356.json\",\"bytes\":399},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-stack-ds-stack-7bf691950356.png\",\"bytes\":2647}],\"summary\":{\"size\":4,\"removed\":[4]},\"warnings\":[],\"stats\":{\"drawn\":4,\"width\":150,\"height\":158,\"pngWidth\":150,\"pngHeight\":158,\"durationMs\":189}}"
+ },
+ {
+  "id": "ds-queue",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 193,
+  "argBytes": 157,
+  "textChars": 641,
+  "files": [
+   "ds-queue-ds-queue-842e2d9d636f.json",
+   "ds-queue-ds-queue-842e2d9d636f.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-queue-ds-queue-842e2d9d636f.png",
+    "w": 120,
+    "h": 101
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 2,
+   "width": 120,
+   "height": 101,
+   "pngWidth": 120,
+   "pngHeight": 101,
+   "durationMs": 192
+  },
+  "summary": {
+   "size": 2,
+   "removed": [
+    "a"
+   ]
+  },
+  "text": "{\"kind\":\"queue\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-queue-ds-queue-842e2d9d636f.svg\",\"bytes\":1183},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-queue-ds-queue-842e2d9d636f.json\",\"bytes\":436},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-queue-ds-queue-842e2d9d636f.png\",\"bytes\":1743}],\"summary\":{\"size\":2,\"removed\":[\"a\"]},\"warnings\":[],\"stats\":{\"drawn\":2,\"width\":120,\"height\":101,\"pngWidth\":120,\"pngHeight\":101,\"durationMs\":192}}"
+ },
+ {
+  "id": "ds-deque",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 208,
+  "argBytes": 160,
+  "textChars": 639,
+  "files": [
+   "ds-deque-ds-deque-15e85c729bf1.json",
+   "ds-deque-ds-deque-15e85c729bf1.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-deque-ds-deque-15e85c729bf1.png",
+    "w": 120,
+    "h": 101
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 2,
+   "width": 120,
+   "height": 101,
+   "pngWidth": 120,
+   "pngHeight": 101,
+   "durationMs": 206
+  },
+  "summary": {
+   "size": 2,
+   "removed": [
+    1
+   ]
+  },
+  "text": "{\"kind\":\"deque\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-deque-ds-deque-15e85c729bf1.svg\",\"bytes\":1183},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-deque-ds-deque-15e85c729bf1.json\",\"bytes\":433},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-deque-ds-deque-15e85c729bf1.png\",\"bytes\":1762}],\"summary\":{\"size\":2,\"removed\":[1]},\"warnings\":[],\"stats\":{\"drawn\":2,\"width\":120,\"height\":101,\"pngWidth\":120,\"pngHeight\":101,\"durationMs\":206}}"
+ },
+ {
+  "id": "ds-bst-31",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 240,
+  "argBytes": 137,
+  "textChars": 636,
+  "files": [
+   "ds-bst-31-ds-bst-0caaec1bc1dc.json",
+   "ds-bst-31-ds-bst-0caaec1bc1dc.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-bst-31-ds-bst-0caaec1bc1dc.png",
+    "w": 834,
+    "h": 286
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 31,
+   "width": 834,
+   "height": 286,
+   "pngWidth": 834,
+   "pngHeight": 286,
+   "durationMs": 239
+  },
+  "summary": {
+   "size": 31,
+   "height": 5
+  },
+  "text": "{\"kind\":\"bst\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-31-ds-bst-0caaec1bc1dc.svg\",\"bytes\":14004},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-31-ds-bst-0caaec1bc1dc.json\",\"bytes\":2225},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-31-ds-bst-0caaec1bc1dc.png\",\"bytes\":16763}],\"summary\":{\"size\":31,\"height\":5},\"warnings\":[],\"stats\":{\"drawn\":31,\"width\":834,\"height\":286,\"pngWidth\":834,\"pngHeight\":286,\"durationMs\":239}}"
+ },
+ {
+  "id": "ds-bst-25",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 238,
+  "argBytes": 127,
+  "textChars": 636,
+  "files": [
+   "ds-bst-25-ds-bst-9bb0b4b5b390.json",
+   "ds-bst-25-ds-bst-9bb0b4b5b390.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-bst-25-ds-bst-9bb0b4b5b390.png",
+    "w": 681,
+    "h": 286
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 25,
+   "width": 681,
+   "height": 286,
+   "pngWidth": 681,
+   "pngHeight": 286,
+   "durationMs": 237
+  },
+  "summary": {
+   "size": 25,
+   "height": 5
+  },
+  "text": "{\"kind\":\"bst\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-25-ds-bst-9bb0b4b5b390.svg\",\"bytes\":11310},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-25-ds-bst-9bb0b4b5b390.json\",\"bytes\":1851},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-bst-25-ds-bst-9bb0b4b5b390.png\",\"bytes\":15952}],\"summary\":{\"size\":25,\"height\":5},\"warnings\":[],\"stats\":{\"drawn\":25,\"width\":681,\"height\":286,\"pngWidth\":681,\"pngHeight\":286,\"durationMs\":237}}"
+ },
+ {
+  "id": "ds-avl-27",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 255,
+  "argBytes": 130,
+  "textChars": 671,
+  "files": [
+   "ds-avl-27-ds-avl-tree-d1477a795269.json",
+   "ds-avl-27-ds-avl-tree-d1477a795269.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-avl-27-ds-avl-tree-d1477a795269.png",
+    "w": 732,
+    "h": 336
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 27,
+   "width": 732,
+   "height": 336,
+   "pngWidth": 732,
+   "pngHeight": 336,
+   "durationMs": 255
+  },
+  "summary": {
+   "size": 27,
+   "height": 5,
+   "rotations": 22
+  },
+  "text": "{\"kind\":\"avl-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-avl-27-ds-avl-tree-d1477a795269.svg\",\"bytes\":15484},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-avl-27-ds-avl-tree-d1477a795269.json\",\"bytes\":2318},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-avl-27-ds-avl-tree-d1477a795269.png\",\"bytes\":20036}],\"summary\":{\"size\":27,\"height\":5,\"rotations\":22},\"warnings\":[],\"stats\":{\"drawn\":27,\"width\":732,\"height\":336,\"pngWidth\":732,\"pngHeight\":336,\"durationMs\":255}}"
+ },
+ {
+  "id": "ds-rb",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 203,
+  "argBytes": 79,
+  "textChars": 679,
+  "files": [
+   "ds-rb-ds-red-black-tree-095ce7998467.json",
+   "ds-rb-ds-red-black-tree-095ce7998467.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-rb-ds-red-black-tree-095ce7998467.png",
+    "w": 222,
+    "h": 230
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 7,
+   "width": 222,
+   "height": 230,
+   "pngWidth": 222,
+   "pngHeight": 230,
+   "durationMs": 202
+  },
+  "summary": {
+   "size": 7,
+   "height": 4,
+   "blackHeight": 2
+  },
+  "text": "{\"kind\":\"red-black-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-ds-red-black-tree-095ce7998467.svg\",\"bytes\":3407},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-ds-red-black-tree-095ce7998467.json\",\"bytes\":846},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-ds-red-black-tree-095ce7998467.png\",\"bytes\":6384}],\"summary\":{\"size\":7,\"height\":4,\"blackHeight\":2},\"warnings\":[],\"stats\":{\"drawn\":7,\"width\":222,\"height\":230,\"pngWidth\":222,\"pngHeight\":230,\"durationMs\":202}}"
+ },
+ {
+  "id": "ds-rb-20",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 205,
+  "argBytes": 117,
+  "textChars": 692,
+  "files": [
+   "ds-rb-20-ds-red-black-tree-1b2d7edcdb09.json",
+   "ds-rb-20-ds-red-black-tree-1b2d7edcdb09.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-rb-20-ds-red-black-tree-1b2d7edcdb09.png",
+    "w": 554,
+    "h": 286
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 20,
+   "width": 554,
+   "height": 286,
+   "pngWidth": 554,
+   "pngHeight": 286,
+   "durationMs": 205
+  },
+  "summary": {
+   "size": 20,
+   "height": 5,
+   "blackHeight": 3
+  },
+  "text": "{\"kind\":\"red-black-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-20-ds-red-black-tree-1b2d7edcdb09.svg\",\"bytes\":9722},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-20-ds-red-black-tree-1b2d7edcdb09.json\",\"bytes\":1908},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-rb-20-ds-red-black-tree-1b2d7edcdb09.png\",\"bytes\":16526}],\"summary\":{\"size\":20,\"height\":5,\"blackHeight\":3},\"warnings\":[],\"stats\":{\"drawn\":20,\"width\":554,\"height\":286,\"pngWidth\":554,\"pngHeight\":286,\"durationMs\":205}}"
+ },
+ {
+  "id": "ds-heap",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 213,
+  "argBytes": 109,
+  "textChars": 649,
+  "files": [
+   "ds-heap-ds-heap-d2d07bc41347.json",
+   "ds-heap-ds-heap-d2d07bc41347.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-heap-ds-heap-d2d07bc41347.png",
+    "w": 439,
+    "h": 311
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 22,
+   "width": 439,
+   "height": 311,
+   "pngWidth": 439,
+   "pngHeight": 311,
+   "durationMs": 211
+  },
+  "summary": {
+   "size": 11,
+   "type": "min",
+   "extracted": []
+  },
+  "text": "{\"kind\":\"heap\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-heap-ds-heap-d2d07bc41347.svg\",\"bytes\":9286},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-heap-ds-heap-d2d07bc41347.json\",\"bytes\":442},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-heap-ds-heap-d2d07bc41347.png\",\"bytes\":12612}],\"summary\":{\"size\":11,\"type\":\"min\",\"extracted\":[]},\"warnings\":[],\"stats\":{\"drawn\":22,\"width\":439,\"height\":311,\"pngWidth\":439,\"pngHeight\":311,\"durationMs\":211}}"
+ },
+ {
+  "id": "ds-trie",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 210,
+  "argBytes": 138,
+  "textChars": 635,
+  "files": [
+   "ds-trie-ds-trie-59efdeb46fab.json",
+   "ds-trie-ds-trie-59efdeb46fab.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-trie-ds-trie-59efdeb46fab.png",
+    "w": 446,
+    "h": 342
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 25,
+   "width": 446,
+   "height": 342,
+   "pngWidth": 446,
+   "pngHeight": 342,
+   "durationMs": 209
+  },
+  "summary": {
+   "words": 13,
+   "nodes": 25
+  },
+  "text": "{\"kind\":\"trie\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-trie-ds-trie-59efdeb46fab.svg\",\"bytes\":12790},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-trie-ds-trie-59efdeb46fab.json\",\"bytes\":2180},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-trie-ds-trie-59efdeb46fab.png\",\"bytes\":17604}],\"summary\":{\"words\":13,\"nodes\":25},\"warnings\":[],\"stats\":{\"drawn\":25,\"width\":446,\"height\":342,\"pngWidth\":446,\"pngHeight\":342,\"durationMs\":209}}"
+ },
+ {
+  "id": "ds-btree",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 208,
+  "argBytes": 155,
+  "textChars": 655,
+  "files": [
+   "ds-btree-ds-b-tree-d5bed930c3d5.json",
+   "ds-btree-ds-b-tree-d5bed930c3d5.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-btree-ds-b-tree-d5bed930c3d5.png",
+    "w": 899,
+    "h": 254
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 16,
+   "width": 899,
+   "height": 254,
+   "pngWidth": 899,
+   "pngHeight": 254,
+   "durationMs": 208
+  },
+  "summary": {
+   "keys": 30,
+   "nodes": 16,
+   "height": 4
+  },
+  "text": "{\"kind\":\"b-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-btree-ds-b-tree-d5bed930c3d5.svg\",\"bytes\":9596},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-btree-ds-b-tree-d5bed930c3d5.json\",\"bytes\":1707},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-btree-ds-b-tree-d5bed930c3d5.png\",\"bytes\":18436}],\"summary\":{\"keys\":30,\"nodes\":16,\"height\":4},\"warnings\":[],\"stats\":{\"drawn\":16,\"width\":899,\"height\":254,\"pngWidth\":899,\"pngHeight\":254,\"durationMs\":208}}"
+ },
+ {
+  "id": "ds-segtree",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 214,
+  "argBytes": 114,
+  "textChars": 692,
+  "files": [
+   "ds-segtree-ds-segment-tree-06e2ab392deb.json",
+   "ds-segtree-ds-segment-tree-06e2ab392deb.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-segtree-ds-segment-tree-06e2ab392deb.png",
+    "w": 570,
+    "h": 270
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 15,
+   "width": 570,
+   "height": 270,
+   "pngWidth": 570,
+   "pngHeight": 270,
+   "durationMs": 212
+  },
+  "summary": {
+   "leaves": 8,
+   "nodes": 15,
+   "queryResult": 24
+  },
+  "text": "{\"kind\":\"segment-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-segtree-ds-segment-tree-06e2ab392deb.svg\",\"bytes\":8818},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-segtree-ds-segment-tree-06e2ab392deb.json\",\"bytes\":1664},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-segtree-ds-segment-tree-06e2ab392deb.png\",\"bytes\":15839}],\"summary\":{\"leaves\":8,\"nodes\":15,\"queryResult\":24},\"warnings\":[],\"stats\":{\"drawn\":15,\"width\":570,\"height\":270,\"pngWidth\":570,\"pngHeight\":270,\"durationMs\":212}}"
+ },
+ {
+  "id": "ds-graph12",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 235,
+  "argBytes": 746,
+  "textChars": 732,
+  "files": [
+   "ds-graph12-ds-graph-86d5d3132e52.json",
+   "ds-graph12-ds-graph-86d5d3132e52.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-graph12-ds-graph-86d5d3132e52.png",
+    "w": 328,
+    "h": 354
+   }
+  ],
+  "warnings": [
+   "params.edges[14]: duplicate edge ignored",
+   "params.edges[17]: duplicate edge ignored"
+  ],
+  "stats": {
+   "drawn": 12,
+   "width": 328,
+   "height": 354,
+   "pngWidth": 328,
+   "pngHeight": 354,
+   "durationMs": 234
+  },
+  "summary": {
+   "nodes": 12,
+   "edges": 18
+  },
+  "text": "{\"kind\":\"graph\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-graph12-ds-graph-86d5d3132e52.svg\",\"bytes\":9604},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-graph12-ds-graph-86d5d3132e52.json\",\"bytes\":2682},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-graph12-ds-graph-86d5d3132e52.png\",\"bytes\":19194}],\"summary\":{\"nodes\":12,\"edges\":18},\"warnings\":[\"params.edges[14]: duplicate edge ignored\",\"params.edges[17]: duplicate edge ignored\"],\"stats\":{\"drawn\":12,\"width\":328,\"height\":354,\"pngWidth\":328,\"pngHeight\":354,\"durationMs\":234}}"
+ },
+ {
+  "id": "ds-adjlist",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 225,
+  "argBytes": 754,
+  "textChars": 684,
+  "files": [
+   "ds-adjlist-ds-adjacency-list-1c328c93d7ca.json",
+   "ds-adjlist-ds-adjacency-list-1c328c93d7ca.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-adjlist-ds-adjacency-list-1c328c93d7ca.png",
+    "w": 262,
+    "h": 524
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 32,
+   "width": 262,
+   "height": 524,
+   "pngWidth": 262,
+   "pngHeight": 524,
+   "durationMs": 225
+  },
+  "summary": {
+   "nodes": 12,
+   "edges": 20
+  },
+  "text": "{\"kind\":\"adjacency-list\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjlist-ds-adjacency-list-1c328c93d7ca.svg\",\"bytes\":13980},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjlist-ds-adjacency-list-1c328c93d7ca.json\",\"bytes\":2717},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjlist-ds-adjacency-list-1c328c93d7ca.png\",\"bytes\":23168}],\"summary\":{\"nodes\":12,\"edges\":20},\"warnings\":[],\"stats\":{\"drawn\":32,\"width\":262,\"height\":524,\"pngWidth\":262,\"pngHeight\":524,\"durationMs\":225}}"
+ },
+ {
+  "id": "ds-adjmat",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 251,
+  "argBytes": 755,
+  "textChars": 690,
+  "files": [
+   "ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.json",
+   "ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.png",
+    "w": 453,
+    "h": 392
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 144,
+   "width": 453,
+   "height": 392,
+   "pngWidth": 453,
+   "pngHeight": 392,
+   "durationMs": 251
+  },
+  "summary": {
+   "nodes": 12,
+   "edges": 20
+  },
+  "text": "{\"kind\":\"adjacency-matrix\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.svg\",\"bytes\":45704},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.json\",\"bytes\":2721},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-adjmat-ds-adjacency-matrix-a2d2e3a2df9b.png\",\"bytes\":19985}],\"summary\":{\"nodes\":12,\"edges\":20},\"warnings\":[],\"stats\":{\"drawn\":144,\"width\":453,\"height\":392,\"pngWidth\":453,\"pngHeight\":392,\"durationMs\":251}}"
+ },
+ {
+  "id": "ds-uf",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 224,
+  "argBytes": 538,
+  "textChars": 676,
+  "files": [
+   "ds-uf-ds-union-find-46a0055a334a.json",
+   "ds-uf-ds-union-find-46a0055a334a.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-uf-ds-union-find-46a0055a334a.png",
+    "w": 630,
+    "h": 332
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 48,
+   "width": 630,
+   "height": 332,
+   "pngWidth": 630,
+   "pngHeight": 332,
+   "durationMs": 223
+  },
+  "summary": {
+   "elements": 16,
+   "sets": 1,
+   "unions": 15,
+   "finds": 1
+  },
+  "text": "{\"kind\":\"union-find\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-uf-ds-union-find-46a0055a334a.svg\",\"bytes\":20267},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-uf-ds-union-find-46a0055a334a.json\",\"bytes\":1494},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-uf-ds-union-find-46a0055a334a.png\",\"bytes\":20295}],\"summary\":{\"elements\":16,\"sets\":1,\"unions\":15,\"finds\":1},\"warnings\":[],\"stats\":{\"drawn\":48,\"width\":630,\"height\":332,\"pngWidth\":630,\"pngHeight\":332,\"durationMs\":223}}"
+ },
+ {
+  "id": "ds-hash",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 216,
+  "argBytes": 127,
+  "textChars": 703,
+  "files": [
+   "ds-hash-ds-hash-table-9209c7ae92f8.json",
+   "ds-hash-ds-hash-table-9209c7ae92f8.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-hash-ds-hash-table-9209c7ae92f8.png",
+    "w": 466,
+    "h": 308
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 19,
+   "width": 466,
+   "height": 308,
+   "pngWidth": 466,
+   "pngHeight": 308,
+   "durationMs": 214
+  },
+  "summary": {
+   "stored": 12,
+   "size": 12,
+   "capacity": 7,
+   "loadFactor": 1.71,
+   "collisions": 8
+  },
+  "text": "{\"kind\":\"hash-table\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-ds-hash-table-9209c7ae92f8.svg\",\"bytes\":8468},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-ds-hash-table-9209c7ae92f8.json\",\"bytes\":725},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-ds-hash-table-9209c7ae92f8.png\",\"bytes\":13237}],\"summary\":{\"stored\":12,\"size\":12,\"capacity\":7,\"loadFactor\":1.71,\"collisions\":8},\"warnings\":[],\"stats\":{\"drawn\":19,\"width\":466,\"height\":308,\"pngWidth\":466,\"pngHeight\":308,\"durationMs\":214}}"
+ },
+ {
+  "id": "ds-hash-oa",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 202,
+  "argBytes": 172,
+  "textChars": 710,
+  "files": [
+   "ds-hash-oa-ds-hash-table-439b5ea38293.json",
+   "ds-hash-oa-ds-hash-table-439b5ea38293.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-hash-oa-ds-hash-table-439b5ea38293.png",
+    "w": 306,
+    "h": 380
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 11,
+   "width": 306,
+   "height": 380,
+   "pngWidth": 306,
+   "pngHeight": 380,
+   "durationMs": 201
+  },
+  "summary": {
+   "stored": 7,
+   "size": 7,
+   "capacity": 11,
+   "loadFactor": 0.64,
+   "collisions": 7
+  },
+  "text": "{\"kind\":\"hash-table\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-oa-ds-hash-table-439b5ea38293.svg\",\"bytes\":4680},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-oa-ds-hash-table-439b5ea38293.json\",\"bytes\":708},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-hash-oa-ds-hash-table-439b5ea38293.png\",\"bytes\":9316}],\"summary\":{\"stored\":7,\"size\":7,\"capacity\":11,\"loadFactor\":0.64,\"collisions\":7},\"warnings\":[],\"stats\":{\"drawn\":11,\"width\":306,\"height\":380,\"pngWidth\":306,\"pngHeight\":380,\"durationMs\":201}}"
+ },
+ {
+  "id": "ds-lru",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 194,
+  "argBytes": 223,
+  "textChars": 685,
+  "files": [
+   "ds-lru-ds-lru-cache-712f2baff11a.json",
+   "ds-lru-ds-lru-cache-712f2baff11a.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-lru-ds-lru-cache-712f2baff11a.png",
+    "w": 280,
+    "h": 176
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 6,
+   "width": 280,
+   "height": 176,
+   "pngWidth": 280,
+   "pngHeight": 176,
+   "durationMs": 192
+  },
+  "summary": {
+   "size": 3,
+   "hits": 1,
+   "misses": 0,
+   "evictions": 1,
+   "evicted": [
+    "b"
+   ]
+  },
+  "text": "{\"kind\":\"lru-cache\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-lru-ds-lru-cache-712f2baff11a.svg\",\"bytes\":3270},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-lru-ds-lru-cache-712f2baff11a.json\",\"bytes\":720},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-lru-ds-lru-cache-712f2baff11a.png\",\"bytes\":9130}],\"summary\":{\"size\":3,\"hits\":1,\"misses\":0,\"evictions\":1,\"evicted\":[\"b\"]},\"warnings\":[],\"stats\":{\"drawn\":6,\"width\":280,\"height\":176,\"pngWidth\":280,\"pngHeight\":176,\"durationMs\":192}}"
+ },
+ {
+  "id": "ds-skip",
+  "tool": "render_data_structure",
+  "ok": true,
+  "err": "",
+  "ms": 211,
+  "argBytes": 105,
+  "textChars": 655,
+  "files": [
+   "ds-skip-ds-skip-list-afc8dcaa69ce.json",
+   "ds-skip-ds-skip-list-afc8dcaa69ce.svg"
+  ],
+  "pngs": [
+   {
+    "file": "ds-skip-ds-skip-list-afc8dcaa69ce.png",
+    "w": 1028,
+    "h": 210
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "drawn": 28,
+   "width": 1028,
+   "height": 210,
+   "pngWidth": 1028,
+   "pngHeight": 210,
+   "durationMs": 211
+  },
+  "summary": {
+   "size": 10,
+   "levels": 4
+  },
+  "text": "{\"kind\":\"skip-list\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-skip-ds-skip-list-afc8dcaa69ce.svg\",\"bytes\":15986},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-skip-ds-skip-list-afc8dcaa69ce.json\",\"bytes\":478},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/ds-skip-ds-skip-list-afc8dcaa69ce.png\",\"bytes\":17129}],\"summary\":{\"size\":10,\"levels\":4},\"warnings\":[],\"stats\":{\"drawn\":28,\"width\":1028,\"height\":210,\"pngWidth\":1028,\"pngHeight\":210,\"durationMs\":211}}"
+ },
+ {
+  "id": "tr-bfs",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 335,
+  "argBytes": 328,
+  "textChars": 800,
+  "files": [
+   "tr-bfs-trace-bfs-dfs-trace-201673ada059.json",
+   "tr-bfs-trace-bfs-dfs-trace-201673ada059.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-bfs-trace-bfs-dfs-trace-201673ada059.png",
+    "w": 1526,
+    "h": 1210
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1526,
+   "height": 1210,
+   "pngWidth": 1526,
+   "pngHeight": 1210,
+   "durationMs": 335
+  },
+  "summary": {
+   "order": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "reachable": 10
+  },
+  "text": "{\"kind\":\"bfs-dfs-trace\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-bfs-trace-bfs-dfs-trace-201673ada059.svg\",\"bytes\":61946},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-bfs-trace-bfs-dfs-trace-201673ada059.json\",\"bytes\":5422},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-bfs-trace-bfs-dfs-trace-201673ada059.png\",\"bytes\":163330}],\"frames\":{\"total\":11,\"drawn\":11,\"indices\":[0,1,2,3,4,5,6,7,8,9,10],\"truncated\":false},\"summary\":{\"order\":[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\",\"G\",\"H\",\"I\",\"J\"],\"reachable\":10},\"warnings\":[],\"stats\":{\"width\":1526,\"height\":1210,\"pngWidth\":1526,\"pngHeight\":1210,\"durationMs\":335}}"
+ },
+ {
+  "id": "tr-dfs",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 336,
+  "argBytes": 328,
+  "textChars": 800,
+  "files": [
+   "tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.json",
+   "tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.png",
+    "w": 1526,
+    "h": 1210
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1526,
+   "height": 1210,
+   "pngWidth": 1526,
+   "pngHeight": 1210,
+   "durationMs": 335
+  },
+  "summary": {
+   "order": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "H",
+    "J",
+    "G",
+    "C",
+    "F",
+    "I"
+   ],
+   "reachable": 10
+  },
+  "text": "{\"kind\":\"bfs-dfs-trace\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.svg\",\"bytes\":61660},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.json\",\"bytes\":4918},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dfs-trace-bfs-dfs-trace-7cf0f9323c71.png\",\"bytes\":153292}],\"frames\":{\"total\":11,\"drawn\":11,\"indices\":[0,1,2,3,4,5,6,7,8,9,10],\"truncated\":false},\"summary\":{\"order\":[\"A\",\"B\",\"D\",\"E\",\"H\",\"J\",\"G\",\"C\",\"F\",\"I\"],\"reachable\":10},\"warnings\":[],\"stats\":{\"width\":1526,\"height\":1210,\"pngWidth\":1526,\"pngHeight\":1210,\"durationMs\":335}}"
+ },
+ {
+  "id": "tr-rec",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 449,
+  "argBytes": 88,
+  "textChars": 780,
+  "files": [
+   "tr-rec-trace-recursion-tree-a7da9e0b0044.json",
+   "tr-rec-trace-recursion-tree-a7da9e0b0044.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-rec-trace-recursion-tree-a7da9e0b0044.png",
+    "w": 1880,
+    "h": 2684
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1880,
+   "height": 2684,
+   "pngWidth": 1880,
+   "pngHeight": 2684,
+   "durationMs": 449
+  },
+  "summary": {
+   "calls": 25,
+   "depth": 6,
+   "result": "8"
+  },
+  "text": "{\"kind\":\"recursion-tree\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-rec-trace-recursion-tree-a7da9e0b0044.svg\",\"bytes\":92719},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-rec-trace-recursion-tree-a7da9e0b0044.json\",\"bytes\":7719},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-rec-trace-recursion-tree-a7da9e0b0044.png\",\"bytes\":213503}],\"frames\":{\"total\":25,\"drawn\":12,\"indices\":[0,2,4,7,9,11,13,15,17,20,22,24],\"truncated\":true},\"summary\":{\"calls\":25,\"depth\":6,\"result\":\"8\"},\"warnings\":[],\"stats\":{\"width\":1880,\"height\":2684,\"pngWidth\":1880,\"pngHeight\":2684,\"durationMs\":449}}"
+ },
+ {
+  "id": "tr-dp-edit",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 350,
+  "argBytes": 103,
+  "textChars": 757,
+  "files": [
+   "tr-dp-edit-trace-dp-table-8af6e997b553.json",
+   "tr-dp-edit-trace-dp-table-8af6e997b553.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-dp-edit-trace-dp-table-8af6e997b553.png",
+    "w": 1328,
+    "h": 950
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1328,
+   "height": 950,
+   "pngWidth": 1328,
+   "pngHeight": 950,
+   "durationMs": 348
+  },
+  "summary": {
+   "result": 3,
+   "cells": 42
+  },
+  "text": "{\"kind\":\"dp-table\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-trace-dp-table-8af6e997b553.svg\",\"bytes\":236945},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-trace-dp-table-8af6e997b553.json\",\"bytes\":11097},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-trace-dp-table-8af6e997b553.png\",\"bytes\":99297}],\"frames\":{\"total\":43,\"drawn\":12,\"indices\":[0,4,8,11,15,19,23,27,31,34,38,42],\"truncated\":true},\"summary\":{\"result\":3,\"cells\":42},\"warnings\":[],\"stats\":{\"width\":1328,\"height\":950,\"pngWidth\":1328,\"pngHeight\":950,\"durationMs\":348}}"
+ },
+ {
+  "id": "tr-dp-edit-all",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 606,
+  "argBytes": 122,
+  "textChars": 859,
+  "files": [
+   "tr-dp-edit-all-trace-dp-table-6224973c67f1.json",
+   "tr-dp-edit-all-trace-dp-table-6224973c67f1.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-dp-edit-all-trace-dp-table-6224973c67f1.png",
+    "w": 2312,
+    "h": 2126
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 2312,
+   "height": 2126,
+   "pngWidth": 2312,
+   "pngHeight": 2126,
+   "durationMs": 604
+  },
+  "summary": {
+   "result": 3,
+   "cells": 42
+  },
+  "text": "{\"kind\":\"dp-table\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-all-trace-dp-table-6224973c67f1.svg\",\"bytes\":847958},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-all-trace-dp-table-6224973c67f1.json\",\"bytes\":11307},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-edit-all-trace-dp-table-6224973c67f1.png\",\"bytes\":291368}],\"frames\":{\"total\":43,\"drawn\":43,\"indices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42],\"truncated\":false},\"summary\":{\"result\":3,\"cells\":42},\"warnings\":[],\"stats\":{\"width\":2312,\"height\":2126,\"pngWidth\":2312,\"pngHeight\":2126,\"durationMs\":604}}"
+ },
+ {
+  "id": "tr-dp-knap",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 373,
+  "argBytes": 186,
+  "textChars": 774,
+  "files": [
+   "tr-dp-knap-trace-dp-table-5195001889f8.json",
+   "tr-dp-knap-trace-dp-table-5195001889f8.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-dp-knap-trace-dp-table-5195001889f8.png",
+    "w": 1258,
+    "h": 1024
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1258,
+   "height": 1024,
+   "pngWidth": 1258,
+   "pngHeight": 1024,
+   "durationMs": 372
+  },
+  "summary": {
+   "result": 10,
+   "cells": 32,
+   "answer": "1,3"
+  },
+  "text": "{\"kind\":\"dp-table\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-knap-trace-dp-table-5195001889f8.svg\",\"bytes\":195428},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-knap-trace-dp-table-5195001889f8.json\",\"bytes\":7659},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-dp-knap-trace-dp-table-5195001889f8.png\",\"bytes\":101629}],\"frames\":{\"total\":33,\"drawn\":12,\"indices\":[0,3,6,9,12,15,17,20,23,26,29,32],\"truncated\":true},\"summary\":{\"result\":10,\"cells\":32,\"answer\":\"1,3\"},\"warnings\":[],\"stats\":{\"width\":1258,\"height\":1024,\"pngWidth\":1258,\"pngHeight\":1024,\"durationMs\":372}}"
+ },
+ {
+  "id": "tr-sort-quick",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 311,
+  "argBytes": 123,
+  "textChars": 822,
+  "files": [
+   "tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.json",
+   "tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.png",
+    "w": 976,
+    "h": 1070
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 976,
+   "height": 1070,
+   "pngWidth": 976,
+   "pngHeight": 1070,
+   "durationMs": 311
+  },
+  "summary": {
+   "comparisons": 34,
+   "moves": 10,
+   "sorted": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ]
+  },
+  "text": "{\"kind\":\"sorting-frames\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.svg\",\"bytes\":58728},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.json\",\"bytes\":3546},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-quick-trace-sorting-frames-d49bb3f5a7a8.png\",\"bytes\":82942}],\"frames\":{\"total\":9,\"drawn\":9,\"indices\":[0,1,2,3,4,5,6,7,8],\"truncated\":false},\"summary\":{\"comparisons\":34,\"moves\":10,\"sorted\":[3,6,9,10,14,21,27,38,43,55,71,82]},\"warnings\":[],\"stats\":{\"width\":976,\"height\":1070,\"pngWidth\":976,\"pngHeight\":1070,\"durationMs\":311}}"
+ },
+ {
+  "id": "tr-sort-merge",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 312,
+  "argBytes": 123,
+  "textChars": 832,
+  "files": [
+   "tr-sort-merge-trace-sorting-frames-3d52463ac03a.json",
+   "tr-sort-merge-trace-sorting-frames-3d52463ac03a.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-sort-merge-trace-sorting-frames-3d52463ac03a.png",
+    "w": 1456,
+    "h": 864
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1456,
+   "height": 864,
+   "pngWidth": 1456,
+   "pngHeight": 864,
+   "durationMs": 312
+  },
+  "summary": {
+   "comparisons": 31,
+   "moves": 44,
+   "sorted": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ]
+  },
+  "text": "{\"kind\":\"sorting-frames\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-merge-trace-sorting-frames-3d52463ac03a.svg\",\"bytes\":77586},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-merge-trace-sorting-frames-3d52463ac03a.json\",\"bytes\":3664},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-merge-trace-sorting-frames-3d52463ac03a.png\",\"bytes\":78065}],\"frames\":{\"total\":12,\"drawn\":12,\"indices\":[0,1,2,3,4,5,6,7,8,9,10,11],\"truncated\":false},\"summary\":{\"comparisons\":31,\"moves\":44,\"sorted\":[3,6,9,10,14,21,27,38,43,55,71,82]},\"warnings\":[],\"stats\":{\"width\":1456,\"height\":864,\"pngWidth\":1456,\"pngHeight\":864,\"durationMs\":312}}"
+ },
+ {
+  "id": "tr-sort-bubble",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 313,
+  "argBytes": 125,
+  "textChars": 835,
+  "files": [
+   "tr-sort-bubble-trace-sorting-frames-c87a19da5333.json",
+   "tr-sort-bubble-trace-sorting-frames-c87a19da5333.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-sort-bubble-trace-sorting-frames-c87a19da5333.png",
+    "w": 1456,
+    "h": 864
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 1456,
+   "height": 864,
+   "pngWidth": 1456,
+   "pngHeight": 864,
+   "durationMs": 312
+  },
+  "summary": {
+   "comparisons": 66,
+   "moves": 34,
+   "sorted": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    21,
+    27,
+    38,
+    43,
+    55,
+    71,
+    82
+   ]
+  },
+  "text": "{\"kind\":\"sorting-frames\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-bubble-trace-sorting-frames-c87a19da5333.svg\",\"bytes\":76486},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-bubble-trace-sorting-frames-c87a19da5333.json\",\"bytes\":4374},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-sort-bubble-trace-sorting-frames-c87a19da5333.png\",\"bytes\":78724}],\"frames\":{\"total\":12,\"drawn\":12,\"indices\":[0,1,2,3,4,5,6,7,8,9,10,11],\"truncated\":false},\"summary\":{\"comparisons\":66,\"moves\":34,\"sorted\":[3,6,9,10,14,21,27,38,43,55,71,82]},\"warnings\":[],\"stats\":{\"width\":1456,\"height\":864,\"pngWidth\":1456,\"pngHeight\":864,\"durationMs\":312}}"
+ },
+ {
+  "id": "tr-callstack",
+  "tool": "render_algorithm_trace",
+  "ok": true,
+  "err": "",
+  "ms": 285,
+  "argBytes": 86,
+  "textChars": 804,
+  "files": [
+   "tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.json",
+   "tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.svg"
+  ],
+  "pngs": [
+   {
+    "file": "tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.png",
+    "w": 823,
+    "h": 872
+   }
+  ],
+  "warnings": [],
+  "stats": {
+   "width": 823,
+   "height": 872,
+   "pngWidth": 823,
+   "pngHeight": 872,
+   "durationMs": 284
+  },
+  "summary": {
+   "events": 10,
+   "maxDepth": 5,
+   "calls": 5
+  },
+  "text": "{\"kind\":\"call-stack-snapshot\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.svg\",\"bytes\":12674},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.json\",\"bytes\":2283},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/tr-callstack-trace-call-stack-snapshot-16b1bc2f0f72.png\",\"bytes\":53127}],\"frames\":{\"total\":10,\"drawn\":10,\"indices\":[0,1,2,3,4,5,6,7,8,9],\"truncated\":false},\"summary\":{\"events\":10,\"maxDepth\":5,\"calls\":5},\"warnings\":[],\"stats\":{\"width\":823,\"height\":872,\"pngWidth\":823,\"pngHeight\":872,\"durationMs\":284}}"
+ }
+]

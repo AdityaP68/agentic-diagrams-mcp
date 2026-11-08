@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "circular-linked-list",
+ "params": {
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 6,
+  "removed": []
+ },
+ "warnings": [],
+ "model": {
+  "kind": "circular-linked-list",
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ }
+}

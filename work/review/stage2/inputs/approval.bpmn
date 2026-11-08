@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="http://example.com/review">
+  <collaboration id="collab">
+    <participant id="p_company" name="Company" processRef="purchase" />
+    <participant id="p_supplier" name="Supplier" />
+    <messageFlow id="mf_po" sourceRef="t_send_po" targetRef="p_supplier" />
+  </collaboration>
+  <process id="purchase" name="Purchase approval" isExecutable="true">
+    <laneSet id="ls">
+      <lane id="l_req" name="Requester"><flowNodeRef>start</flowNodeRef><flowNodeRef>t_submit</flowNodeRef><flowNodeRef>t_revise</flowNodeRef><flowNodeRef>g_revise</flowNodeRef><flowNodeRef>end_cancel</flowNodeRef><flowNodeRef>t_notify</flowNodeRef><flowNodeRef>end_rejected</flowNodeRef></lane>
+      <lane id="l_mgr" name="Line manager"><flowNodeRef>t_mgr</flowNodeRef><flowNodeRef>g_mgr</flowNodeRef><flowNodeRef>timer_mgr</flowNodeRef><flowNodeRef>t_escalate</flowNodeRef></lane>
+      <lane id="l_fin" name="Finance"><flowNodeRef>t_fin</flowNodeRef><flowNodeRef>g_fin</flowNodeRef></lane>
+      <lane id="l_sys" name="Procurement system"><flowNodeRef>t_budget</flowNodeRef><flowNodeRef>g_budget</flowNodeRef><flowNodeRef>g_amount</flowNodeRef><flowNodeRef>t_create_po</flowNodeRef><flowNodeRef>t_send_po</flowNodeRef><flowNodeRef>end_sent</flowNodeRef><flowNodeRef>err_po</flowNodeRef><flowNodeRef>t_manual</flowNodeRef></lane>
+    </laneSet>
+    <startEvent id="start" name="Purchase needed" />
+    <userTask id="t_submit" name="Submit purchase request" />
+    <serviceTask id="t_budget" name="Check cost centre budget" />
+    <exclusiveGateway id="g_budget" name="Within budget?" />
+    <userTask id="t_revise" name="Revise request" />
+    <exclusiveGateway id="g_revise" name="Revise or cancel?" />
+    <endEvent id="end_cancel" name="Request cancelled" />
+    <exclusiveGateway id="g_amount" name="Amount 5,000 EUR or more?" />
+    <userTask id="t_mgr" name="Approve as line manager" />
+    <boundaryEvent id="timer_mgr" name="2 working days" attachedToRef="t_mgr" cancelActivity="false"><timerEventDefinition /></boundaryEvent>
+    <userTask id="t_escalate" name="Remind and escalate" />
+    <exclusiveGateway id="g_mgr" name="Manager decision" />
+    <userTask id="t_fin" name="Approve as finance" />
+    <exclusiveGateway id="g_fin" name="Finance decision" />
+    <serviceTask id="t_create_po" name="Create purchase order" />
+    <boundaryEvent id="err_po" name="Creation failed" attachedToRef="t_create_po"><errorEventDefinition /></boundaryEvent>
+    <userTask id="t_manual" name="Create purchase order by hand" />
+    <sendTask id="t_send_po" name="Send purchase order to supplier" />
+    <endEvent id="end_sent" name="Purchase order sent" />
+    <sendTask id="t_notify" name="Notify requester of rejection" />
+    <endEvent id="end_rejected" name="Request rejected" />
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t_submit" />
+    <sequenceFlow id="f2" sourceRef="t_submit" targetRef="t_budget" />
+    <sequenceFlow id="f3" sourceRef="t_budget" targetRef="g_budget" />
+    <sequenceFlow id="f4" name="no" sourceRef="g_budget" targetRef="t_revise" />
+    <sequenceFlow id="f5" sourceRef="t_revise" targetRef="g_revise" />
+    <sequenceFlow id="f6" name="revise" sourceRef="g_revise" targetRef="t_budget" />
+    <sequenceFlow id="f7" name="cancel" sourceRef="g_revise" targetRef="end_cancel" />
+    <sequenceFlow id="f8" name="yes" sourceRef="g_budget" targetRef="t_mgr" />
+    <sequenceFlow id="f9" sourceRef="t_mgr" targetRef="g_mgr" />
+    <sequenceFlow id="f10" name="rejected" sourceRef="g_mgr" targetRef="t_notify" />
+    <sequenceFlow id="f11" name="approved" sourceRef="g_mgr" targetRef="g_amount" />
+    <sequenceFlow id="f12" name="under 5,000" sourceRef="g_amount" targetRef="t_create_po" />
+    <sequenceFlow id="f13" name="5,000 or more" sourceRef="g_amount" targetRef="t_fin" />
+    <sequenceFlow id="f14" sourceRef="t_fin" targetRef="g_fin" />
+    <sequenceFlow id="f15" name="approved" sourceRef="g_fin" targetRef="t_create_po" />
+    <sequenceFlow id="f16" name="rejected" sourceRef="g_fin" targetRef="t_notify" />
+    <sequenceFlow id="f17" sourceRef="timer_mgr" targetRef="t_escalate" />
+    <sequenceFlow id="f18" sourceRef="t_create_po" targetRef="t_send_po" />
+    <sequenceFlow id="f19" sourceRef="err_po" targetRef="t_manual" />
+    <sequenceFlow id="f20" sourceRef="t_manual" targetRef="t_send_po" />
+    <sequenceFlow id="f21" sourceRef="t_send_po" targetRef="end_sent" />
+    <sequenceFlow id="f22" sourceRef="t_notify" targetRef="end_rejected" />
+  </process>
+</definitions>

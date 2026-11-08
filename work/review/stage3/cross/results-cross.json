@@ -1,0 +1,80 @@
+[
+ {
+  "id": "x-git-flask",
+  "tool": "analyze_git",
+  "ok": true,
+  "err": "",
+  "ms": 305,
+  "argBytes": 102,
+  "textChars": 3008,
+  "files": [
+   "x-git-flask-git-728d601a2e2d.json",
+   "x-git-flask-graph-35c22344664d.dot",
+   "x-git-flask-graph-35c22344664d.svg"
+  ],
+  "pngs": [
+   {
+    "file": "x-git-flask-graph-35c22344664d.png",
+    "w": 255,
+    "h": 203
+   }
+  ],
+  "truncated": [
+   "shallow"
+  ],
+  "text": "{\"analyzer\":\"git\",\"root\":\"flask\",\"files\":{\"analyzed\":1},\"counts\":{\"nodes\":2,\"edges\":1,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[\"shallow\"],\"commits\":1,\"merges\":0,\"branches\":0,\"tags\":0,\"remotes\":0,\"head\":{\"detached\":true},\"shallow\":true,\"window\":{\"requested\":40,\"applied\":40,\"returned\":1},\"firstDate\":\"2026-10-07T14:02:54.000Z\",\"lastDate\":\"2026-10-07T14:02:54.000Z\",\"authors\":{\"mode\":\"name\",\"total\":1,\"top\":[{\"author\":\"David Lord\",\"commits\":1,\"insertions\":36279,\"deletions\":0,\"filesChanged\":236,\"firstDate\":\"2026-10-07T14:02:54.000Z\",\"lastDate\":\"2026-10-07T14:02:54.000Z\"}]},\"paths\":{\"total\":235,\"top\":[{\"path\":\"tests/test_basic.py\",\"commits\":1,\"insertions\":1974,\"deletions\":0},{\"path\":\"CHANGES.rst\",\"commits\":1,\"insertions\":1667,\"deletions\":0},{\"path\":\"uv.lock\",\"commits\":1,\"insertions\":1644,\"deletions\":0},{\"path\":\"src/flask/app.py\",\"commits\":1,\"insertions\":1625,\"deletions\":0},{\"path\":\"src/flask/cli.py\",\"commits\":1,\"insertions\":1126,\"deletions\":0},{\"path\":\"tests/test_blueprints.py\",\"commits\":1,\"insertions\":1115,\"deletions\":0},{\"path\":\"src/flask/sansio/app.py\",\"commits\":1,\"insertions\":1014,\"deletions\":0},{\"path\":\"docs/quickstart.rst\",\"commits\":1,\"insertions\":858,\"deletions\":0},{\"path\":\"docs/config.rst\",\"commits\":1,\"insertions\":839,\"deletions\":0},{\"path\":\"src/flask/sansio/scaffold.py\",\"commits\":1,\"insertions\":800,\"deletions\":0},{\"path\":\"docs/api.rst\",\"commits\":1,\"insertions\":708,\"deletions\":0},{\"path\":\"tests/test_cli.py\",\"commits\":1,\"insertions\":703,\"deletions\":0},{\"path\":\"src/flask/sansio/blueprints.py\",\"commits\":1,\"insertions\":692,\"deletions\":0},{\"path\":\"src/flask/helpers.py\",\"commits\":1,\"insertions\":679,\"deletions\":0},{\"path\":\"docs/tutorial/tests.rst\",\"commits\":1,\"insertions\":559,\"deletions\":0},{\"path\":\"docs/cli.rst\",\"commits\":1,\"insertions\":556,\"deletions\":0},{\"path\":\"src/flask/ctx.py\",\"commits\":1,\"insertions\":540,\"deletions\":0},{\"path\":\"tests/test_templating.py\",\"commits\":1,\"insertions\":532,\"deletions\":0},{\"path\":\"docs/errorhandling.rst\",\"commits\":1,\"insertions\":523,\"deletions\":0},{\"path\":\"tests/test_testing.py\",\"commits\":1,\"insertions\":398,\"deletions\":0}]},\"skippedRefs\":{\"symbolicRefs\":0,\"hostileRefs\":0,\"unreadableRefs\":0,\"tooManyRefs\":0},\"skippedSecretPaths\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/x-git-flask-git-728d601a2e2d.json\",\"bytes\":615},\"render\":{\"engine\":\"graphviz\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/a"
+ },
+ {
+  "id": "x-git-self",
+  "tool": "analyze_git",
+  "ok": true,
+  "err": "",
+  "ms": 1469,
+  "argBytes": 128,
+  "textChars": 3110,
+  "files": [
+   "x-git-self-git-841652837180.json",
+   "x-git-self-graph-9f3432373c35.dot",
+   "x-git-self-graph-9f3432373c35.svg"
+  ],
+  "pngs": [
+   {
+    "file": "x-git-self-graph-9f3432373c35.png",
+    "w": 1501,
+    "h": 3999
+   }
+  ],
+  "truncated": [],
+  "text": "{\"analyzer\":\"git\",\"root\":\"Agentic Diagram Generation Plugin\",\"files\":{\"analyzed\":111},\"counts\":{\"nodes\":185,\"edges\":190,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"commits\":111,\"merges\":6,\"branches\":9,\"tags\":64,\"remotes\":0,\"head\":{\"ref\":\"product-review\"},\"shallow\":false,\"window\":{\"requested\":200,\"applied\":200,\"returned\":111},\"firstDate\":\"2026-10-02T08:16:17.000Z\",\"lastDate\":\"2026-11-07T23:34:23.000Z\",\"authors\":{\"mode\":\"name\",\"total\":1,\"top\":[{\"author\":\"adityaprakash\",\"commits\":111,\"insertions\":158388,\"deletions\":15242,\"filesChanged\":1818,\"firstDate\":\"2026-10-02T08:16:17.000Z\",\"lastDate\":\"2026-11-07T23:34:23.000Z\"}]},\"paths\":{\"total\":1053,\"top\":[{\"path\":\"docs/STATE.md\",\"commits\":47,\"insertions\":194,\"deletions\":148},{\"path\":\"docs/ledger/tasks.jsonl\",\"commits\":32,\"insertions\":90,\"deletions\":0},{\"path\":\"docs/lessons.md\",\"commits\":31,\"insertions\":99,\"deletions\":0},{\"path\":\"package.json\",\"commits\":20,\"insertions\":92,\"deletions\":10},{\"path\":\"docs/knowledge/spec.md\",\"commits\":18,\"insertions\":114,\"deletions\":5},{\"path\":\"src/sandbox.ts\",\"commits\":12,\"insertions\":794,\"deletions\":67},{\"path\":\"docs/ledger/REPORT.md\",\"commits\":12,\"insertions\":369,\"deletions\":216},{\"path\":\"test/e2e/server.e2e.test.ts\",\"commits\":12,\"insertions\":356,\"deletions\":57},{\"path\":\"plugin/skills/diagrams/SKILL.md\",\"commits\":12,\"insertions\":102,\"deletions\":31},{\"path\":\"docs/snapshot-changes.md\",\"commits\":11,\"insertions\":16,\"deletions\":0},{\"path\":\"docs/trials/README.md\",\"commits\":10,\"insertions\":132,\"deletions\":43},{\"path\":\"docs/knowledge/diagram-catalog.md\",\"commits\":8,\"insertions\":580,\"deletions\":456},{\"path\":\"docs/trials/results.jsonl\",\"commits\":8,\"insertions\":506,\"deletions\":1},{\"path\":\".prettierignore\",\"commits\":8,\"insertions\":17,\"deletions\":0},{\"path\":\"scripts/trial/run.mjs\",\"commits\":7,\"insertions\":315,\"deletions\":29},{\"path\":\"docs/site/sections/overview/index.md\",\"commits\":7,\"insertions\":90,\"deletions\":10},{\"path\":\"CLAUDE.md\",\"commits\":7,\"insertions\":52,\"deletions\":8},{\"path\":\"docs/rules.md\",\"commits\":7,\"insertions\":44,\"deletions\":5},{\"path\":\"vitest.config.ts\",\"commits\":7,\"insertions\":33,\"deletions\":2},{\"path\":\"package-lock.json\",\"commits\":6,\"insertions\":4313,\"deletions\":35}]},\"skippedRefs\":{\"symbolicRefs\":0,\"hostileRefs\":0,\"unreadableRefs\":0,\"tooManyRefs\":0},\"skippedSecretPaths\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/x-git-self-git-8416528"
+ },
+ {
+  "id": "x-dark-process",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 211,
+  "argBytes": 707,
+  "textChars": 635,
+  "files": [
+   "x-dark-process-graph-9b0084ccf8d9.dot",
+   "x-dark-process-graph-9b0084ccf8d9.svg"
+  ],
+  "pngs": [
+   {
+    "file": "x-dark-process-graph-9b0084ccf8d9.png",
+    "w": 1544,
+    "h": 181
+   }
+  ],
+  "stats": {
+   "nodes": 7,
+   "edges": 7,
+   "groups": 0,
+   "unresolved": 0,
+   "pngWidth": 1544,
+   "pngHeight": 181,
+   "durationMs": 209
+  },
+  "text": "{\"engine\":\"graphviz\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/x-dark-process-graph-9b0084ccf8d9.svg\",\"bytes\":6837},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/x-dark-process-graph-9b0084ccf8d9.dot\",\"bytes\":1307},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/x-dark-process-graph-9b0084ccf8d9.png\",\"bytes\":25886}],\"stats\":{\"nodes\":7,\"edges\":7,\"groups\":0,\"unresolved\":0,\"pngWidth\":1544,\"pngHeight\":181,\"durationMs\":209}}"
+ }
+]

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="d2" targetNamespace="http://example.com/review">
+  <process id="leave" name="Leave request">
+    <startEvent id="s" name="Need time off" />
+    <userTask id="a" name="Request leave" />
+    <userTask id="b" name="Approve leave" />
+    <exclusiveGateway id="g" name="Approved?" />
+    <endEvent id="e1" name="Leave booked" />
+    <endEvent id="e2" name="Leave declined" />
+    <sequenceFlow id="x1" sourceRef="s" targetRef="a" />
+    <sequenceFlow id="x2" sourceRef="a" targetRef="b" />
+    <sequenceFlow id="x3" sourceRef="b" targetRef="g" />
+    <sequenceFlow id="x4" name="yes" sourceRef="g" targetRef="e1" />
+    <sequenceFlow id="x5" name="no" sourceRef="g" targetRef="e2" />
+  </process>
+</definitions>

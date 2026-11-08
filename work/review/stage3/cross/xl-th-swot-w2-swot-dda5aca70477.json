@@ -1,0 +1,25 @@
+{
+  "diagram": "swot",
+  "spec": {
+    "title": "Self-hosted models for internal assistants",
+    "strengths": [
+      "Data stays in our network",
+      "Predictable cost at high volume",
+      "Can tune on internal documents"
+    ],
+    "weaknesses": [
+      "Needs a GPU platform team",
+      "Models lag the hosted frontier",
+      "Upgrades are our job"
+    ],
+    "opportunities": [
+      "Serve regulated business lines",
+      "Reuse the platform for batch document work"
+    ],
+    "threats": [
+      "Hosted prices keep falling",
+      "Hardware lead times",
+      "Talent is scarce"
+    ]
+  }
+}

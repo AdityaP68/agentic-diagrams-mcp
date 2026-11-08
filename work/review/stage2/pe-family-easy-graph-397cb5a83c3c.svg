@@ -1,0 +1,103 @@
+<svg width="379pt" height="228pt"
+ viewBox="0.00 0.00 379.00 228.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 206.59)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-206.59 357.6,-206.59 357.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="gp1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M202,-184.99C202,-184.99 133,-184.99 133,-184.99 127.5,-184.99 122,-179.49 122,-173.99 122,-173.99 122,-162.99 122,-162.99 122,-157.49 127.5,-152 133,-152 133,-152 202,-152 202,-152 207.5,-152 213,-157.49 213,-162.99 213,-162.99 213,-173.99 213,-173.99 213,-179.49 207.5,-184.99 202,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="167.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Rosa Ortiz</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="p1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M197,-109C197,-109 134,-109 134,-109 128.5,-109 123,-103.5 123,-98 123,-98 123,-87 123,-87 123,-81.5 128.5,-76 134,-76 134,-76 197,-76 197,-76 202.5,-76 208,-81.5 208,-87 208,-87 208,-98 208,-98 208,-103.5 202.5,-109 197,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="165.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Ana Ortiz</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M167.07,-151.44C166.81,-141.93 166.48,-129.68 166.19,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="168.99,-118.96 165.97,-111.03 163.39,-119.11 168.99,-118.96"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="p3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M325,-109C325,-109 248,-109 248,-109 242.5,-109 237,-103.5 237,-98 237,-98 237,-87 237,-87 237,-81.5 242.5,-76 248,-76 248,-76 325,-76 325,-76 330.5,-76 336,-81.5 336,-87 336,-87 336,-98 336,-98 336,-103.5 330.5,-109 325,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="286.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Marco Ortiz</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n0&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M193.32,-151.44C210.71,-140.63 233.82,-126.26 252.67,-114.53"/>
+<polygon fill="#475569" stroke="#475569" points="254.13,-116.92 259.44,-110.32 251.17,-112.17 254.13,-116.92"/>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="gp2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M317.5,-184.99C317.5,-184.99 253.5,-184.99 253.5,-184.99 248,-184.99 242.5,-179.49 242.5,-173.99 242.5,-173.99 242.5,-162.99 242.5,-162.99 242.5,-157.49 248,-152 253.5,-152 253.5,-152 317.5,-152 317.5,-152 323,-152 328.5,-157.49 328.5,-162.99 328.5,-162.99 328.5,-173.99 328.5,-173.99 328.5,-179.49 323,-184.99 317.5,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="285.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Luis Ortiz</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M259.46,-151.44C241.85,-140.58 218.42,-126.13 199.36,-114.37"/>
+<polygon fill="#475569" stroke="#475569" points="201.06,-112.13 192.78,-110.32 198.12,-116.9 201.06,-112.13"/>
+</g>
+<g id="edge4" class="edge">
+<title>n1&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M285.72,-151.44C285.85,-141.93 286.01,-129.68 286.16,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="288.95,-119.07 286.26,-111.03 283.36,-119 288.95,-119.07"/>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="c1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M80,-33C80,-33 11,-33 11,-33 5.5,-33 0,-27.5 0,-22 0,-22 0,-11 0,-11 0,-5.5 5.5,0 11,0 11,0 80,0 80,0 85.5,0 91,-5.5 91,-11 91,-11 91,-22 91,-22 91,-27.5 85.5,-33 80,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="45.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Lena Berg</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n2&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M139.46,-75.44C121.85,-64.58 98.42,-50.13 79.36,-38.38"/>
+<polygon fill="#475569" stroke="#475569" points="81.06,-36.13 72.78,-34.32 78.12,-40.9 81.06,-36.13"/>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="c2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M203.5,-33C203.5,-33 131.5,-33 131.5,-33 126,-33 120.5,-27.5 120.5,-22 120.5,-22 120.5,-11 120.5,-11 120.5,-5.5 126,0 131.5,0 131.5,0 203.5,0 203.5,0 209,0 214.5,-5.5 214.5,-11 214.5,-11 214.5,-22 214.5,-22 214.5,-27.5 209,-33 203.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="167.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Jonas Berg</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M165.93,-75.44C166.19,-65.94 166.52,-53.69 166.81,-42.9"/>
+<polygon fill="#475569" stroke="#475569" points="169.61,-43.11 167.03,-35.04 164.01,-42.96 169.61,-43.11"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="p2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M81.5,-109C81.5,-109 15.5,-109 15.5,-109 10,-109 4.5,-103.5 4.5,-98 4.5,-98 4.5,-87 4.5,-87 4.5,-81.5 10,-76 15.5,-76 15.5,-76 81.5,-76 81.5,-76 87,-76 92.5,-81.5 92.5,-87 92.5,-87 92.5,-98 92.5,-98 92.5,-103.5 87,-109 81.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="48.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Tom Berg</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M47.85,-75.44C47.46,-65.94 46.97,-53.69 46.53,-42.9"/>
+<polygon fill="#475569" stroke="#475569" points="49.33,-42.92 46.21,-35.04 43.74,-43.14 49.33,-42.92"/>
+</g>
+<g id="edge8" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M74.32,-75.44C91.71,-64.63 114.82,-50.26 133.67,-38.53"/>
+<polygon fill="#475569" stroke="#475569" points="135.13,-40.93 140.44,-34.32 132.17,-36.17 135.13,-40.93"/>
+</g>
+</g>
+</svg>

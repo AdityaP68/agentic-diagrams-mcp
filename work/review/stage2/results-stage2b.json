@@ -1,0 +1,295 @@
+[
+ {
+  "id": "bu-process-lanes-w2",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 437,
+  "argBytes": 2885,
+  "textChars": 631,
+  "files": [
+   "bu-process-lanes-w2-graph-0981857e28e4.json",
+   "bu-process-lanes-w2-graph-0981857e28e4.svg"
+  ],
+  "pngs": [
+   {
+    "file": "bu-process-lanes-w2-graph-0981857e28e4.png",
+    "w": 2400,
+    "h": 345
+   }
+  ],
+  "stats": {
+   "nodes": 20,
+   "edges": 23,
+   "groups": 4,
+   "unresolved": 0,
+   "pngWidth": 2400,
+   "pngHeight": 345,
+   "durationMs": 430
+  }
+ },
+ {
+  "id": "bu-bpmn-easy",
+  "tool": "analyze_bpmn",
+  "ok": true,
+  "err": "",
+  "ms": 367,
+  "argBytes": 150,
+  "textChars": 1231,
+  "files": [
+   "bu-bpmn-easy-bpmn-1e574d1db425.json",
+   "bu-bpmn-easy-graph-5141edaf6bd9.json",
+   "bu-bpmn-easy-graph-5141edaf6bd9.svg"
+  ],
+  "pngs": [
+   {
+    "file": "bu-bpmn-easy-graph-5141edaf6bd9.png",
+    "w": 342,
+    "h": 377
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "bu-bpmn-approval",
+  "tool": "analyze_bpmn",
+  "ok": true,
+  "err": "",
+  "ms": 505,
+  "argBytes": 157,
+  "textChars": 1303,
+  "files": [
+   "bu-bpmn-approval-bpmn-34637ec09309.json",
+   "bu-bpmn-approval-graph-9cd4cd27fa4a.json",
+   "bu-bpmn-approval-graph-9cd4cd27fa4a.svg"
+  ],
+  "pngs": [
+   {
+    "file": "bu-bpmn-approval-graph-9cd4cd27fa4a.png",
+    "w": 1166,
+    "h": 1063
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "da-er-petclinic",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 281,
+  "argBytes": 143,
+  "textChars": 1336,
+  "files": [
+   "da-er-petclinic-graph-c3d0c0b7a003.dot",
+   "da-er-petclinic-graph-c3d0c0b7a003.svg",
+   "da-er-petclinic-schema-8ef40cee7f20.json"
+  ],
+  "pngs": [
+   {
+    "file": "da-er-petclinic-graph-c3d0c0b7a003.png",
+    "w": 545,
+    "h": 342
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "da-er-shop",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 388,
+  "argBytes": 146,
+  "textChars": 1470,
+  "files": [
+   "da-er-shop-graph-94499d9c6a4a.dot",
+   "da-er-shop-graph-94499d9c6a4a.svg",
+   "da-er-shop-schema-f203da0a50cd.json"
+  ],
+  "pngs": [
+   {
+    "file": "da-er-shop-graph-94499d9c6a4a.png",
+    "w": 1995,
+    "h": 600
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "da-dep-shop",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 288,
+  "argBytes": 167,
+  "textChars": 1480,
+  "files": [
+   "da-dep-shop-graph-592f34c4cbe4.dot",
+   "da-dep-shop-graph-592f34c4cbe4.svg",
+   "da-dep-shop-schema-712f07472702.json"
+  ],
+  "pngs": [
+   {
+    "file": "da-dep-shop-graph-592f34c4cbe4.png",
+    "w": 1012,
+    "h": 507
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "da-openapi-easy",
+  "tool": "analyze_openapi",
+  "ok": true,
+  "err": "",
+  "ms": 341,
+  "argBytes": 157,
+  "textChars": 1309,
+  "files": [
+   "da-openapi-easy-graph-129231bdf9cf.json",
+   "da-openapi-easy-graph-129231bdf9cf.svg",
+   "da-openapi-easy-openapi-1e4e9c163199.json"
+  ],
+  "pngs": [
+   {
+    "file": "da-openapi-easy-graph-129231bdf9cf.png",
+    "w": 817,
+    "h": 371
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "da-openapi-hard",
+  "tool": "analyze_openapi",
+  "ok": true,
+  "err": "",
+  "ms": 533,
+  "argBytes": 172,
+  "textChars": 1403,
+  "files": [
+   "da-openapi-hard-graph-1372853128df.json",
+   "da-openapi-hard-graph-1372853128df.svg",
+   "da-openapi-hard-openapi-2ba15b78f6a7.json"
+  ],
+  "pngs": [
+   {
+    "file": "da-openapi-hard-graph-1372853128df.png",
+    "w": 2400,
+    "h": 363
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "in-compose-petclinic",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 252,
+  "argBytes": 125,
+  "textChars": 1408,
+  "files": [
+   "in-compose-petclinic-graph-72db471d4bbe.dot",
+   "in-compose-petclinic-graph-72db471d4bbe.svg",
+   "in-compose-petclinic-infra-c5f5e1124205.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-compose-petclinic-graph-72db471d4bbe.png",
+    "w": 348,
+    "h": 191
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "in-k8s-boutique",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 396,
+  "argBytes": 140,
+  "textChars": 1470,
+  "files": [
+   "in-k8s-boutique-graph-dca702a17c62.json",
+   "in-k8s-boutique-graph-dca702a17c62.svg",
+   "in-k8s-boutique-infra-05d1c0ca6b63.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-k8s-boutique-graph-dca702a17c62.png",
+    "w": 1901,
+    "h": 182
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "in-helm-boutique",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 444,
+  "argBytes": 132,
+  "textChars": 1584,
+  "files": [
+   "in-helm-boutique-graph-05d3859bc82e.json",
+   "in-helm-boutique-graph-05d3859bc82e.svg",
+   "in-helm-boutique-infra-f9160dcfd36d.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-helm-boutique-graph-05d3859bc82e.png",
+    "w": 1629,
+    "h": 235
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "in-tf-boutique",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 441,
+  "argBytes": 134,
+  "textChars": 1397,
+  "files": [
+   "in-tf-boutique-graph-c04d013f2260.json",
+   "in-tf-boutique-graph-c04d013f2260.svg",
+   "in-tf-boutique-infra-3969400c3872.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-tf-boutique-graph-c04d013f2260.png",
+    "w": 1209,
+    "h": 484
+   }
+  ],
+  "truncated": []
+ },
+ {
+  "id": "in-ci-axios",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 264,
+  "argBytes": 119,
+  "textChars": 1348,
+  "files": [
+   "in-ci-axios-graph-68f1636f6e6d.dot",
+   "in-ci-axios-graph-68f1636f6e6d.svg",
+   "in-ci-axios-infra-9239acdf2344.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-ci-axios-graph-68f1636f6e6d.png",
+    "w": 57,
+    "h": 57
+   }
+  ],
+  "truncated": []
+ }
+]

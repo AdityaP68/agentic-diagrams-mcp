@@ -1,0 +1,85 @@
+[
+ {
+  "id": "xl-th-swot-w2",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 299,
+  "argBytes": 486,
+  "textChars": 632,
+  "files": [
+   "xl-th-swot-w2-swot-dda5aca70477.json",
+   "xl-th-swot-w2-swot-dda5aca70477.svg"
+  ],
+  "pngs": [
+   {
+    "file": "xl-th-swot-w2-swot-dda5aca70477.png",
+    "w": 726,
+    "h": 304
+   }
+  ],
+  "stats": {
+   "drawn": 11,
+   "width": 726,
+   "height": 304,
+   "truncatedLabels": 0,
+   "pngWidth": 726,
+   "pngHeight": 304,
+   "durationMs": 295
+  },
+  "text": "{\"kind\":\"swot\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-th-swot-w2-swot-dda5aca70477.svg\",\"bytes\":4141},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-th-swot-w2-swot-dda5aca70477.json\",\"bytes\":606},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-th-swot-w2-swot-dda5aca70477.png\",\"bytes\":76269}],\"stats\":{\"drawn\":11,\"width\":726,\"height\":304,\"truncatedLabels\":0,\"pngWidth\":726,\"pngHeight\":304,\"durationMs\":295}}"
+ },
+ {
+  "id": "xl-bu-process-easy",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 298,
+  "argBytes": 696,
+  "textChars": 643,
+  "files": [
+   "xl-bu-process-easy-graph-f2cae26d2b88.json",
+   "xl-bu-process-easy-graph-f2cae26d2b88.svg"
+  ],
+  "pngs": [
+   {
+    "file": "xl-bu-process-easy-graph-f2cae26d2b88.png",
+    "w": 1221,
+    "h": 155
+   }
+  ],
+  "stats": {
+   "nodes": 7,
+   "edges": 7,
+   "groups": 0,
+   "unresolved": 0,
+   "pngWidth": 1221,
+   "pngHeight": 155,
+   "durationMs": 296
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-bu-process-easy-graph-f2cae26d2b88.svg\",\"bytes\":5257},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-bu-process-easy-graph-f2cae26d2b88.json\",\"bytes\":2049},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-bu-process-easy-graph-f2cae26d2b88.png\",\"bytes\":41597}],\"stats\":{\"nodes\":7,\"edges\":7,\"groups\":0,\"unresolved\":0,\"pngWidth\":1221,\"pngHeight\":155,\"durationMs\":296}}"
+ },
+ {
+  "id": "xl-da-er-shop",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 455,
+  "argBytes": 149,
+  "textChars": 1501,
+  "files": [
+   "xl-da-er-shop-graph-5850f95581e4.json",
+   "xl-da-er-shop-graph-5850f95581e4.svg",
+   "xl-da-er-shop-schema-f203da0a50cd.json"
+  ],
+  "pngs": [
+   {
+    "file": "xl-da-er-shop-graph-5850f95581e4.png",
+    "w": 1734,
+    "h": 700
+   }
+  ],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"shop.sql\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":18,\"edges\":25,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"view\":\"er\",\"tables\":18,\"columns\":71,\"foreignKeys\":{\"total\":25,\"resolved\":25,\"unresolved\":0},\"indexes\":2,\"schemas\":[],\"statements\":21,\"dependencyOrder\":[\"brand\",\"category\",\"promotion\",\"warehouse\",\"product\",\"stock\",\"address\",\"cart\",\"cart_item\",\"customer\",\"customer_order\",\"order_line\",\"payment\",\"refund\",\"review\",\"shipment\",\"shipment_line\",\"wishlist\"],\"cycles\":[[\"address\",\"customer\"]],\"selfReferences\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-da-er-shop-schema-f203da0a50cd.json\",\"bytes\":11491},\"render\":{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-da-er-shop-graph-5850f95581e4.svg\",\"bytes\":18057},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-da-er-shop-graph-5850f95581e4.json\",\"bytes\":7964},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage3/cross/xl-da-er-shop-graph-5850f95581e4.png\",\"bytes\":72657}],\"pngWidth\":1734,\"pngHeight\":700},\"durationMs\":454}"
+ }
+]

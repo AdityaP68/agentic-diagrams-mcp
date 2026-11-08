@@ -17,9 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-Dogfooding with the plugin bound (`.mcp.json`). Committed and tagged `layer-stack` (`npm run check` green, 3,251 tests): ELK cycle breaking by model order for graphs without groups (feedback arrow no longer flips a stack; test `test/layout/back-edges.test.ts`). Done: `layer-stack` kind for `render_diagram` (plan `docs/plans/layer-stack.md`, syntax `docs/knowledge/syntax/layer-stack.md`), reviewed, findings fixed with tests. Tool cost is now 8,788 tokens (rest is structure, see `docs/plans/tool-surface.md`).
-
-**Docs pilot: checkpoint 1** (tag `docs-pilot-checkpoint-1`, plan `docs/plans/docs-pilot-checkpoint.md`): gate FAIL on purpose, open items parked. **MCP hardening** (branch `mcp-hardening`, plan `docs/plans/mcp-hardening.md`): audit tasks 1 to 8 done and independently reviewed, tags and details in `docs/history/mcp-hardening.md`, learning docs in `audits/2026-11-07/changes/`. Next: merge decision and owner items (history file).
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phase 1 (facts) done, report `docs/reviews/facts-phase-report.md`. Next: owner OK for Phase 2 (truth and cost).
 
 ## Where we left off (2026-11-02)
 

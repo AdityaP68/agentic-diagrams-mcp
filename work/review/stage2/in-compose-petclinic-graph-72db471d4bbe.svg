@@ -1,0 +1,28 @@
+<svg width="261pt" height="143pt"
+ viewBox="0.00 0.00 261.00 143.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 121)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-121 239.6,-121 239.6,21.6 -21.6,21.6"/>
+<g id="clust1" class="cluster">
+<title>cluster_0</title>
+<path fill="#f8fafc" stroke="#94a3b8" d="M20,-8C20,-8 198,-8 198,-8 204,-8 210,-14 210,-20 210,-20 210,-79.4 210,-79.4 210,-85.4 204,-91.4 198,-91.4 198,-91.4 20,-91.4 20,-91.4 14,-91.4 8,-85.4 8,-79.4 8,-79.4 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="78.66" y="-76.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="12.00" fill="#475569">docker&#45;compose.yml</text>
+</g>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="compose:docker&#45;compose.yml:service:mysql">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M74.5,-55C74.5,-55 33.5,-55 33.5,-55 28,-55 22.5,-49.5 22.5,-44 22.5,-44 22.5,-33 22.5,-33 22.5,-27.5 28,-22 33.5,-22 33.5,-22 74.5,-22 74.5,-22 80,-22 85.5,-27.5 85.5,-33 85.5,-33 85.5,-44 85.5,-44 85.5,-49.5 80,-55 74.5,-55"/>
+<text xml:space="preserve" text-anchor="middle" x="54" y="-34.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">mysql</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="compose:docker&#45;compose.yml:service:postgres">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M184.5,-55C184.5,-55 125.5,-55 125.5,-55 120,-55 114.5,-49.5 114.5,-44 114.5,-44 114.5,-33 114.5,-33 114.5,-27.5 120,-22 125.5,-22 125.5,-22 184.5,-22 184.5,-22 190,-22 195.5,-27.5 195.5,-33 195.5,-33 195.5,-44 195.5,-44 195.5,-49.5 190,-55 184.5,-55"/>
+<text xml:space="preserve" text-anchor="middle" x="155" y="-34.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">postgres</text>
+</a>
+</g>
+</g>
+</g>
+</svg>

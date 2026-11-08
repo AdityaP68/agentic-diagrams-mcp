@@ -1,0 +1,460 @@
+{
+  "diagram": "gantt",
+  "spec": {
+    "title": "Platform program 2026",
+    "sections": [
+      {
+        "name": "Discovery and research",
+        "tasks": [
+          {
+            "id": "t0_0",
+            "label": "Discovery workstream item 1: long task description",
+            "start": "2026-01-05",
+            "days": 5
+          },
+          {
+            "id": "t0_1",
+            "label": "Discovery workstream item 2: long task description",
+            "start": "2026-01-12",
+            "days": 8
+          },
+          {
+            "id": "t0_2",
+            "label": "Discovery workstream item 3: long task description",
+            "start": "2026-01-19",
+            "days": 11
+          },
+          {
+            "id": "t0_3",
+            "label": "Discovery workstream item 4: long task description",
+            "start": "2026-01-26",
+            "days": 14
+          },
+          {
+            "id": "t0_4",
+            "label": "Discovery workstream item 5: long task description",
+            "start": "2026-02-02",
+            "days": 17
+          },
+          {
+            "id": "t0_5",
+            "label": "Discovery workstream item 6: long task description",
+            "start": "2026-02-09",
+            "days": 20
+          },
+          {
+            "id": "t0_6",
+            "label": "Discovery workstream item 7: long task description",
+            "start": "2026-02-16",
+            "days": 23
+          },
+          {
+            "id": "t0_7",
+            "label": "Discovery workstream item 8: long task description",
+            "start": "2026-02-23",
+            "days": 6
+          },
+          {
+            "id": "t0_8",
+            "label": "Discovery workstream item 9: long task description",
+            "start": "2026-03-02",
+            "days": 9
+          },
+          {
+            "id": "t0_9",
+            "label": "Discovery workstream item 10: long task description",
+            "start": "2026-03-09",
+            "days": 12
+          },
+          {
+            "id": "t0_10",
+            "label": "Discovery workstream item 11: long task description",
+            "start": "2026-03-16",
+            "days": 15
+          },
+          {
+            "id": "t0_11",
+            "label": "Discovery workstream item 12: long task description",
+            "start": "2026-03-23",
+            "days": 18
+          },
+          {
+            "id": "t0_12",
+            "label": "Discovery workstream item 13: long task description",
+            "start": "2026-03-30",
+            "days": 21
+          },
+          {
+            "id": "t0_13",
+            "label": "Discovery workstream item 14: long task description",
+            "start": "2026-04-06",
+            "days": 24
+          },
+          {
+            "id": "t0_14",
+            "label": "Discovery workstream item 15: long task description",
+            "start": "2026-04-13",
+            "days": 7
+          },
+          {
+            "id": "t0_15",
+            "label": "Discovery workstream item 16: long task description",
+            "start": "2026-04-20",
+            "days": 10
+          },
+          {
+            "id": "t0_16",
+            "label": "Discovery workstream item 17: long task description",
+            "start": "2026-04-27",
+            "days": 13
+          },
+          {
+            "id": "t0_17",
+            "label": "Discovery workstream item 18: long task description",
+            "start": "2026-05-04",
+            "days": 16
+          }
+        ]
+      },
+      {
+        "name": "Platform engineering",
+        "tasks": [
+          {
+            "id": "t1_0",
+            "label": "Platform workstream item 1: long task description",
+            "start": "2026-01-13",
+            "days": 5
+          },
+          {
+            "id": "t1_1",
+            "label": "Platform workstream item 2: long task description",
+            "start": "2026-01-20",
+            "days": 8
+          },
+          {
+            "id": "t1_2",
+            "label": "Platform workstream item 3: long task description",
+            "start": "2026-01-27",
+            "days": 11
+          },
+          {
+            "id": "t1_3",
+            "label": "Platform workstream item 4: long task description",
+            "start": "2026-02-03",
+            "days": 14
+          },
+          {
+            "id": "t1_4",
+            "label": "Platform workstream item 5: long task description",
+            "start": "2026-02-10",
+            "days": 17
+          },
+          {
+            "id": "t1_5",
+            "label": "Platform workstream item 6: long task description",
+            "start": "2026-02-17",
+            "days": 20
+          },
+          {
+            "id": "t1_6",
+            "label": "Platform workstream item 7: long task description",
+            "start": "2026-02-24",
+            "days": 23
+          },
+          {
+            "id": "t1_7",
+            "label": "Platform workstream item 8: long task description",
+            "start": "2026-03-03",
+            "days": 6
+          },
+          {
+            "id": "t1_8",
+            "label": "Platform workstream item 9: long task description",
+            "start": "2026-03-10",
+            "days": 9
+          },
+          {
+            "id": "t1_9",
+            "label": "Platform workstream item 10: long task description",
+            "start": "2026-03-17",
+            "days": 12
+          },
+          {
+            "id": "t1_10",
+            "label": "Platform workstream item 11: long task description",
+            "start": "2026-03-24",
+            "days": 15
+          },
+          {
+            "id": "t1_11",
+            "label": "Platform workstream item 12: long task description",
+            "start": "2026-03-31",
+            "days": 18
+          },
+          {
+            "id": "t1_12",
+            "label": "Platform workstream item 13: long task description",
+            "start": "2026-04-07",
+            "days": 21
+          },
+          {
+            "id": "t1_13",
+            "label": "Platform workstream item 14: long task description",
+            "start": "2026-04-14",
+            "days": 24
+          },
+          {
+            "id": "t1_14",
+            "label": "Platform workstream item 15: long task description",
+            "start": "2026-04-21",
+            "days": 7
+          },
+          {
+            "id": "t1_15",
+            "label": "Platform workstream item 16: long task description",
+            "start": "2026-04-28",
+            "days": 10
+          },
+          {
+            "id": "t1_16",
+            "label": "Platform workstream item 17: long task description",
+            "start": "2026-05-05",
+            "days": 13
+          },
+          {
+            "id": "t1_17",
+            "label": "Platform workstream item 18: long task description",
+            "start": "2026-05-12",
+            "days": 16
+          }
+        ]
+      },
+      {
+        "name": "Product design and UX",
+        "tasks": [
+          {
+            "id": "t2_0",
+            "label": "Product workstream item 1: long task description",
+            "start": "2026-01-21",
+            "days": 5
+          },
+          {
+            "id": "t2_1",
+            "label": "Product workstream item 2: long task description",
+            "start": "2026-01-28",
+            "days": 8
+          },
+          {
+            "id": "t2_2",
+            "label": "Product workstream item 3: long task description",
+            "start": "2026-02-04",
+            "days": 11
+          },
+          {
+            "id": "t2_3",
+            "label": "Product workstream item 4: long task description",
+            "start": "2026-02-11",
+            "days": 14
+          },
+          {
+            "id": "t2_4",
+            "label": "Product workstream item 5: long task description",
+            "start": "2026-02-18",
+            "days": 17
+          },
+          {
+            "id": "t2_5",
+            "label": "Product workstream item 6: long task description",
+            "start": "2026-02-25",
+            "days": 20
+          },
+          {
+            "id": "t2_6",
+            "label": "Product workstream item 7: long task description",
+            "start": "2026-03-04",
+            "days": 23
+          },
+          {
+            "id": "t2_7",
+            "label": "Product workstream item 8: long task description",
+            "start": "2026-03-11",
+            "days": 6
+          },
+          {
+            "id": "t2_8",
+            "label": "Product workstream item 9: long task description",
+            "start": "2026-03-18",
+            "days": 9
+          },
+          {
+            "id": "t2_9",
+            "label": "Product workstream item 10: long task description",
+            "start": "2026-03-25",
+            "days": 12
+          },
+          {
+            "id": "t2_10",
+            "label": "Product workstream item 11: long task description",
+            "start": "2026-04-01",
+            "days": 15
+          },
+          {
+            "id": "t2_11",
+            "label": "Product workstream item 12: long task description",
+            "start": "2026-04-08",
+            "days": 18
+          },
+          {
+            "id": "t2_12",
+            "label": "Product workstream item 13: long task description",
+            "start": "2026-04-15",
+            "days": 21
+          },
+          {
+            "id": "t2_13",
+            "label": "Product workstream item 14: long task description",
+            "start": "2026-04-22",
+            "days": 24
+          },
+          {
+            "id": "t2_14",
+            "label": "Product workstream item 15: long task description",
+            "start": "2026-04-29",
+            "days": 7
+          },
+          {
+            "id": "t2_15",
+            "label": "Product workstream item 16: long task description",
+            "start": "2026-05-06",
+            "days": 10
+          },
+          {
+            "id": "t2_16",
+            "label": "Product workstream item 17: long task description",
+            "start": "2026-05-13",
+            "days": 13
+          },
+          {
+            "id": "t2_17",
+            "label": "Product workstream item 18: long task description",
+            "start": "2026-05-20",
+            "days": 16
+          }
+        ]
+      },
+      {
+        "name": "Launch and operations",
+        "tasks": [
+          {
+            "id": "t3_0",
+            "label": "Launch workstream item 1: long task description",
+            "start": "2026-01-29",
+            "days": 5
+          },
+          {
+            "id": "t3_1",
+            "label": "Launch workstream item 2: long task description",
+            "start": "2026-02-05",
+            "days": 8
+          },
+          {
+            "id": "t3_2",
+            "label": "Launch workstream item 3: long task description",
+            "start": "2026-02-12",
+            "days": 11
+          },
+          {
+            "id": "t3_3",
+            "label": "Launch workstream item 4: long task description",
+            "start": "2026-02-19",
+            "days": 14
+          },
+          {
+            "id": "t3_4",
+            "label": "Launch workstream item 5: long task description",
+            "start": "2026-02-26",
+            "days": 17
+          },
+          {
+            "id": "t3_5",
+            "label": "Launch workstream item 6: long task description",
+            "start": "2026-03-05",
+            "days": 20
+          },
+          {
+            "id": "t3_6",
+            "label": "Launch workstream item 7: long task description",
+            "start": "2026-03-12",
+            "days": 23
+          },
+          {
+            "id": "t3_7",
+            "label": "Launch workstream item 8: long task description",
+            "start": "2026-03-19",
+            "days": 6
+          },
+          {
+            "id": "t3_8",
+            "label": "Launch workstream item 9: long task description",
+            "start": "2026-03-26",
+            "days": 9
+          },
+          {
+            "id": "t3_9",
+            "label": "Launch workstream item 10: long task description",
+            "start": "2026-04-02",
+            "days": 12
+          },
+          {
+            "id": "t3_10",
+            "label": "Launch workstream item 11: long task description",
+            "start": "2026-04-09",
+            "days": 15
+          },
+          {
+            "id": "t3_11",
+            "label": "Launch workstream item 12: long task description",
+            "start": "2026-04-16",
+            "days": 18
+          },
+          {
+            "id": "t3_12",
+            "label": "Launch workstream item 13: long task description",
+            "start": "2026-04-23",
+            "days": 21
+          },
+          {
+            "id": "t3_13",
+            "label": "Launch workstream item 14: long task description",
+            "start": "2026-04-30",
+            "days": 24
+          },
+          {
+            "id": "t3_14",
+            "label": "Launch workstream item 15: long task description",
+            "start": "2026-05-07",
+            "days": 7
+          },
+          {
+            "id": "t3_15",
+            "label": "Launch workstream item 16: long task description",
+            "start": "2026-05-14",
+            "days": 10
+          },
+          {
+            "id": "t3_16",
+            "label": "Launch workstream item 17: long task description",
+            "start": "2026-05-21",
+            "days": 13
+          },
+          {
+            "id": "t3_17",
+            "label": "Launch workstream item 18: long task description",
+            "start": "2026-05-28",
+            "days": 16
+          }
+        ]
+      }
+    ]
+  }
+}

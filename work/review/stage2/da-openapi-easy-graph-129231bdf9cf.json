@@ -1,0 +1,188 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "DOWN",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(40,113)"
+      },
+      "labels": [
+        {
+          "text": "notes-api.json",
+          "width": 84.26953125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g1",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,82)"
+          },
+          "labels": [
+            {
+              "text": "schemas",
+              "width": 53.1328125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n0",
+              "width": 55,
+              "height": 33
+            },
+            {
+              "id": "n1",
+              "width": 54,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,66)"
+          },
+          "labels": [
+            {
+              "text": "/notes",
+              "width": 37.330078125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n2",
+              "width": 95,
+              "height": 33
+            },
+            {
+              "id": "n3",
+              "width": 103,
+              "height": 33
+            },
+            {
+              "id": "n4",
+              "width": 128,
+              "height": 33
+            },
+            {
+              "id": "n5",
+              "width": 152,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g3",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,65)"
+          },
+          "labels": [
+            {
+              "text": "/users",
+              "width": 36.46875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n6",
+              "width": 119,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n1"
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n0"
+      ],
+      "labels": [
+        {
+          "text": "200",
+          "width": 27,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n0"
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n0"
+      ],
+      "labels": [
+        {
+          "text": "200",
+          "width": 27,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n6"
+      ],
+      "targets": [
+        "n1"
+      ],
+      "labels": [
+        {
+          "text": "200",
+          "width": 27,
+          "height": 16
+        }
+      ]
+    }
+  ]
+}

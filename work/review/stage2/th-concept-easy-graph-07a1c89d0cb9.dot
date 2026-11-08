@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Plants", width=0.8889, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="plant"];
+  n1 [label="Sunlight", width=1.0833, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="sun"];
+  n2 [label="Photosynthesis", width=1.7083, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="photo"];
+  n3 [label="Sugar", width=0.8750, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="sugar"];
+  n4 [label="Oxygen", width=1.0417, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="o2"];
+  n5 [label="Water", width=0.8889, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="water"];
+  n6 [label="Carbon dioxide", width=1.7083, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="co2"];
+  n7 [label="Animals", width=1.0556, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="animals"];
+  n0 -> n2 [label="perform"];
+  n1 -> n2 [label="powers"];
+  n5 -> n2 [label="feeds"];
+  n6 -> n2 [label="feeds"];
+  n2 -> n3 [label="produces"];
+  n2 -> n4 [label="releases"];
+  n7 -> n4 [label="breathe"];
+  n7 -> n6 [label="exhale"];
+  n7 -> n0 [label="eat"];
+}

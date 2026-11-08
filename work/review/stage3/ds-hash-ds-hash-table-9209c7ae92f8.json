@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "hash-table",
+ "params": {
+  "mode": "chaining",
+  "capacity": 7,
+  "keys": [
+   1,
+   8,
+   15,
+   22,
+   3,
+   10,
+   5,
+   12,
+   19,
+   26,
+   "abc",
+   "xyz"
+  ],
+  "ops": [],
+  "probing": "linear"
+ },
+ "summary": {
+  "stored": 12,
+  "size": 12,
+  "capacity": 7,
+  "loadFactor": 1.71,
+  "collisions": 8
+ },
+ "warnings": [],
+ "model": {
+  "kind": "hash-table",
+  "mode": "chaining",
+  "capacity": 7,
+  "buckets": [
+   [],
+   [
+    1,
+    8,
+    15,
+    22
+   ],
+   [],
+   [
+    3,
+    10
+   ],
+   [],
+   [
+    5,
+    12,
+    19,
+    26,
+    "xyz"
+   ],
+   [
+    "abc"
+   ]
+  ],
+  "slots": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

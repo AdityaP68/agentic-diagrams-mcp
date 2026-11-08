@@ -1,0 +1,863 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Shop API (review sample)",
+  "version": "1.0"
+ },
+ "paths": {
+  "/customers": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "List customers",
+    "operationId": "get_customers",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerPage"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Create customer",
+    "operationId": "post_customers",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Customer"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewCustomer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customers/{id}": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Get customer",
+    "operationId": "get_customers_id",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Customer"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Update customer",
+    "operationId": "patch_customers_id",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Customer"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerPatch"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customers/{id}/addresses": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "List addresses",
+    "operationId": "get_customers_id_addresses",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AddressList"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Add address",
+    "operationId": "post_customers_id_addresses",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Address"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Address"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/products": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Search products",
+    "operationId": "get_products",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductPage"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/products/{sku}": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Get product",
+    "operationId": "get_products_sku",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Product"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/products/{sku}/reviews": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "List reviews",
+    "operationId": "get_products_sku_reviews",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReviewList"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Write review",
+    "operationId": "post_products_sku_reviews",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Review"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Review"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/categories": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Category tree",
+    "operationId": "get_categories",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CategoryTree"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/carts/{id}": {
+   "get": {
+    "tags": [
+     "carts"
+    ],
+    "summary": "Get cart",
+    "operationId": "get_carts_id",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Cart"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/carts/{id}/items": {
+   "post": {
+    "tags": [
+     "carts"
+    ],
+    "summary": "Add item",
+    "operationId": "post_carts_id_items",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Cart"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CartItem"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/carts/{id}/items/{sku}": {
+   "delete": {
+    "tags": [
+     "carts"
+    ],
+    "summary": "Remove item",
+    "operationId": "delete_carts_id_items_sku",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Cart"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/carts/{id}/checkout": {
+   "post": {
+    "tags": [
+     "carts"
+    ],
+    "summary": "Check out",
+    "operationId": "post_carts_id_checkout",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Checkout"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "summary": "List orders",
+    "operationId": "get_orders",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderPage"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/{id}": {
+   "get": {
+    "tags": [
+     "orders"
+    ],
+    "summary": "Get order",
+    "operationId": "get_orders_id",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/{id}/cancel": {
+   "post": {
+    "tags": [
+     "orders"
+    ],
+    "summary": "Cancel order",
+    "operationId": "post_orders_id_cancel",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/{id}/payments": {
+   "get": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "List payments",
+    "operationId": "get_orders_id_payments",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PaymentList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/{id}/refunds": {
+   "post": {
+    "tags": [
+     "payments"
+    ],
+    "summary": "Refund",
+    "operationId": "post_orders_id_refunds",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "https://schemas.example.com/refund.json"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefundRequest"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/orders/{id}/shipments": {
+   "get": {
+    "tags": [
+     "shipping"
+    ],
+    "summary": "List shipments",
+    "operationId": "get_orders_id_shipments",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShipmentList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/warehouses": {
+   "get": {
+    "tags": [
+     "inventory"
+    ],
+    "summary": "List warehouses",
+    "operationId": "get_warehouses",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WarehouseList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/warehouses/{code}/stock": {
+   "get": {
+    "tags": [
+     "inventory"
+    ],
+    "summary": "Stock levels",
+    "operationId": "get_warehouses_code_stock",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StockList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/warehouses/{code}/stock/{sku}": {
+   "put": {
+    "tags": [
+     "inventory"
+    ],
+    "summary": "Set stock",
+    "operationId": "put_warehouses_code_stock_sku",
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StockLevel"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StockLevel"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Customer": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "email": {
+      "type": "string"
+     },
+     "defaultAddress": {
+      "$ref": "#/components/schemas/Address"
+     }
+    }
+   },
+   "NewCustomer": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string"
+     }
+    }
+   },
+   "CustomerPatch": {
+    "type": "object",
+    "properties": {
+     "fullName": {
+      "type": "string"
+     }
+    }
+   },
+   "CustomerPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Customer"
+      }
+     }
+    }
+   },
+   "Address": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string"
+     }
+    }
+   },
+   "AddressList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Address"
+      }
+     }
+    }
+   },
+   "Product": {
+    "type": "object",
+    "properties": {
+     "sku": {
+      "type": "string"
+     },
+     "category": {
+      "$ref": "#/components/schemas/Category"
+     }
+    }
+   },
+   "ProductPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Product"
+      }
+     }
+    }
+   },
+   "Category": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "parent": {
+      "$ref": "#/components/schemas/Category"
+     }
+    }
+   },
+   "CategoryTree": {
+    "type": "object",
+    "properties": {
+     "roots": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Category"
+      }
+     }
+    }
+   },
+   "Review": {
+    "type": "object",
+    "properties": {
+     "rating": {
+      "type": "integer"
+     }
+    }
+   },
+   "ReviewList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Review"
+      }
+     }
+    }
+   },
+   "Cart": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CartItem"
+      }
+     }
+    }
+   },
+   "CartItem": {
+    "type": "object",
+    "properties": {
+     "sku": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     }
+    }
+   },
+   "Checkout": {
+    "type": "object",
+    "properties": {
+     "address": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "promotionCode": {
+      "type": "string"
+     }
+    }
+   },
+   "Order": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OrderLine"
+      }
+     },
+     "status": {
+      "type": "string"
+     },
+     "shippingAddress": {
+      "$ref": "#/components/schemas/Address"
+     }
+    }
+   },
+   "OrderLine": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "$ref": "#/components/schemas/Product"
+     },
+     "quantity": {
+      "type": "integer"
+     }
+    }
+   },
+   "OrderPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Order"
+      }
+     }
+    }
+   },
+   "Payment": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "integer"
+     }
+    }
+   },
+   "PaymentList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Payment"
+      }
+     }
+    }
+   },
+   "RefundRequest": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "integer"
+     }
+    }
+   },
+   "Shipment": {
+    "type": "object",
+    "properties": {
+     "carrier": {
+      "type": "string"
+     }
+    }
+   },
+   "ShipmentList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Shipment"
+      }
+     }
+    }
+   },
+   "Warehouse": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     }
+    }
+   },
+   "WarehouseList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Warehouse"
+      }
+     }
+    }
+   },
+   "StockLevel": {
+    "type": "object",
+    "properties": {
+     "quantity": {
+      "type": "integer"
+     }
+    }
+   },
+   "StockList": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/StockLevel"
+      }
+     }
+    }
+   }
+  }
+ }
+}

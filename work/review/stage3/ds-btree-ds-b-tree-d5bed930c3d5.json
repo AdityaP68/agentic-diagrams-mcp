@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "b-tree",
+ "params": {
+  "keys": [
+   1,
+   14,
+   27,
+   40,
+   53,
+   66,
+   79,
+   92,
+   8,
+   21,
+   34,
+   47,
+   60,
+   73,
+   86,
+   2,
+   15,
+   28,
+   41,
+   54,
+   67,
+   80,
+   93,
+   9,
+   22,
+   35,
+   48,
+   61,
+   74,
+   87
+  ],
+  "minDegree": 2
+ },
+ "summary": {
+  "keys": 30,
+  "nodes": 16,
+  "height": 4
+ },
+ "warnings": [],
+ "model": {
+  "kind": "b-tree",
+  "minDegree": 2,
+  "nodes": [
+   {
+    "keys": [
+     40
+    ],
+    "children": [
+     1,
+     2
+    ]
+   },
+   {
+    "keys": [
+     14
+    ],
+    "children": [
+     3,
+     4
+    ]
+   },
+   {
+    "keys": [
+     66
+    ],
+    "children": [
+     5,
+     6
+    ]
+   },
+   {
+    "keys": [
+     2
+    ],
+    "children": [
+     7,
+     8
+    ]
+   },
+   {
+    "keys": [
+     27
+    ],
+    "children": [
+     9,
+     10
+    ]
+   },
+   {
+    "keys": [
+     53
+    ],
+    "children": [
+     11,
+     12
+    ]
+   },
+   {
+    "keys": [
+     79,
+     86
+    ],
+    "children": [
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "keys": [
+     1
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     8,
+     9
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     15,
+     21,
+     22
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     28,
+     34,
+     35
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     41,
+     47,
+     48
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     54,
+     60,
+     61
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     67,
+     73,
+     74
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     80
+    ],
+    "children": []
+   },
+   {
+    "keys": [
+     87,
+     92,
+     93
+    ],
+    "children": []
+   }
+  ],
+  "root": 0
+ }
+}

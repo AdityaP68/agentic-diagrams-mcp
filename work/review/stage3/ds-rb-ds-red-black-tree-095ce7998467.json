@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "red-black-tree",
+ "params": {
+  "keys": [
+   10,
+   20,
+   30,
+   15,
+   25,
+   5,
+   1
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 7,
+  "height": 4,
+  "blackHeight": 2
+ },
+ "warnings": [],
+ "model": {
+  "kind": "red-black-tree",
+  "nodes": [
+   {
+    "key": 20,
+    "left": 1,
+    "right": 5,
+    "red": false
+   },
+   {
+    "key": 10,
+    "left": 2,
+    "right": 4,
+    "red": true
+   },
+   {
+    "key": 5,
+    "left": 3,
+    "right": -1,
+    "red": false
+   },
+   {
+    "key": 1,
+    "left": -1,
+    "right": -1,
+    "red": true
+   },
+   {
+    "key": 15,
+    "left": -1,
+    "right": -1,
+    "red": false
+   },
+   {
+    "key": 30,
+    "left": 6,
+    "right": -1,
+    "red": false
+   },
+   {
+    "key": 25,
+    "left": -1,
+    "right": -1,
+    "red": true
+   }
+  ],
+  "root": 0
+ }
+}

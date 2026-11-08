@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "queue",
+ "params": {
+  "values": [],
+  "ops": [
+   {
+    "op": "enqueue",
+    "value": "a"
+   },
+   {
+    "op": "enqueue",
+    "value": "b"
+   },
+   {
+    "op": "enqueue",
+    "value": "c"
+   },
+   {
+    "op": "dequeue"
+   }
+  ]
+ },
+ "summary": {
+  "size": 2,
+  "removed": [
+   "a"
+  ]
+ },
+ "warnings": [],
+ "model": {
+  "kind": "queue",
+  "values": [
+   "b",
+   "c"
+  ]
+ }
+}

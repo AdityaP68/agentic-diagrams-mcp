@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Rosa Ortiz", width=1.2639, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="gp1"];
+  n1 [label="Luis Ortiz", width=1.1944, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="gp2"];
+  n2 [label="Ana Ortiz", width=1.1806, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="p1"];
+  n3 [label="Tom Berg", width=1.2222, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="p2"];
+  n4 [label="Marco Ortiz", width=1.3750, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="p3"];
+  n5 [label="Lena Berg", width=1.2639, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="c1"];
+  n6 [label="Jonas Berg", width=1.3056, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="c2"];
+  n0 -> n2;
+  n1 -> n2;
+  n0 -> n4;
+  n1 -> n4;
+  n2 -> n5;
+  n3 -> n5;
+  n2 -> n6;
+  n3 -> n6;
+}

@@ -1,0 +1,157 @@
+{
+  "diagram": "railroad",
+  "spec": {
+    "title": "URL",
+    "rules": [
+      {
+        "name": "url",
+        "body": {
+          "type": "sequence",
+          "items": [
+            {
+              "type": "nonterminal",
+              "text": "scheme"
+            },
+            {
+              "type": "terminal",
+              "text": "://"
+            },
+            {
+              "type": "optional",
+              "item": {
+                "type": "sequence",
+                "items": [
+                  {
+                    "type": "nonterminal",
+                    "text": "user"
+                  },
+                  {
+                    "type": "optional",
+                    "item": {
+                      "type": "sequence",
+                      "items": [
+                        {
+                          "type": "terminal",
+                          "text": ":"
+                        },
+                        {
+                          "type": "nonterminal",
+                          "text": "password"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "terminal",
+                    "text": "@"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "nonterminal",
+              "text": "host"
+            },
+            {
+              "type": "optional",
+              "item": {
+                "type": "sequence",
+                "items": [
+                  {
+                    "type": "terminal",
+                    "text": ":"
+                  },
+                  {
+                    "type": "nonterminal",
+                    "text": "port"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "repeat",
+              "item": {
+                "type": "sequence",
+                "items": [
+                  {
+                    "type": "terminal",
+                    "text": "/"
+                  },
+                  {
+                    "type": "nonterminal",
+                    "text": "segment"
+                  }
+                ]
+              },
+              "min": 0
+            },
+            {
+              "type": "optional",
+              "item": {
+                "type": "sequence",
+                "items": [
+                  {
+                    "type": "terminal",
+                    "text": "?"
+                  },
+                  {
+                    "type": "repeat",
+                    "item": {
+                      "type": "nonterminal",
+                      "text": "key=value"
+                    },
+                    "min": 1,
+                    "separator": {
+                      "type": "terminal",
+                      "text": "&"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "optional",
+              "item": {
+                "type": "sequence",
+                "items": [
+                  {
+                    "type": "terminal",
+                    "text": "#"
+                  },
+                  {
+                    "type": "nonterminal",
+                    "text": "fragment"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "scheme",
+        "body": {
+          "type": "choice",
+          "items": [
+            {
+              "type": "terminal",
+              "text": "http"
+            },
+            {
+              "type": "terminal",
+              "text": "https"
+            },
+            {
+              "type": "terminal",
+              "text": "ftp"
+            },
+            {
+              "type": "terminal",
+              "text": "ws"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

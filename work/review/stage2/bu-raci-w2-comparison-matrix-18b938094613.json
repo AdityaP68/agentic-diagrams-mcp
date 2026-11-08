@@ -1,0 +1,86 @@
+{
+  "diagram": "comparison-matrix",
+  "spec": {
+    "title": "Incident response RACI",
+    "corner": "Activity",
+    "columns": [
+      "On-call engineer",
+      "Incident commander",
+      "Service owner",
+      "Communications lead",
+      "Head of operations"
+    ],
+    "rows": [
+      {
+        "label": "Detect and acknowledge",
+        "cells": [
+          "R, A",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "label": "Open incident and set severity",
+        "cells": [
+          "R",
+          "A",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "label": "Diagnose and mitigate",
+        "cells": [
+          "R",
+          "C",
+          "A",
+          "",
+          ""
+        ]
+      },
+      {
+        "label": "Customer and status page updates",
+        "cells": [
+          "",
+          "A",
+          "",
+          "R",
+          "I"
+        ]
+      },
+      {
+        "label": "Decide on rollback",
+        "cells": [
+          "",
+          "A",
+          "R",
+          "",
+          ""
+        ]
+      },
+      {
+        "label": "Close incident",
+        "cells": [
+          "I",
+          "R, A",
+          "I",
+          "I",
+          "I"
+        ]
+      },
+      {
+        "label": "Write the post-incident review",
+        "cells": [
+          "",
+          "A",
+          "R",
+          "",
+          "I"
+        ]
+      }
+    ]
+  }
+}

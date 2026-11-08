@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  subgraph "cluster_0" {
+    label="docker-compose.yml"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n0 [label="mysql", width=0.8750, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="compose:docker-compose.yml:service:mysql"];
+    n1 [label="postgres", width=1.1250, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="compose:docker-compose.yml:service:postgres"];
+  }
+}

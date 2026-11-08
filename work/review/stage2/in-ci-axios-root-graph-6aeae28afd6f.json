@@ -1,0 +1,585 @@
+{
+  "id": "packed",
+  "components": [
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g0",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,123)"
+          },
+          "labels": [
+            {
+              "text": "bundle-size.yml",
+              "width": 94.69921875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n0",
+              "width": 101,
+              "height": 33
+            },
+            {
+              "id": "n8",
+              "width": 99,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g1",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,120)"
+          },
+          "labels": [
+            {
+              "text": "lockfile-lint.yml",
+              "width": 91.74609375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n1",
+              "width": 99,
+              "height": 33
+            },
+            {
+              "id": "n9",
+              "width": 199,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g2",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,118)"
+          },
+          "labels": [
+            {
+              "text": "moderator.yml",
+              "width": 89.23828125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n2",
+              "width": 108,
+              "height": 33
+            },
+            {
+              "id": "n10",
+              "width": 108,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g3",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,98)"
+          },
+          "labels": [
+            {
+              "text": "publish.yml",
+              "width": 69.3046875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "width": 180,
+              "height": 33
+            },
+            {
+              "id": "n11",
+              "width": 71,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g4",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,145)"
+          },
+          "labels": [
+            {
+              "text": "release-branch.yml",
+              "width": 116.00390625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n4",
+              "width": 169,
+              "height": 33
+            },
+            {
+              "id": "n12",
+              "width": 152,
+              "height": 33
+            },
+            {
+              "id": "n13",
+              "width": 201,
+              "height": 50
+            },
+            {
+              "id": "n14",
+              "width": 207,
+              "height": 50
+            },
+            {
+              "id": "n15",
+              "width": 206,
+              "height": 50
+            },
+            {
+              "id": "n16",
+              "width": 213,
+              "height": 50
+            },
+            {
+              "id": "n17",
+              "width": 133,
+              "height": 33
+            },
+            {
+              "id": "n18",
+              "width": 142,
+              "height": 33
+            },
+            {
+              "id": "n19",
+              "width": 210,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "sources": [
+            "n13"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e1",
+          "sources": [
+            "n14"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e2",
+          "sources": [
+            "n15"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e3",
+          "sources": [
+            "n16"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e4",
+          "sources": [
+            "n17"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e5",
+          "sources": [
+            "n18"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e6",
+          "sources": [
+            "n19"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e7",
+          "sources": [
+            "n19"
+          ],
+          "targets": [
+            "n13"
+          ]
+        },
+        {
+          "id": "e8",
+          "sources": [
+            "n19"
+          ],
+          "targets": [
+            "n14"
+          ]
+        },
+        {
+          "id": "e9",
+          "sources": [
+            "n19"
+          ],
+          "targets": [
+            "n17"
+          ]
+        },
+        {
+          "id": "e10",
+          "sources": [
+            "n19"
+          ],
+          "targets": [
+            "n18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g5",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,89)"
+          },
+          "labels": [
+            {
+              "text": "run-ci.yml",
+              "width": 60.345703125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n5",
+              "width": 173,
+              "height": 33
+            },
+            {
+              "id": "n20",
+              "width": 152,
+              "height": 33
+            },
+            {
+              "id": "n21",
+              "width": 201,
+              "height": 50
+            },
+            {
+              "id": "n22",
+              "width": 207,
+              "height": 50
+            },
+            {
+              "id": "n23",
+              "width": 206,
+              "height": 50
+            },
+            {
+              "id": "n24",
+              "width": 213,
+              "height": 50
+            },
+            {
+              "id": "n25",
+              "width": 133,
+              "height": 33
+            },
+            {
+              "id": "n26",
+              "width": 142,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e11",
+          "sources": [
+            "n21"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e12",
+          "sources": [
+            "n22"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e13",
+          "sources": [
+            "n23"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e14",
+          "sources": [
+            "n24"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e15",
+          "sources": [
+            "n25"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e16",
+          "sources": [
+            "n26"
+          ],
+          "targets": [
+            "n20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g6",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,213)"
+          },
+          "labels": [
+            {
+              "text": "verify-build-reproducibility.yml",
+              "width": 184.974609375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n6",
+              "width": 197,
+              "height": 33
+            },
+            {
+              "id": "n27",
+              "width": 175,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "DOWN",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g7",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,94)"
+          },
+          "labels": [
+            {
+              "text": "zizmor.yml",
+              "width": 65.8359375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n7",
+              "width": 237,
+              "height": 50
+            },
+            {
+              "id": "n28",
+              "width": 68,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

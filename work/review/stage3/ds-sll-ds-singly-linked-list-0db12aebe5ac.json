@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "singly-linked-list",
+ "params": {
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ops": [
+   {
+    "op": "push_front",
+    "value": 0
+   },
+   {
+    "op": "insert",
+    "value": 9,
+    "index": 2
+   }
+  ]
+ },
+ "summary": {
+  "size": 7,
+  "removed": []
+ },
+ "warnings": [],
+ "model": {
+  "kind": "singly-linked-list",
+  "values": [
+   0,
+   1,
+   9,
+   2,
+   3,
+   4,
+   5
+  ]
+ }
+}

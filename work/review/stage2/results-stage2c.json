@@ -1,0 +1,25 @@
+[
+ {
+  "id": "in-ci-axios-root",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 599,
+  "argBytes": 106,
+  "textChars": 1392,
+  "files": [
+   "in-ci-axios-root-graph-6aeae28afd6f.json",
+   "in-ci-axios-root-graph-6aeae28afd6f.svg",
+   "in-ci-axios-root-infra-4c1e57404e83.json"
+  ],
+  "pngs": [
+   {
+    "file": "in-ci-axios-root-graph-6aeae28afd6f.png",
+    "w": 1479,
+    "h": 773
+   }
+  ],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"axios\",\"files\":{\"analyzed\":8,\"byKind\":{\"github-actions\":8},\"skipped\":{\"ignored\":0,\"secret\":4,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":2}},\"counts\":{\"nodes\":29,\"edges\":17,\"groups\":8},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":21,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage2/in-ci-axios-root-infra-4c1e57404e83.json\",\"bytes\":16129},\"render\":{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage2/in-ci-axios-root-graph-6aeae28afd6f.svg\",\"bytes\":14511},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage2/in-ci-axios-root-graph-6aeae28afd6f.json\",\"bytes\":13894},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage2/in-ci-axios-root-graph-6aeae28afd6f.png\",\"bytes\":92186}],\"pngWidth\":1479,\"pngHeight\":773},\"durationMs\":594}"
+ }
+]

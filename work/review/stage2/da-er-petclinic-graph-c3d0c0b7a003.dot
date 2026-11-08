@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="vets", width=0.7222, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:vets"];
+  n1 [label="specialties", width=1.2917, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:specialties"];
+  n2 [label="vet_specialties", width=1.6806, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:vet_specialties"];
+  n3 [label="types", width=0.8333, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:types"];
+  n4 [label="owners", width=0.9861, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:owners"];
+  n5 [label="pets", width=0.7361, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:pets"];
+  n6 [label="visits", width=0.8056, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="table:visits"];
+  n2 -> n0 [label="vet_id -> id"];
+  n2 -> n1 [label="specialty_id -> id"];
+  n5 -> n3 [label="type_id -> id"];
+  n5 -> n4 [label="owner_id -> id"];
+  n6 -> n5 [label="pet_id -> id"];
+}

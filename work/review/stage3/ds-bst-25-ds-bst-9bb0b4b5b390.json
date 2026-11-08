@@ -1,0 +1,171 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "bst",
+ "params": {
+  "keys": [
+   50,
+   30,
+   70,
+   20,
+   40,
+   60,
+   80,
+   10,
+   25,
+   35,
+   45,
+   55,
+   65,
+   75,
+   85,
+   5,
+   15,
+   22,
+   28,
+   33,
+   38,
+   42,
+   48,
+   52,
+   58
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 25,
+  "height": 5
+ },
+ "warnings": [],
+ "model": {
+  "kind": "bst",
+  "nodes": [
+   {
+    "key": 50,
+    "left": 1,
+    "right": 16
+   },
+   {
+    "key": 30,
+    "left": 2,
+    "right": 9
+   },
+   {
+    "key": 20,
+    "left": 3,
+    "right": 6
+   },
+   {
+    "key": 10,
+    "left": 4,
+    "right": 5
+   },
+   {
+    "key": 5,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 15,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 25,
+    "left": 7,
+    "right": 8
+   },
+   {
+    "key": 22,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 28,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 40,
+    "left": 10,
+    "right": 13
+   },
+   {
+    "key": 35,
+    "left": 11,
+    "right": 12
+   },
+   {
+    "key": 33,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 38,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 45,
+    "left": 14,
+    "right": 15
+   },
+   {
+    "key": 42,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 48,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 70,
+    "left": 17,
+    "right": 22
+   },
+   {
+    "key": 60,
+    "left": 18,
+    "right": 21
+   },
+   {
+    "key": 55,
+    "left": 19,
+    "right": 20
+   },
+   {
+    "key": 52,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 58,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 65,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 80,
+    "left": 23,
+    "right": 24
+   },
+   {
+    "key": 75,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 85,
+    "left": -1,
+    "right": -1
+   }
+  ],
+  "root": 0
+ }
+}

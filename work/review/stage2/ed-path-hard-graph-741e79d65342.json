@@ -1,0 +1,319 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "RIGHT",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(153,40)"
+      },
+      "labels": [
+        {
+          "text": "Stage 1: foundations",
+          "width": 124.96875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n0",
+          "width": 164,
+          "height": 33
+        },
+        {
+          "id": "n1",
+          "width": 134,
+          "height": 33
+        },
+        {
+          "id": "n2",
+          "width": 194,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(131,40)"
+      },
+      "labels": [
+        {
+          "text": "Stage 2: the web",
+          "width": 102.3046875,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n3",
+          "width": 132,
+          "height": 33
+        },
+        {
+          "id": "n4",
+          "width": 124,
+          "height": 33
+        },
+        {
+          "id": "n5",
+          "width": 105,
+          "height": 33
+        },
+        {
+          "id": "n6",
+          "width": 94,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(137,40)"
+      },
+      "labels": [
+        {
+          "text": "Stage 3: full stack",
+          "width": 108.15234375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n7",
+          "width": 62,
+          "height": 33
+        },
+        {
+          "id": "n8",
+          "width": 142,
+          "height": 33
+        },
+        {
+          "id": "n9",
+          "width": 158,
+          "height": 33
+        },
+        {
+          "id": "n10",
+          "width": 72,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(119,40)"
+      },
+      "labels": [
+        {
+          "text": "Stage 4: ship it",
+          "width": 90.64453125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n11",
+          "width": 120,
+          "height": 33
+        },
+        {
+          "id": "n12",
+          "width": 172,
+          "height": 33
+        },
+        {
+          "id": "n13",
+          "width": 135,
+          "height": 33
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n4"
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n12"
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n7"
+      ]
+    },
+    {
+      "id": "e5",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e6",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n6"
+      ]
+    },
+    {
+      "id": "e7",
+      "sources": [
+        "n6"
+      ],
+      "targets": [
+        "n7"
+      ]
+    },
+    {
+      "id": "e8",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n8"
+      ]
+    },
+    {
+      "id": "e9",
+      "sources": [
+        "n8"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e10",
+      "sources": [
+        "n8"
+      ],
+      "targets": [
+        "n11"
+      ]
+    },
+    {
+      "id": "e11",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n10"
+      ]
+    },
+    {
+      "id": "e12",
+      "sources": [
+        "n8"
+      ],
+      "targets": [
+        "n10"
+      ]
+    },
+    {
+      "id": "e13",
+      "sources": [
+        "n9"
+      ],
+      "targets": [
+        "n11"
+      ]
+    },
+    {
+      "id": "e14",
+      "sources": [
+        "n11"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e15",
+      "sources": [
+        "n10"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e16",
+      "sources": [
+        "n12"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e17",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n13"
+      ]
+    }
+  ]
+}

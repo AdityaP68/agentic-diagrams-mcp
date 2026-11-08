@@ -1,0 +1,64 @@
+{
+  "diagram": "timeline",
+  "spec": {
+    "title": "Company history",
+    "events": [
+      {
+        "label": "2012 - Q1",
+        "text": "Milestone 1: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2013 - Q2",
+        "text": "Milestone 2: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2014 - Q3",
+        "text": "Milestone 3: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2015 - Q4",
+        "text": "Milestone 4: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2016 - Q1",
+        "text": "Milestone 5: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2017 - Q2",
+        "text": "Milestone 6: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2018 - Q3",
+        "text": "Milestone 7: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2019 - Q4",
+        "text": "Milestone 8: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2020 - Q1",
+        "text": "Milestone 9: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2021 - Q2",
+        "text": "Milestone 10: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2022 - Q3",
+        "text": "Milestone 11: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2023 - Q4",
+        "text": "Milestone 12: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2024 - Q1",
+        "text": "Milestone 13: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      },
+      {
+        "label": "2025 - Q2",
+        "text": "Milestone 14: a rather long description of what happened in this period, including team growth, product launches and a few setbacks that were learned from."
+      }
+    ]
+  }
+}

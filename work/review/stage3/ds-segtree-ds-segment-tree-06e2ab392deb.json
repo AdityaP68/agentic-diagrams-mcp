@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "segment-tree",
+ "params": {
+  "values": [
+   2,
+   5,
+   1,
+   4,
+   9,
+   3,
+   7,
+   6
+  ],
+  "op": "sum",
+  "query": {
+   "l": 2,
+   "r": 6
+  }
+ },
+ "summary": {
+  "leaves": 8,
+  "nodes": 15,
+  "queryResult": 24
+ },
+ "warnings": [],
+ "model": {
+  "kind": "segment-tree",
+  "op": "sum",
+  "nodes": [
+   {
+    "l": 0,
+    "r": 7,
+    "value": 37,
+    "left": 1,
+    "right": 8
+   },
+   {
+    "l": 0,
+    "r": 3,
+    "value": 12,
+    "left": 2,
+    "right": 5
+   },
+   {
+    "l": 0,
+    "r": 1,
+    "value": 7,
+    "left": 3,
+    "right": 4
+   },
+   {
+    "l": 0,
+    "r": 0,
+    "value": 2,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 1,
+    "r": 1,
+    "value": 5,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 2,
+    "r": 3,
+    "value": 5,
+    "left": 6,
+    "right": 7
+   },
+   {
+    "l": 2,
+    "r": 2,
+    "value": 1,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 3,
+    "r": 3,
+    "value": 4,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 4,
+    "r": 7,
+    "value": 25,
+    "left": 9,
+    "right": 12
+   },
+   {
+    "l": 4,
+    "r": 5,
+    "value": 12,
+    "left": 10,
+    "right": 11
+   },
+   {
+    "l": 4,
+    "r": 4,
+    "value": 9,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 5,
+    "r": 5,
+    "value": 3,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 6,
+    "r": 7,
+    "value": 13,
+    "left": 13,
+    "right": 14
+   },
+   {
+    "l": 6,
+    "r": 6,
+    "value": 7,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "l": 7,
+    "r": 7,
+    "value": 6,
+    "left": -1,
+    "right": -1
+   }
+  ],
+  "root": 0,
+  "highlight": [
+   5,
+   9,
+   13
+  ]
+ }
+}

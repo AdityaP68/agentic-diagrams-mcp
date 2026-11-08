@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "trie",
+ "params": {
+  "words": [
+   "tea",
+   "ten",
+   "to",
+   "inn",
+   "in",
+   "input",
+   "apple",
+   "app",
+   "apply",
+   "apt",
+   "bat",
+   "bath",
+   "batch"
+  ]
+ },
+ "summary": {
+  "words": 13,
+  "nodes": 25
+ },
+ "warnings": [],
+ "model": {
+  "kind": "trie",
+  "nodes": [
+   {
+    "ch": "",
+    "children": [
+     12,
+     19,
+     6,
+     1
+    ],
+    "end": false
+   },
+   {
+    "ch": "t",
+    "children": [
+     2,
+     5
+    ],
+    "end": false
+   },
+   {
+    "ch": "e",
+    "children": [
+     3,
+     4
+    ],
+    "end": false
+   },
+   {
+    "ch": "a",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "n",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "o",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "i",
+    "children": [
+     7
+    ],
+    "end": false
+   },
+   {
+    "ch": "n",
+    "children": [
+     8,
+     9
+    ],
+    "end": true
+   },
+   {
+    "ch": "n",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "p",
+    "children": [
+     10
+    ],
+    "end": false
+   },
+   {
+    "ch": "u",
+    "children": [
+     11
+    ],
+    "end": false
+   },
+   {
+    "ch": "t",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "a",
+    "children": [
+     13
+    ],
+    "end": false
+   },
+   {
+    "ch": "p",
+    "children": [
+     14,
+     18
+    ],
+    "end": false
+   },
+   {
+    "ch": "p",
+    "children": [
+     15
+    ],
+    "end": true
+   },
+   {
+    "ch": "l",
+    "children": [
+     16,
+     17
+    ],
+    "end": false
+   },
+   {
+    "ch": "e",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "y",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "t",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "b",
+    "children": [
+     20
+    ],
+    "end": false
+   },
+   {
+    "ch": "a",
+    "children": [
+     21
+    ],
+    "end": false
+   },
+   {
+    "ch": "t",
+    "children": [
+     23,
+     22
+    ],
+    "end": true
+   },
+   {
+    "ch": "h",
+    "children": [],
+    "end": true
+   },
+   {
+    "ch": "c",
+    "children": [
+     24
+    ],
+    "end": false
+   },
+   {
+    "ch": "h",
+    "children": [],
+    "end": true
+   }
+  ]
+ }
+}

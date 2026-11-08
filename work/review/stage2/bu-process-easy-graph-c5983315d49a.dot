@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Ticket received", width=1.7222, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="s"];
+  n1 [label="Classify ticket", width=1.5972, height=0.4583, fillcolor="#fce7f3", color="#334155", tooltip="t1"];
+  n2 [label="Known issue?", width=1.5694, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="d"];
+  n3 [label="Send standard answer", width=2.3611, height=0.4583, fillcolor="#fce7f3", color="#334155", tooltip="t2"];
+  n4 [label="Investigate", width=1.3472, height=0.4583, fillcolor="#fce7f3", color="#334155", tooltip="t3"];
+  n5 [label="Reply to customer", width=2.0000, height=0.4583, fillcolor="#fce7f3", color="#334155", tooltip="t4"];
+  n6 [label="Ticket closed", width=1.5278, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="e"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3 [label="yes"];
+  n2 -> n4 [label="no"];
+  n4 -> n5;
+  n3 -> n6;
+  n5 -> n6;
+}

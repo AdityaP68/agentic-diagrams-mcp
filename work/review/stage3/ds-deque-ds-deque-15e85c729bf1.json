@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "deque",
+ "params": {
+  "values": [],
+  "ops": [
+   {
+    "op": "push_front",
+    "value": 1
+   },
+   {
+    "op": "push_back",
+    "value": 2
+   },
+   {
+    "op": "push_back",
+    "value": 3
+   },
+   {
+    "op": "pop_front"
+   }
+  ]
+ },
+ "summary": {
+  "size": 2,
+  "removed": [
+   1
+  ]
+ },
+ "warnings": [],
+ "model": {
+  "kind": "deque",
+  "values": [
+   2,
+   3
+  ]
+ }
+}

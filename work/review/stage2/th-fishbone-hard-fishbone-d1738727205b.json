@@ -1,0 +1,97 @@
+{
+  "diagram": "fishbone",
+  "spec": {
+    "title": "Why do customer returns take 9 days to refund?",
+    "effect": "Refund takes 9 days on average",
+    "categories": [
+      {
+        "name": "People",
+        "causes": [
+          {
+            "text": "Warehouse inspectors work one shift",
+            "subcauses": [
+              "No weekend cover"
+            ]
+          },
+          {
+            "text": "Support agents cannot see parcel status"
+          },
+          {
+            "text": "New staff unsure of inspection rules"
+          }
+        ]
+      },
+      {
+        "name": "Process",
+        "causes": [
+          {
+            "text": "Refund waits for full inspection, even for trusted customers"
+          },
+          {
+            "text": "Disputes need a phone call",
+            "subcauses": [
+              "No dispute form",
+              "Callbacks within 48 h"
+            ]
+          },
+          {
+            "text": "Batch refund run once a day"
+          },
+          {
+            "text": "Inspection queue is first in, first out"
+          }
+        ]
+      },
+      {
+        "name": "Systems",
+        "causes": [
+          {
+            "text": "Carrier scan events arrive a day late"
+          },
+          {
+            "text": "Order system and warehouse system not linked",
+            "subcauses": [
+              "Manual matching by order number"
+            ]
+          },
+          {
+            "text": "Payment provider refunds take 3 to 5 days"
+          }
+        ]
+      },
+      {
+        "name": "Partners",
+        "causes": [
+          {
+            "text": "Partner shops hand over parcels twice a week"
+          },
+          {
+            "text": "Carrier consolidates returns regionally"
+          }
+        ]
+      },
+      {
+        "name": "Customers",
+        "causes": [
+          {
+            "text": "Parcels arrive without the return code"
+          },
+          {
+            "text": "Wrong reason chosen in the app"
+          }
+        ]
+      },
+      {
+        "name": "Policy",
+        "causes": [
+          {
+            "text": "Finance requires inspection before any refund"
+          },
+          {
+            "text": "Fraud rules flag high-value returns for a second check"
+          }
+        ]
+      }
+    ]
+  }
+}

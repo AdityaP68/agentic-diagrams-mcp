@@ -1,0 +1,36 @@
+{
+  "diagram": "pyramid",
+  "spec": {
+    "title": "Test pyramid for the order platform",
+    "levels": [
+      {
+        "label": "Manual exploratory",
+        "text": "Before each major release, 1 day"
+      },
+      {
+        "label": "End-to-end UI",
+        "text": "25 journeys in a browser against staging"
+      },
+      {
+        "label": "Contract tests",
+        "text": "Consumer-driven contracts between every pair of services"
+      },
+      {
+        "label": "Component tests",
+        "text": "Each service with real database in a container, broker stubbed"
+      },
+      {
+        "label": "Integration",
+        "text": "Repositories, message listeners, HTTP clients"
+      },
+      {
+        "label": "Unit",
+        "text": "Domain logic and mappers, about 4,000 tests, under 60 s"
+      },
+      {
+        "label": "Static checks",
+        "text": "Types, lint, dependency rules, secret scan on every commit"
+      }
+    ]
+  }
+}

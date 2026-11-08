@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "union-find",
+ "params": {
+  "size": 16,
+  "ops": [
+   {
+    "op": "union",
+    "a": 0,
+    "b": 1
+   },
+   {
+    "op": "union",
+    "a": 2,
+    "b": 3
+   },
+   {
+    "op": "union",
+    "a": 0,
+    "b": 2
+   },
+   {
+    "op": "union",
+    "a": 4,
+    "b": 5
+   },
+   {
+    "op": "union",
+    "a": 6,
+    "b": 7
+   },
+   {
+    "op": "union",
+    "a": 4,
+    "b": 6
+   },
+   {
+    "op": "union",
+    "a": 0,
+    "b": 4
+   },
+   {
+    "op": "union",
+    "a": 8,
+    "b": 9
+   },
+   {
+    "op": "union",
+    "a": 10,
+    "b": 11
+   },
+   {
+    "op": "union",
+    "a": 8,
+    "b": 10
+   },
+   {
+    "op": "union",
+    "a": 12,
+    "b": 13
+   },
+   {
+    "op": "union",
+    "a": 14,
+    "b": 15
+   },
+   {
+    "op": "union",
+    "a": 12,
+    "b": 14
+   },
+   {
+    "op": "union",
+    "a": 8,
+    "b": 12
+   },
+   {
+    "op": "union",
+    "a": 0,
+    "b": 8
+   },
+   {
+    "op": "find",
+    "x": 15
+   }
+  ],
+  "byRank": true,
+  "pathCompression": true
+ },
+ "summary": {
+  "elements": 16,
+  "sets": 1,
+  "unions": 15,
+  "finds": 1
+ },
+ "warnings": [],
+ "model": {
+  "kind": "union-find",
+  "elements": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "parent": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   4,
+   4,
+   6,
+   0,
+   8,
+   8,
+   10,
+   0,
+   12,
+   0,
+   0
+  ],
+  "rank": [
+   4,
+   0,
+   1,
+   0,
+   2,
+   0,
+   1,
+   0,
+   3,
+   0,
+   1,
+   0,
+   2,
+   0,
+   1,
+   0
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "array",
+ "params": {
+  "values": [
+   5,
+   3,
+   8,
+   1,
+   9,
+   2,
+   7,
+   4,
+   6,
+   10,
+   12,
+   11
+  ],
+  "highlight": [
+   2,
+   5
+  ],
+  "pointers": [
+   {
+    "label": "lo",
+    "index": 0
+   },
+   {
+    "label": "mid",
+    "index": 5
+   },
+   {
+    "label": "hi",
+    "index": 11
+   }
+  ]
+ },
+ "summary": {
+  "size": 12,
+  "removed": []
+ },
+ "warnings": [],
+ "model": {
+  "kind": "array",
+  "values": [
+   5,
+   3,
+   8,
+   1,
+   9,
+   2,
+   7,
+   4,
+   6,
+   10,
+   12,
+   11
+  ],
+  "highlight": [
+   2,
+   5
+  ],
+  "pointers": [
+   {
+    "label": "lo",
+    "index": 0
+   },
+   {
+    "label": "mid",
+    "index": 5
+   },
+   {
+    "label": "hi",
+    "index": 11
+   }
+  ]
+ }
+}

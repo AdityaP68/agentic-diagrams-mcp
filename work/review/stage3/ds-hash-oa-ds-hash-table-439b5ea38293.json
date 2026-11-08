@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "hash-table",
+ "params": {
+  "mode": "open-addressing",
+  "capacity": 11,
+  "keys": [
+   1,
+   12,
+   23,
+   3,
+   14,
+   5,
+   16,
+   7
+  ],
+  "ops": [
+   {
+    "op": "delete",
+    "key": 12
+   }
+  ],
+  "probing": "linear"
+ },
+ "summary": {
+  "stored": 7,
+  "size": 7,
+  "capacity": 11,
+  "loadFactor": 0.64,
+  "collisions": 7
+ },
+ "warnings": [],
+ "model": {
+  "kind": "hash-table",
+  "mode": "open-addressing",
+  "capacity": 11,
+  "buckets": [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "slots": [
+   null,
+   1,
+   {
+    "tomb": true
+   },
+   23,
+   3,
+   14,
+   5,
+   16,
+   7,
+   null,
+   null
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "diagram": "venn",
+  "spec": {
+    "title": "Who can do what in the data platform",
+    "sets": [
+      {
+        "id": "eng",
+        "label": "Data engineers",
+        "items": [
+          "Build pipelines",
+          "Own ingestion",
+          "Run backfills",
+          "Tune Spark jobs"
+        ]
+      },
+      {
+        "id": "ana",
+        "label": "Analysts",
+        "items": [
+          "Build dashboards",
+          "Write ad hoc SQL",
+          "Define metrics"
+        ]
+      },
+      {
+        "id": "sci",
+        "label": "Data scientists",
+        "items": [
+          "Train models",
+          "Run experiments",
+          "Feature engineering"
+        ]
+      }
+    ],
+    "overlaps": [
+      {
+        "sets": [
+          "eng",
+          "ana"
+        ],
+        "items": [
+          "Model the curated zone",
+          "Review data quality checks"
+        ]
+      },
+      {
+        "sets": [
+          "ana",
+          "sci"
+        ],
+        "items": [
+          "Design A/B tests"
+        ]
+      },
+      {
+        "sets": [
+          "eng",
+          "sci"
+        ],
+        "items": [
+          "Deploy features to the feature store"
+        ]
+      },
+      {
+        "sets": [
+          "eng",
+          "ana",
+          "sci"
+        ],
+        "label": "Data contracts"
+      }
+    ]
+  }
+}

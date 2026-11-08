@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Chief executive", width=1.7500, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ceo"];
+  n1 [label="Chief technology officer", width=2.5000, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="cto"];
+  n2 [label="Head of engineering", width=2.1806, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="eng"];
+  n3 [label="Head of security", width=1.8194, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="sec"];
+  n4 [label="Chief financial officer", width=2.2500, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="cfo"];
+  n5 [label="Finance controller", width=1.9722, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="fin"];
+  n6 [label="Chief operating officer", width=2.3611, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="coo"];
+  n7 [label="Head of operations", width=2.0556, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ops"];
+  n0 -> n1;
+  n1 -> n2;
+  n1 -> n3;
+  n0 -> n4;
+  n4 -> n5;
+  n0 -> n6;
+  n6 -> n7;
+}

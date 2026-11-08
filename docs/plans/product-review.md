@@ -1,6 +1,6 @@
 # Product review after v1: does diagram-mcp solve the problem, how does it compare, and how do we make the pictures great
 
-Status: **plan, not started** (2026-11-08). Owner decisions needed are in section 9. Builds on the Stage 1 independent review (`docs/reviews/independent-workflow-review.md`), the style cost study (`docs/plans/render-styles.md`), the trials (`docs/trials/README.md`), the dogfood notes (`docs/evidence/dogfood.md`) and the exit criteria (`docs/evidence/exit-criteria.md`).
+Status: **Phase 1 in progress** (started 2026-11-08). Owner answers to section 9 are at the end of that section. Owner decisions needed are in section 9. Builds on the Stage 1 independent review (`docs/reviews/independent-workflow-review.md`), the style cost study (`docs/plans/render-styles.md`), the trials (`docs/trials/README.md`), the dogfood notes (`docs/evidence/dogfood.md`) and the exit criteria (`docs/evidence/exit-criteria.md`).
 
 ## 0. The questions this plan answers
 
@@ -500,3 +500,5 @@ Estimates come from Stage 1's measured cost (about 197k for 4 categories). Stop 
 5. Name 5 to 10 human raters for the blind panel, and whether a Claude Design workspace is available for the mocks.
 6. Whether P4 (design research and mocks) may run in parallel with P2 in its own session.
 7. Pillar 2 scope: confirm the audience list (exec, business, engineer, newcomer, ops, external, learner) and the first wave of authored kinds in W13b; say which of your real use cases (for example the Spring, Camunda and Solace systems at work) should be among the authored scenarios.
+
+**Owner answers (2026-11-08, before Phase 1):** 1: full Phase 1 approved (about 410k); later phases are approved one at a time. 7: all seven audiences kept; the 13 first-wave kinds as listed; the owner's work systems appear only as generic stand-ins (Spring-style services, a Camunda-style BPMN approval, a Solace-style event mesh) with no company names or details. Decisions 2 to 6 do not block Phase 1 and stay open (defaults: no reference tools or rival plugins installed in Phase 1, no sign-ins, P4 proposed at Phase 2).

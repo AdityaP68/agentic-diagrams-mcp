@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "tool": "render_algorithm_trace",
+ "kind": "call-stack-snapshot",
+ "params": {
+  "fn": "factorial",
+  "n": 5
+ },
+ "summary": {
+  "events": 10,
+  "maxDepth": 5,
+  "calls": 5
+ },
+ "warnings": [],
+ "model": {
+  "kind": "call-stack-snapshot"
+ },
+ "frames": [
+  {
+   "index": 0,
+   "caption": "call fact(5)",
+   "op": "call",
+   "stack": [
+    {
+     "label": "fact(5)"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "caption": "call fact(4)",
+   "op": "call",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "caption": "call fact(3)",
+   "op": "call",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    },
+    {
+     "label": "fact(3)"
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "caption": "call fact(2)",
+   "op": "call",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    },
+    {
+     "label": "fact(3)"
+    },
+    {
+     "label": "fact(2)"
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "caption": "call fact(1)",
+   "op": "call",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    },
+    {
+     "label": "fact(3)"
+    },
+    {
+     "label": "fact(2)"
+    },
+    {
+     "label": "fact(1)"
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "caption": "return 1 from fact(1)",
+   "op": "return",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    },
+    {
+     "label": "fact(3)"
+    },
+    {
+     "label": "fact(2)"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "caption": "return 2 from fact(2)",
+   "op": "return",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    },
+    {
+     "label": "fact(3)"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "caption": "return 6 from fact(3)",
+   "op": "return",
+   "stack": [
+    {
+     "label": "fact(5)"
+    },
+    {
+     "label": "fact(4)"
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "caption": "return 24 from fact(4)",
+   "op": "return",
+   "stack": [
+    {
+     "label": "fact(5)"
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "caption": "return 120 from fact(5)",
+   "op": "return",
+   "stack": []
+  }
+ ],
+ "selection": {
+  "mode": "spread",
+  "maxFrames": 12,
+  "indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ }
+}

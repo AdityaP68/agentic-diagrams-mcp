@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Animals", width=1.0556, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="an"];
+  n1 [label="Vertebrates", width=1.4028, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ve"];
+  n2 [label="Mammals", width=1.2083, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ma"];
+  n3 [label="Whales", width=1.0000, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="wh"];
+  n4 [label="Birds", width=0.7917, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="bi"];
+  n5 [label="Fish", width=0.7083, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="fi"];
+  n6 [label="Invertebrates", width=1.5556, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="in"];
+  n7 [label="Arthropods", width=1.3472, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ar"];
+  n8 [label="Insects", width=0.9722, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="ins"];
+  n9 [label="Molluscs", width=1.1111, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="mo"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n1 -> n4;
+  n1 -> n5;
+  n0 -> n6;
+  n6 -> n7;
+  n7 -> n8;
+  n6 -> n9;
+}

@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "stack",
+ "params": {
+  "values": [
+   1,
+   2,
+   3
+  ],
+  "ops": [
+   {
+    "op": "push",
+    "value": 4
+   },
+   {
+    "op": "pop"
+   },
+   {
+    "op": "push",
+    "value": 5
+   }
+  ]
+ },
+ "summary": {
+  "size": 4,
+  "removed": [
+   4
+  ]
+ },
+ "warnings": [],
+ "model": {
+  "kind": "stack",
+  "values": [
+   1,
+   2,
+   3,
+   5
+  ]
+ }
+}

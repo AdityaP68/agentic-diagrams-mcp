@@ -1,0 +1,93 @@
+<svg width="409pt" height="257pt"
+ viewBox="0.00 0.00 409.00 257.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 234.99)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-234.99 387.46,-234.99 387.46,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="table:vets">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M41,-123.2C41,-123.2 11,-123.2 11,-123.2 5.5,-123.2 0,-117.7 0,-112.2 0,-112.2 0,-101.2 0,-101.2 0,-95.7 5.5,-90.2 11,-90.2 11,-90.2 41,-90.2 41,-90.2 46.5,-90.2 52,-95.7 52,-101.2 52,-101.2 52,-112.2 52,-112.2 52,-117.7 46.5,-123.2 41,-123.2"/>
+<text xml:space="preserve" text-anchor="middle" x="26" y="-102.8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">vets</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="table:specialties">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M163.5,-123.2C163.5,-123.2 92.5,-123.2 92.5,-123.2 87,-123.2 81.5,-117.7 81.5,-112.2 81.5,-112.2 81.5,-101.2 81.5,-101.2 81.5,-95.7 87,-90.2 92.5,-90.2 92.5,-90.2 163.5,-90.2 163.5,-90.2 169,-90.2 174.5,-95.7 174.5,-101.2 174.5,-101.2 174.5,-112.2 174.5,-112.2 174.5,-117.7 169,-123.2 163.5,-123.2"/>
+<text xml:space="preserve" text-anchor="middle" x="128" y="-102.8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">specialties</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="table:vet_specialties">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M126.5,-213.39C126.5,-213.39 27.5,-213.39 27.5,-213.39 22,-213.39 16.5,-207.89 16.5,-202.39 16.5,-202.39 16.5,-191.39 16.5,-191.39 16.5,-185.89 22,-180.4 27.5,-180.4 27.5,-180.4 126.5,-180.4 126.5,-180.4 132,-180.4 137.5,-185.89 137.5,-191.39 137.5,-191.39 137.5,-202.39 137.5,-202.39 137.5,-207.89 132,-213.39 126.5,-213.39"/>
+<text xml:space="preserve" text-anchor="middle" x="77" y="-192.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">vet_specialties</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n2&#45;&gt;n0</title>
+<path fill="none" stroke="#475569" d="M48.22,-179.92C40.53,-174.18 33.13,-166.96 28.65,-158.4 24.66,-150.76 23.33,-141.56 23.21,-133.11"/>
+<polygon fill="#475569" stroke="#475569" points="26.01,-133.28 23.49,-125.18 20.41,-133.08 26.01,-133.28"/>
+<text xml:space="preserve" text-anchor="middle" x="60.33" y="-148.5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">vet_id &#45;&gt; id</text>
+</g>
+<g id="edge2" class="edge">
+<title>n2&#45;&gt;n1</title>
+<path fill="none" stroke="#475569" d="M86.12,-180.13C93.9,-166.66 105.22,-147.09 114.13,-131.69"/>
+<polygon fill="#475569" stroke="#475569" points="116.45,-133.26 118.03,-124.94 111.6,-130.46 116.45,-133.26"/>
+<text xml:space="preserve" text-anchor="middle" x="153.03" y="-148.5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">specialty_id &#45;&gt; id</text>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="table:types">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M224,-33C224,-33 186,-33 186,-33 180.5,-33 175,-27.5 175,-22 175,-22 175,-11 175,-11 175,-5.5 180.5,0 186,0 186,0 224,0 224,0 229.5,0 235,-5.5 235,-11 235,-11 235,-22 235,-22 235,-27.5 229.5,-33 224,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="205" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">types</text>
+</a>
+</g>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="table:owners">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M333.5,-33C333.5,-33 284.5,-33 284.5,-33 279,-33 273.5,-27.5 273.5,-22 273.5,-22 273.5,-11 273.5,-11 273.5,-5.5 279,0 284.5,0 284.5,0 333.5,0 333.5,0 339,0 344.5,-5.5 344.5,-11 344.5,-11 344.5,-22 344.5,-22 344.5,-27.5 339,-33 333.5,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="309" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">owners</text>
+</a>
+</g>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="table:pets">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M272.5,-123.2C272.5,-123.2 241.5,-123.2 241.5,-123.2 236,-123.2 230.5,-117.7 230.5,-112.2 230.5,-112.2 230.5,-101.2 230.5,-101.2 230.5,-95.7 236,-90.2 241.5,-90.2 241.5,-90.2 272.5,-90.2 272.5,-90.2 278,-90.2 283.5,-95.7 283.5,-101.2 283.5,-101.2 283.5,-112.2 283.5,-112.2 283.5,-117.7 278,-123.2 272.5,-123.2"/>
+<text xml:space="preserve" text-anchor="middle" x="257" y="-102.8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">pets</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M230.14,-94.07C219.58,-88.01 208.58,-79.46 202.67,-68.2 198.62,-60.49 198.05,-51.18 198.87,-42.65"/>
+<polygon fill="#475569" stroke="#475569" points="201.6,-43.31 200.04,-34.98 196.06,-42.46 201.6,-43.31"/>
+<text xml:space="preserve" text-anchor="middle" x="237.83" y="-58.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">type_id &#45;&gt; id</text>
+</g>
+<g id="edge4" class="edge">
+<title>n5&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M266.3,-89.93C274.23,-76.47 285.77,-56.9 294.85,-41.49"/>
+<polygon fill="#475569" stroke="#475569" points="297.19,-43.04 298.84,-34.73 292.36,-40.2 297.19,-43.04"/>
+<text xml:space="preserve" text-anchor="middle" x="325.98" y="-58.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">owner_id &#45;&gt; id</text>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="table:visits">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M275,-213.39C275,-213.39 239,-213.39 239,-213.39 233.5,-213.39 228,-207.89 228,-202.39 228,-202.39 228,-191.39 228,-191.39 228,-185.89 233.5,-180.4 239,-180.4 239,-180.4 275,-180.4 275,-180.4 280.5,-180.4 286,-185.89 286,-191.39 286,-191.39 286,-202.39 286,-202.39 286,-207.89 280.5,-213.39 275,-213.39"/>
+<text xml:space="preserve" text-anchor="middle" x="257" y="-192.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">visits</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M257,-180.13C257,-167.04 257,-148.18 257,-132.98"/>
+<polygon fill="#475569" stroke="#475569" points="259.8,-133.14 257,-125.14 254.2,-133.14 259.8,-133.14"/>
+<text xml:space="preserve" text-anchor="middle" x="288.91" y="-148.5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">pet_id &#45;&gt; id</text>
+</g>
+</g>
+</svg>

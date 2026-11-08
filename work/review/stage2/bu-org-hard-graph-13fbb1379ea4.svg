@@ -1,0 +1,470 @@
+<svg width="3592pt" height="304pt"
+ viewBox="0.00 0.00 3592.00 304.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 282.59)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-282.59 3570.1,-282.59 3570.1,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="ceo">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2532.5,-260.99C2532.5,-260.99 2428.5,-260.99 2428.5,-260.99 2423,-260.99 2417.5,-255.49 2417.5,-249.99 2417.5,-249.99 2417.5,-238.99 2417.5,-238.99 2417.5,-233.49 2423,-227.99 2428.5,-227.99 2428.5,-227.99 2532.5,-227.99 2532.5,-227.99 2538,-227.99 2543.5,-233.49 2543.5,-238.99 2543.5,-238.99 2543.5,-249.99 2543.5,-249.99 2543.5,-255.49 2538,-260.99 2532.5,-260.99"/>
+<text xml:space="preserve" text-anchor="middle" x="2480.5" y="-240.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Chief executive</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="d0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M890,-184.99C890,-184.99 789,-184.99 789,-184.99 783.5,-184.99 778,-179.49 778,-173.99 778,-173.99 778,-162.99 778,-162.99 778,-157.49 783.5,-152 789,-152 789,-152 890,-152 890,-152 895.5,-152 901,-157.49 901,-162.99 901,-162.99 901,-173.99 901,-173.99 901,-179.49 895.5,-184.99 890,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="839.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Engineering</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#475569" d="M2416.93,-240.62C2157.93,-228.95 1183.21,-184.99 910.68,-172.7"/>
+<polygon fill="#475569" stroke="#475569" points="910.92,-169.91 902.8,-172.35 910.66,-175.51 910.92,-169.91"/>
+</g>
+<g id="node15" class="node">
+<title>n14</title>
+<g id="a_node15"><a xlink:title="d1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1604,-184.99C1604,-184.99 1531,-184.99 1531,-184.99 1525.5,-184.99 1520,-179.49 1520,-173.99 1520,-173.99 1520,-162.99 1520,-162.99 1520,-157.49 1525.5,-152 1531,-152 1531,-152 1604,-152 1604,-152 1609.5,-152 1615,-157.49 1615,-162.99 1615,-162.99 1615,-173.99 1615,-173.99 1615,-179.49 1609.5,-184.99 1604,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="1567.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Product</text>
+</a>
+</g>
+</g>
+<g id="edge14" class="edge">
+<title>n0&#45;&gt;n14</title>
+<path fill="none" stroke="#475569" d="M2417.03,-238.35C2247.62,-224.62 1786.74,-187.26 1624.74,-174.13"/>
+<polygon fill="#475569" stroke="#475569" points="1625.13,-171.36 1616.93,-173.5 1624.68,-176.94 1625.13,-171.36"/>
+</g>
+<g id="node20" class="node">
+<title>n19</title>
+<g id="a_node20"><a xlink:title="d2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2148.5,-184.99C2148.5,-184.99 2090.5,-184.99 2090.5,-184.99 2085,-184.99 2079.5,-179.49 2079.5,-173.99 2079.5,-173.99 2079.5,-162.99 2079.5,-162.99 2079.5,-157.49 2085,-152 2090.5,-152 2090.5,-152 2148.5,-152 2148.5,-152 2154,-152 2159.5,-157.49 2159.5,-162.99 2159.5,-162.99 2159.5,-173.99 2159.5,-173.99 2159.5,-179.49 2154,-184.99 2148.5,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="2119.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Sales</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<title>n0&#45;&gt;n19</title>
+<path fill="none" stroke="#475569" d="M2417.21,-230.52C2346.57,-216.04 2233.74,-192.91 2169.17,-179.68"/>
+<polygon fill="#475569" stroke="#475569" points="2169.89,-176.96 2161.49,-178.1 2168.77,-182.45 2169.89,-176.96"/>
+</g>
+<g id="node25" class="node">
+<title>n24</title>
+<g id="a_node25"><a xlink:title="d3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2525,-184.99C2525,-184.99 2436,-184.99 2436,-184.99 2430.5,-184.99 2425,-179.49 2425,-173.99 2425,-173.99 2425,-162.99 2425,-162.99 2425,-157.49 2430.5,-152 2436,-152 2436,-152 2525,-152 2525,-152 2530.5,-152 2536,-157.49 2536,-162.99 2536,-162.99 2536,-173.99 2536,-173.99 2536,-179.49 2530.5,-184.99 2525,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="2480.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Marketing</text>
+</a>
+</g>
+</g>
+<g id="edge24" class="edge">
+<title>n0&#45;&gt;n24</title>
+<path fill="none" stroke="#475569" d="M2480.5,-227.44C2480.5,-217.93 2480.5,-205.68 2480.5,-194.89"/>
+<polygon fill="#475569" stroke="#475569" points="2483.3,-195.03 2480.5,-187.03 2477.7,-195.03 2483.3,-195.03"/>
+</g>
+<g id="node28" class="node">
+<title>n27</title>
+<g id="a_node28"><a xlink:title="d4">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2755.5,-184.99C2755.5,-184.99 2681.5,-184.99 2681.5,-184.99 2676,-184.99 2670.5,-179.49 2670.5,-173.99 2670.5,-173.99 2670.5,-162.99 2670.5,-162.99 2670.5,-157.49 2676,-152 2681.5,-152 2681.5,-152 2755.5,-152 2755.5,-152 2761,-152 2766.5,-157.49 2766.5,-162.99 2766.5,-162.99 2766.5,-173.99 2766.5,-173.99 2766.5,-179.49 2761,-184.99 2755.5,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="2718.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Finance</text>
+</a>
+</g>
+</g>
+<g id="edge27" class="edge">
+<title>n0&#45;&gt;n27</title>
+<path fill="none" stroke="#475569" d="M2532.14,-227.44C2570.27,-215.58 2622.16,-199.45 2661.5,-187.22"/>
+<polygon fill="#475569" stroke="#475569" points="2661.95,-190.01 2668.76,-184.96 2660.29,-184.66 2661.95,-190.01"/>
+</g>
+<g id="node31" class="node">
+<title>n30</title>
+<g id="a_node31"><a xlink:title="d5">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3046,-184.99C3046,-184.99 2979,-184.99 2979,-184.99 2973.5,-184.99 2968,-179.49 2968,-173.99 2968,-173.99 2968,-162.99 2968,-162.99 2968,-157.49 2973.5,-152 2979,-152 2979,-152 3046,-152 3046,-152 3051.5,-152 3057,-157.49 3057,-162.99 3057,-162.99 3057,-173.99 3057,-173.99 3057,-179.49 3051.5,-184.99 3046,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="3012.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP People</text>
+</a>
+</g>
+</g>
+<g id="edge30" class="edge">
+<title>n0&#45;&gt;n30</title>
+<path fill="none" stroke="#475569" d="M2543.88,-234.68C2649.44,-219.99 2859.44,-190.78 2958.45,-177.01"/>
+<polygon fill="#475569" stroke="#475569" points="2958.64,-179.81 2966.18,-175.94 2957.87,-174.27 2958.64,-179.81"/>
+</g>
+<g id="node34" class="node">
+<title>n33</title>
+<g id="a_node34"><a xlink:title="d6">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3357,-184.99C3357,-184.99 3262,-184.99 3262,-184.99 3256.5,-184.99 3251,-179.49 3251,-173.99 3251,-173.99 3251,-162.99 3251,-162.99 3251,-157.49 3256.5,-152 3262,-152 3262,-152 3357,-152 3357,-152 3362.5,-152 3368,-157.49 3368,-162.99 3368,-162.99 3368,-173.99 3368,-173.99 3368,-179.49 3362.5,-184.99 3357,-184.99"/>
+<text xml:space="preserve" text-anchor="middle" x="3309.5" y="-164.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">VP Operations</text>
+</a>
+</g>
+</g>
+<g id="edge33" class="edge">
+<title>n0&#45;&gt;n33</title>
+<path fill="none" stroke="#475569" d="M2543.83,-237.84C2696.54,-224.21 3084.03,-189.62 3241.45,-175.57"/>
+<polygon fill="#475569" stroke="#475569" points="3241.36,-178.39 3249.08,-174.89 3240.86,-172.81 3241.36,-178.39"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="d0t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M309,-109C309,-109 184,-109 184,-109 178.5,-109 173,-103.5 173,-98 173,-98 173,-87 173,-87 173,-81.5 178.5,-76 184,-76 184,-76 309,-76 309,-76 314.5,-76 320,-81.5 320,-87 320,-87 320,-98 320,-98 320,-103.5 314.5,-109 309,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="246.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M777.44,-159.75C670.19,-146.37 450.14,-118.91 329.73,-103.88"/>
+<polygon fill="#475569" stroke="#475569" points="330.32,-101.13 322.03,-102.92 329.62,-106.69 330.32,-101.13"/>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="d0t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M673,-109C673,-109 548,-109 548,-109 542.5,-109 537,-103.5 537,-98 537,-98 537,-87 537,-87 537,-81.5 542.5,-76 548,-76 548,-76 673,-76 673,-76 678.5,-76 684,-81.5 684,-87 684,-87 684,-98 684,-98 684,-103.5 678.5,-109 673,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="610.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n1&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M789.81,-151.44C754.25,-139.95 706.26,-124.44 668.87,-112.36"/>
+<polygon fill="#475569" stroke="#475569" points="670.01,-109.78 661.53,-109.99 668.29,-115.11 670.01,-109.78"/>
+</g>
+<g id="node9" class="node">
+<title>n8</title>
+<g id="a_node9"><a xlink:title="d0t2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M902,-109C902,-109 777,-109 777,-109 771.5,-109 766,-103.5 766,-98 766,-98 766,-87 766,-87 766,-81.5 771.5,-76 777,-76 777,-76 902,-76 902,-76 907.5,-76 913,-81.5 913,-87 913,-87 913,-98 913,-98 913,-103.5 907.5,-109 902,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="839.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering lead 3</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>n1&#45;&gt;n8</title>
+<path fill="none" stroke="#475569" d="M839.5,-151.44C839.5,-141.93 839.5,-129.68 839.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="842.3,-119.03 839.5,-111.03 836.7,-119.04 842.3,-119.03"/>
+</g>
+<g id="node12" class="node">
+<title>n11</title>
+<g id="a_node12"><a xlink:title="d0t3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1172,-109C1172,-109 1047,-109 1047,-109 1041.5,-109 1036,-103.5 1036,-98 1036,-98 1036,-87 1036,-87 1036,-81.5 1041.5,-76 1047,-76 1047,-76 1172,-76 1172,-76 1177.5,-76 1183,-81.5 1183,-87 1183,-87 1183,-98 1183,-98 1183,-103.5 1177.5,-109 1172,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1109.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering lead 4</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<title>n1&#45;&gt;n11</title>
+<path fill="none" stroke="#475569" d="M898.09,-151.44C940.46,-139.83 997.8,-124.11 1042.07,-111.98"/>
+<polygon fill="#475569" stroke="#475569" points="1042.59,-114.74 1049.57,-109.92 1041.11,-109.34 1042.59,-114.74"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="d0t0a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M118,-33C118,-33 11,-33 11,-33 5.5,-33 0,-27.5 0,-22 0,-22 0,-11 0,-11 0,-5.5 5.5,0 11,0 11,0 118,0 118,0 123.5,0 129,-5.5 129,-11 129,-11 129,-22 129,-22 129,-27.5 123.5,-33 118,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="64.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Staff engineer 1</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M207.01,-75.44C179.23,-64.14 141.89,-48.96 112.4,-36.97"/>
+<polygon fill="#475569" stroke="#475569" points="113.78,-34.51 105.32,-34.09 111.67,-39.7 113.78,-34.51"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="d0t0b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M324,-33C324,-33 169,-33 169,-33 163.5,-33 158,-27.5 158,-22 158,-22 158,-11 158,-11 158,-5.5 163.5,0 169,0 169,0 324,0 324,0 329.5,0 335,-5.5 335,-11 335,-11 335,-22 335,-22 335,-27.5 329.5,-33 324,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="246.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering manager 1</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n2&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M246.5,-75.44C246.5,-65.94 246.5,-53.69 246.5,-42.9"/>
+<polygon fill="#475569" stroke="#475569" points="249.3,-43.04 246.5,-35.04 243.7,-43.04 249.3,-43.04"/>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="d0t1a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M482,-33C482,-33 375,-33 375,-33 369.5,-33 364,-27.5 364,-22 364,-22 364,-11 364,-11 364,-5.5 369.5,0 375,0 375,0 482,0 482,0 487.5,0 493,-5.5 493,-11 493,-11 493,-22 493,-22 493,-27.5 487.5,-33 482,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="428.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Staff engineer 2</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M571.01,-75.44C543.23,-64.14 505.89,-48.96 476.4,-36.97"/>
+<polygon fill="#475569" stroke="#475569" points="477.78,-34.51 469.32,-34.09 475.67,-39.7 477.78,-34.51"/>
+</g>
+<g id="node8" class="node">
+<title>n7</title>
+<g id="a_node8"><a xlink:title="d0t1b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M688,-33C688,-33 533,-33 533,-33 527.5,-33 522,-27.5 522,-22 522,-22 522,-11 522,-11 522,-5.5 527.5,0 533,0 533,0 688,0 688,0 693.5,0 699,-5.5 699,-11 699,-11 699,-22 699,-22 699,-27.5 693.5,-33 688,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="610.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering manager 2</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n5&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M610.5,-75.44C610.5,-65.94 610.5,-53.69 610.5,-42.9"/>
+<polygon fill="#475569" stroke="#475569" points="613.3,-43.04 610.5,-35.04 607.7,-43.04 613.3,-43.04"/>
+</g>
+<g id="node10" class="node">
+<title>n9</title>
+<g id="a_node10"><a xlink:title="d0t2a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M846,-33C846,-33 739,-33 739,-33 733.5,-33 728,-27.5 728,-22 728,-22 728,-11 728,-11 728,-5.5 733.5,0 739,0 739,0 846,0 846,0 851.5,0 857,-5.5 857,-11 857,-11 857,-22 857,-22 857,-27.5 851.5,-33 846,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="792.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Staff engineer 3</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>n8&#45;&gt;n9</title>
+<path fill="none" stroke="#475569" d="M829.3,-75.44C822.96,-65.45 814.69,-52.43 807.59,-41.26"/>
+<polygon fill="#475569" stroke="#475569" points="810.14,-40.05 803.49,-34.8 805.42,-43.06 810.14,-40.05"/>
+</g>
+<g id="node11" class="node">
+<title>n10</title>
+<g id="a_node11"><a xlink:title="d0t2b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1052,-33C1052,-33 897,-33 897,-33 891.5,-33 886,-27.5 886,-22 886,-22 886,-11 886,-11 886,-5.5 891.5,0 897,0 897,0 1052,0 1052,0 1057.5,0 1063,-5.5 1063,-11 1063,-11 1063,-22 1063,-22 1063,-27.5 1057.5,-33 1052,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="974.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering manager 3</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>n8&#45;&gt;n10</title>
+<path fill="none" stroke="#475569" d="M868.79,-75.44C888.78,-64.48 915.44,-49.87 936.98,-38.06"/>
+<polygon fill="#475569" stroke="#475569" points="938.27,-40.55 943.94,-34.25 935.58,-35.64 938.27,-40.55"/>
+</g>
+<g id="node13" class="node">
+<title>n12</title>
+<g id="a_node13"><a xlink:title="d0t3a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1210,-33C1210,-33 1103,-33 1103,-33 1097.5,-33 1092,-27.5 1092,-22 1092,-22 1092,-11 1092,-11 1092,-5.5 1097.5,0 1103,0 1103,0 1210,0 1210,0 1215.5,0 1221,-5.5 1221,-11 1221,-11 1221,-22 1221,-22 1221,-27.5 1215.5,-33 1210,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="1156.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Staff engineer 4</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>n11&#45;&gt;n12</title>
+<path fill="none" stroke="#475569" d="M1119.7,-75.44C1126.04,-65.45 1134.32,-52.43 1141.41,-41.26"/>
+<polygon fill="#475569" stroke="#475569" points="1143.59,-43.06 1145.51,-34.8 1138.86,-40.05 1143.59,-43.06"/>
+</g>
+<g id="node14" class="node">
+<title>n13</title>
+<g id="a_node14"><a xlink:title="d0t3b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1416,-33C1416,-33 1261,-33 1261,-33 1255.5,-33 1250,-27.5 1250,-22 1250,-22 1250,-11 1250,-11 1250,-5.5 1255.5,0 1261,0 1261,0 1416,0 1416,0 1421.5,0 1427,-5.5 1427,-11 1427,-11 1427,-22 1427,-22 1427,-27.5 1421.5,-33 1416,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="1338.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Engineering manager 4</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<title>n11&#45;&gt;n13</title>
+<path fill="none" stroke="#475569" d="M1159.19,-75.44C1194.75,-63.95 1242.75,-48.44 1280.13,-36.36"/>
+<polygon fill="#475569" stroke="#475569" points="1280.72,-39.11 1287.47,-33.99 1278.99,-33.78 1280.72,-39.11"/>
+</g>
+<g id="node16" class="node">
+<title>n15</title>
+<g id="a_node16"><a xlink:title="d1t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1320,-109C1320,-109 1223,-109 1223,-109 1217.5,-109 1212,-103.5 1212,-98 1212,-98 1212,-87 1212,-87 1212,-81.5 1217.5,-76 1223,-76 1223,-76 1320,-76 1320,-76 1325.5,-76 1331,-81.5 1331,-87 1331,-87 1331,-98 1331,-98 1331,-103.5 1325.5,-109 1320,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1271.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Product lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<title>n14&#45;&gt;n15</title>
+<path fill="none" stroke="#475569" d="M1519.61,-155.52C1471.1,-143.39 1395.57,-124.51 1340.58,-110.77"/>
+<polygon fill="#475569" stroke="#475569" points="1341.51,-108.11 1333.07,-108.89 1340.15,-113.54 1341.51,-108.11"/>
+</g>
+<g id="node17" class="node">
+<title>n16</title>
+<g id="a_node17"><a xlink:title="d1t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1468,-109C1468,-109 1371,-109 1371,-109 1365.5,-109 1360,-103.5 1360,-98 1360,-98 1360,-87 1360,-87 1360,-81.5 1365.5,-76 1371,-76 1371,-76 1468,-76 1468,-76 1473.5,-76 1479,-81.5 1479,-87 1479,-87 1479,-98 1479,-98 1479,-103.5 1473.5,-109 1468,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1419.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Product lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<title>n14&#45;&gt;n16</title>
+<path fill="none" stroke="#475569" d="M1535.39,-151.44C1513.28,-140.38 1483.73,-125.61 1460.01,-113.75"/>
+<polygon fill="#475569" stroke="#475569" points="1461.31,-111.27 1452.91,-110.2 1458.81,-116.28 1461.31,-111.27"/>
+</g>
+<g id="node18" class="node">
+<title>n17</title>
+<g id="a_node18"><a xlink:title="d1t2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1616,-109C1616,-109 1519,-109 1519,-109 1513.5,-109 1508,-103.5 1508,-98 1508,-98 1508,-87 1508,-87 1508,-81.5 1513.5,-76 1519,-76 1519,-76 1616,-76 1616,-76 1621.5,-76 1627,-81.5 1627,-87 1627,-87 1627,-98 1627,-98 1627,-103.5 1621.5,-109 1616,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1567.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Product lead 3</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<title>n14&#45;&gt;n17</title>
+<path fill="none" stroke="#475569" d="M1567.5,-151.44C1567.5,-141.93 1567.5,-129.68 1567.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="1570.3,-119.03 1567.5,-111.03 1564.7,-119.04 1570.3,-119.03"/>
+</g>
+<g id="node19" class="node">
+<title>n18</title>
+<g id="a_node19"><a xlink:title="d1t3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1764,-109C1764,-109 1667,-109 1667,-109 1661.5,-109 1656,-103.5 1656,-98 1656,-98 1656,-87 1656,-87 1656,-81.5 1661.5,-76 1667,-76 1667,-76 1764,-76 1764,-76 1769.5,-76 1775,-81.5 1775,-87 1775,-87 1775,-98 1775,-98 1775,-103.5 1769.5,-109 1764,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1715.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Product lead 4</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<title>n14&#45;&gt;n18</title>
+<path fill="none" stroke="#475569" d="M1599.61,-151.44C1621.72,-140.38 1651.27,-125.61 1675,-113.75"/>
+<polygon fill="#475569" stroke="#475569" points="1676.19,-116.28 1682.1,-110.2 1673.69,-111.27 1676.19,-116.28"/>
+</g>
+<g id="node21" class="node">
+<title>n20</title>
+<g id="a_node21"><a xlink:title="d2t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M1896,-109C1896,-109 1815,-109 1815,-109 1809.5,-109 1804,-103.5 1804,-98 1804,-98 1804,-87 1804,-87 1804,-81.5 1809.5,-76 1815,-76 1815,-76 1896,-76 1896,-76 1901.5,-76 1907,-81.5 1907,-87 1907,-87 1907,-98 1907,-98 1907,-103.5 1901.5,-109 1896,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1855.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Sales lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<title>n19&#45;&gt;n20</title>
+<path fill="none" stroke="#475569" d="M2079.12,-156.17C2035.74,-144.02 1966.32,-124.56 1916.33,-110.55"/>
+<polygon fill="#475569" stroke="#475569" points="1917.14,-107.87 1908.69,-108.4 1915.63,-113.26 1917.14,-107.87"/>
+</g>
+<g id="node22" class="node">
+<title>n21</title>
+<g id="a_node22"><a xlink:title="d2t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2028,-109C2028,-109 1947,-109 1947,-109 1941.5,-109 1936,-103.5 1936,-98 1936,-98 1936,-87 1936,-87 1936,-81.5 1941.5,-76 1947,-76 1947,-76 2028,-76 2028,-76 2033.5,-76 2039,-81.5 2039,-87 2039,-87 2039,-98 2039,-98 2039,-103.5 2033.5,-109 2028,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="1987.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Sales lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<title>n19&#45;&gt;n21</title>
+<path fill="none" stroke="#475569" d="M2090.86,-151.44C2071.31,-140.48 2045.25,-125.87 2024.18,-114.06"/>
+<polygon fill="#475569" stroke="#475569" points="2025.76,-111.73 2017.41,-110.26 2023.02,-116.62 2025.76,-111.73"/>
+</g>
+<g id="node23" class="node">
+<title>n22</title>
+<g id="a_node23"><a xlink:title="d2t2">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2160,-109C2160,-109 2079,-109 2079,-109 2073.5,-109 2068,-103.5 2068,-98 2068,-98 2068,-87 2068,-87 2068,-81.5 2073.5,-76 2079,-76 2079,-76 2160,-76 2160,-76 2165.5,-76 2171,-81.5 2171,-87 2171,-87 2171,-98 2171,-98 2171,-103.5 2165.5,-109 2160,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2119.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Sales lead 3</text>
+</a>
+</g>
+</g>
+<g id="edge22" class="edge">
+<title>n19&#45;&gt;n22</title>
+<path fill="none" stroke="#475569" d="M2119.5,-151.44C2119.5,-141.93 2119.5,-129.68 2119.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="2122.3,-119.03 2119.5,-111.03 2116.7,-119.04 2122.3,-119.03"/>
+</g>
+<g id="node24" class="node">
+<title>n23</title>
+<g id="a_node24"><a xlink:title="d2t3">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2292,-109C2292,-109 2211,-109 2211,-109 2205.5,-109 2200,-103.5 2200,-98 2200,-98 2200,-87 2200,-87 2200,-81.5 2205.5,-76 2211,-76 2211,-76 2292,-76 2292,-76 2297.5,-76 2303,-81.5 2303,-87 2303,-87 2303,-98 2303,-98 2303,-103.5 2297.5,-109 2292,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2251.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Sales lead 4</text>
+</a>
+</g>
+</g>
+<g id="edge23" class="edge">
+<title>n19&#45;&gt;n23</title>
+<path fill="none" stroke="#475569" d="M2148.14,-151.44C2167.69,-140.48 2193.75,-125.87 2214.82,-114.06"/>
+<polygon fill="#475569" stroke="#475569" points="2215.99,-116.62 2221.59,-110.26 2213.25,-111.73 2215.99,-116.62"/>
+</g>
+<g id="node26" class="node">
+<title>n25</title>
+<g id="a_node26"><a xlink:title="d3t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2455.5,-109C2455.5,-109 2343.5,-109 2343.5,-109 2338,-109 2332.5,-103.5 2332.5,-98 2332.5,-98 2332.5,-87 2332.5,-87 2332.5,-81.5 2338,-76 2343.5,-76 2343.5,-76 2455.5,-76 2455.5,-76 2461,-76 2466.5,-81.5 2466.5,-87 2466.5,-87 2466.5,-98 2466.5,-98 2466.5,-103.5 2461,-109 2455.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2399.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Marketing lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<title>n24&#45;&gt;n25</title>
+<path fill="none" stroke="#475569" d="M2462.93,-151.44C2451.46,-140.97 2436.34,-127.15 2423.74,-115.64"/>
+<polygon fill="#475569" stroke="#475569" points="2425.96,-113.87 2418.16,-110.54 2422.18,-118.01 2425.96,-113.87"/>
+</g>
+<g id="node27" class="node">
+<title>n26</title>
+<g id="a_node27"><a xlink:title="d3t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2618.5,-109C2618.5,-109 2506.5,-109 2506.5,-109 2501,-109 2495.5,-103.5 2495.5,-98 2495.5,-98 2495.5,-87 2495.5,-87 2495.5,-81.5 2501,-76 2506.5,-76 2506.5,-76 2618.5,-76 2618.5,-76 2624,-76 2629.5,-81.5 2629.5,-87 2629.5,-87 2629.5,-98 2629.5,-98 2629.5,-103.5 2624,-109 2618.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2562.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Marketing lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge26" class="edge">
+<title>n24&#45;&gt;n26</title>
+<path fill="none" stroke="#475569" d="M2498.29,-151.44C2509.9,-140.97 2525.2,-127.15 2537.96,-115.64"/>
+<polygon fill="#475569" stroke="#475569" points="2539.56,-117.97 2543.62,-110.54 2535.8,-113.82 2539.56,-117.97"/>
+</g>
+<g id="node29" class="node">
+<title>n28</title>
+<g id="a_node29"><a xlink:title="d4t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2767.5,-109C2767.5,-109 2669.5,-109 2669.5,-109 2664,-109 2658.5,-103.5 2658.5,-98 2658.5,-98 2658.5,-87 2658.5,-87 2658.5,-81.5 2664,-76 2669.5,-76 2669.5,-76 2767.5,-76 2767.5,-76 2773,-76 2778.5,-81.5 2778.5,-87 2778.5,-87 2778.5,-98 2778.5,-98 2778.5,-103.5 2773,-109 2767.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2718.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Finance lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge28" class="edge">
+<title>n27&#45;&gt;n28</title>
+<path fill="none" stroke="#475569" d="M2718.5,-151.44C2718.5,-141.93 2718.5,-129.68 2718.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="2721.3,-119.03 2718.5,-111.03 2715.7,-119.04 2721.3,-119.03"/>
+</g>
+<g id="node30" class="node">
+<title>n29</title>
+<g id="a_node30"><a xlink:title="d4t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M2916.5,-109C2916.5,-109 2818.5,-109 2818.5,-109 2813,-109 2807.5,-103.5 2807.5,-98 2807.5,-98 2807.5,-87 2807.5,-87 2807.5,-81.5 2813,-76 2818.5,-76 2818.5,-76 2916.5,-76 2916.5,-76 2922,-76 2927.5,-81.5 2927.5,-87 2927.5,-87 2927.5,-98 2927.5,-98 2927.5,-103.5 2922,-109 2916.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="2867.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Finance lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge29" class="edge">
+<title>n27&#45;&gt;n29</title>
+<path fill="none" stroke="#475569" d="M2750.83,-151.44C2773.09,-140.38 2802.84,-125.61 2826.72,-113.75"/>
+<polygon fill="#475569" stroke="#475569" points="2827.96,-116.26 2833.88,-110.19 2825.47,-111.25 2827.96,-116.26"/>
+</g>
+<g id="node32" class="node">
+<title>n31</title>
+<g id="a_node32"><a xlink:title="d5t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3058,-109C3058,-109 2967,-109 2967,-109 2961.5,-109 2956,-103.5 2956,-98 2956,-98 2956,-87 2956,-87 2956,-81.5 2961.5,-76 2967,-76 2967,-76 3058,-76 3058,-76 3063.5,-76 3069,-81.5 3069,-87 3069,-87 3069,-98 3069,-98 3069,-103.5 3063.5,-109 3058,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="3012.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">People lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge31" class="edge">
+<title>n30&#45;&gt;n31</title>
+<path fill="none" stroke="#475569" d="M3012.5,-151.44C3012.5,-141.93 3012.5,-129.68 3012.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="3015.3,-119.03 3012.5,-111.03 3009.7,-119.04 3015.3,-119.03"/>
+</g>
+<g id="node33" class="node">
+<title>n32</title>
+<g id="a_node33"><a xlink:title="d5t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3200,-109C3200,-109 3109,-109 3109,-109 3103.5,-109 3098,-103.5 3098,-98 3098,-98 3098,-87 3098,-87 3098,-81.5 3103.5,-76 3109,-76 3109,-76 3200,-76 3200,-76 3205.5,-76 3211,-81.5 3211,-87 3211,-87 3211,-98 3211,-98 3211,-103.5 3205.5,-109 3200,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="3154.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">People lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge32" class="edge">
+<title>n30&#45;&gt;n32</title>
+<path fill="none" stroke="#475569" d="M3043.31,-151.44C3064.43,-140.43 3092.63,-125.74 3115.34,-113.9"/>
+<polygon fill="#475569" stroke="#475569" points="3116.61,-116.4 3122.41,-110.22 3114.02,-111.43 3116.61,-116.4"/>
+</g>
+<g id="node35" class="node">
+<title>n34</title>
+<g id="a_node35"><a xlink:title="d6t0">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3368.5,-109C3368.5,-109 3250.5,-109 3250.5,-109 3245,-109 3239.5,-103.5 3239.5,-98 3239.5,-98 3239.5,-87 3239.5,-87 3239.5,-81.5 3245,-76 3250.5,-76 3250.5,-76 3368.5,-76 3368.5,-76 3374,-76 3379.5,-81.5 3379.5,-87 3379.5,-87 3379.5,-98 3379.5,-98 3379.5,-103.5 3374,-109 3368.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="3309.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Operations lead 1</text>
+</a>
+</g>
+</g>
+<g id="edge34" class="edge">
+<title>n33&#45;&gt;n34</title>
+<path fill="none" stroke="#475569" d="M3309.5,-151.44C3309.5,-141.93 3309.5,-129.68 3309.5,-118.9"/>
+<polygon fill="#475569" stroke="#475569" points="3312.3,-119.03 3309.5,-111.03 3306.7,-119.04 3312.3,-119.03"/>
+</g>
+<g id="node36" class="node">
+<title>n35</title>
+<g id="a_node36"><a xlink:title="d6t1">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M3537.5,-109C3537.5,-109 3419.5,-109 3419.5,-109 3414,-109 3408.5,-103.5 3408.5,-98 3408.5,-98 3408.5,-87 3408.5,-87 3408.5,-81.5 3414,-76 3419.5,-76 3419.5,-76 3537.5,-76 3537.5,-76 3543,-76 3548.5,-81.5 3548.5,-87 3548.5,-87 3548.5,-98 3548.5,-98 3548.5,-103.5 3543,-109 3537.5,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="3478.5" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Operations lead 2</text>
+</a>
+</g>
+</g>
+<g id="edge35" class="edge">
+<title>n33&#45;&gt;n35</title>
+<path fill="none" stroke="#475569" d="M3346.17,-151.44C3371.75,-140.24 3406.05,-125.22 3433.32,-113.28"/>
+<polygon fill="#475569" stroke="#475569" points="3434.31,-115.9 3440.52,-110.13 3432.06,-110.77 3434.31,-115.9"/>
+</g>
+</g>
+</svg>

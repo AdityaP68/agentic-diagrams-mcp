@@ -1,0 +1,116 @@
+<svg width="276pt" height="527pt"
+ viewBox="0.00 0.00 276.00 527.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 505.59)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-505.59 254.5,-505.59 254.5,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M130,-483.99C130,-483.99 102,-483.99 102,-483.99 96.5,-483.99 91,-478.49 91,-472.99 91,-472.99 91,-461.99 91,-461.99 91,-456.49 96.5,-450.99 102,-450.99 102,-450.99 130,-450.99 130,-450.99 135.5,-450.99 141,-456.49 141,-461.99 141,-461.99 141,-472.99 141,-472.99 141,-478.49 135.5,-483.99 130,-483.99"/>
+<text xml:space="preserve" text-anchor="middle" x="116" y="-463.59" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Ana</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M51,-393.79C51,-393.79 23,-393.79 23,-393.79 17.5,-393.79 12,-388.29 12,-382.79 12,-382.79 12,-371.79 12,-371.79 12,-366.29 17.5,-360.79 23,-360.79 23,-360.79 51,-360.79 51,-360.79 56.5,-360.79 62,-366.29 62,-371.79 62,-371.79 62,-382.79 62,-382.79 62,-388.29 56.5,-393.79 51,-393.79"/>
+<text xml:space="preserve" text-anchor="middle" x="37" y="-373.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Ben</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&#45;n1</title>
+<path fill="none" stroke="#475569" d="M90.6,-450.82C81.95,-444.71 72.66,-437.19 65.43,-428.99 56.23,-418.54 48.69,-404.62 43.69,-394.01"/>
+<text xml:space="preserve" text-anchor="middle" x="86.22" y="-419.09" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">siblings</text>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="c">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M139,-393.79C139,-393.79 103,-393.79 103,-393.79 97.5,-393.79 92,-388.29 92,-382.79 92,-382.79 92,-371.79 92,-371.79 92,-366.29 97.5,-360.79 103,-360.79 103,-360.79 139,-360.79 139,-360.79 144.5,-360.79 150,-366.29 150,-371.79 150,-371.79 150,-382.79 150,-382.79 150,-388.29 144.5,-393.79 139,-393.79"/>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-373.39" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Chen</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n0&#45;&#45;n2</title>
+<path fill="none" stroke="#475569" d="M114.38,-450.48C113.63,-440.48 113.1,-427.37 114.15,-415.79 114.79,-408.67 116.11,-400.88 117.43,-394.26"/>
+<text xml:space="preserve" text-anchor="middle" x="143.58" y="-419.09" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">colleagues</text>
+</g>
+<g id="node8" class="node">
+<title>n7</title>
+<g id="a_node8"><a xlink:title="i">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M168,-33C168,-33 142,-33 142,-33 136.5,-33 131,-27.5 131,-22 131,-22 131,-11 131,-11 131,-5.5 136.5,0 142,0 142,0 168,0 168,0 173.5,0 179,-5.5 179,-11 179,-11 179,-22 179,-22 179,-27.5 173.5,-33 168,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="155" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Ida</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>n0&#45;&#45;n7</title>
+<path fill="none" stroke="#475569" d="M141.51,-455.33C153.36,-449.05 166.83,-440.21 176,-428.99 191.23,-410.36 195,-402.35 195,-378.29 195,-378.29 195,-378.29 195,-105.7 195,-78.46 178.98,-50.38 167.22,-33.42"/>
+<text xml:space="preserve" text-anchor="middle" x="213.95" y="-238.69" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">friends</text>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="d">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M45,-303.59C45,-303.59 11,-303.59 11,-303.59 5.5,-303.59 0,-298.09 0,-292.59 0,-292.59 0,-281.59 0,-281.59 0,-276.09 5.5,-270.59 11,-270.59 11,-270.59 45,-270.59 45,-270.59 50.5,-270.59 56,-276.09 56,-281.59 56,-281.59 56,-292.59 56,-292.59 56,-298.09 50.5,-303.59 45,-303.59"/>
+<text xml:space="preserve" text-anchor="middle" x="28" y="-283.19" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Dara</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n1&#45;&#45;n3</title>
+<path fill="none" stroke="#475569" d="M35.39,-360.52C33.76,-344.57 31.26,-320.03 29.63,-304.02"/>
+<text xml:space="preserve" text-anchor="middle" x="51.99" y="-328.89" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">friends</text>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="e">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M135,-303.59C135,-303.59 109,-303.59 109,-303.59 103.5,-303.59 98,-298.09 98,-292.59 98,-292.59 98,-281.59 98,-281.59 98,-276.09 103.5,-270.59 109,-270.59 109,-270.59 135,-270.59 135,-270.59 140.5,-270.59 146,-276.09 146,-281.59 146,-281.59 146,-292.59 146,-292.59 146,-298.09 140.5,-303.59 135,-303.59"/>
+<text xml:space="preserve" text-anchor="middle" x="122" y="-283.19" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Eli</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n2&#45;&#45;n4</title>
+<path fill="none" stroke="#475569" d="M121.18,-360.52C121.36,-344.57 121.64,-320.03 121.82,-304.02"/>
+<text xml:space="preserve" text-anchor="middle" x="141.57" y="-328.89" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">mentor</text>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="f">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M129,-213.39C129,-213.39 103,-213.39 103,-213.39 97.5,-213.39 92,-207.89 92,-202.39 92,-202.39 92,-191.39 92,-191.39 92,-185.89 97.5,-180.4 103,-180.4 103,-180.4 129,-180.4 129,-180.4 134.5,-180.4 140,-185.89 140,-191.39 140,-191.39 140,-202.39 140,-202.39 140,-207.89 134.5,-213.39 129,-213.39"/>
+<text xml:space="preserve" text-anchor="middle" x="116" y="-192.99" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Fay</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n3&#45;&#45;n5</title>
+<path fill="none" stroke="#475569" d="M32.04,-270.46C35.47,-259.62 41.3,-245.4 50.31,-235.39 61.56,-222.91 77.99,-213.53 91.6,-207.28"/>
+<text xml:space="preserve" text-anchor="middle" x="81.16" y="-238.69" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">neighbours</text>
+</g>
+<g id="edge6" class="edge">
+<title>n4&#45;&#45;n5</title>
+<path fill="none" stroke="#475569" d="M120.93,-270.32C119.84,-254.37 118.17,-229.83 117.08,-213.82"/>
+<text xml:space="preserve" text-anchor="middle" x="138.31" y="-238.69" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">friends</text>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="h">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M134.5,-123.2C134.5,-123.2 97.5,-123.2 97.5,-123.2 92,-123.2 86.5,-117.7 86.5,-112.2 86.5,-112.2 86.5,-101.2 86.5,-101.2 86.5,-95.7 92,-90.2 97.5,-90.2 97.5,-90.2 134.5,-90.2 134.5,-90.2 140,-90.2 145.5,-95.7 145.5,-101.2 145.5,-101.2 145.5,-112.2 145.5,-112.2 145.5,-117.7 140,-123.2 134.5,-123.2"/>
+<text xml:space="preserve" text-anchor="middle" x="116" y="-102.8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Hugo</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n5&#45;&#45;n6</title>
+<path fill="none" stroke="#475569" d="M116,-180.13C116,-164.17 116,-139.64 116,-123.63"/>
+<text xml:space="preserve" text-anchor="middle" x="139.28" y="-148.5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">partners</text>
+</g>
+<g id="edge8" class="edge">
+<title>n6&#45;&#45;n7</title>
+<path fill="none" stroke="#475569" d="M111.98,-89.95C110.15,-79.59 109.33,-65.96 114.15,-55 117.79,-46.71 124.27,-39.46 131,-33.59"/>
+<text xml:space="preserve" text-anchor="middle" x="143.58" y="-58.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">colleagues</text>
+</g>
+</g>
+</svg>

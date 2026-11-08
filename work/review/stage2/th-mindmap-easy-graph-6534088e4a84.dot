@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Launch plan", width=1.4444, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="root"];
+  n1 [label="Marketing", width=1.2500, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="m"];
+  n2 [label="Press release", width=1.5417, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="m1"];
+  n3 [label="Launch video", width=1.5417, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="m2"];
+  n4 [label="Product", width=1.0278, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="p"];
+  n5 [label="Beta feedback", width=1.6389, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="p1"];
+  n6 [label="Docs", width=0.7778, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="p2"];
+  n7 [label="Sales", width=0.8194, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="s"];
+  n8 [label="Pricing page", width=1.4583, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="s1"];
+  n9 [label="Partner training", width=1.7639, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="s2"];
+  n10 [label="Operations", width=1.3333, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="o"];
+  n11 [label="Support rota", width=1.4722, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="o1"];
+  n12 [label="Status page", width=1.4306, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="o2"];
+  n0 -> n1;
+  n1 -> n2;
+  n1 -> n3;
+  n0 -> n4;
+  n4 -> n5;
+  n4 -> n6;
+  n0 -> n7;
+  n7 -> n8;
+  n7 -> n9;
+  n0 -> n10;
+  n10 -> n11;
+  n10 -> n12;
+}

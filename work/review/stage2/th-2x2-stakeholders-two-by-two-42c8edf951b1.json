@@ -1,0 +1,50 @@
+{
+  "diagram": "two-by-two",
+  "spec": {
+    "title": "Stakeholders for the payments migration",
+    "xAxis": {
+      "name": "Interest",
+      "low": "Low interest",
+      "high": "High interest"
+    },
+    "yAxis": {
+      "name": "Influence",
+      "low": "Low influence",
+      "high": "High influence"
+    },
+    "topLeft": {
+      "title": "Keep satisfied",
+      "items": [
+        "Chief risk officer",
+        "Group treasury",
+        "External auditor"
+      ]
+    },
+    "topRight": {
+      "title": "Manage closely",
+      "items": [
+        "Head of payments",
+        "CTO",
+        "Card scheme relationship manager",
+        "Regulator liaison"
+      ]
+    },
+    "bottomLeft": {
+      "title": "Monitor",
+      "items": [
+        "Facilities",
+        "Marketing"
+      ]
+    },
+    "bottomRight": {
+      "title": "Keep informed",
+      "items": [
+        "Contact centre team leads",
+        "Merchant onboarding team",
+        "Fraud analysts",
+        "Internal audit",
+        "Developer experience team"
+      ]
+    }
+  }
+}

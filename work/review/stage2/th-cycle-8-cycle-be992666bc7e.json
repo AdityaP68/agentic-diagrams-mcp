@@ -1,0 +1,40 @@
+{
+  "diagram": "cycle",
+  "spec": {
+    "title": "Incident lifecycle",
+    "steps": [
+      {
+        "label": "Detect",
+        "text": "Alert fires or customer reports"
+      },
+      {
+        "label": "Triage",
+        "text": "Set severity and open the incident"
+      },
+      {
+        "label": "Mitigate",
+        "text": "Roll back, fail over or scale"
+      },
+      {
+        "label": "Communicate",
+        "text": "Status page and customer updates every 30 minutes"
+      },
+      {
+        "label": "Resolve",
+        "text": "Root cause fixed and verified"
+      },
+      {
+        "label": "Review",
+        "text": "Blameless post-incident review within 5 days"
+      },
+      {
+        "label": "Improve",
+        "text": "Actions tracked to done"
+      },
+      {
+        "label": "Prepare",
+        "text": "Runbooks and game days"
+      }
+    ]
+  }
+}

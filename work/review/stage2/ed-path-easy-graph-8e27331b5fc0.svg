@@ -1,0 +1,80 @@
+<svg width="924pt" height="76pt"
+ viewBox="0.00 0.00 924.00 76.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 54.6)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-54.6 902.6,-54.6 902.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M142,-33C142,-33 11,-33 11,-33 5.5,-33 0,-27.5 0,-22 0,-22 0,-11 0,-11 0,-5.5 5.5,0 11,0 11,0 142,0 142,0 147.5,0 153,-5.5 153,-11 153,-11 153,-22 153,-22 153,-27.5 147.5,-33 142,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="76.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Variables and types</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M288,-33C288,-33 207,-33 207,-33 201.5,-33 196,-27.5 196,-22 196,-22 196,-11 196,-11 196,-5.5 201.5,0 207,0 207,0 288,0 288,0 293.5,0 299,-5.5 299,-11 299,-11 299,-22 299,-22 299,-27.5 293.5,-33 288,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="247.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Control flow</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#475569" d="M153.6,-16.5C164.46,-16.5 175.52,-16.5 186.03,-16.5"/>
+<polygon fill="#475569" stroke="#475569" points="186,-19.3 194,-16.5 186,-13.7 186,-19.3"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="c">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M418,-33C418,-33 353,-33 353,-33 347.5,-33 342,-27.5 342,-22 342,-22 342,-11 342,-11 342,-5.5 347.5,0 353,0 353,0 418,0 418,0 423.5,0 429,-5.5 429,-11 429,-11 429,-22 429,-22 429,-27.5 423.5,-33 418,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="385.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Functions</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#475569" d="M299.53,-16.5C310.26,-16.5 321.58,-16.5 332.35,-16.5"/>
+<polygon fill="#475569" stroke="#475569" points="332.13,-19.3 340.13,-16.5 332.13,-13.7 332.13,-19.3"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="d">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M557,-33C557,-33 483,-33 483,-33 477.5,-33 472,-27.5 472,-22 472,-22 472,-11 472,-11 472,-5.5 477.5,0 483,0 483,0 557,0 557,0 562.5,0 568,-5.5 568,-11 568,-11 568,-22 568,-22 568,-27.5 562.5,-33 557,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="520" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Collections</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M429.52,-16.5C439.92,-16.5 451.2,-16.5 462.13,-16.5"/>
+<polygon fill="#475569" stroke="#475569" points="462.1,-19.3 470.1,-16.5 462.1,-13.7 462.1,-19.3"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="e">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M725,-33C725,-33 622,-33 622,-33 616.5,-33 611,-27.5 611,-22 611,-22 611,-11 611,-11 611,-5.5 616.5,0 622,0 622,0 725,0 725,0 730.5,0 736,-5.5 736,-11 736,-11 736,-22 736,-22 736,-27.5 730.5,-33 725,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="673.5" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Files and errors</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M568.52,-16.5C578.89,-16.5 590.09,-16.5 601.16,-16.5"/>
+<polygon fill="#475569" stroke="#475569" points="600.89,-19.3 608.89,-16.5 600.89,-13.7 600.89,-19.3"/>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="f">
+<path fill="#ffffff" stroke="#334155" stroke-width="1.2" d="M870,-33C870,-33 790,-33 790,-33 784.5,-33 779,-27.5 779,-22 779,-22 779,-11 779,-11 779,-5.5 784.5,0 790,0 790,0 870,0 870,0 875.5,0 881,-5.5 881,-11 881,-11 881,-22 881,-22 881,-27.5 875.5,-33 870,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="830" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">First project</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M736.45,-16.5C747.23,-16.5 758.42,-16.5 769.14,-16.5"/>
+<polygon fill="#475569" stroke="#475569" points="768.91,-19.3 776.91,-16.5 768.91,-13.7 768.91,-19.3"/>
+</g>
+</g>
+</svg>

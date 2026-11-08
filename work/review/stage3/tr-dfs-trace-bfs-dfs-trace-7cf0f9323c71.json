@@ -1,0 +1,549 @@
+{
+ "version": 1,
+ "tool": "render_algorithm_trace",
+ "kind": "bfs-dfs-trace",
+ "params": {
+  "traversal": "dfs",
+  "edges": [
+   {
+    "from": "A",
+    "to": "B"
+   },
+   {
+    "from": "A",
+    "to": "C"
+   },
+   {
+    "from": "B",
+    "to": "D"
+   },
+   {
+    "from": "B",
+    "to": "E"
+   },
+   {
+    "from": "C",
+    "to": "F"
+   },
+   {
+    "from": "C",
+    "to": "G"
+   },
+   {
+    "from": "E",
+    "to": "H"
+   },
+   {
+    "from": "F",
+    "to": "I"
+   },
+   {
+    "from": "G",
+    "to": "J"
+   },
+   {
+    "from": "H",
+    "to": "J"
+   }
+  ],
+  "directed": false,
+  "start": "A"
+ },
+ "summary": {
+  "order": [
+   "A",
+   "B",
+   "D",
+   "E",
+   "H",
+   "J",
+   "G",
+   "C",
+   "F",
+   "I"
+  ],
+  "reachable": 10
+ },
+ "warnings": [],
+ "model": {
+  "kind": "bfs-dfs-trace",
+  "traversal": "dfs",
+  "nodes": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J"
+  ],
+  "edges": [
+   {
+    "from": 0,
+    "to": 1
+   },
+   {
+    "from": 0,
+    "to": 2
+   },
+   {
+    "from": 1,
+    "to": 3
+   },
+   {
+    "from": 1,
+    "to": 4
+   },
+   {
+    "from": 2,
+    "to": 5
+   },
+   {
+    "from": 2,
+    "to": 6
+   },
+   {
+    "from": 4,
+    "to": 7
+   },
+   {
+    "from": 5,
+    "to": 8
+   },
+   {
+    "from": 6,
+    "to": 9
+   },
+   {
+    "from": 7,
+    "to": 9
+   }
+  ],
+  "directed": false,
+  "start": 0
+ },
+ "frames": [
+  {
+   "index": 0,
+   "caption": "start at A",
+   "current": -1,
+   "visited": [],
+   "frontier": [
+    0
+   ],
+   "treeEdges": []
+  },
+  {
+   "index": 1,
+   "caption": "visit A",
+   "current": 0,
+   "visited": [
+    0
+   ],
+   "frontier": [
+    0
+   ],
+   "treeEdges": []
+  },
+  {
+   "index": 2,
+   "caption": "visit B",
+   "current": 1,
+   "visited": [
+    0,
+    1
+   ],
+   "frontier": [
+    0,
+    1
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "caption": "visit D",
+   "current": 3,
+   "visited": [
+    0,
+    1,
+    3
+   ],
+   "frontier": [
+    0,
+    1,
+    3
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "caption": "visit E",
+   "current": 4,
+   "visited": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "frontier": [
+    0,
+    1,
+    4
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "caption": "visit H",
+   "current": 7,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "caption": "visit J",
+   "current": 9,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7,
+    9
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "caption": "visit G",
+   "current": 6,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    6
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    6
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     6
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "caption": "visit C",
+   "current": 2,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    6,
+    2
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    6,
+    2
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "index": 9,
+   "caption": "visit F",
+   "current": 5,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    6,
+    2,
+    5
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    6,
+    2,
+    5
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  {
+   "index": 10,
+   "caption": "visit I",
+   "current": 8,
+   "visited": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    6,
+    2,
+    5,
+    8
+   ],
+   "frontier": [
+    0,
+    1,
+    4,
+    7,
+    9,
+    6,
+    2,
+    5,
+    8
+   ],
+   "treeEdges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  }
+ ],
+ "selection": {
+  "mode": "spread",
+  "maxFrames": 12,
+  "indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ }
+}

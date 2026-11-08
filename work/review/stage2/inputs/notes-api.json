@@ -1,0 +1,113 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Notes API",
+  "version": "1"
+ },
+ "paths": {
+  "/notes": {
+   "get": {
+    "tags": [
+     "notes"
+    ],
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Note"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "notes"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Note"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "created"
+     }
+    }
+   }
+  },
+  "/notes/{id}": {
+   "get": {
+    "tags": [
+     "notes"
+    ],
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Note"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "notes"
+    ],
+    "responses": {
+     "204": {
+      "description": "gone"
+     }
+    }
+   }
+  },
+  "/users/me": {
+   "get": {
+    "tags": [
+     "users"
+    ],
+    "responses": {
+     "200": {
+      "description": "ok",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Note": {
+    "type": "object",
+    "properties": {
+     "author": {
+      "$ref": "#/components/schemas/User"
+     }
+    }
+   },
+   "User": {
+    "type": "object"
+   }
+  }
+ }
+}

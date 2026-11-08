@@ -1,0 +1,22 @@
+graph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Ana", width=0.6944, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="a"];
+  n1 [label="Ben", width=0.6944, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="b"];
+  n2 [label="Chen", width=0.8056, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="c"];
+  n3 [label="Dara", width=0.7778, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="d"];
+  n4 [label="Eli", width=0.6667, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="e"];
+  n5 [label="Fay", width=0.6667, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="f"];
+  n6 [label="Hugo", width=0.8194, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="h"];
+  n7 [label="Ida", width=0.6667, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="i"];
+  n0 -- n1 [label="siblings", dir=none];
+  n0 -- n2 [label="colleagues", dir=none];
+  n1 -- n3 [label="friends", dir=none];
+  n2 -- n4 [label="mentor", dir=none];
+  n3 -- n5 [label="neighbours", dir=none];
+  n4 -- n5 [label="friends", dir=none];
+  n5 -- n6 [label="partners", dir=none];
+  n6 -- n7 [label="colleagues", dir=none];
+  n0 -- n7 [label="friends", dir=none];
+}

@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "lru-cache",
+ "params": {
+  "capacity": 3,
+  "ops": [
+   {
+    "op": "put",
+    "key": "a",
+    "value": 1
+   },
+   {
+    "op": "put",
+    "key": "b",
+    "value": 2
+   },
+   {
+    "op": "put",
+    "key": "c",
+    "value": 3
+   },
+   {
+    "op": "get",
+    "key": "a"
+   },
+   {
+    "op": "put",
+    "key": "d",
+    "value": 4
+   }
+  ]
+ },
+ "summary": {
+  "size": 3,
+  "hits": 1,
+  "misses": 0,
+  "evictions": 1,
+  "evicted": [
+   "b"
+  ]
+ },
+ "warnings": [],
+ "model": {
+  "kind": "lru-cache",
+  "capacity": 3,
+  "entries": [
+   {
+    "key": "d",
+    "value": 4
+   },
+   {
+    "key": "a",
+    "value": 1
+   },
+   {
+    "key": "c",
+    "value": 3
+   }
+  ]
+ }
+}
