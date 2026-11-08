@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phase 1 (facts) done, report `docs/reviews/facts-phase-report.md`. Next: owner OK for Phase 2 (truth and cost).
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phase 1 done (`docs/reviews/facts-phase-report.md`), **Phase 2 done** (`docs/reviews/truth-and-cost-phase-report.md`); waiting for the owner's go for Phase 3 (market). Review page work is on branch `review-hub` (own session).
 
 ## Where we left off (2026-11-02)
 

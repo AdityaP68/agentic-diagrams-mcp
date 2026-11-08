@@ -1,0 +1,452 @@
+[
+{
+"source": "accounts/forms.py",
+"target": "ext:registration",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "accounts/tests.py",
+"target": "accounts/forms.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+},
+{
+"source": "accounts/views.py",
+"target": "accounts/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 13
+}
+},
+{
+"source": "aggregator/forms.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 1
+}
+},
+{
+"source": "aggregator/migrations/0005_feeditem_add_index_date_modified.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "aggregator/tests.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 6,
+"line": 5
+}
+},
+{
+"source": "blog/admin.py",
+"target": "ext:sorl",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "blog/models.py",
+"target": "ext:docutils",
+"kind": "import",
+"attrs": {
+"count": 3,
+"line": 15
+}
+},
+{
+"source": "blog/tests.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "checklists/migrations/0001_initial.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 4,
+"line": 3
+}
+},
+{
+"source": "checklists/migrations/0012_securityissue_analyst_securityissue_reviewer_and_more.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "checklists/tests/factory.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 5
+}
+},
+{
+"source": "checklists/tests/test_templatetags.py",
+"target": "checklists/tests/factory.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 22
+}
+},
+{
+"source": "contact/forms.py",
+"target": "ext:django_contact_form",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 11
+}
+},
+{
+"source": "contact/views.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "dashboard/migrations/0001_initial.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 3
+}
+},
+{
+"source": "dashboard/tests.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "dashboard/views.py",
+"target": "dashboard/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 10
+}
+},
+{
+"source": "djangoproject/settings/dev.py",
+"target": "ext:debug_toolbar",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 54
+}
+},
+{
+"source": "djangoproject/tests.py",
+"target": "docs/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 19
+}
+},
+{
+"source": "djangoproject/thumbnails.py",
+"target": "ext:sorl",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "djangoproject/urls/www.py",
+"target": "djangoproject/sitemaps.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 17
+}
+},
+{
+"source": "docs/management/commands/build_doc_release.py",
+"target": "docs/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 32
+}
+},
+{
+"source": "docs/management/commands/purge_docs_cache.py",
+"target": "ext:sys",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs/migrations/0004_add_release_title_idx.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "docs/models.py",
+"target": "ext:logging",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "docs/templatetags/docs.py",
+"target": "docs/forms.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 14
+}
+},
+{
+"source": "docs/tests/test_commands.py",
+"target": "docs/management/commands/build_doc_release.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 10
+}
+},
+{
+"source": "docs/tests/test_models.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs/tests/test_templates.py",
+"target": "ext:tempfile",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "docs/tests/test_views.py",
+"target": "ext:django_hosts",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+},
+{
+"source": "docs/views.py",
+"target": "docs/forms.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 16
+}
+},
+{
+"source": "foundation/feeds.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "foundation/migrations/0006_hardcode_currency_choices.py",
+"target": "ext:decimal",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "foundation/templatetags/meetings.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "fundraising/admin.py",
+"target": "ext:sorl",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "fundraising/migrations/0001_squashed_0007_inkinddonor.py",
+"target": "ext:sorl",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "fundraising/templatetags/fundraising_extras.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 3,
+"line": 6
+}
+},
+{
+"source": "fundraising/tests/test_models.py",
+"target": "fundraising/tests/utils.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "fundraising/tests/test_views.py",
+"target": "ext:json",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "fundraising/tests/utils.py",
+"target": "ext:tempfile",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "legacy/tests.py",
+"target": "djangoproject/tests.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "members/forms.py",
+"target": "members/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "members/migrations/0009_alter_individualmember_add_reason_help_text.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "members/test_forms.py",
+"target": "members/models.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "members/urls.py",
+"target": "ext:django",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 1
+}
+},
+{
+"source": "releases/management/commands/generate_release_roadmap.py",
+"target": "ext:jinja2",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 16
+}
+},
+{
+"source": "releases/models.py",
+"target": "ext:pathlib",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "releases/tests.py",
+"target": "ext:re",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "releases/views.py",
+"target": "releases/utils.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+}
+]

@@ -1,0 +1,31 @@
+{
+ "tables": {
+  "public.packages_apt_postgresql_org": {
+   "cols": [
+    "id",
+    "last_updated",
+    "aptdata"
+   ],
+   "pk": [],
+   "file": "pagila-schema-jsonb.sql"
+  },
+  "public.packages_yum_postgresql_org": {
+   "cols": [
+    "id",
+    "last_updated",
+    "yumdata"
+   ],
+   "pk": [],
+   "file": "pagila-schema-jsonb.sql"
+  }
+ },
+ "fks": [],
+ "errs": [],
+ "kinds": {
+  "Set": 11,
+  "Select": 1,
+  "Create": 2,
+  "Command": 4,
+  "Semicolon": 1
+ }
+}

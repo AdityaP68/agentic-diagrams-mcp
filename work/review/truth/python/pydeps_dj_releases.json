@@ -1,0 +1,1107 @@
+{
+    "__main__": {
+        "bacon": 0,
+        "imports": [
+            "releases",
+            "releases.admin",
+            "releases.context_processors",
+            "releases.management",
+            "releases.management.commands",
+            "releases.management.commands.generate_release_roadmap",
+            "releases.models",
+            "releases.templatetags",
+            "releases.templatetags.date_format",
+            "releases.templatetags.release_notes",
+            "releases.tests",
+            "releases.urls",
+            "releases.utils",
+            "releases.views"
+        ],
+        "name": "__main__",
+        "path": null
+    },
+    "accounts": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "name": "accounts",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/__init__.py"
+    },
+    "accounts.forms": {
+        "bacon": 6,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "imports": [
+            "accounts.models"
+        ],
+        "name": "accounts.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/forms.py"
+    },
+    "accounts.models": {
+        "bacon": 6,
+        "imported_by": [
+            "accounts.forms",
+            "accounts.views"
+        ],
+        "name": "accounts.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/models.py"
+    },
+    "accounts.views": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "accounts.forms",
+            "accounts.models",
+            "tracdb",
+            "tracdb.stats"
+        ],
+        "name": "accounts.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/views.py"
+    },
+    "aggregator": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "name": "aggregator",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/__init__.py"
+    },
+    "aggregator.feeds": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/feeds.py"
+    },
+    "aggregator.models": {
+        "bacon": 6,
+        "imported_by": [
+            "aggregator.feeds"
+        ],
+        "name": "aggregator.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/models.py"
+    },
+    "blog": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "foundation.models"
+        ],
+        "name": "blog",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/__init__.py"
+    },
+    "blog.feeds": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "blog.models"
+        ],
+        "name": "blog.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/feeds.py"
+    },
+    "blog.models": {
+        "bacon": 6,
+        "imported_by": [
+            "blog.feeds",
+            "blog.sitemaps",
+            "foundation.models"
+        ],
+        "name": "blog.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/models.py"
+    },
+    "blog.sitemaps": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "blog.models"
+        ],
+        "name": "blog.sitemaps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/sitemaps.py"
+    },
+    "contact": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "fundraising.views"
+        ],
+        "name": "contact",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/__init__.py"
+    },
+    "contact.forms": {
+        "bacon": 6,
+        "imported_by": [
+            "contact.views",
+            "fundraising.views"
+        ],
+        "imports": [
+            "fundraising",
+            "fundraising.sponsor_programs"
+        ],
+        "name": "contact.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/forms.py"
+    },
+    "contact.views": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "contact.forms",
+            "fundraising",
+            "fundraising.sponsor_programs"
+        ],
+        "name": "contact.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/views.py"
+    },
+    "djangoproject": {
+        "bacon": 2,
+        "imported_by": [
+            "djangoproject.tests",
+            "djangoproject.urls.www",
+            "docs.models",
+            "fundraising.models",
+            "members.models",
+            "releases.tests"
+        ],
+        "name": "djangoproject",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/__init__.py"
+    },
+    "djangoproject.sitemaps": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "fundraising",
+            "fundraising.sponsorship"
+        ],
+        "name": "djangoproject.sitemaps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/sitemaps.py"
+    },
+    "djangoproject.test_runner": {
+        "bacon": 3,
+        "imported_by": [
+            "djangoproject.tests"
+        ],
+        "name": "djangoproject.test_runner",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/test_runner.py"
+    },
+    "djangoproject.tests": {
+        "bacon": 2,
+        "imported_by": [
+            "releases.tests"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.test_runner",
+            "docs",
+            "docs.models"
+        ],
+        "name": "djangoproject.tests",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/tests.py"
+    },
+    "djangoproject.thumbnails": {
+        "bacon": 3,
+        "imported_by": [
+            "fundraising.models",
+            "members.models"
+        ],
+        "name": "djangoproject.thumbnails",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/thumbnails.py"
+    },
+    "djangoproject.urls": {
+        "bacon": 4,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "djangoproject.urls",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/urls/__init__.py"
+    },
+    "djangoproject.urls.www": {
+        "bacon": 4,
+        "imported_by": [
+            "docs.models"
+        ],
+        "imports": [
+            "accounts",
+            "accounts.views",
+            "aggregator",
+            "aggregator.feeds",
+            "blog",
+            "blog.feeds",
+            "blog.sitemaps",
+            "contact",
+            "contact.views",
+            "djangoproject",
+            "djangoproject.sitemaps",
+            "foundation",
+            "foundation.feeds",
+            "foundation.views",
+            "fundraising",
+            "fundraising.views"
+        ],
+        "name": "djangoproject.urls.www",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/urls/www.py"
+    },
+    "docs": {
+        "bacon": 3,
+        "imported_by": [
+            "djangoproject.tests",
+            "docs.models"
+        ],
+        "name": "docs",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/__init__.py"
+    },
+    "docs.models": {
+        "bacon": 3,
+        "imported_by": [
+            "djangoproject.tests"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.urls",
+            "djangoproject.urls.www",
+            "docs",
+            "docs.search",
+            "docs.utils",
+            "releases",
+            "releases.models"
+        ],
+        "name": "docs.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/models.py"
+    },
+    "docs.search": {
+        "bacon": 4,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "docs.search",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/search.py"
+    },
+    "docs.utils": {
+        "bacon": 4,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "docs.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/utils.py"
+    },
+    "foundation": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "foundation.views"
+        ],
+        "name": "foundation",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/__init__.py"
+    },
+    "foundation.feeds": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "foundation.models"
+        ],
+        "name": "foundation.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/feeds.py"
+    },
+    "foundation.models": {
+        "bacon": 6,
+        "imported_by": [
+            "foundation.feeds",
+            "foundation.views"
+        ],
+        "imports": [
+            "blog",
+            "blog.models"
+        ],
+        "name": "foundation.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/models.py"
+    },
+    "foundation.views": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "foundation",
+            "foundation.models"
+        ],
+        "name": "foundation.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/views.py"
+    },
+    "fundraising": {
+        "bacon": 5,
+        "imported_by": [
+            "contact.forms",
+            "contact.views",
+            "djangoproject.sitemaps",
+            "djangoproject.urls.www"
+        ],
+        "name": "fundraising",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/__init__.py"
+    },
+    "fundraising.forms": {
+        "bacon": 6,
+        "imported_by": [
+            "fundraising.views"
+        ],
+        "imports": [
+            "fundraising.models"
+        ],
+        "name": "fundraising.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/forms.py"
+    },
+    "fundraising.models": {
+        "bacon": 6,
+        "imported_by": [
+            "fundraising.forms",
+            "fundraising.views"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.thumbnails"
+        ],
+        "name": "fundraising.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/models.py"
+    },
+    "fundraising.sponsor_programs": {
+        "bacon": 6,
+        "imported_by": [
+            "contact.forms",
+            "contact.views",
+            "fundraising.views"
+        ],
+        "name": "fundraising.sponsor_programs",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/sponsor_programs.py"
+    },
+    "fundraising.sponsorship": {
+        "bacon": 6,
+        "imported_by": [
+            "djangoproject.sitemaps",
+            "fundraising.views"
+        ],
+        "name": "fundraising.sponsorship",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/sponsorship.py"
+    },
+    "fundraising.views": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "contact",
+            "contact.forms",
+            "fundraising.forms",
+            "fundraising.models",
+            "fundraising.sponsor_programs",
+            "fundraising.sponsorship",
+            "members",
+            "members.models"
+        ],
+        "name": "fundraising.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/views.py"
+    },
+    "jinja2": {
+        "bacon": 2,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.compiler",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.idtracking",
+            "jinja2.optimizer",
+            "jinja2.parser",
+            "releases.management.commands.generate_release_roadmap"
+        ],
+        "imports": [
+            "jinja2.bccache",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.loaders",
+            "jinja2.runtime",
+            "jinja2.utils"
+        ],
+        "name": "jinja2",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/__init__.py"
+    },
+    "jinja2.Environment": {
+        "bacon": 2,
+        "imported_by": [
+            "releases.management.commands.generate_release_roadmap"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.bccache",
+            "jinja2.compiler",
+            "jinja2.debug",
+            "jinja2.defaults",
+            "jinja2.exceptions",
+            "jinja2.ext",
+            "jinja2.lexer",
+            "jinja2.loaders",
+            "jinja2.nodes",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.Environment",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/Environment.py"
+    },
+    "jinja2._identifier": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.lexer"
+        ],
+        "name": "jinja2._identifier",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/_identifier.py"
+    },
+    "jinja2.async_utils": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.filters",
+            "jinja2.runtime"
+        ],
+        "imports": [
+            "jinja2.utils"
+        ],
+        "name": "jinja2.async_utils",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/async_utils.py"
+    },
+    "jinja2.bccache": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.Environment",
+            "jinja2.environment"
+        ],
+        "imports": [
+            "jinja2.environment"
+        ],
+        "name": "jinja2.bccache",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/bccache.py"
+    },
+    "jinja2.compiler": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment",
+            "jinja2.nodes"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.idtracking",
+            "jinja2.nodes",
+            "jinja2.optimizer",
+            "jinja2.runtime",
+            "jinja2.utils",
+            "jinja2.visitor",
+            "markupsafe"
+        ],
+        "name": "jinja2.compiler",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/compiler.py"
+    },
+    "jinja2.constants": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.utils"
+        ],
+        "name": "jinja2.constants",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/constants.py"
+    },
+    "jinja2.debug": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment"
+        ],
+        "imports": [
+            "jinja2.exceptions",
+            "jinja2.runtime",
+            "jinja2.utils"
+        ],
+        "name": "jinja2.debug",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/debug.py"
+    },
+    "jinja2.defaults": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment",
+            "jinja2.ext"
+        ],
+        "imports": [
+            "jinja2.filters",
+            "jinja2.tests",
+            "jinja2.utils"
+        ],
+        "name": "jinja2.defaults",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/defaults.py"
+    },
+    "jinja2.environment": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.bccache",
+            "jinja2.compiler",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.lexer",
+            "jinja2.loaders",
+            "jinja2.nodes",
+            "jinja2.optimizer",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.sandbox",
+            "jinja2.tests",
+            "jinja2.utils"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.bccache",
+            "jinja2.compiler",
+            "jinja2.debug",
+            "jinja2.defaults",
+            "jinja2.exceptions",
+            "jinja2.ext",
+            "jinja2.lexer",
+            "jinja2.loaders",
+            "jinja2.nodes",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.environment",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/environment.py"
+    },
+    "jinja2.exceptions": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.Environment",
+            "jinja2.compiler",
+            "jinja2.debug",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.lexer",
+            "jinja2.loaders",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.sandbox"
+        ],
+        "imports": [
+            "jinja2.runtime"
+        ],
+        "name": "jinja2.exceptions",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/exceptions.py"
+    },
+    "jinja2.ext": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.defaults",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.lexer",
+            "jinja2.nodes",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.ext",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/ext.py"
+    },
+    "jinja2.filters": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.defaults"
+        ],
+        "imports": [
+            "jinja2.async_utils",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.nodes",
+            "jinja2.runtime",
+            "jinja2.sandbox",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.filters",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/filters.py"
+    },
+    "jinja2.idtracking": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.compiler"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.nodes",
+            "jinja2.visitor"
+        ],
+        "name": "jinja2.idtracking",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/idtracking.py"
+    },
+    "jinja2.lexer": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.parser",
+            "jinja2.utils"
+        ],
+        "imports": [
+            "jinja2._identifier",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.utils"
+        ],
+        "name": "jinja2.lexer",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/lexer.py"
+    },
+    "jinja2.loaders": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.Environment",
+            "jinja2.environment"
+        ],
+        "imports": [
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.utils"
+        ],
+        "name": "jinja2.loaders",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/loaders.py"
+    },
+    "jinja2.nodes": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.compiler",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.idtracking",
+            "jinja2.optimizer",
+            "jinja2.parser",
+            "jinja2.runtime",
+            "jinja2.visitor"
+        ],
+        "imports": [
+            "jinja2.compiler",
+            "jinja2.environment",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.nodes",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/nodes.py"
+    },
+    "jinja2.optimizer": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.compiler"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.environment",
+            "jinja2.nodes",
+            "jinja2.visitor"
+        ],
+        "name": "jinja2.optimizer",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/optimizer.py"
+    },
+    "jinja2.parser": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.environment",
+            "jinja2.ext"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.lexer",
+            "jinja2.nodes"
+        ],
+        "name": "jinja2.parser",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/parser.py"
+    },
+    "jinja2.runtime": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.Environment",
+            "jinja2.compiler",
+            "jinja2.debug",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.sandbox",
+            "jinja2.tests",
+            "jinja2.utils"
+        ],
+        "imports": [
+            "jinja2.async_utils",
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.nodes",
+            "jinja2.utils",
+            "markupsafe"
+        ],
+        "name": "jinja2.runtime",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/runtime.py"
+    },
+    "jinja2.sandbox": {
+        "bacon": 5,
+        "imported_by": [
+            "jinja2.filters"
+        ],
+        "imports": [
+            "jinja2.environment",
+            "jinja2.exceptions",
+            "jinja2.runtime",
+            "markupsafe"
+        ],
+        "name": "jinja2.sandbox",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/sandbox.py"
+    },
+    "jinja2.tests": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.defaults"
+        ],
+        "imports": [
+            "jinja2.environment",
+            "jinja2.runtime",
+            "jinja2.utils"
+        ],
+        "name": "jinja2.tests",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/tests.py"
+    },
+    "jinja2.utils": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2",
+            "jinja2.Environment",
+            "jinja2.async_utils",
+            "jinja2.compiler",
+            "jinja2.debug",
+            "jinja2.defaults",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.lexer",
+            "jinja2.loaders",
+            "jinja2.nodes",
+            "jinja2.runtime",
+            "jinja2.tests"
+        ],
+        "imports": [
+            "jinja2.constants",
+            "jinja2.environment",
+            "jinja2.lexer",
+            "jinja2.runtime",
+            "markupsafe"
+        ],
+        "name": "jinja2.utils",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/utils.py"
+    },
+    "jinja2.visitor": {
+        "bacon": 4,
+        "imported_by": [
+            "jinja2.compiler",
+            "jinja2.idtracking",
+            "jinja2.optimizer"
+        ],
+        "imports": [
+            "jinja2.nodes"
+        ],
+        "name": "jinja2.visitor",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/jinja2/visitor.py"
+    },
+    "markupsafe": {
+        "bacon": 3,
+        "imported_by": [
+            "jinja2.Environment",
+            "jinja2.compiler",
+            "jinja2.environment",
+            "jinja2.ext",
+            "jinja2.filters",
+            "jinja2.nodes",
+            "jinja2.runtime",
+            "jinja2.sandbox",
+            "jinja2.utils"
+        ],
+        "imports": [
+            "markupsafe._native",
+            "markupsafe._speedups"
+        ],
+        "name": "markupsafe",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/markupsafe/__init__.py"
+    },
+    "markupsafe._native": {
+        "bacon": 4,
+        "imported_by": [
+            "markupsafe"
+        ],
+        "name": "markupsafe._native",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/markupsafe/_native.py"
+    },
+    "markupsafe._speedups": {
+        "bacon": 4,
+        "imported_by": [
+            "markupsafe"
+        ],
+        "name": "markupsafe._speedups",
+        "path": "/Users/adityaprakash/review-tools/py/lib/python3.12/site-packages/markupsafe/_speedups.cpython-312-darwin.so"
+    },
+    "members": {
+        "bacon": 2,
+        "imported_by": [
+            "fundraising.views",
+            "releases.tests"
+        ],
+        "name": "members",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/members/__init__.py"
+    },
+    "members.models": {
+        "bacon": 2,
+        "imported_by": [
+            "fundraising.views",
+            "releases.tests"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.thumbnails"
+        ],
+        "name": "members.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/members/models.py"
+    },
+    "releases": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "docs.models"
+        ],
+        "name": "releases",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/__init__.py"
+    },
+    "releases.admin": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "releases.models"
+        ],
+        "name": "releases.admin",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/admin.py"
+    },
+    "releases.context_processors": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "releases.models"
+        ],
+        "name": "releases.context_processors",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/context_processors.py"
+    },
+    "releases.management": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "releases.management",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/management/__init__.py"
+    },
+    "releases.management.commands": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "releases.management.commands",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/management/commands/__init__.py"
+    },
+    "releases.management.commands.generate_release_roadmap": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "jinja2",
+            "jinja2.Environment"
+        ],
+        "name": "releases.management.commands.generate_release_roadmap",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/management/commands/generate_release_roadmap.py"
+    },
+    "releases.models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "docs.models",
+            "releases.admin",
+            "releases.context_processors",
+            "releases.templatetags.release_notes",
+            "releases.tests",
+            "releases.views"
+        ],
+        "imports": [
+            "releases.utils"
+        ],
+        "name": "releases.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/models.py"
+    },
+    "releases.templatetags": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "releases.tests"
+        ],
+        "name": "releases.templatetags",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/templatetags/__init__.py"
+    },
+    "releases.templatetags.date_format": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "releases.tests"
+        ],
+        "name": "releases.templatetags.date_format",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/templatetags/date_format.py"
+    },
+    "releases.templatetags.release_notes": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "releases.tests"
+        ],
+        "imports": [
+            "releases.models",
+            "releases.utils"
+        ],
+        "name": "releases.templatetags.release_notes",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/templatetags/release_notes.py"
+    },
+    "releases.tests": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.tests",
+            "members",
+            "members.models",
+            "releases.models",
+            "releases.templatetags",
+            "releases.templatetags.date_format",
+            "releases.templatetags.release_notes",
+            "releases.utils"
+        ],
+        "name": "releases.tests",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/tests.py"
+    },
+    "releases.urls": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "releases.views"
+        ],
+        "name": "releases.urls",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/urls.py"
+    },
+    "releases.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "releases.models",
+            "releases.templatetags.release_notes",
+            "releases.tests",
+            "releases.views"
+        ],
+        "name": "releases.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/utils.py"
+    },
+    "releases.views": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "releases.urls"
+        ],
+        "imports": [
+            "releases.models",
+            "releases.utils"
+        ],
+        "name": "releases.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/views.py"
+    },
+    "tracdb": {
+        "bacon": 6,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "name": "tracdb",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/__init__.py"
+    },
+    "tracdb.models": {
+        "bacon": 7,
+        "imported_by": [
+            "tracdb.stats"
+        ],
+        "imports": [
+            "tracdb.tractime"
+        ],
+        "name": "tracdb.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/models.py"
+    },
+    "tracdb.stats": {
+        "bacon": 6,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "imports": [
+            "tracdb.models"
+        ],
+        "name": "tracdb.stats",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/stats.py"
+    },
+    "tracdb.tractime": {
+        "bacon": 8,
+        "imported_by": [
+            "tracdb.models"
+        ],
+        "name": "tracdb.tractime",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/tractime.py"
+    }
+}

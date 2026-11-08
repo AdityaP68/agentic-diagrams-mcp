@@ -1,0 +1,292 @@
+{
+  "adapters/adapters.js": [
+    "adapters/fetch.js",
+    "adapters/http.js",
+    "adapters/xhr.js",
+    "core/AxiosError.js",
+    "utils.js"
+  ],
+  "adapters/fetch.js": [
+    "core/AxiosError.js",
+    "core/AxiosHeaders.js",
+    "core/createMultipartBody.js",
+    "core/settle.js",
+    "env/data.js",
+    "helpers/composeSignals.js",
+    "helpers/estimateDataURLDecodedBytes.js",
+    "helpers/progressEventReducer.js",
+    "helpers/resolveConfig.js",
+    "helpers/sanitizeHeaderValue.js",
+    "helpers/trackStream.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "adapters/http.js": [
+    "cancel/CanceledError.js",
+    "core/AxiosError.js",
+    "core/AxiosHeaders.js",
+    "core/buildFullPath.js",
+    "core/setFormDataHeaders.js",
+    "core/settle.js",
+    "defaults/transitional.js",
+    "env/data.js",
+    "helpers/AxiosTransformStream.js",
+    "helpers/Http2Sessions.js",
+    "helpers/ZlibHeaderTransformStream.js",
+    "helpers/bind.js",
+    "helpers/buildURL.js",
+    "helpers/callbackify.js",
+    "helpers/estimateDataURLDecodedBytes.js",
+    "helpers/formDataToStream.js",
+    "helpers/fromDataURI.js",
+    "helpers/progressEventReducer.js",
+    "helpers/readBlob.js",
+    "helpers/sanitizeHeaderValue.js",
+    "helpers/shouldBypassProxy.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "adapters/xhr.js": [
+    "cancel/CanceledError.js",
+    "core/AxiosError.js",
+    "core/AxiosHeaders.js",
+    "core/settle.js",
+    "defaults/transitional.js",
+    "helpers/normalizeURLForProtocolCheck.js",
+    "helpers/parseProtocol.js",
+    "helpers/progressEventReducer.js",
+    "helpers/resolveConfig.js",
+    "helpers/sanitizeHeaderValue.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "axios.js": [
+    "adapters/adapters.js",
+    "cancel/CancelToken.js",
+    "cancel/CanceledError.js",
+    "cancel/isCancel.js",
+    "core/Axios.js",
+    "core/AxiosError.js",
+    "core/AxiosHeaders.js",
+    "core/mergeConfig.js",
+    "defaults/index.js",
+    "env/data.js",
+    "helpers/HttpStatusCode.js",
+    "helpers/bind.js",
+    "helpers/formDataToJSON.js",
+    "helpers/isAxiosError.js",
+    "helpers/spread.js",
+    "helpers/toFormData.js",
+    "utils.js"
+  ],
+  "cancel/CancelToken.js": [
+    "cancel/CanceledError.js"
+  ],
+  "cancel/CanceledError.js": [
+    "core/AxiosError.js"
+  ],
+  "cancel/isCancel.js": [],
+  "core/Axios.js": [
+    "core/AxiosHeaders.js",
+    "core/InterceptorManager.js",
+    "core/buildFullPath.js",
+    "core/dispatchRequest.js",
+    "core/mergeConfig.js",
+    "core/methodList.js",
+    "defaults/transitional.js",
+    "helpers/buildURL.js",
+    "helpers/validator.js",
+    "utils.js"
+  ],
+  "core/AxiosError.js": [
+    "core/AxiosHeaders.js",
+    "utils.js"
+  ],
+  "core/AxiosHeaders.js": [
+    "helpers/parseHeaders.js",
+    "helpers/sanitizeHeaderValue.js",
+    "utils.js"
+  ],
+  "core/InterceptorManager.js": [
+    "utils.js"
+  ],
+  "core/assertParamsAcyclic.js": [
+    "core/AxiosError.js",
+    "utils.js"
+  ],
+  "core/buildFullPath.js": [
+    "core/AxiosError.js",
+    "helpers/combineURLs.js",
+    "helpers/isAbsoluteURL.js",
+    "helpers/normalizeURLForProtocolCheck.js"
+  ],
+  "core/createMultipartBody.js": [
+    "core/AxiosError.js",
+    "helpers/formDataToBlob.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "core/dispatchRequest.js": [
+    "adapters/adapters.js",
+    "cancel/CanceledError.js",
+    "cancel/isCancel.js",
+    "core/AxiosHeaders.js",
+    "core/transformData.js",
+    "defaults/index.js",
+    "utils.js"
+  ],
+  "core/mergeConfig.js": [
+    "core/AxiosHeaders.js",
+    "core/assertParamsAcyclic.js",
+    "utils.js"
+  ],
+  "core/methodList.js": [],
+  "core/setFormDataHeaders.js": [],
+  "core/settle.js": [
+    "core/AxiosError.js"
+  ],
+  "core/transformData.js": [
+    "core/AxiosHeaders.js",
+    "defaults/index.js",
+    "utils.js"
+  ],
+  "defaults/index.js": [
+    "core/AxiosError.js",
+    "core/methodList.js",
+    "defaults/transitional.js",
+    "helpers/formDataToJSON.js",
+    "helpers/toFormData.js",
+    "helpers/toURLEncodedForm.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "defaults/transitional.js": [],
+  "env/classes/FormData.js": [],
+  "env/data.js": [],
+  "helpers/AxiosTransformStream.js": [
+    "utils.js"
+  ],
+  "helpers/AxiosURLSearchParams.js": [
+    "helpers/toFormData.js"
+  ],
+  "helpers/Http2Sessions.js": [],
+  "helpers/HttpStatusCode.js": [],
+  "helpers/ZlibHeaderTransformStream.js": [],
+  "helpers/bind.js": [],
+  "helpers/buildURL.js": [
+    "helpers/AxiosURLSearchParams.js",
+    "utils.js"
+  ],
+  "helpers/callbackify.js": [
+    "utils.js"
+  ],
+  "helpers/combineURLs.js": [],
+  "helpers/composeSignals.js": [
+    "cancel/CanceledError.js",
+    "core/AxiosError.js",
+    "utils.js"
+  ],
+  "helpers/cookies.js": [
+    "platform/index.js",
+    "utils.js"
+  ],
+  "helpers/deprecatedMethod.js": [],
+  "helpers/estimateDataURLDecodedBytes.js": [],
+  "helpers/formDataToBlob.js": [
+    "utils.js"
+  ],
+  "helpers/formDataToJSON.js": [
+    "core/AxiosError.js",
+    "helpers/toFormData.js",
+    "utils.js"
+  ],
+  "helpers/formDataToStream.js": [
+    "helpers/readBlob.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "helpers/fromDataURI.js": [
+    "core/AxiosError.js",
+    "helpers/parseProtocol.js",
+    "platform/index.js"
+  ],
+  "helpers/isAbsoluteURL.js": [],
+  "helpers/isAxiosError.js": [
+    "utils.js"
+  ],
+  "helpers/isURLSameOrigin.js": [
+    "platform/index.js"
+  ],
+  "helpers/normalizeURLForProtocolCheck.js": [],
+  "helpers/null.js": [],
+  "helpers/parseHeaders.js": [
+    "utils.js"
+  ],
+  "helpers/parseProtocol.js": [],
+  "helpers/progressEventReducer.js": [
+    "helpers/speedometer.js",
+    "helpers/throttle.js",
+    "utils.js"
+  ],
+  "helpers/readBlob.js": [],
+  "helpers/resolveConfig.js": [
+    "core/AxiosError.js",
+    "core/AxiosHeaders.js",
+    "core/buildFullPath.js",
+    "core/mergeConfig.js",
+    "core/setFormDataHeaders.js",
+    "helpers/buildURL.js",
+    "helpers/cookies.js",
+    "helpers/isURLSameOrigin.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "helpers/sanitizeHeaderValue.js": [
+    "utils.js"
+  ],
+  "helpers/shouldBypassProxy.js": [],
+  "helpers/speedometer.js": [],
+  "helpers/spread.js": [],
+  "helpers/throttle.js": [],
+  "helpers/toFormData.js": [
+    "core/AxiosError.js",
+    "platform/node/classes/Buffer.js",
+    "platform/node/classes/FormData.js",
+    "utils.js"
+  ],
+  "helpers/toURLEncodedForm.js": [
+    "helpers/toFormData.js",
+    "platform/index.js",
+    "utils.js"
+  ],
+  "helpers/trackStream.js": [],
+  "helpers/validator.js": [
+    "core/AxiosError.js",
+    "env/data.js"
+  ],
+  "platform/browser/classes/Blob.js": [],
+  "platform/browser/classes/FormData.js": [],
+  "platform/browser/classes/URLSearchParams.js": [
+    "helpers/AxiosURLSearchParams.js"
+  ],
+  "platform/browser/index.js": [
+    "platform/browser/classes/Blob.js",
+    "platform/browser/classes/FormData.js",
+    "platform/browser/classes/URLSearchParams.js"
+  ],
+  "platform/common/utils.js": [],
+  "platform/index.js": [
+    "platform/common/utils.js",
+    "platform/node/index.js"
+  ],
+  "platform/node/classes/Buffer.js": [],
+  "platform/node/classes/FormData.js": [],
+  "platform/node/classes/URLSearchParams.js": [],
+  "platform/node/index.js": [
+    "platform/node/classes/FormData.js",
+    "platform/node/classes/URLSearchParams.js"
+  ],
+  "utils.js": [
+    "helpers/bind.js"
+  ]
+}

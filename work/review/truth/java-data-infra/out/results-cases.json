@@ -1,0 +1,384 @@
+[
+ {
+  "id": "types-petclinic",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 164,
+  "argBytes": 103,
+  "textChars": 803,
+  "files": [
+   "tpc-types-355dfa367998.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 58,
+   "edges": 46,
+   "types": 50,
+   "files": 50,
+   "byKind": {
+    "class": 47,
+    "interface": 3
+   },
+   "byLanguage": {
+    "Java": 50
+   },
+   "edgesByKind": {
+    "association": 29,
+    "extends": 11,
+    "implements": 6
+   },
+   "members": {
+    "fields": 78,
+    "methods": 195,
+    "dropped": 0
+   },
+   "unresolved": {
+    "nodes": 8,
+    "edges": 9,
+    "byReason": {
+     "external-package": 9
+    }
+   },
+   "externals": 8
+  },
+  "text": "{\"root\":\"spring-petclinic\",\"summary\":{\"nodes\":58,\"edges\":46,\"types\":50,\"files\":50,\"byKind\":{\"class\":47,\"interface\":3},\"byLanguage\":{\"Java\":50},\"edgesByKind\":{\"association\":29,\"extends\":11,\"implements\":6},\"members\":{\"fields\":78,\"methods\":195,\"dropped\":0},\"unresolved\":{\"nodes\":8,\"edges\":9,\"byReason\":{\"external-package\":9}},\"externals\":8},\"files\":{\"discovered\":132,\"sources\":50,\"analyzed\":50,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"tpc-types-355dfa367998.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/tpc-types-355dfa367998.json\",\"bytes\":46707},\"truncated\":[],\"durationMs\":159}"
+ },
+ {
+  "id": "types-micro",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 163,
+  "argBytes": 112,
+  "textChars": 864,
+  "files": [
+   "tmicro-types-dd7493728b7b.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 74,
+   "edges": 41,
+   "types": 71,
+   "files": 84,
+   "byKind": {
+    "class": 47,
+    "interface": 5,
+    "record": 19
+   },
+   "byLanguage": {
+    "Java": 70,
+    "JavaScript": 1
+   },
+   "edgesByKind": {
+    "association": 34,
+    "extends": 6,
+    "implements": 1
+   },
+   "members": {
+    "fields": 151,
+    "methods": 182,
+    "dropped": 0
+   },
+   "unresolved": {
+    "nodes": 3,
+    "edges": 6,
+    "byReason": {
+     "external-package": 5,
+     "not-found": 1
+    }
+   },
+   "externals": 2
+  },
+  "text": "{\"root\":\"spring-petclinic-microservices\",\"summary\":{\"nodes\":74,\"edges\":41,\"types\":71,\"files\":84,\"byKind\":{\"class\":47,\"interface\":5,\"record\":19},\"byLanguage\":{\"Java\":70,\"JavaScript\":1},\"edgesByKind\":{\"association\":34,\"extends\":6,\"implements\":1},\"members\":{\"fields\":151,\"methods\":182,\"dropped\":0},\"unresolved\":{\"nodes\":3,\"edges\":6,\"byReason\":{\"external-package\":5,\"not-found\":1}},\"externals\":2},\"files\":{\"discovered\":200,\"sources\":84,\"analyzed\":84,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"tmicro-types-dd7493728b7b.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/tmicro-types-dd7493728b7b.json\",\"bytes\":64427},\"truncated\":[],\"durationMs\":163}"
+ },
+ {
+  "id": "schema-pagila",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 61,
+  "argBytes": 90,
+  "textChars": 3142,
+  "files": [
+   "spagila-schema-5c24f6dcf9cf.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"pagila\",\"files\":{\"analyzed\":5,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":2,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":75,\"edges\":40,\"groups\":1},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"(unrecognized)\":1,\"ALTER AGGREGATE\":1,\"ALTER DOMAIN\":2,\"ALTER FUNCTION\":9,\"ALTER SCHEMA\":1,\"ALTER TABLE ALTER\":2,\"ALTER TABLE ATTACH\":55,\"ALTER TABLE OWNER\":94,\"ALTER TYPE\":1,\"BEGIN\":1,\"COMMENT\":1,\"COMMIT\":1,\"CREATE AGGREGATE\":1,\"CREATE DOMAIN\":2,\"CREATE EXTENSION\":3,\"CREATE FUNCTION\":9,\"CREATE INDEX (table not found)\":1,\"CREATE MATERIALIZED VIEW\":1,\"CREATE SCHEMA\":1,\"CREATE SEQUENCE\":13,\"CREATE TRIGGER\":16,\"CREATE TYPE\":1,\"CREATE VIEW\":7,\"GRANT\":1,\"INSERT\":4,\"REVOKE\":1,\"SELECT\":4,\"SET\":23,\"WITH\":1},\"parseErrors\":{\"count\":1,\"items\":[{\"file\":\"pagila-schema.sql\",\"code\":\"SQL_BAD_COLUMN_DEFINITION\",\"line\":438}]},\"truncated\":[],\"view\":\"er\",\"tables\":75,\"columns\":492,\"foreignKeys\":{\"total\":40,\"resolved\":40,\"unresolved\":0},\"indexes\":37,\"schemas\":[\"public\"],\"statements\":422,\"dependencyOrder\":[\"public.actor\",\"public.category\",\"public.country\",\"public.language\",\"public.packages_apt_postgresql_org\",\"public.packages_yum_postgresql_org\",\"public.payment\",\"public.payment_p2022_07\",\"public.payment_p2022_08\",\"public.payment_p2022_09\",\"public.payment_p2022_10\",\"public.payment_p2022_11\",\"public.payment_p2022_12\",\"public.payment_p2023_01\",\"public.payment_p2023_02\",\"public.payment_p2023_03\",\"public.payment_p2023_04\",\"public.payment_p2023_05\",\"public.payment_p2023_06\",\"public.payment_p2023_07\",\"public.payment_p2023_08\",\"public.payment_p2023_09\",\"public.payment_p2023_10\",\"public.payment_p2023_11\",\"public.payment_p2023_12\",\"public.payment_p2024_01\",\"public.payment_p2024_02\",\"public.payment_p2024_03\",\"public.payment_p2024_04\",\"public.payment_p2024_05\",\"public.payment_p2024_06\",\"public.payment_p2024_07\",\"public.payment_p2024_08\",\"public.payment_p2024_09\",\"public.payment_p2024_10\",\"public.payment_p2024_11\",\"public.payment_p2024_12\",\"public.payment_p2025_01\",\"public.payment_p2025_02\",\"public.payment_p2025_03\",\"public.payment_p2025_04\",\"public.payment_p2025_05\",\"public.payment_p2025_06\",\"public.payment_p2025_07\",\"public.payment_p2025_08\",\"public.payment_p2025_09\",\"public.payment_p2025_10\",\"public.payment_p2025_11\",\"public.payment_p2025_12\",\"public.payment_p2026_01\",\"public.payment_p2026_02\",\"public.payment_p2026_03\",\"public.payment_p2026_04\",\"public.payment_p2026_05\",\"public.payment_p2026_06"
+ },
+ {
+  "id": "schema-pc-h2",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 44,
+  "argBytes": 114,
+  "textChars": 804,
+  "files": [
+   "sh2-schema-515c3e54c883.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"h2\",\"files\":{\"analyzed\":2,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":7,\"edges\":5,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"DROP TABLE\":7,\"INSERT\":47},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"view\":\"er\",\"tables\":7,\"columns\":24,\"foreignKeys\":{\"total\":5,\"resolved\":5,\"unresolved\":0},\"indexes\":6,\"schemas\":[],\"statements\":73,\"dependencyOrder\":[\"owners\",\"specialties\",\"types\",\"vets\",\"pets\",\"vet_specialties\",\"visits\"],\"cycles\":[],\"selfReferences\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/sh2-schema-515c3e54c883.json\",\"bytes\":3481},\"durationMs\":43}"
+ },
+ {
+  "id": "schema-pc-pg",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 38,
+  "argBytes": 120,
+  "textChars": 795,
+  "files": [
+   "spg-schema-8ef40cee7f20.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"postgres\",\"files\":{\"analyzed\":2,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":7,\"edges\":5,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"INSERT\":47},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"view\":\"er\",\"tables\":7,\"columns\":24,\"foreignKeys\":{\"total\":5,\"resolved\":5,\"unresolved\":0},\"indexes\":8,\"schemas\":[],\"statements\":62,\"dependencyOrder\":[\"owners\",\"specialties\",\"types\",\"vets\",\"pets\",\"vet_specialties\",\"visits\"],\"cycles\":[],\"selfReferences\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/spg-schema-8ef40cee7f20.json\",\"bytes\":3285},\"durationMs\":37}"
+ },
+ {
+  "id": "schema-pc-mysql",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 42,
+  "argBytes": 120,
+  "textChars": 879,
+  "files": [
+   "smysql-schema-4d585289c0e5.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"mysql\",\"files\":{\"analyzed\":3,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":7,\"edges\":5,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"(unrecognized)\":1,\"ALTER DATABASE\":1,\"CREATE DATABASE\":1,\"CREATE USER\":1,\"GRANT\":1,\"INSERT\":47},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"view\":\"er\",\"tables\":7,\"columns\":24,\"foreignKeys\":{\"total\":5,\"resolved\":5,\"unresolved\":0},\"indexes\":5,\"schemas\":[],\"statements\":59,\"dependencyOrder\":[\"owners\",\"specialties\",\"types\",\"vets\",\"pets\",\"vet_specialties\",\"visits\"],\"cycles\":[],\"selfReferences\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/smysql-schema-4d585289c0e5.json\",\"bytes\":3318},\"durationMs\":40}"
+ },
+ {
+  "id": "schema-shop",
+  "tool": "analyze_schema",
+  "ok": true,
+  "err": "",
+  "ms": 41,
+  "argBytes": 132,
+  "textChars": 937,
+  "files": [
+   "sshop-schema-f203da0a50cd.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"schema\",\"root\":\"inputs\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":18,\"edges\":25,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"view\":\"er\",\"tables\":18,\"columns\":71,\"foreignKeys\":{\"total\":25,\"resolved\":25,\"unresolved\":0},\"indexes\":2,\"schemas\":[],\"statements\":21,\"dependencyOrder\":[\"brand\",\"category\",\"promotion\",\"warehouse\",\"product\",\"stock\",\"address\",\"cart\",\"cart_item\",\"customer\",\"customer_order\",\"order_line\",\"payment\",\"refund\",\"review\",\"shipment\",\"shipment_line\",\"wishlist\"],\"cycles\":[[\"address\",\"customer\"]],\"selfReferences\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/sshop-schema-f203da0a50cd.json\",\"bytes\":11491},\"durationMs\":41}"
+ },
+ {
+  "id": "infra-compose",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 106,
+  "argBytes": 135,
+  "textChars": 863,
+  "files": [
+   "icompose-infra-23f7471473a1.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"spring-petclinic-microservices\",\"files\":{\"analyzed\":1,\"byKind\":{\"compose\":1},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":18}},\"counts\":{\"nodes\":11,\"edges\":13,\"groups\":1},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":11,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/icompose-infra-23f7471473a1.json\",\"bytes\":5605},\"durationMs\":106}"
+ },
+ {
+  "id": "infra-k8s",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 72,
+  "argBytes": 113,
+  "textChars": 924,
+  "files": [
+   "ik8s-infra-05d1c0ca6b63.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"kubernetes-manifests\",\"files\":{\"analyzed\":12,\"byKind\":{\"kubernetes\":12},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":24,\"edges\":12,\"groups\":1},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"k8s Kustomization without metadata.name\":1,\"k8s kind ServiceAccount\":11},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":24,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/ik8s-infra-05d1c0ca6b63.json\",\"bytes\":8145},\"durationMs\":72}"
+ },
+ {
+  "id": "infra-helm",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 79,
+  "argBytes": 119,
+  "textChars": 1146,
+  "files": [
+   "ihelm-infra-d2ab5fd44463.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"kube-state-metrics\",\"files\":{\"analyzed\":20,\"byKind\":{\"helm\":20},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":15}},\"counts\":{\"nodes\":7,\"edges\":3,\"groups\":1},\"unresolved\":{\"nodes\":1,\"edges\":0,\"byReason\":{\"template-no-resources\":1}},\"unsupported\":{\"k8s kind ClusterRole\":1,\"k8s kind ClusterRoleBinding\":1,\"k8s kind NetworkPolicy\":1,\"k8s kind PodDisruptionBudget\":1,\"k8s kind Role\":1,\"k8s kind RoleBinding\":2,\"k8s kind ScrapeConfig\":1,\"k8s kind ServiceAccount\":1,\"k8s kind ServiceMonitor\":1,\"k8s kind VerticalPodAutoscaler\":1},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":1,\"templates\":{\"analyzed\":16,\"unresolved\":1,\"helpers\":1},\"droppedFragments\":98},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/ihelm-infra-d2ab5fd44463.json\",\"bytes\":2817},\"durationMs\":79}"
+ },
+ {
+  "id": "infra-helm-boutique",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 96,
+  "argBytes": 105,
+  "textChars": 1035,
+  "files": [
+   "ihelmb-infra-f9160dcfd36d.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"helm-chart\",\"files\":{\"analyzed\":15,\"byKind\":{\"helm\":15},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":29,\"edges\":14,\"groups\":1},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{\"k8s kind AuthorizationPolicy\":13,\"k8s kind DestinationRule\":1,\"k8s kind NetworkPolicy\":14,\"k8s kind ServiceAccount\":13,\"k8s kind ServiceEntry\":1,\"k8s kind Sidecar\":13,\"k8s kind VirtualService\":1},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":1,\"templates\":{\"analyzed\":13,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":25},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/ihelmb-infra-f9160dcfd36d.json\",\"bytes\":10189},\"durationMs\":95}"
+ },
+ {
+  "id": "infra-tf-vpc",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 168,
+  "argBytes": 122,
+  "textChars": 911,
+  "files": [
+   "itfvpc-infra-f057159d98d2.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"terraform-aws-vpc\",\"files\":{\"analyzed\":77,\"byKind\":{\"terraform\":77},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":6}},\"counts\":{\"nodes\":1908,\"edges\":2459,\"groups\":19},\"unresolved\":{\"nodes\":15,\"edges\":28,\"byReason\":{\"remote-module\":8,\"unanalyzed-module\":35}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":19,\"resources\":92,\"dataSources\":27,\"variables\":293,\"outputs\":1298,\"locals\":120,\"providers\":13,\"moduleCalls\":47,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/itfvpc-infra-f057159d98d2.json\",\"bytes\":830466},\"durationMs\":166}"
+ },
+ {
+  "id": "infra-tf-demo",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 63,
+  "argBytes": 105,
+  "textChars": 857,
+  "files": [
+   "itfdemo-infra-3969400c3872.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"terraform\",\"files\":{\"analyzed\":5,\"byKind\":{\"terraform\":5},\"skipped\":{\"ignored\":0,\"secret\":1,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":21,\"edges\":25,\"groups\":1},\"unresolved\":{\"nodes\":2,\"edges\":2,\"byReason\":{\"remote-module\":4}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":1,\"resources\":5,\"dataSources\":0,\"variables\":6,\"outputs\":2,\"locals\":3,\"providers\":1,\"moduleCalls\":2,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/itfdemo-infra-3969400c3872.json\",\"bytes\":7536},\"durationMs\":63}"
+ },
+ {
+  "id": "infra-ci-root",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 117,
+  "argBytes": 93,
+  "textChars": 840,
+  "files": [
+   "ici-infra-4c1e57404e83.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"axios\",\"files\":{\"analyzed\":8,\"byKind\":{\"github-actions\":8},\"skipped\":{\"ignored\":0,\"secret\":4,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":2}},\"counts\":{\"nodes\":29,\"edges\":17,\"groups\":8},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":21,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/ici-infra-4c1e57404e83.json\",\"bytes\":16129},\"durationMs\":116}"
+ },
+ {
+  "id": "infra-ci-folder",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 90,
+  "argBytes": 97,
+  "textChars": 821,
+  "files": [
+   "icif-infra-9239acdf2344.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"workflows\",\"files\":{\"analyzed\":0,\"byKind\":{},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":8}},\"counts\":{\"nodes\":0,\"edges\":0,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/icif-infra-9239acdf2344.json\",\"bytes\":161},\"durationMs\":89}"
+ },
+ {
+  "id": "git-flask",
+  "tool": "analyze_git",
+  "ok": true,
+  "err": "",
+  "ms": 52,
+  "argBytes": 99,
+  "textChars": 2459,
+  "files": [
+   "gflask-git-728d601a2e2d.json"
+  ],
+  "pngs": [],
+  "truncated": [
+   "shallow"
+  ],
+  "text": "{\"analyzer\":\"git\",\"root\":\"flask\",\"files\":{\"analyzed\":1},\"counts\":{\"nodes\":2,\"edges\":1,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[\"shallow\"],\"commits\":1,\"merges\":0,\"branches\":0,\"tags\":0,\"remotes\":0,\"head\":{\"detached\":true},\"shallow\":true,\"window\":{\"requested\":5000,\"applied\":1998,\"returned\":1},\"firstDate\":\"2026-10-07T14:02:54.000Z\",\"lastDate\":\"2026-10-07T14:02:54.000Z\",\"authors\":{\"mode\":\"name\",\"total\":1,\"top\":[{\"author\":\"David Lord\",\"commits\":1,\"insertions\":36279,\"deletions\":0,\"filesChanged\":236,\"firstDate\":\"2026-10-07T14:02:54.000Z\",\"lastDate\":\"2026-10-07T14:02:54.000Z\"}]},\"paths\":{\"total\":235,\"top\":[{\"path\":\"tests/test_basic.py\",\"commits\":1,\"insertions\":1974,\"deletions\":0},{\"path\":\"CHANGES.rst\",\"commits\":1,\"insertions\":1667,\"deletions\":0},{\"path\":\"uv.lock\",\"commits\":1,\"insertions\":1644,\"deletions\":0},{\"path\":\"src/flask/app.py\",\"commits\":1,\"insertions\":1625,\"deletions\":0},{\"path\":\"src/flask/cli.py\",\"commits\":1,\"insertions\":1126,\"deletions\":0},{\"path\":\"tests/test_blueprints.py\",\"commits\":1,\"insertions\":1115,\"deletions\":0},{\"path\":\"src/flask/sansio/app.py\",\"commits\":1,\"insertions\":1014,\"deletions\":0},{\"path\":\"docs/quickstart.rst\",\"commits\":1,\"insertions\":858,\"deletions\":0},{\"path\":\"docs/config.rst\",\"commits\":1,\"insertions\":839,\"deletions\":0},{\"path\":\"src/flask/sansio/scaffold.py\",\"commits\":1,\"insertions\":800,\"deletions\":0},{\"path\":\"docs/api.rst\",\"commits\":1,\"insertions\":708,\"deletions\":0},{\"path\":\"tests/test_cli.py\",\"commits\":1,\"insertions\":703,\"deletions\":0},{\"path\":\"src/flask/sansio/blueprints.py\",\"commits\":1,\"insertions\":692,\"deletions\":0},{\"path\":\"src/flask/helpers.py\",\"commits\":1,\"insertions\":679,\"deletions\":0},{\"path\":\"docs/tutorial/tests.rst\",\"commits\":1,\"insertions\":559,\"deletions\":0},{\"path\":\"docs/cli.rst\",\"commits\":1,\"insertions\":556,\"deletions\":0},{\"path\":\"src/flask/ctx.py\",\"commits\":1,\"insertions\":540,\"deletions\":0},{\"path\":\"tests/test_templating.py\",\"commits\":1,\"insertions\":532,\"deletions\":0},{\"path\":\"docs/errorhandling.rst\",\"commits\":1,\"insertions\":523,\"deletions\":0},{\"path\":\"tests/test_testing.py\",\"commits\":1,\"insertions\":398,\"deletions\":0}]},\"skippedRefs\":{\"symbolicRefs\":0,\"hostileRefs\":0,\"unreadableRefs\":0,\"tooManyRefs\":0},\"skippedSecretPaths\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/gflask-git-728d601a2e2d.json\",\"bytes\":615},\"durationMs\":52}"
+ },
+ {
+  "id": "git-self",
+  "tool": "analyze_git",
+  "ok": true,
+  "err": "",
+  "ms": 1635,
+  "argBytes": 123,
+  "textChars": 2555,
+  "files": [
+   "gself-git-ded4b099acf0.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"git\",\"root\":\"Agentic Diagram Generation Plugin\",\"files\":{\"analyzed\":113},\"counts\":{\"nodes\":190,\"edges\":195,\"groups\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"commits\":113,\"merges\":6,\"branches\":11,\"tags\":65,\"remotes\":0,\"head\":{\"ref\":\"product-review\"},\"shallow\":false,\"window\":{\"requested\":200,\"applied\":200,\"returned\":113},\"firstDate\":\"2026-10-02T08:16:17.000Z\",\"lastDate\":\"2026-11-08T22:59:21.000Z\",\"authors\":{\"mode\":\"name\",\"total\":1,\"top\":[{\"author\":\"adityaprakash\",\"commits\":113,\"insertions\":187805,\"deletions\":15247,\"filesChanged\":2128,\"firstDate\":\"2026-10-02T08:16:17.000Z\",\"lastDate\":\"2026-11-08T22:59:21.000Z\"}]},\"paths\":{\"total\":1357,\"top\":[{\"path\":\"docs/STATE.md\",\"commits\":48,\"insertions\":195,\"deletions\":151},{\"path\":\"docs/ledger/tasks.jsonl\",\"commits\":33,\"insertions\":98,\"deletions\":0},{\"path\":\"docs/lessons.md\",\"commits\":32,\"insertions\":100,\"deletions\":0},{\"path\":\"package.json\",\"commits\":20,\"insertions\":92,\"deletions\":10},{\"path\":\"docs/knowledge/spec.md\",\"commits\":18,\"insertions\":114,\"deletions\":5},{\"path\":\"src/sandbox.ts\",\"commits\":12,\"insertions\":794,\"deletions\":67},{\"path\":\"docs/ledger/REPORT.md\",\"commits\":12,\"insertions\":369,\"deletions\":216},{\"path\":\"test/e2e/server.e2e.test.ts\",\"commits\":12,\"insertions\":356,\"deletions\":57},{\"path\":\"plugin/skills/diagrams/SKILL.md\",\"commits\":12,\"insertions\":102,\"deletions\":31},{\"path\":\"docs/snapshot-changes.md\",\"commits\":11,\"insertions\":16,\"deletions\":0},{\"path\":\"docs/trials/README.md\",\"commits\":10,\"insertions\":132,\"deletions\":43},{\"path\":\"docs/knowledge/diagram-catalog.md\",\"commits\":8,\"insertions\":580,\"deletions\":456},{\"path\":\"docs/trials/results.jsonl\",\"commits\":8,\"insertions\":506,\"deletions\":1},{\"path\":\".prettierignore\",\"commits\":8,\"insertions\":17,\"deletions\":0},{\"path\":\"scripts/trial/run.mjs\",\"commits\":7,\"insertions\":315,\"deletions\":29},{\"path\":\"docs/site/sections/overview/index.md\",\"commits\":7,\"insertions\":90,\"deletions\":10},{\"path\":\"CLAUDE.md\",\"commits\":7,\"insertions\":52,\"deletions\":8},{\"path\":\"docs/rules.md\",\"commits\":7,\"insertions\":44,\"deletions\":5},{\"path\":\"vitest.config.ts\",\"commits\":7,\"insertions\":33,\"deletions\":2},{\"path\":\"package-lock.json\",\"commits\":6,\"insertions\":4313,\"deletions\":35}]},\"skippedRefs\":{\"symbolicRefs\":0,\"hostileRefs\":0,\"unreadableRefs\":0,\"tooManyRefs\":0},\"skippedSecretPaths\":1,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/gself-g"
+ },
+ {
+  "id": "openapi-shop",
+  "tool": "analyze_openapi",
+  "ok": true,
+  "err": "",
+  "ms": 136,
+  "argBytes": 146,
+  "textChars": 860,
+  "files": [
+   "oshop-openapi-6b71993fed1f.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"openapi\",\"root\":\"shop-api.json\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":52,\"edges\":50,\"groups\":8},\"unresolved\":{\"nodes\":1,\"edges\":1,\"byReason\":{\"remote-ref\":2}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"groupBy\":\"prefix\",\"specs\":[{\"file\":\"shop-api.json\",\"format\":\"openapi\",\"version\":\"3.0.3\"}],\"paths\":20,\"operations\":24,\"schemas\":27,\"methods\":{\"DELETE\":1,\"GET\":14,\"PATCH\":1,\"POST\":7,\"PUT\":1},\"tags\":[\"carts\",\"catalog\",\"customers\",\"inventory\",\"orders\",\"payments\",\"shipping\"],\"remoteRefs\":1,\"missingRefs\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/oshop-openapi-6b71993fed1f.json\",\"bytes\":19407},\"durationMs\":133}"
+ },
+ {
+  "id": "openapi-notes",
+  "tool": "analyze_openapi",
+  "ok": true,
+  "err": "",
+  "ms": 44,
+  "argBytes": 148,
+  "textChars": 766,
+  "files": [
+   "onotes-openapi-1e4e9c163199.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"openapi\",\"root\":\"notes-api.json\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":7,\"edges\":5,\"groups\":4},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"groupBy\":\"prefix\",\"specs\":[{\"file\":\"notes-api.json\",\"format\":\"openapi\",\"version\":\"3.0.3\"}],\"paths\":3,\"operations\":5,\"schemas\":2,\"methods\":{\"DELETE\":1,\"GET\":3,\"POST\":1},\"tags\":[\"notes\",\"users\"],\"remoteRefs\":0,\"missingRefs\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/onotes-openapi-1e4e9c163199.json\",\"bytes\":2604},\"durationMs\":44}"
+ },
+ {
+  "id": "bpmn-approval",
+  "tool": "analyze_bpmn",
+  "ok": true,
+  "err": "",
+  "ms": 62,
+  "argBytes": 145,
+  "textChars": 751,
+  "files": [
+   "bapp-bpmn-34637ec09309.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"bpmn\",\"root\":\"approval.bpmn\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":22,\"edges\":25,\"groups\":5},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"processes\":1,\"participants\":2,\"lanes\":4,\"sequenceFlows\":22,\"messageFlows\":1,\"elements\":{\"boundaryEvent\":2,\"endEvent\":3,\"exclusiveGateway\":5,\"sendTask\":2,\"serviceTask\":2,\"startEvent\":1,\"userTask\":6},\"diagramShapes\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/bapp-bpmn-34637ec09309.json\",\"bytes\":8705},\"durationMs\":62}"
+ },
+ {
+  "id": "bpmn-leave",
+  "tool": "analyze_bpmn",
+  "ok": true,
+  "err": "",
+  "ms": 47,
+  "argBytes": 144,
+  "textChars": 700,
+  "files": [
+   "bleave-bpmn-1e574d1db425.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"bpmn\",\"root\":\"leave.bpmn\",\"files\":{\"analyzed\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":6,\"edges\":5,\"groups\":1},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"processes\":1,\"participants\":0,\"lanes\":0,\"sequenceFlows\":5,\"messageFlows\":0,\"elements\":{\"endEvent\":2,\"exclusiveGateway\":1,\"startEvent\":1,\"userTask\":2},\"diagramShapes\":0,\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/bleave-bpmn-1e574d1db425.json\",\"bytes\":1816},\"durationMs\":47}"
+ }
+]

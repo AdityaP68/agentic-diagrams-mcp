@@ -1,0 +1,1005 @@
+{
+ "express": [
+  {
+   "source": "application.js#(module)",
+   "target": "ext:node:http",
+   "line": 599,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "fn:application.js#tryRender",
+   "line": 574,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:computed-callee:compileQueryParser",
+   "line": 368,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:computed-callee:done",
+   "line": 564,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:call",
+   "line": 210,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:enable",
+   "line": 94,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:get",
+   "line": 155,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:on",
+   "line": 109,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:path",
+   "line": 401,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:dynamic-receiver:setHeader",
+   "line": 161,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#(module)",
+   "target": "unresolved:not-found:bind",
+   "line": 156,
+   "resolved": false,
+   "reason": "not-found",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "application.js#tryRender",
+   "target": "unresolved:computed-callee:callback",
+   "line": 629,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "tryRender"
+  },
+  {
+   "source": "express.js#createApplication",
+   "target": "unresolved:dynamic-receiver:handle",
+   "line": 38,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "createApplication"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "ext:fresh",
+   "line": 479,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "ext:range-parser",
+   "line": 217,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:computed-callee:isIP",
+   "line": 389,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:dynamic-receiver:apply",
+   "line": 129,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:dynamic-receiver:indexOf",
+   "line": 310,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:dynamic-receiver:reverse",
+   "line": 363,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:dynamic-receiver:substring",
+   "line": 313,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "request.js#(module)",
+   "target": "unresolved:dynamic-receiver:trimEnd",
+   "line": 427,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "ext:encodeurl",
+   "line": 798,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "ext:mime-types",
+   "line": 510,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "ext:vary",
+   "line": 879,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:computed-callee:",
+   "line": 17,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:computed-callee:done",
+   "line": 409,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:computed-callee:next",
+   "line": 410,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:computed-callee:pathIsAbsolute",
+   "line": 396,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:computed-callee:sign",
+   "line": 762,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:concat",
+   "line": 641,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:enabled",
+   "line": 404,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:format",
+   "line": 842,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:indexOf",
+   "line": 509,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:location",
+   "line": 839,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:removeHeader",
+   "line": 200,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:send",
+   "line": 249,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:setHeader",
+   "line": 685,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#(module)",
+   "target": "unresolved:dynamic-receiver:type",
+   "line": 143,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "response.js#sendfile",
+   "target": "unresolved:computed-callee:callback",
+   "line": 935,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "sendfile"
+  },
+  {
+   "source": "response.js#sendfile",
+   "target": "unresolved:dynamic-receiver:setHeader",
+   "line": 1005,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "sendfile"
+  },
+  {
+   "source": "utils.js#(module)",
+   "target": "ext:node:http",
+   "line": 29,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "utils.js#acceptParams",
+   "target": "unresolved:dynamic-receiver:indexOf",
+   "line": 91,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "acceptParams"
+  },
+  {
+   "source": "utils.js#acceptParams",
+   "target": "unresolved:dynamic-receiver:trim",
+   "line": 93,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "acceptParams"
+  },
+  {
+   "source": "utils.js#compileTrust",
+   "target": "unresolved:dynamic-receiver:split",
+   "line": 209,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": false,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "utils.js#createETagGenerator",
+   "target": "ext:node:buffer",
+   "line": 251,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "createETagGenerator"
+  },
+  {
+   "source": "utils.js#normalizeType",
+   "target": "unresolved:dynamic-receiver:indexOf",
+   "line": 62,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": false,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "utils.js#setCharset",
+   "target": "ext:content-type",
+   "line": 231,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": false,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "view.js#(module)",
+   "target": "unresolved:computed-callee:basename",
+   "line": 116,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "view.js#(module)",
+   "target": "unresolved:computed-callee:join",
+   "line": 173,
+   "resolved": false,
+   "reason": "computed-callee",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "view.js#(module)",
+   "target": "unresolved:dynamic-receiver:concat",
+   "line": 106,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  }
+ ],
+ "self": [
+  {
+   "source": "authoring/validate.ts#warningsOf",
+   "target": "unresolved:dynamic-receiver:map",
+   "line": 117,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "warningsOf"
+  },
+  {
+   "source": "calls/build.ts#findEntries",
+   "target": "unresolved:dynamic-receiver:forEach",
+   "line": 76,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "findEntries"
+  },
+  {
+   "source": "config.ts#loadConfig",
+   "target": "unresolved:dynamic-receiver:filter",
+   "line": 129,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "loadConfig"
+  },
+  {
+   "source": "diagrams/chart-common.ts#valueAxisX",
+   "target": "fn:diagrams/chart-common.ts#fmt",
+   "line": 413,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "valueAxisX",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/chart-grid.ts#renderRadar",
+   "target": "fn:diagrams/common.ts#wrap",
+   "line": 208,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "renderRadar",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/chart-pie.ts#positive",
+   "target": "fn:diagrams/chart-pie.ts#total",
+   "line": 45,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "positive",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/chart-tree.ts#checkTree",
+   "target": "unresolved:dynamic-receiver:forEach",
+   "line": 47,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "checkTree"
+  },
+  {
+   "source": "diagrams/chart-xy.ts#renderBar",
+   "target": "fn:diagrams/common.ts#Canvas.line",
+   "line": 213,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "renderBar",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/common.ts#uniqueIds",
+   "target": "fn:diagrams/common.ts#addIssue",
+   "line": 179,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "uniqueIds",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/index.ts#validateCustomDiagram",
+   "target": "fn:diagrams/common.ts#parseSpec",
+   "line": 125,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "validateCustomDiagram",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/railroad.ts#renderRailroad",
+   "target": "fn:diagrams/common.ts#Canvas.line",
+   "line": 255,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "renderRailroad",
+   "oracle": true
+  },
+  {
+   "source": "diagrams/venn.ts#(module)",
+   "target": "fn:diagrams/common.ts#list",
+   "line": 24,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)",
+   "oracle": true
+  },
+  {
+   "source": "ds/build/linear.ts#buildLinear",
+   "target": "ctor:ds/common.ts#Warnings",
+   "line": 97,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "buildLinear",
+   "oracle": false
+  },
+  {
+   "source": "ds/build/trie.ts#buildTrie",
+   "target": "unresolved:dynamic-receiver:push",
+   "line": 24,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "buildTrie"
+  },
+  {
+   "source": "ds/trace/traces.ts#buildBfsDfs",
+   "target": "unresolved:dynamic-receiver:pop",
+   "line": 92,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "buildBfsDfs"
+  },
+  {
+   "source": "fs/render/treemap.ts#renderTreemap",
+   "target": "fn:fs/render/treemap.ts#squarify",
+   "line": 128,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "renderTreemap",
+   "oracle": true
+  },
+  {
+   "source": "gitlog/analyze.ts#parseLog",
+   "target": "unresolved:dynamic-receiver:shift",
+   "line": 67,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "parseLog"
+  },
+  {
+   "source": "graph/io.ts#loadGraph",
+   "target": "fn:errors.ts#DiagramError.constructor",
+   "line": 41,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "loadGraph",
+   "oracle": true
+  },
+  {
+   "source": "graph/render.ts#highlightCycles",
+   "target": "unresolved:dynamic-receiver:map",
+   "line": 76,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "highlightCycles"
+  },
+  {
+   "source": "imports/analyze.ts#analyzeImports",
+   "target": "fn:errors.ts#DiagramError.constructor",
+   "line": 59,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "analyzeImports",
+   "oracle": true
+  },
+  {
+   "source": "imports/resolve-java.ts#JavaResolver.declaredPrefix",
+   "target": "unresolved:dynamic-receiver:has",
+   "line": 66,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "JavaResolver.declaredPrefix"
+  },
+  {
+   "source": "imports/resolve-js.ts#JsResolver.tryPackageTarget",
+   "target": "fn:imports/resolve-js.ts#JsResolver.resolvePath",
+   "line": 322,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "JsResolver.tryPackageTarget",
+   "oracle": true
+  },
+  {
+   "source": "infra/ci.ts#analyzeGithub",
+   "target": "fn:m7a/text.ts#mkId",
+   "line": 18,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "analyzeGithub",
+   "oracle": true
+  },
+  {
+   "source": "infra/hcl.ts#referenceChains",
+   "target": "unresolved:dynamic-receiver:flatMap",
+   "line": 382,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "referenceChains"
+  },
+  {
+   "source": "infra/k8s.ts#extractResources",
+   "target": "fn:infra/k8s.ts#isK8sDoc",
+   "line": 66,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "extractResources",
+   "oracle": true
+  },
+  {
+   "source": "m7a/ir.ts#Report.parseError",
+   "target": "fn:m7a/text.ts#clean",
+   "line": 253,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "Report.parseError",
+   "oracle": true
+  },
+  {
+   "source": "m7a/text.ts#sha",
+   "target": "unresolved:dynamic-receiver:digest",
+   "line": 44,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "sha"
+  },
+  {
+   "source": "mermaid/graph-types.ts#stateMachine",
+   "target": "fn:mermaid/text.ts#ent",
+   "line": 252,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "stateMachine",
+   "oracle": true
+  },
+  {
+   "source": "mermaid/native-types.ts#quadrantChart",
+   "target": "fn:mermaid/native-types.ts#pad",
+   "line": 253,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "quadrantChart",
+   "oracle": true
+  },
+  {
+   "source": "mermaid/validate.ts#checkC4",
+   "target": "unresolved:dynamic-receiver:push",
+   "line": 338,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "checkC4"
+  },
+  {
+   "source": "openapi/index.ts#analyzeOpenapi",
+   "target": "fn:m7a/ir.ts#IrBuilder.group",
+   "line": 130,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "analyzeOpenapi",
+   "oracle": true
+  },
+  {
+   "source": "parse/extract.ts#pyImports",
+   "target": "fn:parse/extract.ts#line",
+   "line": 221,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "pyImports",
+   "oracle": true
+  },
+  {
+   "source": "parse/symbols.ts#State.finish",
+   "target": "unresolved:dynamic-receiver:push",
+   "line": 335,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "State.finish"
+  },
+  {
+   "source": "parse/symbols.ts#javaVisit",
+   "target": "fn:parse/symbols.ts#State.addCall",
+   "line": 1756,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "javaVisit",
+   "oracle": true
+  },
+  {
+   "source": "parse/symbols.ts#jsTypeRefs",
+   "target": "ext:@vscode/tree-sitter-wasm",
+   "line": 656,
+   "resolved": false,
+   "reason": "external-package",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "jsTypeRefs"
+  },
+  {
+   "source": "parse/symbols.ts#pyVisit",
+   "target": "fn:parse/symbols.ts#pyTargets",
+   "line": 1397,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "pyVisit",
+   "oracle": true
+  },
+  {
+   "source": "record.ts#safePath",
+   "target": "unresolved:dynamic-receiver:match",
+   "line": 217,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "safePath"
+  },
+  {
+   "source": "render/index.ts#contentHash",
+   "target": "fn:render/index.ts#highlightOf",
+   "line": 159,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "contentHash",
+   "oracle": true
+  },
+  {
+   "source": "render/m5/graphs.ts#drawAdjMatrix",
+   "target": "fn:render/m5/kit.ts#Doc.constructor",
+   "line": 284,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "drawAdjMatrix",
+   "oracle": true
+  },
+  {
+   "source": "render/m5/kit.ts#wrapSvg",
+   "target": "fn:render/theme.ts#toneDefs",
+   "line": 345,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "wrapSvg",
+   "oracle": true
+  },
+  {
+   "source": "render/m5/traces.ts#drawCallStack",
+   "target": "unresolved:dynamic-receiver:forEach",
+   "line": 327,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "drawCallStack"
+  },
+  {
+   "source": "render/pool.ts#(module)",
+   "target": "unresolved:dynamic-receiver:endsWith",
+   "line": 10,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "(module)"
+  },
+  {
+   "source": "sandbox.ts#Sandbox.olderDays",
+   "target": "unresolved:dynamic-receiver:isDirectory",
+   "line": 432,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "Sandbox.olderDays"
+  },
+  {
+   "source": "sandbox.ts#isSecretPath",
+   "target": "unresolved:dynamic-receiver:filter",
+   "line": 57,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "isSecretPath"
+  },
+  {
+   "source": "schema/parse.ts#createTable",
+   "target": "fn:schema/parse.ts#toRef",
+   "line": 683,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "createTable",
+   "oracle": true
+  },
+  {
+   "source": "symbols/index.ts#SymbolIndex.fieldType",
+   "target": "unresolved:dynamic-receiver:find",
+   "line": 592,
+   "resolved": false,
+   "reason": "dynamic-receiver",
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "SymbolIndex.fieldType"
+  },
+  {
+   "source": "symbols/load.ts#loadSources",
+   "target": "fn:parse/pool.ts#ParsePool.open",
+   "line": 159,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "loadSources",
+   "oracle": true
+  },
+  {
+   "source": "tools/context.ts#parseGraph",
+   "target": "fn:request-context.ts#noteFixup",
+   "line": 46,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "parseGraph",
+   "oracle": true
+  },
+  {
+   "source": "tools/query-graph.ts#register",
+   "target": "fn:graph/io.ts#loadGraph",
+   "line": 129,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "register",
+   "oracle": true
+  },
+  {
+   "source": "tools/transform-graph.ts#register",
+   "target": "fn:graph/io.ts#saveGraph",
+   "line": 160,
+   "resolved": true,
+   "siteFound": true,
+   "callerOK": true,
+   "enclosing": "register",
+   "oracle": true
+  }
+ ]
+}

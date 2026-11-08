@@ -1,0 +1,27 @@
+{
+    "__main__": {
+        "bacon": 0,
+        "imports": [
+            "_sphinx_13448_workaround",
+            "_sphinx_13448_workaround.apps"
+        ],
+        "name": "__main__",
+        "path": null
+    },
+    "_sphinx_13448_workaround": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "_sphinx_13448_workaround",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/_sphinx_13448_workaround/__init__.py"
+    },
+    "_sphinx_13448_workaround.apps": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "_sphinx_13448_workaround.apps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/_sphinx_13448_workaround/apps.py"
+    }
+}

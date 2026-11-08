@@ -1,0 +1,1402 @@
+[
+ {
+  "repo": "axios",
+  "source": "adapters/adapters.js",
+  "line": 2,
+  "target": "adapters/http.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/adapters.js",
+  "line": 1,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/fetch.js",
+  "line": 6,
+  "target": "core/createMultipartBody.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/fetch.js",
+  "line": 15,
+  "target": "helpers/estimateDataURLDecodedBytes.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/fetch.js",
+  "line": 17,
+  "target": "helpers/sanitizeHeaderValue.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/fetch.js",
+  "line": 2,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 21,
+  "target": "core/AxiosHeaders.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 2,
+  "target": "core/settle.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 6,
+  "target": "ext:https-proxy-agent",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 9,
+  "target": "ext:node:http2",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 20,
+  "target": "ext:node:stream",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 5,
+  "target": "ext:proxy-from-env",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 27,
+  "target": "helpers/ZlibHeaderTransformStream.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 29,
+  "target": "helpers/callbackify.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 19,
+  "target": "helpers/fromDataURI.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 32,
+  "target": "helpers/sanitizeHeaderValue.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/http.js",
+  "line": 1,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/xhr.js",
+  "line": 9,
+  "target": "core/AxiosHeaders.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/xhr.js",
+  "line": 6,
+  "target": "helpers/normalizeURLForProtocolCheck.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/xhr.js",
+  "line": 11,
+  "target": "helpers/resolveConfig.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "adapters/xhr.js",
+  "line": 1,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "axios.js",
+  "line": 9,
+  "target": "cancel/CanceledError.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "axios.js",
+  "line": 14,
+  "target": "core/AxiosError.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "axios.js",
+  "line": 7,
+  "target": "defaults/index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "axios.js",
+  "line": 8,
+  "target": "helpers/formDataToJSON.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "axios.js",
+  "line": 13,
+  "target": "helpers/toFormData.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "cancel/CanceledError.js",
+  "line": 3,
+  "target": "core/AxiosError.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/Axios.js",
+  "line": 8,
+  "target": "core/buildFullPath.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/Axios.js",
+  "line": 9,
+  "target": "core/methodList.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/Axios.js",
+  "line": 10,
+  "target": "helpers/validator.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/AxiosError.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/AxiosHeaders.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/assertParamsAcyclic.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/buildFullPath.js",
+  "line": 4,
+  "target": "helpers/isAbsoluteURL.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/createMultipartBody.js",
+  "line": 4,
+  "target": "helpers/formDataToBlob.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/dispatchRequest.js",
+  "line": 8,
+  "target": "adapters/adapters.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/dispatchRequest.js",
+  "line": 7,
+  "target": "core/AxiosHeaders.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/dispatchRequest.js",
+  "line": 9,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/mergeConfig.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "core/transformData.js",
+  "line": 4,
+  "target": "defaults/index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "defaults/index.js",
+  "line": 10,
+  "target": "core/methodList.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "defaults/index.js",
+  "line": 6,
+  "target": "helpers/toFormData.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "defaults/index.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/AxiosURLSearchParams.js",
+  "line": 3,
+  "target": "helpers/toFormData.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/ZlibHeaderTransformStream.js",
+  "line": 3,
+  "target": "ext:node:stream",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/callbackify.js",
+  "line": 1,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/composeSignals.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/formDataToBlob.js",
+  "line": 1,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/formDataToJSON.js",
+  "line": 3,
+  "target": "utils.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "axios",
+  "source": "helpers/formDataToStream.js",
+  "line": 4,
+  "target": "helpers/readBlob.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/auth/index.js",
+  "line": 7,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/cookies/index.js",
+  "line": 9,
+  "target": "ext:morgan",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/error-pages/index.js",
+  "line": 10,
+  "target": "ext:morgan",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/markdown/index.js",
+  "line": 10,
+  "target": "ext:marked",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/multi-router/index.js",
+  "line": 8,
+  "target": "examples/multi-router/controllers/api_v2.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/mvc/index.js",
+  "line": 11,
+  "target": "ext:method-override",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/online/index.js",
+  "line": 15,
+  "target": "ext:online",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/route-map/index.js",
+  "line": 8,
+  "target": "lib/express.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/route-separation/index.js",
+  "line": 10,
+  "target": "ext:morgan",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/session/index.js",
+  "line": 10,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/static-files/index.js",
+  "line": 7,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "examples/view-constructor/index.js",
+  "line": 9,
+  "target": "ext:marked",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/application.js",
+  "line": 17,
+  "target": "ext:debug",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/application.js",
+  "line": 18,
+  "target": "lib/view.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/express.js",
+  "line": 20,
+  "target": "lib/request.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/request.js",
+  "line": 23,
+  "target": "ext:proxy-addr",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/response.js",
+  "line": 18,
+  "target": "ext:encodeurl",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/response.js",
+  "line": 21,
+  "target": "ext:on-finished",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/utils.js",
+  "line": 18,
+  "target": "ext:mime-types",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "lib/view.js",
+  "line": 18,
+  "target": "ext:node:fs",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/Router.js",
+  "line": 7,
+  "target": "ext:node:assert",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/acceptance/cookie-sessions.js",
+  "line": 2,
+  "target": "examples/cookie-sessions/index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/acceptance/ejs.js",
+  "line": 3,
+  "target": "examples/ejs/index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/acceptance/hello-world.js",
+  "line": 3,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/acceptance/params.js",
+  "line": 1,
+  "target": "examples/params/index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/acceptance/route-separation.js",
+  "line": 3,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.all.js",
+  "line": 4,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.head.js",
+  "line": 3,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.locals.js",
+  "line": 4,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.render.js",
+  "line": 6,
+  "target": "ext:node:path",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.response.js",
+  "line": 3,
+  "target": "ext:after",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.router.js",
+  "line": 5,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/app.use.js",
+  "line": 3,
+  "target": "ext:after",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/exports.js",
+  "line": 5,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/express.raw.js",
+  "line": 3,
+  "target": "ext:node:assert",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/express.static.js",
+  "line": 5,
+  "target": "ext:node:path",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/express.text.js",
+  "line": 7,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/middleware.basic.js",
+  "line": 3,
+  "target": "ext:node:assert",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.acceptsCharsets.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.baseUrl.js",
+  "line": 3,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.host.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.ips.js",
+  "line": 3,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.protocol.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.route.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/req.stale.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/res.append.js",
+  "line": 5,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/res.cookie.js",
+  "line": 5,
+  "target": "ext:cookie-parser",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/res.download.js",
+  "line": 9,
+  "target": "ext:node:path",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/res.format.js",
+  "line": 4,
+  "target": "index.js",
+  "verdict": "ok"
+ },
+ {
+  "repo": "express",
+  "source": "test/res.jsonp.js",
+  "line": 4,
+  "target": "ext:supertest",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "discovery/discovery-module.ts",
+  "line": 1,
+  "target": "ext:@nestjs/common",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "errors/exceptions/invalid-class-scope.exception.ts",
+  "line": 1,
+  "target": "errors/messages.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "errors/exceptions/undefined-forwardref.exception.ts",
+  "line": 1,
+  "target": "errors/messages.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "exceptions/base-exception-filter-context.ts",
+  "line": 4,
+  "target": "injector/container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "guards/guards-consumer.ts",
+  "line": 2,
+  "target": "ext:rxjs",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "helpers/cookies/serialize-cookie.ts",
+  "line": 1,
+  "target": "ext:@nestjs/common",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "helpers/handler-metadata-storage.ts",
+  "line": 1,
+  "target": "ext:node:http",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "nest",
+  "source": "hooks/index.ts",
+  "line": 5,
+  "target": "hooks/before-app-shutdown.hook.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+  "line": 2,
+  "target": "injector/instance-wrapper.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/constants.ts",
+  "line": 1,
+  "target": "injector/instance-wrapper.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/injector.ts",
+  "line": 28,
+  "target": "errors/exceptions/runtime.exception.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/instance-loader.ts",
+  "line": 5,
+  "target": "injector/container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/internal-core-module/internal-core-module-factory.ts",
+  "line": 14,
+  "target": "injector/modules-container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/module-ref.ts",
+  "line": 5,
+  "target": "injector/abstract-instance-resolver.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts",
+  "line": 2,
+  "target": "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "inspector/interfaces/entrypoint.interface.ts",
+  "line": 1,
+  "target": "ext:@nestjs/common",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "inspector/serialized-graph.ts",
+  "line": 20,
+  "target": "inspector/interfaces/serialized-graph-metadata.interface.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "internal.ts",
+  "line": 12,
+  "target": "errors/exceptions/runtime.exception.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "internal.ts",
+  "line": 47,
+  "target": "pipes/params-token-factory.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "middleware/middleware-module.ts",
+  "line": 1,
+  "target": "ext:@nestjs/common",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "middleware/route-info-path-extractor.ts",
+  "line": 2,
+  "target": "ext:path-to-regexp",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "nest-application-context.ts",
+  "line": 20,
+  "target": "injector/container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "nest-application.ts",
+  "line": 46,
+  "target": "router/route-conflict-detector.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "pipes/index.ts",
+  "line": 2,
+  "target": "pipes/pipes-consumer.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "repl/native-functions/index.ts",
+  "line": 1,
+  "target": "repl/native-functions/help-repl-fn.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "repl/repl-logger.ts",
+  "line": 2,
+  "target": "nest-application.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "router/interfaces/resolved-route.interface.ts",
+  "line": 3,
+  "target": "injector/instance-wrapper.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "router/route-params-factory.ts",
+  "line": 1,
+  "target": "router/interfaces/route-params-factory.interface.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "router/router-execution-context.ts",
+  "line": 51,
+  "target": "helpers/handler-metadata-storage.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "router/router-explorer.ts",
+  "line": 19,
+  "target": "inspector/graph-inspector.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "router/router-response-controller.ts",
+  "line": 12,
+  "target": "ext:node:http",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "nest",
+  "source": "router/streaming-body.ts",
+  "line": 3,
+  "target": "ext:node:stream",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "nest",
+  "source": "scanner.ts",
+  "line": 25,
+  "target": "inspector/graph-inspector.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/application-config.spec.ts",
+  "line": 4,
+  "target": "router/interfaces/exclude-route-metadata.interface.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/exceptions/exceptions-handler.spec.ts",
+  "line": 3,
+  "target": "ext:http-errors",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/helpers/cookies/cookie-signer.spec.ts",
+  "line": 1,
+  "target": "ext:node:module",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "nest",
+  "source": "test/helpers/http-adapter-host.spec.ts",
+  "line": 2,
+  "target": "helpers/http-adapter-host.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/hooks/on-module-init.hook.spec.ts",
+  "line": 4,
+  "target": "injector/module.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/injector/instance-loader.spec.ts",
+  "line": 7,
+  "target": "inspector/graph-inspector.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/injector/module-ref.spec.ts",
+  "line": 5,
+  "target": "injector/container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/injector/topology-tree/topology-tree.spec.ts",
+  "line": 1,
+  "target": "injector/topology-tree/topology-tree.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/interceptors/interceptors-context-creator.spec.ts",
+  "line": 3,
+  "target": "injector/instance-wrapper.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/middleware/middleware-module.spec.ts",
+  "line": 2,
+  "target": "middleware/route-info-path-extractor.ts",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "nest",
+  "source": "test/nest-application-context.spec.ts",
+  "line": 13,
+  "target": "nest-application-context.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/repl/native-functions/get-repl-fn.spec.ts",
+  "line": 3,
+  "target": "injector/container.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/router/route-conflict-detector.spec.ts",
+  "line": 1,
+  "target": "ext:@nestjs/common",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/router/router-execution-context.spec.ts",
+  "line": 24,
+  "target": "guards/constants.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/router/router-explorer.spec.ts",
+  "line": 24,
+  "target": "test/utils/noop-adapter.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/router/routes-resolver.spec.ts",
+  "line": 12,
+  "target": "router/routes-resolver.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "nest",
+  "source": "test/router/utils/flat-routes.spec.ts",
+  "line": 2,
+  "target": "router/utils/index.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "authoring/validate.ts",
+  "line": 3,
+  "target": "config.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "calls/analyze.ts",
+  "line": 14,
+  "target": "calls/build.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "calls/build.ts",
+  "line": 6,
+  "target": "ir/schema.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "catalog-status/index.ts",
+  "line": 9,
+  "target": "catalog-status/m7b.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/chart-flow.ts",
+  "line": 3,
+  "target": "diagrams/common.ts",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/chart-stats.ts",
+  "line": 15,
+  "target": "diagrams/chart-common.ts",
+  "verdict": "unverified"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/common.ts",
+  "line": 7,
+  "target": "render/svg.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/index.ts",
+  "line": 8,
+  "target": "diagrams/chart-scatter.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/index.ts",
+  "line": 19,
+  "target": "diagrams/swot.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "diagrams/swot.ts",
+  "line": 3,
+  "target": "diagrams/common.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "ds/build/graphs.ts",
+  "line": 2,
+  "target": "ds/common.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "ds/build/index.ts",
+  "line": 3,
+  "target": "ds/model.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "ds/build/trie.ts",
+  "line": 3,
+  "target": "ds/model.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "ds/schema.ts",
+  "line": 3,
+  "target": "ext:zod",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "ds/trace/traces.ts",
+  "line": 2,
+  "target": "ds/common.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "fs/analyze.ts",
+  "line": 13,
+  "target": "sandbox.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "fs/render/sunburst.ts",
+  "line": 2,
+  "target": "render/font.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "fs/render/treemap.ts",
+  "line": 4,
+  "target": "render/svg.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "gitlog/analyze.ts",
+  "line": 8,
+  "target": "m7a/text.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "graph/io.ts",
+  "line": 4,
+  "target": "errors.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "graph/render.ts",
+  "line": 18,
+  "target": "graph/transform.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "imports/analyze.ts",
+  "line": 5,
+  "target": "config.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "imports/analyze.ts",
+  "line": 15,
+  "target": "sandbox.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "imports/discover.ts",
+  "line": 7,
+  "target": "imports/paths.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "index.ts",
+  "line": 4,
+  "target": "errors.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "infra/index.ts",
+  "line": 3,
+  "target": "ext:node:path",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "infra/terraform.ts",
+  "line": 7,
+  "target": "m7a/text.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "m7a/pool.ts",
+  "line": 4,
+  "target": "errors.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "m7a/run.ts",
+  "line": 7,
+  "target": "render/index.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "mermaid/index.ts",
+  "line": 5,
+  "target": "errors.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "mermaid/native-types.ts",
+  "line": 4,
+  "target": "sandbox.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "parse/loader.ts",
+  "line": 4,
+  "target": "ext:node:module",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "parse/worker.ts",
+  "line": 10,
+  "target": "parse/extract.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/custom/m5.ts",
+  "line": 3,
+  "target": "ds/model.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/elk.ts",
+  "line": 5,
+  "target": "render/model.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/index.ts",
+  "line": 10,
+  "target": "render/jobs.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/jobs.ts",
+  "line": 12,
+  "target": "render/dot.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/m5/index.ts",
+  "line": 7,
+  "target": "render/m5/linear.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/m5/sheet.ts",
+  "line": 2,
+  "target": "render/font.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/m5/trees.ts",
+  "line": 16,
+  "target": "render/m5/linear.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "render/worker.ts",
+  "line": 7,
+  "target": "render/jobs.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "server.ts",
+  "line": 3,
+  "target": "config.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "symbols/index.ts",
+  "line": 20,
+  "target": "symbols/ids.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "symbols/render.ts",
+  "line": 5,
+  "target": "graph/render.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/analyze-imports.ts",
+  "line": 1,
+  "target": "ext:zod",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/context.ts",
+  "line": 8,
+  "target": "render/style.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/index.ts",
+  "line": 6,
+  "target": "tools/m5.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/m5.ts",
+  "line": 2,
+  "target": "tools/context.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/m7a.ts",
+  "line": 8,
+  "target": "tools/context.ts",
+  "verdict": "ok"
+ },
+ {
+  "repo": "self",
+  "source": "tools/query-graph.ts",
+  "line": 16,
+  "target": "tools/context.ts",
+  "verdict": "ok"
+ }
+]

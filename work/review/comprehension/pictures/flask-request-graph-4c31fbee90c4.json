@@ -1,0 +1,471 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "RIGHT",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(70,40)"
+      },
+      "labels": [
+        {
+          "text": "app.py",
+          "width": 41.12109375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g4",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(59,40)"
+          },
+          "labels": [
+            {
+              "text": "Flask",
+              "width": 30.791015625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n0",
+              "width": 156,
+              "height": 33
+            },
+            {
+              "id": "n1",
+              "width": 174,
+              "height": 33
+            },
+            {
+              "id": "n2",
+              "width": 143,
+              "height": 33
+            },
+            {
+              "id": "n3",
+              "width": 165,
+              "height": 33
+            },
+            {
+              "id": "n4",
+              "width": 200,
+              "height": 33
+            },
+            {
+              "id": "n5",
+              "width": 177,
+              "height": 33
+            },
+            {
+              "id": "n6",
+              "width": 210,
+              "height": 33
+            },
+            {
+              "id": "n7",
+              "width": 212,
+              "height": 33
+            },
+            {
+              "id": "n8",
+              "width": 152,
+              "height": 33
+            },
+            {
+              "id": "n9",
+              "width": 244,
+              "height": 33
+            },
+            {
+              "id": "n10",
+              "width": 164,
+              "height": 33
+            },
+            {
+              "id": "n11",
+              "width": 190,
+              "height": 33
+            },
+            {
+              "id": "n12",
+              "width": 178,
+              "height": 33
+            },
+            {
+              "id": "n13",
+              "width": 217,
+              "height": 33
+            },
+            {
+              "id": "n14",
+              "width": 167,
+              "height": 33
+            },
+            {
+              "id": "n15",
+              "width": 122,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(65,40)"
+      },
+      "labels": [
+        {
+          "text": "ctx.py",
+          "width": 36.9375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g5",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(99,40)"
+          },
+          "labels": [
+            {
+              "text": "AppContext",
+              "width": 70.6640625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n16",
+              "width": 191,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(112,40)"
+      },
+      "labels": [
+        {
+          "text": "sansio/app.py",
+          "width": 83.302734375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g6",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(52,40)"
+          },
+          "labels": [
+            {
+              "text": "App",
+              "width": 23.443359375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n17",
+              "width": 180,
+              "height": 33
+            },
+            {
+              "id": "n18",
+              "width": 184,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(136,40)"
+      },
+      "labels": [
+        {
+          "text": "sansio/scaffold.py",
+          "width": 107.66015625,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "g7",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(77,40)"
+          },
+          "labels": [
+            {
+              "text": "Scaffold",
+              "width": 48.310546875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n19",
+              "width": 242,
+              "height": 33
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n17"
+      ],
+      "targets": [
+        "n19"
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n17"
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n18"
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n6"
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n2"
+      ]
+    },
+    {
+      "id": "e5",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n17"
+      ]
+    },
+    {
+      "id": "e6",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n8"
+      ]
+    },
+    {
+      "id": "e7",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e8",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n2"
+      ]
+    },
+    {
+      "id": "e9",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n13"
+      ]
+    },
+    {
+      "id": "e10",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n9"
+      ]
+    },
+    {
+      "id": "e11",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n2"
+      ]
+    },
+    {
+      "id": "e12",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n7"
+      ]
+    },
+    {
+      "id": "e13",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n1"
+      ]
+    },
+    {
+      "id": "e14",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e15",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n11"
+      ]
+    },
+    {
+      "id": "e16",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n10"
+      ]
+    },
+    {
+      "id": "e17",
+      "sources": [
+        "n3"
+      ],
+      "targets": [
+        "n12"
+      ]
+    },
+    {
+      "id": "e18",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n0"
+      ]
+    },
+    {
+      "id": "e19",
+      "sources": [
+        "n11"
+      ],
+      "targets": [
+        "n2"
+      ]
+    },
+    {
+      "id": "e20",
+      "sources": [
+        "n14"
+      ],
+      "targets": [
+        "n16"
+      ]
+    },
+    {
+      "id": "e21",
+      "sources": [
+        "n15"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e22",
+      "sources": [
+        "n15"
+      ],
+      "targets": [
+        "n4"
+      ]
+    },
+    {
+      "id": "e23",
+      "sources": [
+        "n15"
+      ],
+      "targets": [
+        "n14"
+      ]
+    }
+  ]
+}

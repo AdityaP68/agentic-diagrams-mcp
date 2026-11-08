@@ -1,0 +1,624 @@
+{
+ "types": [
+  {
+   "file": "spring-petclinic-admin-server/src/main/java/org/springframework/samples/petclinic/admin/SpringBootAdminApplication.java",
+   "name": "SpringBootAdminApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java",
+   "name": "ApiGatewayApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+   "name": "CustomersServiceClient",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "WebClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+   "name": "VisitsServiceClient",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "WebClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+   "name": "ApiGatewayController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "CustomersServiceClient"
+    ],
+    [
+     "VisitsServiceClient"
+    ],
+    [
+     "ReactiveCircuitBreakerFactory"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java",
+   "name": "FallbackController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/ApiGatewayApplicationRouterTest.java",
+   "name": "ApiGatewayApplicationRouterTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "WebTestClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/ApiGatewayApplicationTests.java",
+   "name": "ApiGatewayApplicationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java",
+   "name": "VisitsServiceClientIntegrationTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "VisitsServiceClient"
+    ],
+    [
+     "MockWebServer"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java",
+   "name": "ApiGatewayControllerTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "CustomersServiceClient"
+    ],
+    [
+     "VisitsServiceClient"
+    ],
+    [
+     "WebTestClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java",
+   "name": "CircuitBreakerConfiguration",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/FallbackControllerTest.java",
+   "name": "FallbackControllerTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "WebTestClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-config-server/src/main/java/org/springframework/samples/petclinic/config/ConfigServerApplication.java",
+   "name": "ConfigServerApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-config-server/src/test/java/org/springframework/samples/petclinic/config/PetclinicConfigServerApplicationTests.java",
+   "name": "PetclinicConfigServerApplicationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/CustomersServiceApplication.java",
+   "name": "CustomersServiceApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java",
+   "name": "Owner",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "Set",
+     "Pet"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/OwnerRepository.java",
+   "name": "OwnerRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java",
+   "name": "Pet",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "String"
+    ],
+    [
+     "Date"
+    ],
+    [
+     "PetType"
+    ],
+    [
+     "Owner"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/PetRepository.java",
+   "name": "PetRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/PetType.java",
+   "name": "PetType",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "String"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+   "name": "OwnerResource",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Logger"
+    ],
+    [
+     "OwnerRepository"
+    ],
+    [
+     "OwnerEntityMapper"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java",
+   "name": "PetResource",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Logger"
+    ],
+    [
+     "PetRepository"
+    ],
+    [
+     "OwnerRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "kind": "class",
+   "ext": [
+    "RuntimeException"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/Mapper.java",
+   "name": "Mapper",
+   "kind": "interface",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java",
+   "name": "OwnerEntityMapper",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "Mapper"
+   ],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-discovery-server/src/main/java/org/springframework/samples/petclinic/discovery/DiscoveryServerApplication.java",
+   "name": "DiscoveryServerApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-discovery-server/src/test/java/org/springframework/samples/petclinic/discovery/DiscoveryServerApplicationTests.java",
+   "name": "DiscoveryServerApplicationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIBeanConfiguration.java",
+   "name": "AIBeanConfiguration",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java",
+   "name": "AIDataProvider",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "VectorStore"
+    ],
+    [
+     "RestClient"
+    ],
+    [
+     "DiscoveryClient"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/GenAIServiceApplication.java",
+   "name": "GenAIServiceApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/VetsServiceApplication.java",
+   "name": "VetsServiceApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/model/Specialty.java",
+   "name": "Specialty",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "String"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/model/Vet.java",
+   "name": "Vet",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "Set",
+     "Specialty"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/model/VetRepository.java",
+   "name": "VetRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/CacheConfig.java",
+   "name": "CacheConfig",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java",
+   "name": "VetResource",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "VetRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-vets-service/src/test/java/org/springframework/samples/petclinic/vets/web/VetResourceTest.java",
+   "name": "VetResourceTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "MockMvc"
+    ],
+    [
+     "VetRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java",
+   "name": "VisitsServiceApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java",
+   "name": "Visit",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "Date"
+    ],
+    [
+     "String"
+    ],
+    [
+     "int"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java",
+   "name": "VisitBuilder",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Integer"
+    ],
+    [
+     "Date"
+    ],
+    [
+     "String"
+    ],
+    [
+     "int"
+    ]
+   ],
+   "outer": "Visit"
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java",
+   "name": "VisitRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java",
+   "name": "VisitResource",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "Logger"
+    ],
+    [
+     "VisitRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "spring-petclinic-visits-service/src/test/java/org/springframework/samples/petclinic/visits/web/VisitResourceTest.java",
+   "name": "VisitResourceTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "MockMvc"
+    ],
+    [
+     "VisitRepository"
+    ]
+   ],
+   "outer": null
+  }
+ ],
+ "parse_fail": [
+  "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java",
+  "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java",
+  "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetType.java",
+  "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/VisitDetails.java",
+  "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/Visits.java",
+  "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/MetricConfig.java",
+  "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerRequest.java",
+  "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetDetails.java",
+  "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java",
+  "spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicChatClient.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/VectorStoreController.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/OwnerDetails.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/PetDetails.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/PetRequest.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/PetType.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/Specialty.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/Vet.java",
+  "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/VisitDetails.java",
+  "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/system/VetsProperties.java",
+  "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/MetricConfig.java"
+ ]
+}

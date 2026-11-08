@@ -1,0 +1,25 @@
+const H="/Users/adityaprakash/trial-repos", R="/Users/adityaprakash/trial-repos/review", S="/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/stage2/inputs";
+const n="none";
+export default [
+ {id:"types-petclinic",tool:"analyze_types",args:{path:H+"/spring-petclinic",render:false,name:"tpc",inline:false}},
+ {id:"types-micro",tool:"analyze_types",args:{path:R+"/spring-petclinic-microservices",render:false,name:"tmicro"}},
+ {id:"schema-pagila",tool:"analyze_schema",args:{path:R+"/pagila",render:n,name:"spagila"}},
+ {id:"schema-pc-h2",tool:"analyze_schema",args:{path:H+"/spring-petclinic/src/main/resources/db/h2",render:n,name:"sh2"}},
+ {id:"schema-pc-pg",tool:"analyze_schema",args:{path:H+"/spring-petclinic/src/main/resources/db/postgres",render:n,name:"spg"}},
+ {id:"schema-pc-mysql",tool:"analyze_schema",args:{path:H+"/spring-petclinic/src/main/resources/db/mysql",render:n,name:"smysql"}},
+ {id:"schema-shop",tool:"analyze_schema",args:{path:S,render:n,name:"sshop"}},
+ {id:"infra-compose",tool:"analyze_infra",args:{path:R+"/spring-petclinic-microservices",kinds:["compose"],render:n,name:"icompose"}},
+ {id:"infra-k8s",tool:"analyze_infra",args:{path:H+"/microservices-demo/kubernetes-manifests",render:n,name:"ik8s"}},
+ {id:"infra-helm",tool:"analyze_infra",args:{path:R+"/helm-charts/charts/kube-state-metrics",render:n,name:"ihelm"}},
+ {id:"infra-helm-boutique",tool:"analyze_infra",args:{path:H+"/microservices-demo/helm-chart",render:n,name:"ihelmb"}},
+ {id:"infra-tf-vpc",tool:"analyze_infra",args:{path:R+"/terraform-aws-vpc",kinds:["terraform"],render:n,name:"itfvpc"}},
+ {id:"infra-tf-demo",tool:"analyze_infra",args:{path:H+"/microservices-demo/terraform",render:n,name:"itfdemo"}},
+ {id:"infra-ci-root",tool:"analyze_infra",args:{path:H+"/axios",kinds:["ci"],render:n,name:"ici"}},
+ {id:"infra-ci-folder",tool:"analyze_infra",args:{path:H+"/axios/.github/workflows",render:n,name:"icif"}},
+ {id:"git-flask",tool:"analyze_git",args:{path:H+"/flask",render:n,name:"gflask",maxCommits:5000}},
+ {id:"git-self",tool:"analyze_git",args:{path:"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin",render:n,name:"gself",maxCommits:200}},
+ {id:"openapi-shop",tool:"analyze_openapi",args:{path:S+"/shop-api.json",render:n,name:"oshop"}},
+ {id:"openapi-notes",tool:"analyze_openapi",args:{path:S+"/notes-api.json",render:n,name:"onotes"}},
+ {id:"bpmn-approval",tool:"analyze_bpmn",args:{path:S+"/approval.bpmn",render:n,name:"bapp"}},
+ {id:"bpmn-leave",tool:"analyze_bpmn",args:{path:S+"/leave.bpmn",render:n,name:"bleave"}},
+];

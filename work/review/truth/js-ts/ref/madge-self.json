@@ -1,0 +1,984 @@
+{
+  "authoring/guides.ts": [
+    "catalog-tools.ts",
+    "catalog.ts",
+    "diagrams/index.ts",
+    "ds/schema.ts",
+    "errors.ts",
+    "mermaid/index.ts"
+  ],
+  "authoring/validate.ts": [
+    "config.ts",
+    "diagrams/index.ts",
+    "ds/build/index.ts",
+    "ds/common.ts",
+    "ds/schema.ts",
+    "ds/trace/index.ts",
+    "errors.ts",
+    "mermaid/index.ts",
+    "tools/context.ts",
+    "tools/m6.ts"
+  ],
+  "bpmn/index.ts": [
+    "bpmn/scan.ts",
+    "m7a/ir.ts",
+    "m7a/text.ts"
+  ],
+  "bpmn/scan.ts": [],
+  "calls/analyze.ts": [
+    "calls/build.ts",
+    "config.ts",
+    "errors.ts",
+    "graph/io.ts",
+    "graph/render.ts",
+    "imports/paths.ts",
+    "ir/schema.ts",
+    "sandbox.ts",
+    "symbols/index.ts",
+    "symbols/load.ts",
+    "symbols/render.ts"
+  ],
+  "calls/build.ts": [
+    "calls/resolve.ts",
+    "errors.ts",
+    "imports/paths.ts",
+    "ir/schema.ts",
+    "parse/langs.ts",
+    "symbols/ids.ts",
+    "symbols/index.ts"
+  ],
+  "calls/resolve.ts": [
+    "parse/symbols.ts",
+    "parse/types.ts",
+    "symbols/index.ts"
+  ],
+  "catalog-status/index.ts": [
+    "catalog-status/layer-stack.ts",
+    "catalog-status/m11.ts",
+    "catalog-status/m3.ts",
+    "catalog-status/m4.ts",
+    "catalog-status/m5.ts",
+    "catalog-status/m6.ts",
+    "catalog-status/m7a.ts",
+    "catalog-status/m7b.ts",
+    "catalog-status/m8.ts",
+    "catalog-status/m9.ts"
+  ],
+  "catalog-status/layer-stack.ts": [],
+  "catalog-status/m11.ts": [],
+  "catalog-status/m3.ts": [],
+  "catalog-status/m4.ts": [],
+  "catalog-status/m5.ts": [],
+  "catalog-status/m6.ts": [],
+  "catalog-status/m7a.ts": [],
+  "catalog-status/m7b.ts": [],
+  "catalog-status/m8.ts": [],
+  "catalog-status/m9.ts": [],
+  "catalog-tools.ts": [],
+  "catalog.ts": [
+    "catalog-status/index.ts",
+    "render/index.ts"
+  ],
+  "config.ts": [
+    "errors.ts",
+    "sandbox.ts"
+  ],
+  "diagrams/chart-common.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-flow.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/chart-xy.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-grid.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-network.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-pie.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-scatter.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-stats.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/chart-xy.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/chart-tree.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts",
+    "fs/render/treemap.ts"
+  ],
+  "diagrams/chart-xy.ts": [
+    "diagrams/chart-common.ts",
+    "diagrams/common.ts"
+  ],
+  "diagrams/common.ts": [
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "diagrams/comparison-matrix.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/cycle.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/fishbone.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/gantt.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/index.ts": [
+    "diagrams/chart-flow.ts",
+    "diagrams/chart-grid.ts",
+    "diagrams/chart-network.ts",
+    "diagrams/chart-pie.ts",
+    "diagrams/chart-scatter.ts",
+    "diagrams/chart-stats.ts",
+    "diagrams/chart-tree.ts",
+    "diagrams/chart-xy.ts",
+    "diagrams/common.ts",
+    "diagrams/comparison-matrix.ts",
+    "diagrams/cycle.ts",
+    "diagrams/fishbone.ts",
+    "diagrams/gantt.ts",
+    "diagrams/layer-stack.ts",
+    "diagrams/pyramid.ts",
+    "diagrams/railroad.ts",
+    "diagrams/sequence.ts",
+    "diagrams/spec-aliases.ts",
+    "diagrams/swot.ts",
+    "diagrams/timeline.ts",
+    "diagrams/two-by-two.ts",
+    "diagrams/venn.ts",
+    "request-context.ts"
+  ],
+  "diagrams/layer-stack.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/pyramid.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/quad.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/railroad.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/sequence.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/spec-aliases.ts": [],
+  "diagrams/swot.ts": [
+    "diagrams/common.ts",
+    "diagrams/quad.ts"
+  ],
+  "diagrams/timeline.ts": [
+    "diagrams/common.ts"
+  ],
+  "diagrams/two-by-two.ts": [
+    "diagrams/common.ts",
+    "diagrams/quad.ts"
+  ],
+  "diagrams/venn.ts": [
+    "diagrams/common.ts"
+  ],
+  "ds/build/btree.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/graphs.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/heap.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/index.ts": [
+    "ds/build/btree.ts",
+    "ds/build/graphs.ts",
+    "ds/build/heap.ts",
+    "ds/build/linear.ts",
+    "ds/build/segtree.ts",
+    "ds/build/tables.ts",
+    "ds/build/trees.ts",
+    "ds/build/trie.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/linear.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/ops.ts": [
+    "ds/common.ts"
+  ],
+  "ds/build/segtree.ts": [
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/tables.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/trees.ts": [
+    "ds/build/ops.ts",
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/build/trie.ts": [
+    "ds/common.ts",
+    "ds/model.ts"
+  ],
+  "ds/common.ts": [
+    "render/labels.ts"
+  ],
+  "ds/model.ts": [
+    "ds/common.ts"
+  ],
+  "ds/render.ts": [
+    "config.ts",
+    "ds/build/index.ts",
+    "ds/common.ts",
+    "ds/schema.ts",
+    "ds/trace/index.ts",
+    "ds/trace/types.ts",
+    "render/custom.ts",
+    "render/index.ts",
+    "sandbox.ts"
+  ],
+  "ds/schema.ts": [
+    "ds/common.ts",
+    "errors.ts",
+    "request-context.ts"
+  ],
+  "ds/trace/dp.ts": [
+    "ds/common.ts",
+    "ds/trace/types.ts"
+  ],
+  "ds/trace/index.ts": [
+    "ds/common.ts",
+    "ds/trace/dp.ts",
+    "ds/trace/sorting.ts",
+    "ds/trace/traces.ts",
+    "ds/trace/types.ts"
+  ],
+  "ds/trace/programs.ts": [
+    "ds/common.ts",
+    "ds/trace/types.ts"
+  ],
+  "ds/trace/sorting.ts": [
+    "ds/common.ts",
+    "ds/trace/types.ts"
+  ],
+  "ds/trace/traces.ts": [
+    "ds/build/graphs.ts",
+    "ds/common.ts",
+    "ds/trace/programs.ts",
+    "ds/trace/types.ts"
+  ],
+  "ds/trace/types.ts": [],
+  "errors.ts": [],
+  "fs/analyze.ts": [
+    "config.ts",
+    "errors.ts",
+    "fs/render/index.ts",
+    "fs/render/tree.ts",
+    "fs/tree.ts",
+    "fs/walk.ts",
+    "render/index.ts",
+    "render/pool.ts",
+    "render/theme.ts",
+    "sandbox.ts"
+  ],
+  "fs/langs.ts": [],
+  "fs/render/common.ts": [
+    "fs/tree.ts",
+    "fs/walk.ts",
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "fs/render/index.ts": [
+    "fs/render/common.ts",
+    "fs/render/sunburst.ts",
+    "fs/render/tree.ts",
+    "fs/render/treemap.ts",
+    "fs/walk.ts"
+  ],
+  "fs/render/sunburst.ts": [
+    "fs/render/common.ts",
+    "fs/walk.ts",
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "fs/render/tree.ts": [
+    "fs/render/common.ts",
+    "fs/walk.ts",
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "fs/render/treemap.ts": [
+    "fs/render/common.ts",
+    "fs/walk.ts",
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "fs/tree.ts": [
+    "fs/walk.ts"
+  ],
+  "fs/walk.ts": [
+    "fs/langs.ts",
+    "sandbox.ts"
+  ],
+  "gitlog/analyze.ts": [
+    "config.ts",
+    "errors.ts",
+    "gitlog/exec.ts",
+    "gitlog/repo.ts",
+    "ir/schema.ts",
+    "m7a/ir.ts",
+    "m7a/run.ts",
+    "m7a/text.ts",
+    "render/model.ts",
+    "render/theme.ts",
+    "sandbox.ts"
+  ],
+  "gitlog/exec.ts": [
+    "errors.ts",
+    "gitlog/repo.ts",
+    "sandbox.ts"
+  ],
+  "gitlog/repo.ts": [
+    "errors.ts",
+    "sandbox.ts"
+  ],
+  "graph/aliases.ts": [],
+  "graph/glob.ts": [],
+  "graph/io.ts": [
+    "errors.ts",
+    "graph/aliases.ts",
+    "ir/schema.ts",
+    "request-context.ts",
+    "sandbox.ts"
+  ],
+  "graph/query.ts": [
+    "errors.ts",
+    "graph/glob.ts",
+    "graph/scc.ts",
+    "graph/view.ts",
+    "ir/schema.ts"
+  ],
+  "graph/render.ts": [
+    "errors.ts",
+    "graph/scc.ts",
+    "graph/transform.ts",
+    "graph/view.ts",
+    "ir/schema.ts",
+    "render/index.ts",
+    "render/model.ts",
+    "render/theme.ts",
+    "sandbox.ts"
+  ],
+  "graph/scc.ts": [
+    "graph/view.ts"
+  ],
+  "graph/transform.ts": [
+    "errors.ts",
+    "graph/glob.ts",
+    "graph/scc.ts",
+    "graph/view.ts",
+    "ir/schema.ts"
+  ],
+  "graph/view.ts": [
+    "ir/schema.ts"
+  ],
+  "imports/analyze.ts": [
+    "config.ts",
+    "errors.ts",
+    "graph/io.ts",
+    "graph/render.ts",
+    "graph/scc.ts",
+    "graph/view.ts",
+    "imports/build.ts",
+    "imports/discover.ts",
+    "imports/paths.ts",
+    "ir/schema.ts",
+    "parse/langs.ts",
+    "parse/pool.ts",
+    "parse/types.ts",
+    "sandbox.ts"
+  ],
+  "imports/build.ts": [
+    "fs/langs.ts",
+    "imports/discover.ts",
+    "imports/paths.ts",
+    "imports/reasons.ts",
+    "imports/resolve-java.ts",
+    "imports/resolve-js.ts",
+    "imports/resolve-py.ts",
+    "imports/safe.ts",
+    "ir/schema.ts",
+    "parse/langs.ts",
+    "parse/types.ts"
+  ],
+  "imports/discover.ts": [
+    "fs/walk.ts",
+    "imports/paths.ts",
+    "sandbox.ts"
+  ],
+  "imports/jsonc.ts": [],
+  "imports/paths.ts": [],
+  "imports/reasons.ts": [],
+  "imports/resolve-java.ts": [
+    "imports/paths.ts",
+    "imports/reasons.ts",
+    "parse/types.ts"
+  ],
+  "imports/resolve-js.ts": [
+    "imports/discover.ts",
+    "imports/jsonc.ts",
+    "imports/paths.ts",
+    "imports/reasons.ts"
+  ],
+  "imports/resolve-py.ts": [
+    "imports/discover.ts",
+    "imports/paths.ts",
+    "imports/reasons.ts",
+    "parse/types.ts"
+  ],
+  "imports/safe.ts": [],
+  "index.ts": [
+    "config.ts",
+    "errors.ts",
+    "server.ts"
+  ],
+  "infra/ci.ts": [
+    "m7a/ir.ts",
+    "m7a/text.ts"
+  ],
+  "infra/compose.ts": [
+    "m7a/ir.ts",
+    "m7a/text.ts"
+  ],
+  "infra/hcl.ts": [],
+  "infra/helm.ts": [
+    "infra/k8s.ts",
+    "m7a/ir.ts",
+    "m7a/safe-yaml.ts",
+    "m7a/text.ts"
+  ],
+  "infra/index.ts": [
+    "infra/ci.ts",
+    "infra/compose.ts",
+    "infra/helm.ts",
+    "infra/k8s.ts",
+    "infra/terraform.ts",
+    "m7a/ir.ts",
+    "m7a/safe-yaml.ts",
+    "m7a/text.ts"
+  ],
+  "infra/k8s.ts": [
+    "m7a/ir.ts",
+    "m7a/text.ts"
+  ],
+  "infra/terraform.ts": [
+    "infra/hcl.ts",
+    "m7a/ir.ts",
+    "m7a/text.ts"
+  ],
+  "ir/schema.ts": [],
+  "m7a/files.ts": [
+    "config.ts",
+    "errors.ts",
+    "fs/walk.ts",
+    "m7a/ir.ts",
+    "sandbox.ts"
+  ],
+  "m7a/ir.ts": [
+    "m7a/text.ts"
+  ],
+  "m7a/jobs.ts": [
+    "bpmn/index.ts",
+    "infra/index.ts",
+    "m7a/ir.ts",
+    "openapi/index.ts",
+    "schema/index.ts"
+  ],
+  "m7a/pool.ts": [
+    "errors.ts",
+    "m7a/ir.ts",
+    "m7a/jobs.ts",
+    "request-context.ts",
+    "worker-slots.ts"
+  ],
+  "m7a/run.ts": [
+    "config.ts",
+    "errors.ts",
+    "ir/schema.ts",
+    "m7a/files.ts",
+    "m7a/ir.ts",
+    "m7a/jobs.ts",
+    "m7a/pool.ts",
+    "render/index.ts",
+    "render/model.ts",
+    "render/theme.ts",
+    "sandbox.ts"
+  ],
+  "m7a/safe-yaml.ts": [
+    "m7a/text.ts"
+  ],
+  "m7a/text.ts": [],
+  "m7a/worker.ts": [
+    "m7a/jobs.ts"
+  ],
+  "mermaid/graph-types.ts": [
+    "errors.ts",
+    "ir/schema.ts",
+    "mermaid/text.ts"
+  ],
+  "mermaid/index.ts": [
+    "config.ts",
+    "errors.ts",
+    "mermaid/graph-types.ts",
+    "mermaid/native-types.ts",
+    "mermaid/specs.ts",
+    "mermaid/text.ts",
+    "mermaid/validate.ts",
+    "sandbox.ts",
+    "tools/context.ts"
+  ],
+  "mermaid/native-types.ts": [
+    "errors.ts",
+    "mermaid/graph-types.ts",
+    "mermaid/specs.ts",
+    "mermaid/text.ts",
+    "sandbox.ts"
+  ],
+  "mermaid/specs.ts": [],
+  "mermaid/text.ts": [
+    "errors.ts",
+    "render/labels.ts"
+  ],
+  "mermaid/validate.ts": [
+    "mermaid/text.ts"
+  ],
+  "openapi/index.ts": [
+    "m7a/ir.ts",
+    "m7a/safe-yaml.ts",
+    "m7a/text.ts"
+  ],
+  "parse/extract.ts": [
+    "parse/langs.ts",
+    "parse/symbols.ts",
+    "parse/types.ts"
+  ],
+  "parse/langs.ts": [],
+  "parse/loader.ts": [
+    "parse/langs.ts"
+  ],
+  "parse/pool.ts": [
+    "errors.ts",
+    "parse/types.ts",
+    "request-context.ts"
+  ],
+  "parse/symbols.ts": [
+    "parse/langs.ts",
+    "parse/types.ts"
+  ],
+  "parse/types.ts": [
+    "parse/langs.ts"
+  ],
+  "parse/worker.ts": [
+    "parse/extract.ts",
+    "parse/loader.ts",
+    "parse/types.ts"
+  ],
+  "record.ts": [
+    "request-context.ts"
+  ],
+  "render/custom.ts": [
+    "render/custom/index.ts",
+    "render/index.ts",
+    "render/pool.ts",
+    "sandbox.ts"
+  ],
+  "render/custom/index.ts": [
+    "render/custom/m5.ts",
+    "render/custom/m6.ts",
+    "render/jobs.ts"
+  ],
+  "render/custom/m5.ts": [
+    "ds/model.ts",
+    "ds/trace/types.ts",
+    "render/jobs.ts",
+    "render/m5/index.ts",
+    "render/theme.ts"
+  ],
+  "render/custom/m6.ts": [
+    "diagrams/index.ts",
+    "render/jobs.ts",
+    "render/theme.ts"
+  ],
+  "render/dot.ts": [
+    "render/font.ts",
+    "render/labels.ts",
+    "render/model.ts"
+  ],
+  "render/elk.ts": [
+    "render/font.ts",
+    "render/labels.ts",
+    "render/model.ts",
+    "render/pack.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "render/font.ts": [],
+  "render/index.ts": [
+    "errors.ts",
+    "ir/schema.ts",
+    "render/font.ts",
+    "render/jobs.ts",
+    "render/model.ts",
+    "render/pool.ts",
+    "render/style.ts",
+    "render/theme.ts",
+    "sandbox.ts"
+  ],
+  "render/jobs.ts": [
+    "fs/render/index.ts",
+    "fs/walk.ts",
+    "ir/schema.ts",
+    "render/custom/index.ts",
+    "render/dot.ts",
+    "render/elk.ts",
+    "render/font.ts",
+    "render/model.ts",
+    "render/pack.ts"
+  ],
+  "render/labels.ts": [
+    "render/font.ts"
+  ],
+  "render/m5/graphs.ts": [
+    "ds/model.ts",
+    "render/font.ts",
+    "render/m5/kit.ts",
+    "render/svg.ts"
+  ],
+  "render/m5/index.ts": [
+    "ds/model.ts",
+    "ds/trace/types.ts",
+    "render/m5/graphs.ts",
+    "render/m5/kit.ts",
+    "render/m5/linear.ts",
+    "render/m5/sheet.ts",
+    "render/m5/tables.ts",
+    "render/m5/traces.ts",
+    "render/m5/trees.ts",
+    "render/theme.ts"
+  ],
+  "render/m5/kit.ts": [
+    "ds/common.ts",
+    "render/font.ts",
+    "render/labels.ts",
+    "render/svg.ts",
+    "render/theme.ts"
+  ],
+  "render/m5/linear.ts": [
+    "ds/model.ts",
+    "render/m5/kit.ts",
+    "render/svg.ts"
+  ],
+  "render/m5/sheet.ts": [
+    "render/font.ts",
+    "render/m5/kit.ts",
+    "render/m5/traces.ts",
+    "render/svg.ts"
+  ],
+  "render/m5/tables.ts": [
+    "ds/model.ts",
+    "render/m5/kit.ts",
+    "render/m5/linear.ts"
+  ],
+  "render/m5/traces.ts": [
+    "ds/trace/types.ts",
+    "render/font.ts",
+    "render/m5/graphs.ts",
+    "render/m5/kit.ts",
+    "render/svg.ts"
+  ],
+  "render/m5/trees.ts": [
+    "ds/model.ts",
+    "render/m5/kit.ts",
+    "render/m5/linear.ts"
+  ],
+  "render/model.ts": [
+    "ir/schema.ts",
+    "render/labels.ts",
+    "render/theme.ts"
+  ],
+  "render/pack.ts": [
+    "render/model.ts"
+  ],
+  "render/pool.ts": [
+    "errors.ts",
+    "render/jobs.ts",
+    "render/style.ts",
+    "request-context.ts",
+    "worker-slots.ts"
+  ],
+  "render/style.ts": [
+    "render/theme.ts"
+  ],
+  "render/svg.ts": [],
+  "render/theme.ts": [],
+  "render/worker.ts": [
+    "render/jobs.ts"
+  ],
+  "request-context.ts": [
+    "errors.ts"
+  ],
+  "sandbox.ts": [
+    "config.ts",
+    "errors.ts",
+    "request-context.ts"
+  ],
+  "schema/index.ts": [
+    "m7a/ir.ts",
+    "m7a/text.ts",
+    "schema/parse.ts"
+  ],
+  "schema/lex.ts": [],
+  "schema/parse.ts": [
+    "m7a/ir.ts",
+    "schema/lex.ts"
+  ],
+  "server.ts": [
+    "config.ts",
+    "tools/context.ts",
+    "tools/index.ts"
+  ],
+  "symbols/ids.ts": [
+    "imports/safe.ts"
+  ],
+  "symbols/index.ts": [
+    "imports/discover.ts",
+    "imports/paths.ts",
+    "imports/reasons.ts",
+    "imports/resolve-js.ts",
+    "imports/resolve-py.ts",
+    "parse/langs.ts",
+    "parse/symbols.ts",
+    "parse/types.ts",
+    "symbols/ids.ts",
+    "symbols/load.ts"
+  ],
+  "symbols/load.ts": [
+    "config.ts",
+    "errors.ts",
+    "imports/build.ts",
+    "imports/discover.ts",
+    "imports/paths.ts",
+    "parse/langs.ts",
+    "parse/pool.ts",
+    "parse/types.ts",
+    "sandbox.ts"
+  ],
+  "symbols/render.ts": [
+    "errors.ts",
+    "graph/render.ts",
+    "ir/schema.ts",
+    "render/index.ts",
+    "sandbox.ts"
+  ],
+  "tools/analyze-calls.ts": [
+    "calls/analyze.ts",
+    "errors.ts",
+    "tools/context.ts",
+    "tools/m4-shared.ts"
+  ],
+  "tools/analyze-filesystem.ts": [
+    "errors.ts",
+    "fs/analyze.ts",
+    "tools/context.ts"
+  ],
+  "tools/analyze-imports.ts": [
+    "errors.ts",
+    "imports/analyze.ts",
+    "tools/context.ts",
+    "tools/m4-shared.ts"
+  ],
+  "tools/analyze-types.ts": [
+    "errors.ts",
+    "tools/context.ts",
+    "tools/m4-shared.ts",
+    "types/analyze.ts"
+  ],
+  "tools/context.ts": [
+    "config.ts",
+    "errors.ts",
+    "graph/aliases.ts",
+    "ir/schema.ts",
+    "render/style.ts",
+    "request-context.ts",
+    "sandbox.ts",
+    "tools/recording.ts"
+  ],
+  "tools/diagram-catalog.ts": [
+    "authoring/guides.ts",
+    "catalog-tools.ts",
+    "catalog.ts",
+    "errors.ts",
+    "tools/context.ts"
+  ],
+  "tools/index.ts": [
+    "tools/analyze-filesystem.ts",
+    "tools/context.ts",
+    "tools/diagram-catalog.ts",
+    "tools/m4.ts",
+    "tools/m5.ts",
+    "tools/m6.ts",
+    "tools/m7a.ts",
+    "tools/m7b.ts",
+    "tools/m8.ts",
+    "tools/render-graph.ts",
+    "tools/validate-diagram.ts"
+  ],
+  "tools/m4-shared.ts": [
+    "errors.ts",
+    "graph/render.ts"
+  ],
+  "tools/m4.ts": [
+    "tools/analyze-imports.ts",
+    "tools/context.ts",
+    "tools/query-graph.ts",
+    "tools/transform-graph.ts"
+  ],
+  "tools/m5.ts": [
+    "tools/context.ts",
+    "tools/render-algorithm-trace.ts",
+    "tools/render-data-structure.ts"
+  ],
+  "tools/m6.ts": [
+    "diagrams/index.ts",
+    "errors.ts",
+    "render/custom.ts",
+    "render/custom/m6.ts",
+    "tools/context.ts"
+  ],
+  "tools/m7a.ts": [
+    "errors.ts",
+    "gitlog/analyze.ts",
+    "m7a/jobs.ts",
+    "m7a/run.ts",
+    "tools/context.ts"
+  ],
+  "tools/m7b.ts": [
+    "tools/analyze-calls.ts",
+    "tools/analyze-types.ts",
+    "tools/context.ts"
+  ],
+  "tools/m8.ts": [
+    "errors.ts",
+    "mermaid/index.ts",
+    "mermaid/text.ts",
+    "tools/context.ts"
+  ],
+  "tools/query-graph.ts": [
+    "errors.ts",
+    "graph/io.ts",
+    "graph/query.ts",
+    "sandbox.ts",
+    "tools/context.ts"
+  ],
+  "tools/recording.ts": [
+    "record.ts",
+    "request-context.ts",
+    "sandbox.ts"
+  ],
+  "tools/render-algorithm-trace.ts": [
+    "ds/render.ts",
+    "ds/schema.ts",
+    "errors.ts",
+    "tools/context.ts"
+  ],
+  "tools/render-data-structure.ts": [
+    "ds/render.ts",
+    "ds/schema.ts",
+    "errors.ts",
+    "tools/context.ts"
+  ],
+  "tools/render-graph.ts": [
+    "errors.ts",
+    "graph/io.ts",
+    "ir/schema.ts",
+    "render/index.ts",
+    "request-context.ts",
+    "tools/context.ts"
+  ],
+  "tools/transform-graph.ts": [
+    "errors.ts",
+    "graph/io.ts",
+    "graph/render.ts",
+    "graph/transform.ts",
+    "ir/schema.ts",
+    "sandbox.ts",
+    "tools/context.ts",
+    "tools/m4-shared.ts"
+  ],
+  "tools/validate-diagram.ts": [
+    "authoring/validate.ts",
+    "errors.ts",
+    "tools/context.ts"
+  ],
+  "types/analyze.ts": [
+    "config.ts",
+    "errors.ts",
+    "graph/io.ts",
+    "graph/render.ts",
+    "imports/paths.ts",
+    "ir/schema.ts",
+    "mermaid/index.ts",
+    "sandbox.ts",
+    "symbols/index.ts",
+    "symbols/load.ts",
+    "symbols/render.ts",
+    "types/build.ts"
+  ],
+  "types/build.ts": [
+    "calls/resolve.ts",
+    "imports/paths.ts",
+    "ir/schema.ts",
+    "parse/langs.ts",
+    "parse/types.ts",
+    "symbols/ids.ts",
+    "symbols/index.ts"
+  ],
+  "worker-slots.ts": [
+    "errors.ts"
+  ]
+}

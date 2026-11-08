@@ -1,0 +1,217 @@
+classDiagram
+    direction TB
+    namespace g0 {
+        class n0["PetClinicApplication"]
+    }
+    namespace g1 {
+        class n1["PetClinicRuntimeHints"]
+    }
+    namespace g2 {
+        class n2["BaseEntity"]
+    }
+    namespace g3 {
+        class n3["NamedEntity"]
+    }
+    namespace g4 {
+        class n4["Person"]
+    }
+    namespace g5 {
+        class n5["Owner"]
+    }
+    namespace g6 {
+        class n6["OwnerController"]
+    }
+    namespace g7 {
+        class n7["OwnerRepository"]
+    }
+    namespace g8 {
+        class n8["Pet"]
+    }
+    namespace g9 {
+        class n9["PetController"]
+    }
+    namespace g10 {
+        class n10["PetType"]
+    }
+    namespace g11 {
+        class n11["PetTypeFormatter"]
+    }
+    namespace g12 {
+        class n12["PetTypeRepository"]
+    }
+    namespace g13 {
+        class n13["PetValidator"]
+    }
+    namespace g14 {
+        class n14["Visit"]
+    }
+    namespace g15 {
+        class n15["VisitController"]
+    }
+    namespace g16 {
+        class n16["CacheConfiguration"]
+    }
+    namespace g17 {
+        class n17["CrashController"]
+    }
+    namespace g18 {
+        class n18["WebConfiguration"]
+    }
+    namespace g19 {
+        class n19["WelcomeController"]
+    }
+    namespace g20 {
+        class n20["Specialty"]
+    }
+    namespace g21 {
+        class n21["Vet"]
+    }
+    namespace g22 {
+        class n22["VetController"]
+    }
+    namespace g23 {
+        class n23["VetRepository"]
+    }
+    namespace g24 {
+        class n24["Vets"]
+    }
+    n0 : +main(args: String[]) void
+    n1 : +registerHints(hints: RuntimeHints, classLoader: ClassLoader) void
+    n2 : -Integer id
+    n2 : +getId() Integer
+    n2 : +setId(id: Integer) void
+    n2 : +isNew() boolean
+    n3 : -String name
+    n3 : +getName() String
+    n3 : +setName(name: String) void
+    n3 : +toString() String
+    n4 : -String firstName
+    n4 : -String lastName
+    n4 : +getFirstName() String
+    n4 : +setFirstName(firstName: String) void
+    n4 : +getLastName() String
+    n4 : +setLastName(lastName: String) void
+    n5 : -String address
+    n5 : -String city
+    n5 : -String telephone
+    n5 : -List~Pet~ pets
+    n5 : +getAddress() String
+    n5 : +setAddress(address: String) void
+    n5 : +getCity() String
+    n5 : +setCity(city: String) void
+    n5 : +getTelephone() String
+    n5 : +setTelephone(telephone: String) void
+    n5 : +getPets() List~Pet~
+    n5 : +addPet(pet: Pet) void
+    n5 : +getPet(name: String) Pet
+    n5 : +getPet(id: Integer) Pet
+    n5 : +getPet(name: String, ignoreNew: boolean) Pet
+    n5 : +toString() String
+    n5 : +addVisit(petId: Integer, visit: Visit) void
+    n6 : -String VIEWS_OWNER_CREATE_OR_UPDATE_FORM
+    n6 : -OwnerRepository owners
+    n6 : +OwnerController(owners: OwnerRepository)
+    n6 : +setAllowedFields(dataBinder: WebDataBinder) void
+    n6 : +findOwner(ownerId: Integer) Owner
+    n6 : +initCreationForm() String
+    n6 : +processCreationForm(owner: Owner, result: BindingResult, redirectAttributes: RedirectAttributes) String
+    n6 : +initFindForm() String
+    n6 : +processFindForm page int, owner Owner, result BindingResult, model Model, redirectAttributes RedirectAttrib() String
+    n6 : -addPaginationModel(page: int, model: Model, paginated: Page~Owner~) String
+    n6 : -findPaginatedForOwnersLastName(page: int, lastname: String) Page~Owner~
+    n6 : +initUpdateOwnerForm() String
+    n6 : +processUpdateOwnerForm owner Owner, result BindingResult, ownerId int, redirectAttributes RedirectAttributes() String
+    n6 : +showOwner(ownerId: int) ModelAndView
+    <<interface>> n7
+    n7 : +findByLastNameStartingWith(lastName: String, pageable: Pageable) Page~Owner~
+    n7 : +findById(id: Integer) Optional~Owner~
+    n8 : -LocalDate birthDate
+    n8 : -PetType type
+    n8 : -Set~Visit~ visits
+    n8 : +setBirthDate(birthDate: LocalDate) void
+    n8 : +getBirthDate() LocalDate
+    n8 : +getType() PetType
+    n8 : +setType(type: PetType) void
+    n8 : +getVisits() Collection~Visit~
+    n8 : +addVisit(visit: Visit) void
+    n9 : -String VIEWS_PETS_CREATE_OR_UPDATE_FORM
+    n9 : -OwnerRepository owners
+    n9 : -PetTypeRepository types
+    n9 : +PetController(owners: OwnerRepository, types: PetTypeRepository)
+    n9 : +populatePetTypes() Collection~PetType~
+    n9 : +findOwner(ownerId: int) Owner
+    n9 : +findPet(ownerId: int, petId: Integer) Pet
+    n9 : +initOwnerBinder(dataBinder: WebDataBinder) void
+    n9 : +initPetBinder(dataBinder: WebDataBinder) void
+    n9 : +initCreationForm(owner: Owner, model: ModelMap) String
+    n9 : +processCreationForm(owner: Owner, pet: Pet, result: BindingResult, redirectAttributes: RedirectAttributes) String
+    n9 : +initUpdateForm() String
+    n9 : +processUpdateForm(owner: Owner, pet: Pet, result: BindingResult, redirectAttributes: RedirectAttributes) String
+    n9 : -updatePetDetails(owner: Owner, pet: Pet) void
+    n9 : -isDuplicatePetNameViolation(ex: DataIntegrityViolationException) boolean
+    n11 : -PetTypeRepository types
+    n11 : +PetTypeFormatter(types: PetTypeRepository)
+    n11 : +print(petType: PetType, locale: Locale) String
+    n11 : +parse(text: String, locale: Locale) PetType
+    <<interface>> n12
+    n12 : +findPetTypes() List~PetType~
+    n13 : -String REQUIRED
+    n13 : -int MAX_NAME_LENGTH
+    n13 : +validate(obj: Object, errors: Errors) void
+    n13 : +supports(clazz: Class~?~) boolean
+    n14 : -LocalDate date
+    n14 : -String description
+    n14 : +Visit()
+    n14 : +getDate() LocalDate
+    n14 : +setDate(date: LocalDate) void
+    n14 : +getDescription() String
+    n14 : +setDescription(description: String) void
+    n15 : -OwnerRepository owners
+    n15 : +VisitController(owners: OwnerRepository)
+    n15 : +setAllowedFields(dataBinder: WebDataBinder) void
+    n15 : +loadPetWithVisit(ownerId: int, petId: int, model: Map~String, Object~) Visit
+    n15 : +minVisitDate() LocalDate
+    n15 : +initNewVisitForm() String
+    n15 : +processNewVisitForm owner Owner, petId int, visit Visit, result BindingResult, redirectAttributes RedirectA() String
+    n16 : +petclinicCacheConfigurationCustomizer() JCacheManagerCustomizer
+    n16 : -cacheConfiguration() javax.cache.configuration.Configuration~Object, Object~
+    n17 : +triggerException() String
+    n18 : +localeResolver() LocaleResolver
+    n18 : +localeChangeInterceptor() LocaleChangeInterceptor
+    n18 : +addInterceptors(registry: InterceptorRegistry) void
+    n19 : +welcome() String
+    n21 : -Set~Specialty~ specialties
+    n21 : #getSpecialtiesInternal() Set~Specialty~
+    n21 : +getSpecialties() List~Specialty~
+    n21 : +getNrOfSpecialties() int
+    n21 : +addSpecialty(specialty: Specialty) void
+    n22 : -VetRepository vetRepository
+    n22 : +VetController(vetRepository: VetRepository)
+    n22 : +showVetList(page: int, model: Model, redirectAttributes: RedirectAttributes) String
+    n22 : -addPaginationModel(page: int, paginated: Page~Vet~, model: Model) String
+    n22 : -findPaginated(page: int) Page~Vet~
+    n22 : +showResourcesVetList() Vets
+    <<interface>> n23
+    n23 : +findAll() Collection~Vet~
+    n23 : +findAll(pageable: Pageable) Page~Vet~
+    n24 : -List~Vet~ vets
+    n24 : +getVetList() List~Vet~
+    n2 <|-- n3
+    n2 <|-- n4
+    n4 <|-- n5
+    n5 --> n8
+    n6 --> n7
+    n3 <|-- n8
+    n8 --> n10
+    n8 --> n14
+    n9 --> n7
+    n9 --> n12
+    n3 <|-- n10
+    n11 --> n12
+    n2 <|-- n14
+    n15 --> n7
+    n3 <|-- n20
+    n4 <|-- n21
+    n21 --> n20
+    n22 --> n23
+    n24 --> n21

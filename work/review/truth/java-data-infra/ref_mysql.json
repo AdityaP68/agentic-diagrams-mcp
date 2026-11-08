@@ -1,0 +1,128 @@
+{
+ "tables": {
+  "vets": {
+   "cols": [
+    "id",
+    "first_name",
+    "last_name"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  },
+  "specialties": {
+   "cols": [
+    "id",
+    "name"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  },
+  "vet_specialties": {
+   "cols": [
+    "vet_id",
+    "specialty_id"
+   ],
+   "pk": [],
+   "file": "schema.sql"
+  },
+  "types": {
+   "cols": [
+    "id",
+    "name"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  },
+  "owners": {
+   "cols": [
+    "id",
+    "first_name",
+    "last_name",
+    "address",
+    "city",
+    "telephone"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  },
+  "pets": {
+   "cols": [
+    "id",
+    "name",
+    "birth_date",
+    "type_id",
+    "owner_id"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  },
+  "visits": {
+   "cols": [
+    "id",
+    "pet_id",
+    "visit_date",
+    "description"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "schema.sql"
+  }
+ },
+ "fks": [
+  [
+   "vet_specialties",
+   [
+    "vet_id"
+   ],
+   "vets",
+   "schema.sql"
+  ],
+  [
+   "vet_specialties",
+   [
+    "specialty_id"
+   ],
+   "specialties",
+   "schema.sql"
+  ],
+  [
+   "pets",
+   [
+    "owner_id"
+   ],
+   "owners",
+   "schema.sql"
+  ],
+  [
+   "pets",
+   [
+    "type_id"
+   ],
+   "types",
+   "schema.sql"
+  ],
+  [
+   "visits",
+   [
+    "pet_id"
+   ],
+   "pets",
+   "schema.sql"
+  ]
+ ],
+ "errs": [],
+ "kinds": {
+  "Create": 7
+ }
+}

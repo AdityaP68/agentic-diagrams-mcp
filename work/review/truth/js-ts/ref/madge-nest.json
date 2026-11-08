@@ -1,0 +1,2530 @@
+{
+  "../common/constants.ts": [],
+  "../common/decorators/core/apply-decorators.ts": [],
+  "../common/decorators/core/bind.decorator.ts": [],
+  "../common/decorators/core/catch.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/decorators/core/controller.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/decorators/core/dependencies.decorator.ts": [
+    "../common/constants.ts"
+  ],
+  "../common/decorators/core/exception-filters.decorator.ts": [
+    "../common/constants.ts",
+    "../common/index.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/validate-each.util.ts"
+  ],
+  "../common/decorators/core/index.ts": [
+    "../common/decorators/core/apply-decorators.ts",
+    "../common/decorators/core/bind.decorator.ts",
+    "../common/decorators/core/catch.decorator.ts",
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/core/dependencies.decorator.ts",
+    "../common/decorators/core/exception-filters.decorator.ts",
+    "../common/decorators/core/inject.decorator.ts",
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/decorators/core/set-metadata.decorator.ts",
+    "../common/decorators/core/use-guards.decorator.ts",
+    "../common/decorators/core/use-interceptors.decorator.ts",
+    "../common/decorators/core/use-pipes.decorator.ts",
+    "../common/decorators/core/version.decorator.ts"
+  ],
+  "../common/decorators/core/inject.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/decorators/core/injectable.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/scope-options.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/decorators/core/optional.decorator.ts": [
+    "../common/constants.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/decorators/core/set-metadata.decorator.ts": [],
+  "../common/decorators/core/use-guards.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/validate-each.util.ts"
+  ],
+  "../common/decorators/core/use-interceptors.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/validate-each.util.ts"
+  ],
+  "../common/decorators/core/use-pipes.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/validate-each.util.ts"
+  ],
+  "../common/decorators/core/version.decorator.ts": [
+    "../common/constants.ts",
+    "../common/interfaces/version-options.interface.ts"
+  ],
+  "../common/decorators/http/create-route-param-metadata.decorator.ts": [
+    "../common/constants.ts",
+    "../common/decorators/http/route-params.decorator.ts",
+    "../common/index.ts",
+    "../common/interfaces/features/custom-route-param-factory.interface.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/assign-custom-metadata.util.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/parameter-decorator-options.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/decorators/http/header.decorator.ts": [
+    "../common/constants.ts",
+    "../common/utils/extend-metadata.util.ts"
+  ],
+  "../common/decorators/http/http-code.decorator.ts": [
+    "../common/constants.ts"
+  ],
+  "../common/decorators/http/index.ts": [
+    "../common/decorators/http/create-route-param-metadata.decorator.ts",
+    "../common/decorators/http/header.decorator.ts",
+    "../common/decorators/http/http-code.decorator.ts",
+    "../common/decorators/http/redirect.decorator.ts",
+    "../common/decorators/http/render.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/decorators/http/route-params.decorator.ts",
+    "../common/decorators/http/sse-signal.decorator.ts",
+    "../common/decorators/http/sse.decorator.ts"
+  ],
+  "../common/decorators/http/redirect.decorator.ts": [
+    "../common/constants.ts"
+  ],
+  "../common/decorators/http/render.decorator.ts": [
+    "../common/constants.ts"
+  ],
+  "../common/decorators/http/request-mapping.decorator.ts": [
+    "../common/constants.ts",
+    "../common/enums/request-method.enum.ts"
+  ],
+  "../common/decorators/http/route-params.decorator.ts": [
+    "../common/constants.ts",
+    "../common/enums/route-paramtypes.enum.ts",
+    "../common/index.ts",
+    "../common/interfaces/index.ts",
+    "../common/utils/extend-metadata.util.ts",
+    "../common/utils/parameter-decorator-options.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/decorators/http/sse-signal.decorator.ts": [
+    "../common/decorators/http/create-route-param-metadata.decorator.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/decorators/http/sse.decorator.ts": [
+    "../common/constants.ts",
+    "../common/enums/request-method.enum.ts"
+  ],
+  "../common/decorators/index.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/decorators/http/index.ts",
+    "../common/decorators/modules/index.ts"
+  ],
+  "../common/decorators/modules/global.decorator.ts": [
+    "../common/constants.ts"
+  ],
+  "../common/decorators/modules/index.ts": [
+    "../common/decorators/modules/global.decorator.ts",
+    "../common/decorators/modules/module.decorator.ts"
+  ],
+  "../common/decorators/modules/module.decorator.ts": [
+    "../common/interfaces/modules/module-metadata.interface.ts",
+    "../common/utils/validate-module-keys.util.ts"
+  ],
+  "../common/enums/http-status.enum.ts": [],
+  "../common/enums/index.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/enums/request-method.enum.ts",
+    "../common/enums/shutdown-signal.enum.ts",
+    "../common/enums/version-type.enum.ts"
+  ],
+  "../common/enums/request-method.enum.ts": [],
+  "../common/enums/route-paramtypes.enum.ts": [],
+  "../common/enums/shutdown-signal.enum.ts": [],
+  "../common/enums/version-type.enum.ts": [],
+  "../common/exceptions/bad-gateway.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/bad-request.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/conflict.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/forbidden.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/gateway-timeout.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/gone.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/http-version-not-supported.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/http.exception.ts": [
+    "../common/exceptions/intrinsic.exception.ts",
+    "../common/interfaces/http/http-exception-body.interface.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/exceptions/im-a-teapot.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/index.ts": [
+    "../common/exceptions/bad-gateway.exception.ts",
+    "../common/exceptions/bad-request.exception.ts",
+    "../common/exceptions/conflict.exception.ts",
+    "../common/exceptions/forbidden.exception.ts",
+    "../common/exceptions/gateway-timeout.exception.ts",
+    "../common/exceptions/gone.exception.ts",
+    "../common/exceptions/http-version-not-supported.exception.ts",
+    "../common/exceptions/http.exception.ts",
+    "../common/exceptions/im-a-teapot.exception.ts",
+    "../common/exceptions/internal-server-error.exception.ts",
+    "../common/exceptions/intrinsic.exception.ts",
+    "../common/exceptions/method-not-allowed.exception.ts",
+    "../common/exceptions/misdirected.exception.ts",
+    "../common/exceptions/not-acceptable.exception.ts",
+    "../common/exceptions/not-found.exception.ts",
+    "../common/exceptions/not-implemented.exception.ts",
+    "../common/exceptions/payload-too-large.exception.ts",
+    "../common/exceptions/precondition-failed.exception.ts",
+    "../common/exceptions/request-timeout.exception.ts",
+    "../common/exceptions/service-unavailable.exception.ts",
+    "../common/exceptions/unauthorized.exception.ts",
+    "../common/exceptions/unprocessable-entity.exception.ts",
+    "../common/exceptions/unsupported-media-type.exception.ts"
+  ],
+  "../common/exceptions/internal-server-error.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/intrinsic.exception.ts": [],
+  "../common/exceptions/method-not-allowed.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/misdirected.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/not-acceptable.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/not-found.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/not-implemented.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/payload-too-large.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/precondition-failed.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/request-timeout.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/service-unavailable.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/unauthorized.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/unprocessable-entity.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/exceptions/unsupported-media-type.exception.ts": [
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts"
+  ],
+  "../common/file-stream/index.ts": [
+    "../common/file-stream/streamable-file.ts"
+  ],
+  "../common/file-stream/interfaces/index.ts": [
+    "../common/file-stream/interfaces/streamable-handler-response.interface.ts",
+    "../common/file-stream/interfaces/streamable-options.interface.ts"
+  ],
+  "../common/file-stream/interfaces/streamable-handler-response.interface.ts": [],
+  "../common/file-stream/interfaces/streamable-options.interface.ts": [],
+  "../common/file-stream/streamable-file.ts": [
+    "../common/enums/index.ts",
+    "../common/file-stream/interfaces/index.ts",
+    "../common/services/index.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/index.ts": [
+    "../common/decorators/index.ts",
+    "../common/enums/index.ts",
+    "../common/exceptions/index.ts",
+    "../common/file-stream/index.ts",
+    "../common/interfaces/index.ts",
+    "../common/module-utils/index.ts",
+    "../common/pipes/index.ts",
+    "../common/serializer/index.ts",
+    "../common/services/index.ts",
+    "../common/utils/index.ts"
+  ],
+  "../common/interfaces/abstract.interface.ts": [],
+  "../common/interfaces/controllers/controller-metadata.interface.ts": [],
+  "../common/interfaces/controllers/controller.interface.ts": [],
+  "../common/interfaces/exceptions/exception-filter.interface.ts": [
+    "../common/interfaces/features/arguments-host.interface.ts"
+  ],
+  "../common/interfaces/exceptions/rpc-exception-filter.interface.ts": [
+    "../common/interfaces/features/arguments-host.interface.ts"
+  ],
+  "../common/interfaces/exceptions/ws-exception-filter.interface.ts": [
+    "../common/interfaces/features/arguments-host.interface.ts"
+  ],
+  "../common/interfaces/external/class-transform-options.interface.ts": [],
+  "../common/interfaces/external/cors-options.interface.ts": [],
+  "../common/interfaces/external/https-options.interface.ts": [],
+  "../common/interfaces/external/transformer-package.interface.ts": [
+    "../common/interfaces/external/class-transform-options.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/external/validation-error.interface.ts": [],
+  "../common/interfaces/external/validator-options.interface.ts": [],
+  "../common/interfaces/external/validator-package.interface.ts": [
+    "../common/interfaces/external/validation-error.interface.ts",
+    "../common/interfaces/external/validator-options.interface.ts"
+  ],
+  "../common/interfaces/features/arguments-host.interface.ts": [],
+  "../common/interfaces/features/can-activate.interface.ts": [
+    "../common/interfaces/features/execution-context.interface.ts"
+  ],
+  "../common/interfaces/features/custom-route-param-factory.interface.ts": [
+    "../common/interfaces/features/execution-context.interface.ts"
+  ],
+  "../common/interfaces/features/execution-context.interface.ts": [
+    "../common/interfaces/features/arguments-host.interface.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/interfaces/features/nest-interceptor.interface.ts": [
+    "../common/interfaces/features/execution-context.interface.ts"
+  ],
+  "../common/interfaces/features/paramtype.interface.ts": [],
+  "../common/interfaces/features/pipe-transform.interface.ts": [
+    "../common/interfaces/features/paramtype.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/global-prefix-options.interface.ts": [
+    "../common/interfaces/middleware/index.ts"
+  ],
+  "../common/interfaces/hooks/before-application-shutdown.interface.ts": [],
+  "../common/interfaces/hooks/index.ts": [
+    "../common/interfaces/hooks/before-application-shutdown.interface.ts",
+    "../common/interfaces/hooks/on-application-bootstrap.interface.ts",
+    "../common/interfaces/hooks/on-application-shutdown.interface.ts",
+    "../common/interfaces/hooks/on-destroy.interface.ts",
+    "../common/interfaces/hooks/on-init.interface.ts"
+  ],
+  "../common/interfaces/hooks/on-application-bootstrap.interface.ts": [],
+  "../common/interfaces/hooks/on-application-shutdown.interface.ts": [],
+  "../common/interfaces/hooks/on-destroy.interface.ts": [],
+  "../common/interfaces/hooks/on-init.interface.ts": [],
+  "../common/interfaces/http/cookie-options.interface.ts": [],
+  "../common/interfaces/http/csrf-protection-options.interface.ts": [
+    "../common/interfaces/middleware/middleware-configuration.interface.ts"
+  ],
+  "../common/interfaces/http/http-exception-body.interface.ts": [],
+  "../common/interfaces/http/http-redirect-response.interface.ts": [
+    "../common/enums/index.ts"
+  ],
+  "../common/interfaces/http/http-server.interface.ts": [
+    "../common/enums/index.ts",
+    "../common/interfaces/http/cookie-options.interface.ts",
+    "../common/interfaces/middleware/middleware-configuration.interface.ts",
+    "../common/interfaces/nest-application-options.interface.ts",
+    "../common/interfaces/version-options.interface.ts"
+  ],
+  "../common/interfaces/http/index.ts": [
+    "../common/interfaces/http/cookie-options.interface.ts",
+    "../common/interfaces/http/csrf-protection-options.interface.ts",
+    "../common/interfaces/http/http-exception-body.interface.ts",
+    "../common/interfaces/http/http-redirect-response.interface.ts",
+    "../common/interfaces/http/http-server.interface.ts",
+    "../common/interfaces/http/message-event.interface.ts",
+    "../common/interfaces/http/raw-body-request.interface.ts",
+    "../common/interfaces/http/security-headers-options.interface.ts"
+  ],
+  "../common/interfaces/http/message-event.interface.ts": [],
+  "../common/interfaces/http/raw-body-request.interface.ts": [],
+  "../common/interfaces/http/security-headers-options.interface.ts": [],
+  "../common/interfaces/index.ts": [
+    "../common/interfaces/abstract.interface.ts",
+    "../common/interfaces/controllers/controller-metadata.interface.ts",
+    "../common/interfaces/controllers/controller.interface.ts",
+    "../common/interfaces/exceptions/exception-filter.interface.ts",
+    "../common/interfaces/exceptions/rpc-exception-filter.interface.ts",
+    "../common/interfaces/exceptions/ws-exception-filter.interface.ts",
+    "../common/interfaces/external/validation-error.interface.ts",
+    "../common/interfaces/features/arguments-host.interface.ts",
+    "../common/interfaces/features/can-activate.interface.ts",
+    "../common/interfaces/features/custom-route-param-factory.interface.ts",
+    "../common/interfaces/features/execution-context.interface.ts",
+    "../common/interfaces/features/nest-interceptor.interface.ts",
+    "../common/interfaces/features/paramtype.interface.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/interfaces/global-prefix-options.interface.ts",
+    "../common/interfaces/hooks/index.ts",
+    "../common/interfaces/http/index.ts",
+    "../common/interfaces/injectable.interface.ts",
+    "../common/interfaces/microservices/nest-hybrid-application-options.interface.ts",
+    "../common/interfaces/microservices/pre-request-hook.interface.ts",
+    "../common/interfaces/microservices/transport-server.interface.ts",
+    "../common/interfaces/middleware/index.ts",
+    "../common/interfaces/modules/index.ts",
+    "../common/interfaces/nest-application-context.interface.ts",
+    "../common/interfaces/nest-application-options.interface.ts",
+    "../common/interfaces/nest-application.interface.ts",
+    "../common/interfaces/nest-microservice.interface.ts",
+    "../common/interfaces/router-options.interface.ts",
+    "../common/interfaces/scope-options.interface.ts",
+    "../common/interfaces/shutdown-hooks-options.interface.ts",
+    "../common/interfaces/type.interface.ts",
+    "../common/interfaces/version-options.interface.ts",
+    "../common/interfaces/websockets/web-socket-adapter.interface.ts"
+  ],
+  "../common/interfaces/injectable.interface.ts": [],
+  "../common/interfaces/microservices/nest-hybrid-application-options.interface.ts": [],
+  "../common/interfaces/microservices/pre-request-hook.interface.ts": [
+    "../common/interfaces/features/execution-context.interface.ts"
+  ],
+  "../common/interfaces/microservices/transport-server.interface.ts": [],
+  "../common/interfaces/middleware/index.ts": [
+    "../common/interfaces/middleware/middleware-config-proxy.interface.ts",
+    "../common/interfaces/middleware/middleware-configuration.interface.ts",
+    "../common/interfaces/middleware/middleware-consumer.interface.ts",
+    "../common/interfaces/middleware/nest-middleware.interface.ts"
+  ],
+  "../common/interfaces/middleware/middleware-config-proxy.interface.ts": [
+    "../common/interfaces/middleware/middleware-configuration.interface.ts",
+    "../common/interfaces/middleware/middleware-consumer.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/middleware/middleware-configuration.interface.ts": [
+    "../common/enums/index.ts",
+    "../common/interfaces/type.interface.ts",
+    "../common/interfaces/version-options.interface.ts"
+  ],
+  "../common/interfaces/middleware/middleware-consumer.interface.ts": [
+    "../common/interfaces/middleware/middleware-config-proxy.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/middleware/nest-middleware.interface.ts": [],
+  "../common/interfaces/modules/dynamic-module.interface.ts": [
+    "../common/interfaces/modules/module-metadata.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/modules/forward-reference.interface.ts": [],
+  "../common/interfaces/modules/index.ts": [
+    "../common/interfaces/modules/dynamic-module.interface.ts",
+    "../common/interfaces/modules/forward-reference.interface.ts",
+    "../common/interfaces/modules/injection-token.interface.ts",
+    "../common/interfaces/modules/introspection-result.interface.ts",
+    "../common/interfaces/modules/module-metadata.interface.ts",
+    "../common/interfaces/modules/nest-module.interface.ts",
+    "../common/interfaces/modules/optional-factory-dependency.interface.ts",
+    "../common/interfaces/modules/provider.interface.ts"
+  ],
+  "../common/interfaces/modules/injection-token.interface.ts": [
+    "../common/interfaces/abstract.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/modules/introspection-result.interface.ts": [
+    "../common/interfaces/scope-options.interface.ts"
+  ],
+  "../common/interfaces/modules/module-metadata.interface.ts": [
+    "../common/interfaces/abstract.interface.ts",
+    "../common/interfaces/modules/dynamic-module.interface.ts",
+    "../common/interfaces/modules/forward-reference.interface.ts",
+    "../common/interfaces/modules/provider.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/modules/nest-module.interface.ts": [
+    "../common/interfaces/middleware/middleware-consumer.interface.ts"
+  ],
+  "../common/interfaces/modules/optional-factory-dependency.interface.ts": [
+    "../common/interfaces/modules/injection-token.interface.ts"
+  ],
+  "../common/interfaces/modules/provider.interface.ts": [
+    "../common/interfaces/modules/injection-token.interface.ts",
+    "../common/interfaces/modules/optional-factory-dependency.interface.ts",
+    "../common/interfaces/scope-options.interface.ts",
+    "../common/interfaces/type.interface.ts"
+  ],
+  "../common/interfaces/nest-application-context-options.interface.ts": [
+    "../common/services/logger.service.ts"
+  ],
+  "../common/interfaces/nest-application-context.interface.ts": [
+    "../common/enums/shutdown-signal.enum.ts",
+    "../common/interfaces/modules/index.ts",
+    "../common/interfaces/nest-application-context-options.interface.ts",
+    "../common/interfaces/shutdown-hooks-options.interface.ts",
+    "../common/interfaces/type.interface.ts",
+    "../common/services/logger.service.ts"
+  ],
+  "../common/interfaces/nest-application-options.interface.ts": [
+    "../common/interfaces/external/cors-options.interface.ts",
+    "../common/interfaces/external/https-options.interface.ts",
+    "../common/interfaces/http/cookie-options.interface.ts",
+    "../common/interfaces/nest-application-context-options.interface.ts",
+    "../common/interfaces/router-options.interface.ts"
+  ],
+  "../common/interfaces/nest-application.interface.ts": [
+    "../common/interfaces/features/can-activate.interface.ts",
+    "../common/interfaces/features/nest-interceptor.interface.ts",
+    "../common/interfaces/global-prefix-options.interface.ts",
+    "../common/interfaces/http/csrf-protection-options.interface.ts",
+    "../common/interfaces/http/http-server.interface.ts",
+    "../common/interfaces/http/security-headers-options.interface.ts",
+    "../common/interfaces/index.ts",
+    "../common/interfaces/nest-application-context.interface.ts",
+    "../common/interfaces/version-options.interface.ts",
+    "../common/interfaces/websockets/web-socket-adapter.interface.ts"
+  ],
+  "../common/interfaces/nest-microservice.interface.ts": [
+    "../common/interfaces/exceptions/exception-filter.interface.ts",
+    "../common/interfaces/features/can-activate.interface.ts",
+    "../common/interfaces/features/nest-interceptor.interface.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/interfaces/microservices/pre-request-hook.interface.ts",
+    "../common/interfaces/microservices/transport-server.interface.ts",
+    "../common/interfaces/nest-application-context.interface.ts",
+    "../common/interfaces/websockets/web-socket-adapter.interface.ts"
+  ],
+  "../common/interfaces/router-options.interface.ts": [],
+  "../common/interfaces/scope-options.interface.ts": [],
+  "../common/interfaces/shutdown-hooks-options.interface.ts": [],
+  "../common/interfaces/type.interface.ts": [],
+  "../common/interfaces/version-options.interface.ts": [
+    "../common/enums/version-type.enum.ts"
+  ],
+  "../common/interfaces/websockets/web-socket-adapter.interface.ts": [],
+  "../common/module-utils/configurable-module.builder.ts": [
+    "../common/interfaces/index.ts",
+    "../common/module-utils/constants.ts",
+    "../common/module-utils/interfaces/index.ts",
+    "../common/module-utils/utils/index.ts",
+    "../common/services/logger.service.ts",
+    "../common/utils/random-string-generator.util.ts"
+  ],
+  "../common/module-utils/constants.ts": [],
+  "../common/module-utils/index.ts": [
+    "../common/module-utils/configurable-module.builder.ts",
+    "../common/module-utils/interfaces/index.ts"
+  ],
+  "../common/module-utils/interfaces/configurable-module-async-options.interface.ts": [
+    "../common/interfaces/index.ts",
+    "../common/module-utils/constants.ts"
+  ],
+  "../common/module-utils/interfaces/configurable-module-cls.interface.ts": [
+    "../common/interfaces/index.ts",
+    "../common/module-utils/constants.ts",
+    "../common/module-utils/interfaces/configurable-module-async-options.interface.ts"
+  ],
+  "../common/module-utils/interfaces/configurable-module-host.interface.ts": [
+    "../common/module-utils/interfaces/configurable-module-async-options.interface.ts",
+    "../common/module-utils/interfaces/configurable-module-cls.interface.ts"
+  ],
+  "../common/module-utils/interfaces/index.ts": [
+    "../common/module-utils/interfaces/configurable-module-async-options.interface.ts",
+    "../common/module-utils/interfaces/configurable-module-cls.interface.ts",
+    "../common/module-utils/interfaces/configurable-module-host.interface.ts"
+  ],
+  "../common/module-utils/utils/generate-options-injection-token.util.ts": [
+    "../common/utils/random-string-generator.util.ts"
+  ],
+  "../common/module-utils/utils/get-injection-providers.util.ts": [
+    "../common/interfaces/index.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/module-utils/utils/index.ts": [
+    "../common/module-utils/utils/generate-options-injection-token.util.ts",
+    "../common/module-utils/utils/get-injection-providers.util.ts"
+  ],
+  "../common/pipes/default-value.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/file/file-type.validator.ts": [
+    "../common/pipes/file/file-validator-context.interface.ts",
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/pipes/file/interfaces/index.ts",
+    "../common/services/logger.service.ts"
+  ],
+  "../common/pipes/file/file-validator-context.interface.ts": [
+    "../common/pipes/file/interfaces/index.ts"
+  ],
+  "../common/pipes/file/file-validator.interface.ts": [
+    "../common/pipes/file/interfaces/index.ts"
+  ],
+  "../common/pipes/file/index.ts": [
+    "../common/pipes/file/file-type.validator.ts",
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/pipes/file/max-file-size.validator.ts",
+    "../common/pipes/file/parse-file-options.interface.ts",
+    "../common/pipes/file/parse-file-pipe.builder.ts",
+    "../common/pipes/file/parse-file.pipe.ts"
+  ],
+  "../common/pipes/file/interfaces/file.interface.ts": [],
+  "../common/pipes/file/interfaces/index.ts": [
+    "../common/pipes/file/interfaces/file.interface.ts"
+  ],
+  "../common/pipes/file/max-file-size.validator.ts": [
+    "../common/pipes/file/file-validator-context.interface.ts",
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/pipes/file/interfaces/index.ts"
+  ],
+  "../common/pipes/file/parse-file-options.interface.ts": [
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/utils/http-error-by-code.util.ts"
+  ],
+  "../common/pipes/file/parse-file-pipe.builder.ts": [
+    "../common/pipes/file/file-type.validator.ts",
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/pipes/file/max-file-size.validator.ts",
+    "../common/pipes/file/parse-file-options.interface.ts",
+    "../common/pipes/file/parse-file.pipe.ts"
+  ],
+  "../common/pipes/file/parse-file.pipe.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/enums/index.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/pipes/file/file-validator.interface.ts",
+    "../common/pipes/file/parse-file-options.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/index.ts": [
+    "../common/pipes/default-value.pipe.ts",
+    "../common/pipes/file/index.ts",
+    "../common/pipes/parse-array.pipe.ts",
+    "../common/pipes/parse-bool.pipe.ts",
+    "../common/pipes/parse-date.pipe.ts",
+    "../common/pipes/parse-enum.pipe.ts",
+    "../common/pipes/parse-float.pipe.ts",
+    "../common/pipes/parse-int.pipe.ts",
+    "../common/pipes/parse-uuid.pipe.ts",
+    "../common/pipes/standard-schema-validation.pipe.ts",
+    "../common/pipes/validation.pipe.ts"
+  ],
+  "../common/pipes/parse-array.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/interfaces/index.ts",
+    "../common/pipes/validation.pipe.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-bool.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-date.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-enum.pipe.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/index.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-float.pipe.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/index.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-int.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/parse-uuid.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/pipes/standard-schema-validation.pipe.ts": [
+    "../common/decorators/core/injectable.decorator.ts",
+    "../common/decorators/core/optional.decorator.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/strip-proto-keys.util.ts"
+  ],
+  "../common/pipes/validation.pipe.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/decorators/index.ts",
+    "../common/enums/http-status.enum.ts",
+    "../common/exceptions/http.exception.ts",
+    "../common/interfaces/external/class-transform-options.interface.ts",
+    "../common/interfaces/external/transformer-package.interface.ts",
+    "../common/interfaces/external/validation-error.interface.ts",
+    "../common/interfaces/external/validator-options.interface.ts",
+    "../common/interfaces/external/validator-package.interface.ts",
+    "../common/interfaces/features/pipe-transform.interface.ts",
+    "../common/interfaces/type.interface.ts",
+    "../common/utils/http-error-by-code.util.ts",
+    "../common/utils/load-package.util.ts",
+    "../common/utils/shared.utils.ts",
+    "../common/utils/strip-proto-keys.util.ts"
+  ],
+  "../common/serializer/class-serializer.constants.ts": [],
+  "../common/serializer/class-serializer.interceptor.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/file-stream/index.ts",
+    "../common/interfaces/external/class-transform-options.interface.ts",
+    "../common/interfaces/external/transformer-package.interface.ts",
+    "../common/interfaces/index.ts",
+    "../common/serializer/class-serializer.constants.ts",
+    "../common/serializer/class-serializer.interfaces.ts",
+    "../common/utils/is-streaming-body.util.ts",
+    "../common/utils/load-package.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/serializer/class-serializer.interfaces.ts": [
+    "../common/interfaces/external/class-transform-options.interface.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/serializer/decorators/index.ts": [
+    "../common/serializer/decorators/serialize-options.decorator.ts"
+  ],
+  "../common/serializer/decorators/serialize-options.decorator.ts": [
+    "../common/decorators/index.ts",
+    "../common/serializer/class-serializer.constants.ts",
+    "../common/serializer/class-serializer.interfaces.ts",
+    "../common/serializer/standard-schema-serializer.interfaces.ts"
+  ],
+  "../common/serializer/index.ts": [
+    "../common/serializer/class-serializer.interceptor.ts",
+    "../common/serializer/class-serializer.interfaces.ts",
+    "../common/serializer/decorators/index.ts",
+    "../common/serializer/standard-schema-serializer.interceptor.ts",
+    "../common/serializer/standard-schema-serializer.interfaces.ts"
+  ],
+  "../common/serializer/standard-schema-serializer.interceptor.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/file-stream/index.ts",
+    "../common/interfaces/index.ts",
+    "../common/serializer/class-serializer.constants.ts",
+    "../common/serializer/standard-schema-serializer.interfaces.ts",
+    "../common/utils/is-streaming-body.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/serializer/standard-schema-serializer.interfaces.ts": [],
+  "../common/services/console-logger.service.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/services/logger.service.ts",
+    "../common/services/utils/get-env-log-levels.util.ts",
+    "../common/services/utils/is-log-level-enabled.util.ts",
+    "../common/services/utils/redact.util.ts",
+    "../common/utils/cli-colors.util.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/services/index.ts": [
+    "../common/services/console-logger.service.ts",
+    "../common/services/logger.service.ts",
+    "../common/services/utils/filter-log-levels.util.ts"
+  ],
+  "../common/services/log-levels.constant.ts": [],
+  "../common/services/logger.service.ts": [
+    "../common/decorators/core/index.ts",
+    "../common/services/console-logger.service.ts",
+    "../common/services/log-levels.constant.ts",
+    "../common/services/utils/index.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/services/utils/filter-log-levels.util.ts": [
+    "../common/services/log-levels.constant.ts",
+    "../common/services/utils/is-log-level.util.ts"
+  ],
+  "../common/services/utils/get-env-log-levels.util.ts": [
+    "../common/services/log-levels.constant.ts",
+    "../common/services/utils/filter-log-levels.util.ts",
+    "../common/services/utils/is-log-level.util.ts"
+  ],
+  "../common/services/utils/index.ts": [
+    "../common/services/utils/filter-log-levels.util.ts",
+    "../common/services/utils/is-log-level-enabled.util.ts",
+    "../common/services/utils/is-log-level.util.ts"
+  ],
+  "../common/services/utils/is-log-level-enabled.util.ts": [
+    "../common/services/logger.service.ts"
+  ],
+  "../common/services/utils/is-log-level.util.ts": [
+    "../common/services/log-levels.constant.ts"
+  ],
+  "../common/services/utils/redact.util.ts": [],
+  "../common/utils/assign-custom-metadata.util.ts": [
+    "../common/constants.ts",
+    "../common/decorators/http/route-params.decorator.ts",
+    "../common/interfaces/features/custom-route-param-factory.interface.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/utils/cli-colors.util.ts": [],
+  "../common/utils/extend-metadata.util.ts": [],
+  "../common/utils/forward-ref.util.ts": [
+    "../common/interfaces/modules/forward-reference.interface.ts"
+  ],
+  "../common/utils/http-error-by-code.util.ts": [
+    "../common/enums/index.ts",
+    "../common/exceptions/index.ts",
+    "../common/interfaces/index.ts"
+  ],
+  "../common/utils/index.ts": [
+    "../common/utils/forward-ref.util.ts",
+    "../common/utils/strip-proto-keys.util.ts"
+  ],
+  "../common/utils/is-streaming-body.util.ts": [
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/utils/load-package.util.ts": [
+    "../common/services/logger.service.ts"
+  ],
+  "../common/utils/parameter-decorator-options.util.ts": [
+    "../common/decorators/http/route-params.decorator.ts",
+    "../common/utils/shared.utils.ts"
+  ],
+  "../common/utils/random-string-generator.util.ts": [],
+  "../common/utils/shared.utils.ts": [],
+  "../common/utils/strip-proto-keys.util.ts": [],
+  "../common/utils/validate-each.util.ts": [],
+  "../common/utils/validate-module-keys.util.ts": [
+    "../common/constants.ts"
+  ],
+  "adapters/http-adapter.ts": [
+    "helpers/cookies/cookie-signer.ts",
+    "helpers/cookies/serialize-cookie.ts"
+  ],
+  "adapters/index.ts": [
+    "adapters/http-adapter.ts"
+  ],
+  "application-config.ts": [
+    "helpers/cookies/cookie-signer.ts",
+    "injector/instance-wrapper.ts",
+    "router/interfaces/exclude-route-metadata.interface.ts"
+  ],
+  "constants.ts": [],
+  "discovery/discoverable-meta-host-collection.ts": [
+    "injector/instance-wrapper.ts",
+    "injector/modules-container.ts"
+  ],
+  "discovery/discovery-module.ts": [
+    "discovery/discovery-service.ts",
+    "metadata-scanner.ts"
+  ],
+  "discovery/discovery-service.ts": [
+    "discovery/discoverable-meta-host-collection.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "injector/modules-container.ts"
+  ],
+  "discovery/index.ts": [
+    "discovery/discovery-module.ts",
+    "discovery/discovery-service.ts"
+  ],
+  "errors/exception-handler.ts": [],
+  "errors/exceptions-zone.ts": [
+    "errors/exception-handler.ts"
+  ],
+  "errors/exceptions/circular-dependency.exception.ts": [
+    "errors/exceptions/runtime.exception.ts"
+  ],
+  "errors/exceptions/index.ts": [
+    "errors/exceptions/circular-dependency.exception.ts",
+    "errors/exceptions/invalid-class-scope.exception.ts",
+    "errors/exceptions/invalid-class.exception.ts",
+    "errors/exceptions/route-conflict.exception.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "errors/exceptions/undefined-forwardref.exception.ts",
+    "errors/exceptions/unknown-element.exception.ts",
+    "errors/exceptions/unknown-export.exception.ts",
+    "errors/exceptions/unknown-module.exception.ts"
+  ],
+  "errors/exceptions/invalid-class-module.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-class-scope.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-class.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-exception-filter.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-middleware-configuration.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-middleware.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-module.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/invalid-provider.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts",
+    "injector/injector.ts"
+  ],
+  "errors/exceptions/request-scoped-create.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/request-scoped-global-enhancer.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/route-conflict.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/runtime.exception.ts": [],
+  "errors/exceptions/undefined-dependency.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts",
+    "injector/injector.ts",
+    "injector/module.ts"
+  ],
+  "errors/exceptions/undefined-forwardref.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/undefined-module-entry.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/undefined-module.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/uninstantiated-global-enhancer.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/unknown-dependencies.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts",
+    "injector/injector.ts",
+    "injector/module.ts"
+  ],
+  "errors/exceptions/unknown-element.exception.ts": [
+    "errors/exceptions/runtime.exception.ts"
+  ],
+  "errors/exceptions/unknown-export.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/exceptions/unknown-module.exception.ts": [
+    "errors/exceptions/runtime.exception.ts"
+  ],
+  "errors/exceptions/unknown-request-mapping.exception.ts": [
+    "errors/exceptions/runtime.exception.ts",
+    "errors/messages.ts"
+  ],
+  "errors/messages.ts": [
+    "injector/injector.ts",
+    "injector/module.ts"
+  ],
+  "exceptions/base-exception-filter-context.ts": [
+    "helpers/context-creator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "exceptions/base-exception-filter.ts": [
+    "adapters/index.ts",
+    "constants.ts",
+    "helpers/http-adapter-host.ts"
+  ],
+  "exceptions/exceptions-handler.ts": [
+    "errors/exceptions/invalid-exception-filter.exception.ts",
+    "exceptions/base-exception-filter.ts"
+  ],
+  "exceptions/external-exception-filter-context.ts": [
+    "application-config.ts",
+    "exceptions/base-exception-filter-context.ts",
+    "exceptions/external-exceptions-handler.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "router/router-proxy.ts"
+  ],
+  "exceptions/external-exception-filter.ts": [],
+  "exceptions/external-exceptions-handler.ts": [
+    "errors/exceptions/invalid-exception-filter.exception.ts",
+    "exceptions/external-exception-filter.ts"
+  ],
+  "exceptions/index.ts": [
+    "exceptions/base-exception-filter.ts"
+  ],
+  "guards/constants.ts": [],
+  "guards/guards-consumer.ts": [
+    "helpers/execution-context-host.ts"
+  ],
+  "guards/guards-context-creator.ts": [
+    "application-config.ts",
+    "helpers/context-creator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "guards/index.ts": [
+    "guards/constants.ts",
+    "guards/guards-consumer.ts",
+    "guards/guards-context-creator.ts"
+  ],
+  "helpers/barrier.ts": [],
+  "helpers/class-ref-registry.ts": [],
+  "helpers/context-creator.ts": [
+    "helpers/class-ref-registry.ts",
+    "injector/constants.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "helpers/context-id-factory.ts": [
+    "injector/instance-wrapper.ts",
+    "router/request/request-constants.ts"
+  ],
+  "helpers/context-utils.ts": [
+    "helpers/execution-context-host.ts"
+  ],
+  "helpers/cookies/cookie-signer.ts": [],
+  "helpers/cookies/parse-cookie-header.ts": [],
+  "helpers/cookies/request-cookies.ts": [
+    "helpers/cookies/cookie-signer.ts",
+    "helpers/cookies/parse-cookie-header.ts"
+  ],
+  "helpers/cookies/serialize-cookie.ts": [],
+  "helpers/destroy-unsent-body.ts": [
+    "router/streaming-body.ts"
+  ],
+  "helpers/execution-context-host.ts": [],
+  "helpers/external-context-creator.ts": [
+    "exceptions/external-exception-filter-context.ts",
+    "guards/constants.ts",
+    "guards/index.ts",
+    "helpers/class-ref-registry.ts",
+    "helpers/context-utils.ts",
+    "helpers/external-proxy.ts",
+    "helpers/handler-metadata-storage.ts",
+    "helpers/interfaces/external-handler-metadata.interface.ts",
+    "helpers/interfaces/params-metadata.interface.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/modules-container.ts",
+    "interceptors/index.ts",
+    "pipes/index.ts"
+  ],
+  "helpers/external-proxy.ts": [
+    "exceptions/external-exceptions-handler.ts",
+    "helpers/execution-context-host.ts"
+  ],
+  "helpers/get-class-scope.ts": [],
+  "helpers/handler-metadata-storage.ts": [
+    "helpers/context-utils.ts",
+    "injector/instance-wrapper.ts",
+    "router/sse-stream.ts",
+    "router/streaming-body.ts"
+  ],
+  "helpers/http-adapter-host.ts": [
+    "adapters/http-adapter.ts"
+  ],
+  "helpers/index.ts": [
+    "helpers/context-id-factory.ts",
+    "helpers/external-context-creator.ts",
+    "helpers/http-adapter-host.ts"
+  ],
+  "helpers/interfaces/external-handler-metadata.interface.ts": [
+    "helpers/context-utils.ts",
+    "injector/index.ts"
+  ],
+  "helpers/interfaces/index.ts": [
+    "helpers/interfaces/external-handler-metadata.interface.ts",
+    "helpers/interfaces/params-metadata.interface.ts"
+  ],
+  "helpers/interfaces/params-metadata.interface.ts": [],
+  "helpers/is-durable.ts": [],
+  "helpers/load-adapter.ts": [],
+  "helpers/messages.ts": [],
+  "helpers/optional-require.ts": [],
+  "helpers/rethrow.ts": [],
+  "helpers/router-method-factory.ts": [],
+  "helpers/safe-instance-decorator.ts": [],
+  "hooks/before-app-shutdown.hook.ts": [
+    "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "hooks/utils/get-sorted-hierarchy-levels.ts",
+    "injector/module.ts"
+  ],
+  "hooks/index.ts": [
+    "hooks/before-app-shutdown.hook.ts",
+    "hooks/on-app-bootstrap.hook.ts",
+    "hooks/on-app-shutdown.hook.ts",
+    "hooks/on-module-destroy.hook.ts",
+    "hooks/on-module-init.hook.ts"
+  ],
+  "hooks/on-app-bootstrap.hook.ts": [
+    "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "hooks/utils/get-sorted-hierarchy-levels.ts",
+    "injector/module.ts"
+  ],
+  "hooks/on-app-shutdown.hook.ts": [
+    "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "hooks/utils/get-sorted-hierarchy-levels.ts",
+    "injector/module.ts"
+  ],
+  "hooks/on-module-destroy.hook.ts": [
+    "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "hooks/utils/get-sorted-hierarchy-levels.ts",
+    "injector/module.ts"
+  ],
+  "hooks/on-module-init.hook.ts": [
+    "hooks/utils/get-instances-grouped-by-hierarchy-level.ts",
+    "hooks/utils/get-sorted-hierarchy-levels.ts",
+    "injector/module.ts"
+  ],
+  "hooks/utils/get-instances-grouped-by-hierarchy-level.ts": [
+    "injector/instance-wrapper.ts"
+  ],
+  "hooks/utils/get-sorted-hierarchy-levels.ts": [],
+  "index.ts": [
+    "adapters/index.ts",
+    "application-config.ts",
+    "constants.ts",
+    "discovery/index.ts",
+    "exceptions/index.ts",
+    "helpers/index.ts",
+    "injector/index.ts",
+    "inspector/index.ts",
+    "metadata-scanner.ts",
+    "middleware/index.ts",
+    "nest-application-context.ts",
+    "nest-application.ts",
+    "nest-factory.ts",
+    "repl/index.ts",
+    "router/index.ts",
+    "services/index.ts"
+  ],
+  "injector/abstract-instance-resolver.ts": [
+    "errors/exceptions/index.ts",
+    "injector/injector.ts",
+    "injector/instance-links-host.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "injector/compiler.ts": [
+    "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts"
+  ],
+  "injector/constants.ts": [
+    "injector/instance-wrapper.ts"
+  ],
+  "injector/container.ts": [
+    "application-config.ts",
+    "discovery/discoverable-meta-host-collection.ts",
+    "errors/exceptions/index.ts",
+    "injector/compiler.ts",
+    "injector/instance-wrapper.ts",
+    "injector/internal-core-module/internal-core-module.ts",
+    "injector/internal-providers-storage.ts",
+    "injector/module.ts",
+    "injector/modules-container.ts",
+    "injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts",
+    "injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.ts",
+    "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts",
+    "inspector/initialize-on-preview.allowlist.ts",
+    "inspector/serialized-graph.ts",
+    "router/request/request-constants.ts"
+  ],
+  "injector/helpers/is-debug-mode.util.ts": [],
+  "injector/helpers/provider-classifier.ts": [],
+  "injector/helpers/silent-logger.ts": [],
+  "injector/index.ts": [
+    "injector/container.ts",
+    "injector/inquirer/index.ts",
+    "injector/instance-wrapper.ts",
+    "injector/lazy-module-loader/lazy-module-loader.ts",
+    "injector/module-ref.ts",
+    "injector/modules-container.ts"
+  ],
+  "injector/injector.ts": [
+    "errors/exceptions/index.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "errors/exceptions/undefined-dependency.exception.ts",
+    "errors/exceptions/unknown-dependencies.exception.ts",
+    "errors/messages.ts",
+    "helpers/barrier.ts",
+    "helpers/safe-instance-decorator.ts",
+    "injector/constants.ts",
+    "injector/helpers/is-debug-mode.util.ts",
+    "injector/inquirer/index.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "injector/settlement-signal.ts"
+  ],
+  "injector/inquirer/index.ts": [
+    "injector/inquirer/inquirer-constants.ts"
+  ],
+  "injector/inquirer/inquirer-constants.ts": [],
+  "injector/inquirer/inquirer-providers.ts": [
+    "injector/inquirer/inquirer-constants.ts"
+  ],
+  "injector/instance-links-host.ts": [
+    "errors/exceptions/unknown-element.exception.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "injector/instance-loader.ts": [
+    "discovery/discoverable-meta-host-collection.ts",
+    "helpers/messages.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/internal-core-module/internal-core-module.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts"
+  ],
+  "injector/instance-wrapper.ts": [
+    "helpers/class-ref-registry.ts",
+    "helpers/get-class-scope.ts",
+    "helpers/is-durable.ts",
+    "injector/constants.ts",
+    "injector/helpers/is-debug-mode.util.ts",
+    "injector/helpers/provider-classifier.ts",
+    "injector/module.ts",
+    "injector/settlement-signal.ts",
+    "inspector/uuid-factory.ts"
+  ],
+  "injector/internal-core-module/index.ts": [
+    "injector/internal-core-module/internal-core-module.ts"
+  ],
+  "injector/internal-core-module/internal-core-module-factory.ts": [
+    "helpers/external-context-creator.ts",
+    "helpers/http-adapter-host.ts",
+    "injector/compiler.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "injector/internal-core-module/internal-core-module.ts",
+    "injector/lazy-module-loader/lazy-module-loader.ts",
+    "injector/modules-container.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/initialize-on-preview.allowlist.ts",
+    "inspector/serialized-graph.ts",
+    "interfaces/module-override.interface.ts",
+    "scanner.ts"
+  ],
+  "injector/internal-core-module/internal-core-module.ts": [
+    "injector/inquirer/inquirer-providers.ts",
+    "router/request/request-providers.ts",
+    "services/index.ts"
+  ],
+  "injector/internal-providers-storage.ts": [
+    "adapters/index.ts",
+    "helpers/http-adapter-host.ts"
+  ],
+  "injector/lazy-module-loader/lazy-module-loader-options.interface.ts": [],
+  "injector/lazy-module-loader/lazy-module-loader.ts": [
+    "injector/compiler.ts",
+    "injector/helpers/silent-logger.ts",
+    "injector/instance-loader.ts",
+    "injector/lazy-module-loader/lazy-module-loader-options.interface.ts",
+    "injector/module-ref.ts",
+    "injector/module.ts",
+    "injector/modules-container.ts",
+    "interfaces/module-override.interface.ts",
+    "scanner.ts"
+  ],
+  "injector/module-ref.ts": [
+    "errors/exceptions/request-scoped-create.exception.ts",
+    "helpers/get-class-scope.ts",
+    "helpers/is-durable.ts",
+    "injector/abstract-instance-resolver.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-links-host.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "injector/module.ts": [
+    "application-config.ts",
+    "errors/exceptions/index.ts",
+    "errors/exceptions/invalid-provider.exception.ts",
+    "helpers/context-id-factory.ts",
+    "helpers/get-class-scope.ts",
+    "helpers/is-durable.ts",
+    "helpers/safe-instance-decorator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module-ref.ts",
+    "inspector/uuid-factory.ts"
+  ],
+  "injector/modules-container.ts": [
+    "injector/module.ts"
+  ],
+  "injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts": [
+    "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts"
+  ],
+  "injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.ts": [
+    "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts"
+  ],
+  "injector/opaque-key-factory/interfaces/module-opaque-key-factory.interface.ts": [],
+  "injector/settlement-signal.ts": [],
+  "injector/topology-tree/topology-tree.ts": [
+    "injector/module.ts"
+  ],
+  "inspector/deterministic-uuid-registry.ts": [],
+  "inspector/graph-inspector.ts": [
+    "errors/exceptions/unknown-dependencies.exception.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "inspector/deterministic-uuid-registry.ts",
+    "inspector/interfaces/enhancer-metadata-cache-entry.interface.ts",
+    "inspector/interfaces/entrypoint.interface.ts",
+    "inspector/interfaces/extras.interface.ts",
+    "inspector/interfaces/node.interface.ts",
+    "inspector/partial-graph.host.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "inspector/index.ts": [
+    "inspector/graph-inspector.ts",
+    "inspector/initialize-on-preview.allowlist.ts",
+    "inspector/partial-graph.host.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "inspector/initialize-on-preview.allowlist.ts": [],
+  "inspector/interfaces/edge.interface.ts": [],
+  "inspector/interfaces/enhancer-metadata-cache-entry.interface.ts": [
+    "injector/instance-wrapper.ts"
+  ],
+  "inspector/interfaces/entrypoint.interface.ts": [],
+  "inspector/interfaces/extras.interface.ts": [],
+  "inspector/interfaces/node.interface.ts": [],
+  "inspector/interfaces/serialized-graph-json.interface.ts": [
+    "inspector/interfaces/edge.interface.ts",
+    "inspector/interfaces/entrypoint.interface.ts",
+    "inspector/interfaces/extras.interface.ts",
+    "inspector/interfaces/node.interface.ts",
+    "inspector/interfaces/serialized-graph-metadata.interface.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "inspector/interfaces/serialized-graph-metadata.interface.ts": [
+    "injector/injector.ts"
+  ],
+  "inspector/noop-graph-inspector.ts": [
+    "inspector/graph-inspector.ts"
+  ],
+  "inspector/partial-graph.host.ts": [
+    "inspector/serialized-graph.ts"
+  ],
+  "inspector/serialized-graph.ts": [
+    "application-config.ts",
+    "helpers/external-context-creator.ts",
+    "helpers/http-adapter-host.ts",
+    "injector/inquirer/inquirer-constants.ts",
+    "injector/lazy-module-loader/lazy-module-loader.ts",
+    "injector/module-ref.ts",
+    "injector/modules-container.ts",
+    "inspector/deterministic-uuid-registry.ts",
+    "inspector/interfaces/edge.interface.ts",
+    "inspector/interfaces/entrypoint.interface.ts",
+    "inspector/interfaces/extras.interface.ts",
+    "inspector/interfaces/node.interface.ts",
+    "inspector/interfaces/serialized-graph-json.interface.ts",
+    "inspector/interfaces/serialized-graph-metadata.interface.ts",
+    "router/request/request-constants.ts",
+    "services/reflector.service.ts"
+  ],
+  "inspector/uuid-factory.ts": [
+    "inspector/deterministic-uuid-registry.ts"
+  ],
+  "interceptors/index.ts": [
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts"
+  ],
+  "interceptors/interceptors-consumer.ts": [
+    "helpers/destroy-unsent-body.ts",
+    "helpers/execution-context-host.ts"
+  ],
+  "interceptors/interceptors-context-creator.ts": [
+    "application-config.ts",
+    "helpers/context-creator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "interfaces/index.ts": [
+    "interfaces/module-definition.interface.ts",
+    "interfaces/module-override.interface.ts"
+  ],
+  "interfaces/module-definition.interface.ts": [],
+  "interfaces/module-override.interface.ts": [
+    "interfaces/module-definition.interface.ts"
+  ],
+  "internal.ts": [
+    "constants.ts",
+    "errors/exceptions/index.ts",
+    "errors/exceptions/invalid-exception-filter.exception.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "exceptions/base-exception-filter-context.ts",
+    "guards/constants.ts",
+    "guards/guards-consumer.ts",
+    "guards/guards-context-creator.ts",
+    "helpers/context-utils.ts",
+    "helpers/execution-context-host.ts",
+    "helpers/handler-metadata-storage.ts",
+    "helpers/interfaces/index.ts",
+    "helpers/load-adapter.ts",
+    "helpers/optional-require.ts",
+    "helpers/router-method-factory.ts",
+    "helpers/safe-instance-decorator.ts",
+    "injector/constants.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "injector/instance-wrapper.ts",
+    "injector/internal-core-module/index.ts",
+    "injector/module.ts",
+    "inspector/index.ts",
+    "inspector/noop-graph-inspector.ts",
+    "inspector/uuid-factory.ts",
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts",
+    "interfaces/module-definition.interface.ts",
+    "interfaces/module-override.interface.ts",
+    "pipes/params-token-factory.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts",
+    "router/legacy-route-converter.ts",
+    "router/rejected-by-pipes.ts",
+    "router/request/request-constants.ts",
+    "scanner.ts"
+  ],
+  "metadata-scanner.ts": [],
+  "middleware/builder.ts": [
+    "middleware/route-info-path-extractor.ts",
+    "middleware/routes-mapper.ts",
+    "middleware/utils.ts",
+    "router/legacy-route-converter.ts",
+    "router/utils/index.ts"
+  ],
+  "middleware/container.ts": [
+    "helpers/get-class-scope.ts",
+    "helpers/is-durable.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "middleware/index.ts": [
+    "middleware/builder.ts"
+  ],
+  "middleware/middleware-module.ts": [
+    "application-config.ts",
+    "errors/exceptions/invalid-middleware.exception.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "exceptions/exceptions-handler.ts",
+    "helpers/context-id-factory.ts",
+    "helpers/execution-context-host.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/interfaces/entrypoint.interface.ts",
+    "middleware/builder.ts",
+    "middleware/container.ts",
+    "middleware/resolver.ts",
+    "middleware/route-info-path-extractor.ts",
+    "middleware/routes-mapper.ts",
+    "router/request/request-constants.ts",
+    "router/router-exception-filters.ts",
+    "router/router-proxy.ts",
+    "router/utils/index.ts"
+  ],
+  "middleware/resolver.ts": [
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "middleware/container.ts"
+  ],
+  "middleware/route-info-path-extractor.ts": [
+    "application-config.ts",
+    "middleware/utils.ts",
+    "router/interfaces/exclude-route-metadata.interface.ts",
+    "router/legacy-route-converter.ts",
+    "router/route-path-factory.ts",
+    "router/utils/index.ts"
+  ],
+  "middleware/routes-mapper.ts": [
+    "application-config.ts",
+    "injector/container.ts",
+    "injector/module.ts",
+    "metadata-scanner.ts",
+    "router/paths-explorer.ts"
+  ],
+  "middleware/utils.ts": [
+    "router/interfaces/exclude-route-metadata.interface.ts",
+    "router/legacy-route-converter.ts",
+    "router/utils/index.ts"
+  ],
+  "nest-application-context.ts": [
+    "constants.ts",
+    "errors/exceptions/index.ts",
+    "helpers/context-id-factory.ts",
+    "hooks/index.ts",
+    "injector/abstract-instance-resolver.ts",
+    "injector/compiler.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-links-host.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "nest-application.ts": [
+    "adapters/index.ts",
+    "application-config.ts",
+    "constants.ts",
+    "helpers/cookies/cookie-signer.ts",
+    "helpers/optional-require.ts",
+    "helpers/safe-instance-decorator.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "inspector/graph-inspector.ts",
+    "middleware/container.ts",
+    "middleware/middleware-module.ts",
+    "middleware/utils.ts",
+    "nest-application-context.ts",
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/resolver.interface.ts",
+    "router/route-conflict-detector.ts",
+    "router/route-specificity-sorter.ts",
+    "router/routes-resolver.ts",
+    "security/cross-origin-protection.ts",
+    "security/http-security-hook.ts",
+    "security/security-headers.ts"
+  ],
+  "nest-factory.ts": [
+    "adapters/http-adapter.ts",
+    "application-config.ts",
+    "constants.ts",
+    "errors/exceptions-zone.ts",
+    "helpers/load-adapter.ts",
+    "helpers/rethrow.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/noop-graph-inspector.ts",
+    "inspector/uuid-factory.ts",
+    "metadata-scanner.ts",
+    "nest-application-context.ts",
+    "nest-application.ts",
+    "scanner.ts"
+  ],
+  "pipes/index.ts": [
+    "pipes/params-token-factory.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts"
+  ],
+  "pipes/params-token-factory.ts": [],
+  "pipes/pipes-consumer.ts": [
+    "pipes/params-token-factory.ts"
+  ],
+  "pipes/pipes-context-creator.ts": [
+    "application-config.ts",
+    "helpers/context-creator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "repl/assign-to-object.util.ts": [],
+  "repl/constants.ts": [],
+  "repl/index.ts": [
+    "repl/repl.ts"
+  ],
+  "repl/native-functions/debug-repl-fn.ts": [
+    "repl/repl-context.ts",
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/native-functions/get-repl-fn.ts": [
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/native-functions/help-repl-fn.ts": [
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/native-functions/index.ts": [
+    "repl/native-functions/debug-repl-fn.ts",
+    "repl/native-functions/get-repl-fn.ts",
+    "repl/native-functions/help-repl-fn.ts",
+    "repl/native-functions/methods-repl-fn.ts",
+    "repl/native-functions/resolve-repl-fn.ts",
+    "repl/native-functions/select-relp-fn.ts"
+  ],
+  "repl/native-functions/methods-repl-fn.ts": [
+    "metadata-scanner.ts",
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/native-functions/resolve-repl-fn.ts": [
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/native-functions/select-relp-fn.ts": [
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/repl-context.ts": [
+    "application-config.ts",
+    "injector/index.ts",
+    "injector/internal-core-module/internal-core-module.ts",
+    "injector/module.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-function.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/repl-function.ts": [
+    "repl/repl-context.ts",
+    "repl/repl.interfaces.ts"
+  ],
+  "repl/repl-logger.ts": [
+    "nest-application.ts",
+    "router/router-explorer.ts",
+    "router/routes-resolver.ts"
+  ],
+  "repl/repl-native-commands.ts": [],
+  "repl/repl.interfaces.ts": [
+    "repl/repl-context.ts",
+    "repl/repl-function.ts"
+  ],
+  "repl/repl.ts": [
+    "nest-factory.ts",
+    "repl/assign-to-object.util.ts",
+    "repl/constants.ts",
+    "repl/repl-context.ts",
+    "repl/repl-logger.ts",
+    "repl/repl-native-commands.ts"
+  ],
+  "router/index.ts": [
+    "router/interfaces/index.ts",
+    "router/request/index.ts",
+    "router/router-module.ts"
+  ],
+  "router/interfaces/exceptions-filter.interface.ts": [
+    "exceptions/exceptions-handler.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "router/interfaces/exclude-route-metadata.interface.ts": [],
+  "router/interfaces/index.ts": [
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/route-conflict.interface.ts",
+    "router/interfaces/route-resolution-options.interface.ts",
+    "router/interfaces/routes.interface.ts"
+  ],
+  "router/interfaces/resolved-route.interface.ts": [
+    "injector/instance-wrapper.ts",
+    "router/router-proxy.ts"
+  ],
+  "router/interfaces/resolver.interface.ts": [
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/route-resolution-options.interface.ts"
+  ],
+  "router/interfaces/route-conflict.interface.ts": [
+    "router/interfaces/resolved-route.interface.ts"
+  ],
+  "router/interfaces/route-params-factory.interface.ts": [],
+  "router/interfaces/route-path-metadata.interface.ts": [],
+  "router/interfaces/route-resolution-options.interface.ts": [
+    "router/interfaces/resolved-route.interface.ts"
+  ],
+  "router/interfaces/routes.interface.ts": [],
+  "router/legacy-route-converter.ts": [],
+  "router/paths-explorer.ts": [
+    "metadata-scanner.ts",
+    "router/router-proxy.ts"
+  ],
+  "router/rejected-by-pipes.ts": [],
+  "router/request/index.ts": [
+    "router/request/request-constants.ts"
+  ],
+  "router/request/request-constants.ts": [],
+  "router/request/request-providers.ts": [
+    "router/request/request-constants.ts"
+  ],
+  "router/route-conflict-detector.ts": [
+    "errors/exceptions/route-conflict.exception.ts",
+    "errors/messages.ts",
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/route-conflict.interface.ts"
+  ],
+  "router/route-params-factory.ts": [
+    "application-config.ts",
+    "helpers/cookies/request-cookies.ts",
+    "router/interfaces/route-params-factory.interface.ts"
+  ],
+  "router/route-path-factory.ts": [
+    "application-config.ts",
+    "router/interfaces/exclude-route-metadata.interface.ts",
+    "router/interfaces/route-path-metadata.interface.ts",
+    "router/utils/index.ts"
+  ],
+  "router/route-specificity-sorter.ts": [
+    "router/interfaces/resolved-route.interface.ts",
+    "router/route-conflict-detector.ts"
+  ],
+  "router/router-exception-filters.ts": [
+    "application-config.ts",
+    "exceptions/base-exception-filter-context.ts",
+    "exceptions/exceptions-handler.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "router/router-proxy.ts"
+  ],
+  "router/router-execution-context.ts": [
+    "guards/index.ts",
+    "helpers/context-utils.ts",
+    "helpers/destroy-unsent-body.ts",
+    "helpers/execution-context-host.ts",
+    "helpers/handler-metadata-storage.ts",
+    "injector/constants.ts",
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts",
+    "router/interfaces/route-params-factory.interface.ts",
+    "router/rejected-by-pipes.ts",
+    "router/router-response-controller.ts",
+    "router/sse-stream.ts",
+    "router/streaming-body.ts"
+  ],
+  "router/router-explorer.ts": [
+    "application-config.ts",
+    "errors/exceptions/unknown-request-mapping.exception.ts",
+    "exceptions/exceptions-handler.ts",
+    "guards/index.ts",
+    "helpers/context-id-factory.ts",
+    "helpers/execution-context-host.ts",
+    "helpers/messages.ts",
+    "helpers/router-method-factory.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/interfaces/entrypoint.interface.ts",
+    "interceptors/index.ts",
+    "metadata-scanner.ts",
+    "pipes/index.ts",
+    "router/interfaces/exceptions-filter.interface.ts",
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/route-path-metadata.interface.ts",
+    "router/interfaces/route-resolution-options.interface.ts",
+    "router/paths-explorer.ts",
+    "router/request/request-constants.ts",
+    "router/route-params-factory.ts",
+    "router/route-path-factory.ts",
+    "router/router-execution-context.ts",
+    "router/router-proxy.ts"
+  ],
+  "router/router-module.ts": [
+    "injector/module.ts",
+    "injector/modules-container.ts",
+    "router/interfaces/index.ts",
+    "router/utils/index.ts"
+  ],
+  "router/router-proxy.ts": [
+    "exceptions/exceptions-handler.ts",
+    "helpers/execution-context-host.ts"
+  ],
+  "router/router-response-controller.ts": [
+    "adapters/http-adapter.ts",
+    "constants.ts",
+    "exceptions/base-exception-filter.ts",
+    "router/sse-stream.ts",
+    "router/streaming-body.ts"
+  ],
+  "router/routes-resolver.ts": [
+    "application-config.ts",
+    "helpers/messages.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "inspector/graph-inspector.ts",
+    "metadata-scanner.ts",
+    "router/interfaces/resolved-route.interface.ts",
+    "router/interfaces/resolver.interface.ts",
+    "router/interfaces/route-path-metadata.interface.ts",
+    "router/interfaces/route-resolution-options.interface.ts",
+    "router/route-path-factory.ts",
+    "router/router-exception-filters.ts",
+    "router/router-explorer.ts",
+    "router/router-proxy.ts"
+  ],
+  "router/sse-stream.ts": [],
+  "router/streaming-body.ts": [],
+  "router/utils/exclude-route.util.ts": [
+    "router/interfaces/exclude-route-metadata.interface.ts"
+  ],
+  "router/utils/flatten-route-paths.util.ts": [
+    "router/interfaces/routes.interface.ts"
+  ],
+  "router/utils/index.ts": [
+    "router/utils/exclude-route.util.ts",
+    "router/utils/flatten-route-paths.util.ts"
+  ],
+  "scanner.ts": [
+    "application-config.ts",
+    "constants.ts",
+    "errors/exceptions/circular-dependency.exception.ts",
+    "errors/exceptions/invalid-class-module.exception.ts",
+    "errors/exceptions/invalid-module.exception.ts",
+    "errors/exceptions/request-scoped-global-enhancer.exception.ts",
+    "errors/exceptions/undefined-module-entry.exception.ts",
+    "errors/exceptions/undefined-module.exception.ts",
+    "errors/exceptions/uninstantiated-global-enhancer.exception.ts",
+    "helpers/get-class-scope.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/internal-core-module/internal-core-module-factory.ts",
+    "injector/module.ts",
+    "injector/topology-tree/topology-tree.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/uuid-factory.ts",
+    "interfaces/module-definition.interface.ts",
+    "interfaces/module-override.interface.ts",
+    "metadata-scanner.ts"
+  ],
+  "security/cross-origin-protection.ts": [
+    "middleware/route-info-path-extractor.ts",
+    "middleware/utils.ts",
+    "router/interfaces/exclude-route-metadata.interface.ts",
+    "router/legacy-route-converter.ts",
+    "router/utils/index.ts"
+  ],
+  "security/http-security-hook.ts": [
+    "application-config.ts",
+    "middleware/route-info-path-extractor.ts",
+    "security/cross-origin-protection.ts",
+    "security/security-headers.ts"
+  ],
+  "security/security-headers.ts": [],
+  "services/index.ts": [
+    "services/reflector.service.ts"
+  ],
+  "services/reflector.service.ts": [],
+  "test/adapters/http-adapter-cookies.spec.ts": [
+    "helpers/cookies/cookie-signer.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/application-config.spec.ts": [
+    "application-config.ts",
+    "router/interfaces/exclude-route-metadata.interface.ts"
+  ],
+  "test/discovery/discoverable-meta-host-collection.spec.ts": [
+    "discovery/discoverable-meta-host-collection.ts",
+    "injector/instance-wrapper.ts",
+    "injector/modules-container.ts"
+  ],
+  "test/discovery/discovery-service.spec.ts": [
+    "discovery/discoverable-meta-host-collection.ts",
+    "discovery/discovery-service.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "injector/modules-container.ts"
+  ],
+  "test/errors/test/exception-handler.spec.ts": [
+    "errors/exception-handler.ts",
+    "errors/exceptions/runtime.exception.ts"
+  ],
+  "test/errors/test/exceptions-zone.spec.ts": [
+    "errors/exceptions-zone.ts"
+  ],
+  "test/errors/test/messages.spec.ts": [
+    "errors/exceptions/unknown-dependencies.exception.ts",
+    "errors/messages.ts",
+    "injector/module.ts",
+    "test/utils/string.cleaner.ts"
+  ],
+  "test/exceptions/base-exception-filter.spec.ts": [
+    "exceptions/base-exception-filter-context.ts",
+    "injector/container.ts"
+  ],
+  "test/exceptions/exceptions-handler.spec.ts": [
+    "adapters/index.ts",
+    "errors/exceptions/invalid-exception-filter.exception.ts",
+    "exceptions/exceptions-handler.ts",
+    "helpers/execution-context-host.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/exceptions/external-exception-filter-context.spec.ts": [
+    "../common/decorators/core/catch.decorator.ts",
+    "../common/decorators/core/exception-filters.decorator.ts",
+    "../common/interfaces/scope-options.interface.ts",
+    "application-config.ts",
+    "exceptions/external-exception-filter-context.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "test/exceptions/external-exceptions-handler.spec.ts": [
+    "exceptions/external-exception-filter.ts",
+    "exceptions/external-exceptions-handler.ts"
+  ],
+  "test/guards/guards-consumer.spec.ts": [
+    "guards/guards-consumer.ts"
+  ],
+  "test/guards/guards-context-creator.spec.ts": [
+    "application-config.ts",
+    "guards/guards-context-creator.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "test/helpers/application-ref-host.spec.ts": [
+    "helpers/http-adapter-host.ts"
+  ],
+  "test/helpers/barrier.spec.ts": [
+    "helpers/barrier.ts"
+  ],
+  "test/helpers/class-ref-registry.spec.ts": [
+    "helpers/class-ref-registry.ts"
+  ],
+  "test/helpers/context-id-factory.spec.ts": [
+    "helpers/context-id-factory.ts"
+  ],
+  "test/helpers/context-utils.spec.ts": [
+    "../common/constants.ts",
+    "helpers/context-utils.ts",
+    "helpers/execution-context-host.ts"
+  ],
+  "test/helpers/cookies/cookie-signer.spec.ts": [
+    "helpers/cookies/cookie-signer.ts"
+  ],
+  "test/helpers/cookies/parse-cookie-header.spec.ts": [
+    "helpers/cookies/parse-cookie-header.ts"
+  ],
+  "test/helpers/cookies/request-cookies.spec.ts": [
+    "helpers/cookies/cookie-signer.ts",
+    "helpers/cookies/request-cookies.ts"
+  ],
+  "test/helpers/cookies/serialize-cookie.spec.ts": [
+    "helpers/cookies/serialize-cookie.ts"
+  ],
+  "test/helpers/execution-context-host.spec.ts": [
+    "helpers/execution-context-host.ts"
+  ],
+  "test/helpers/external-context-creator.spec.ts": [
+    "exceptions/external-exception-filter-context.ts",
+    "guards/guards-consumer.ts",
+    "guards/guards-context-creator.ts",
+    "helpers/external-context-creator.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "injector/modules-container.ts",
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts",
+    "router/route-params-factory.ts"
+  ],
+  "test/helpers/external-proxy.spec.ts": [
+    "../common/exceptions/http.exception.ts",
+    "exceptions/external-exceptions-handler.ts",
+    "helpers/external-proxy.ts"
+  ],
+  "test/helpers/http-adapter-host.spec.ts": [
+    "helpers/http-adapter-host.ts"
+  ],
+  "test/helpers/load-adapter.spec.ts": [
+    "helpers/load-adapter.ts"
+  ],
+  "test/helpers/optional-require.spec.ts": [
+    "helpers/optional-require.ts"
+  ],
+  "test/helpers/rethrow.spec.ts": [
+    "helpers/rethrow.ts"
+  ],
+  "test/helpers/router-method-factory.spec.ts": [
+    "../common/enums/request-method.enum.ts",
+    "helpers/router-method-factory.ts"
+  ],
+  "test/helpers/safe-instance-decorator.spec.ts": [
+    "helpers/safe-instance-decorator.ts"
+  ],
+  "test/hooks/before-app-shutdown.hook.spec.ts": [
+    "hooks/before-app-shutdown.hook.ts",
+    "injector/container.ts",
+    "injector/module.ts"
+  ],
+  "test/hooks/on-app-bootstrap.hook.spec.ts": [
+    "hooks/on-app-bootstrap.hook.ts",
+    "injector/container.ts",
+    "injector/module.ts"
+  ],
+  "test/hooks/on-app-shutdown.hook.spec.ts": [
+    "hooks/on-app-shutdown.hook.ts",
+    "injector/container.ts",
+    "injector/module.ts"
+  ],
+  "test/hooks/on-module-destroy.hook.spec.ts": [
+    "hooks/on-module-destroy.hook.ts",
+    "injector/container.ts",
+    "injector/module.ts"
+  ],
+  "test/hooks/on-module-init.hook.spec.ts": [
+    "hooks/on-module-init.hook.ts",
+    "injector/container.ts",
+    "injector/module.ts"
+  ],
+  "test/injector/compiler.spec.ts": [
+    "injector/compiler.ts",
+    "injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts"
+  ],
+  "test/injector/container.spec.ts": [
+    "../common/decorators/modules/module.decorator.ts",
+    "../common/index.ts",
+    "discovery/discoverable-meta-host-collection.ts",
+    "errors/exceptions/circular-dependency.exception.ts",
+    "errors/exceptions/unknown-module.exception.ts",
+    "injector/container.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/injector/helpers/provider-classifier.spec.ts": [
+    "injector/helpers/provider-classifier.ts"
+  ],
+  "test/injector/helpers/silent-logger.spec.ts": [
+    "injector/helpers/silent-logger.ts"
+  ],
+  "test/injector/injector.spec.ts": [
+    "../common/decorators/core/inject.decorator.ts",
+    "../common/decorators/core/injectable.decorator.ts",
+    "errors/exceptions/circular-dependency.exception.ts",
+    "errors/exceptions/undefined-dependency.exception.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "injector/settlement-signal.ts"
+  ],
+  "test/injector/instance-loader.spec.ts": [
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/index.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "injector/instance-wrapper.ts",
+    "inspector/graph-inspector.ts"
+  ],
+  "test/injector/instance-wrapper.spec.ts": [
+    "helpers/class-ref-registry.ts",
+    "helpers/index.ts",
+    "injector/constants.ts",
+    "injector/instance-wrapper.ts"
+  ],
+  "test/injector/internal-core-module/internal-core-module-factory.spec.ts": [
+    "helpers/external-context-creator.ts",
+    "helpers/http-adapter-host.ts",
+    "injector/container.ts",
+    "injector/index.ts",
+    "injector/internal-core-module/internal-core-module-factory.ts",
+    "injector/internal-core-module/internal-core-module.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "test/injector/lazy-module-loader/lazy-module-loader.spec.ts": [
+    "injector/index.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "inspector/graph-inspector.ts",
+    "metadata-scanner.ts",
+    "scanner.ts"
+  ],
+  "test/injector/module-ref.spec.ts": [
+    "errors/exceptions/index.ts",
+    "errors/exceptions/request-scoped-create.exception.ts",
+    "helpers/context-id-factory.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module-ref.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts"
+  ],
+  "test/injector/module.spec.ts": [
+    "../common/decorators/modules/module.decorator.ts",
+    "../common/index.ts",
+    "errors/exceptions/invalid-provider.exception.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "errors/exceptions/unknown-element.exception.ts",
+    "errors/exceptions/unknown-export.exception.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "test/injector/modules-container.spec.ts": [
+    "injector/modules-container.ts"
+  ],
+  "test/injector/nested-transient-isolation.spec.ts": [
+    "../common/decorators/core/inject.decorator.ts",
+    "../common/decorators/core/injectable.decorator.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts"
+  ],
+  "test/injector/opaque-key-factory/by-reference-module-opaque-key-factory.spec.ts": [
+    "injector/opaque-key-factory/by-reference-module-opaque-key-factory.ts"
+  ],
+  "test/injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.spec.ts": [
+    "injector/opaque-key-factory/deep-hashed-module-opaque-key-factory.ts"
+  ],
+  "test/injector/settlement-signal.spec.ts": [
+    "injector/settlement-signal.ts"
+  ],
+  "test/injector/topology-tree/topology-tree.spec.ts": [
+    "injector/topology-tree/topology-tree.ts"
+  ],
+  "test/inspector/deterministic-uuid-registry.spec.ts": [
+    "inspector/deterministic-uuid-registry.ts"
+  ],
+  "test/inspector/graph-inspector.spec.ts": [
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/interfaces/enhancer-metadata-cache-entry.interface.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "test/inspector/noop-graph-inspector.spec.ts": [
+    "inspector/noop-graph-inspector.ts"
+  ],
+  "test/inspector/partial-graph.host.spec.ts": [
+    "inspector/partial-graph.host.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "test/inspector/serialized-graph.spec.ts": [
+    "application-config.ts",
+    "inspector/interfaces/edge.interface.ts",
+    "inspector/interfaces/node.interface.ts",
+    "inspector/serialized-graph.ts"
+  ],
+  "test/inspector/uuid-factory.spec.ts": [
+    "inspector/deterministic-uuid-registry.ts",
+    "inspector/uuid-factory.ts"
+  ],
+  "test/interceptors/interceptors-consumer.spec.ts": [
+    "interceptors/interceptors-consumer.ts"
+  ],
+  "test/interceptors/interceptors-context-creator.spec.ts": [
+    "application-config.ts",
+    "injector/instance-wrapper.ts",
+    "interceptors/interceptors-context-creator.ts"
+  ],
+  "test/metadata-scanner.spec.ts": [
+    "metadata-scanner.ts"
+  ],
+  "test/middleware/builder.spec.ts": [
+    "../common/index.ts",
+    "../common/interfaces/index.ts",
+    "application-config.ts",
+    "injector/container.ts",
+    "middleware/builder.ts",
+    "middleware/route-info-path-extractor.ts",
+    "middleware/routes-mapper.ts",
+    "middleware/utils.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/middleware/container.spec.ts": [
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/enums/request-method.enum.ts",
+    "../common/index.ts",
+    "../common/interfaces/middleware/middleware-configuration.interface.ts",
+    "../common/interfaces/middleware/nest-middleware.interface.ts",
+    "injector/index.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "middleware/container.ts"
+  ],
+  "test/middleware/middleware-module.spec.ts": [
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/enums/request-method.enum.ts",
+    "../common/interfaces/middleware/nest-middleware.interface.ts",
+    "application-config.ts",
+    "errors/exceptions/invalid-middleware.exception.ts",
+    "errors/exceptions/runtime.exception.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "injector/module.ts",
+    "inspector/graph-inspector.ts",
+    "middleware/builder.ts",
+    "middleware/container.ts",
+    "middleware/middleware-module.ts",
+    "middleware/utils.ts",
+    "router/router-exception-filters.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/middleware/resolver.spec.ts": [
+    "../common/index.ts",
+    "../common/interfaces/middleware/nest-middleware.interface.ts",
+    "injector/index.ts",
+    "injector/injector.ts",
+    "middleware/container.ts",
+    "middleware/resolver.ts"
+  ],
+  "test/middleware/route-info-path-extractor.spec.ts": [
+    "middleware/route-info-path-extractor.ts"
+  ],
+  "test/middleware/routes-mapper.spec.ts": [
+    "../common/constants.ts",
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/enums/request-method.enum.ts",
+    "../common/index.ts",
+    "../common/interfaces/index.ts",
+    "application-config.ts",
+    "injector/container.ts",
+    "injector/module.ts",
+    "middleware/routes-mapper.ts"
+  ],
+  "test/middleware/utils.spec.ts": [
+    "middleware/utils.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/nest-application-context.spec.ts": [
+    "helpers/context-id-factory.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-loader.ts",
+    "inspector/graph-inspector.ts",
+    "nest-application-context.ts"
+  ],
+  "test/nest-application.spec.ts": [
+    "application-config.ts",
+    "constants.ts",
+    "helpers/cookies/cookie-signer.ts",
+    "injector/container.ts",
+    "inspector/graph-inspector.ts",
+    "middleware/utils.ts",
+    "nest-application.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/nest-factory.spec.ts": [
+    "nest-factory.ts"
+  ],
+  "test/pipes/params-token-factory.spec.ts": [
+    "../common/enums/route-paramtypes.enum.ts",
+    "pipes/params-token-factory.ts"
+  ],
+  "test/pipes/pipes-consumer.spec.ts": [
+    "../common/enums/route-paramtypes.enum.ts",
+    "pipes/pipes-consumer.ts"
+  ],
+  "test/pipes/pipes-context-creator.spec.ts": [
+    "application-config.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "pipes/pipes-context-creator.ts"
+  ],
+  "test/repl/assign-to-object.util.spec.ts": [
+    "repl/assign-to-object.util.ts"
+  ],
+  "test/repl/native-functions/debug-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/native-functions/get-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/native-functions/help-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/native-functions/methods-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/native-functions/resolve-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/native-functions/select-repl-fn.spec.ts": [
+    "injector/container.ts",
+    "repl/native-functions/index.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/repl-context.spec.ts": [
+    "injector/container.ts",
+    "repl/repl-context.ts"
+  ],
+  "test/repl/repl-logger.spec.ts": [
+    "repl/repl-logger.ts"
+  ],
+  "test/router/legacy-route-converter.spec.ts": [
+    "router/legacy-route-converter.ts"
+  ],
+  "test/router/paths-explorer.spec.ts": [
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/enums/request-method.enum.ts",
+    "metadata-scanner.ts",
+    "router/paths-explorer.ts"
+  ],
+  "test/router/rejected-by-pipes-copies.spec.ts": [],
+  "test/router/route-conflict-detector.spec.ts": [
+    "errors/exceptions/route-conflict.exception.ts",
+    "router/interfaces/resolved-route.interface.ts",
+    "router/route-conflict-detector.ts"
+  ],
+  "test/router/route-params-factory.spec.ts": [
+    "../common/enums/route-paramtypes.enum.ts",
+    "application-config.ts",
+    "helpers/cookies/cookie-signer.ts",
+    "router/route-params-factory.ts"
+  ],
+  "test/router/route-path-factory.spec.ts": [
+    "application-config.ts",
+    "middleware/utils.ts",
+    "router/interfaces/route-path-metadata.interface.ts",
+    "router/route-path-factory.ts"
+  ],
+  "test/router/route-specificity-sorter.spec.ts": [
+    "router/interfaces/resolved-route.interface.ts",
+    "router/route-specificity-sorter.ts"
+  ],
+  "test/router/router-exception-filters.spec.ts": [
+    "../common/decorators/core/catch.decorator.ts",
+    "../common/decorators/core/exception-filters.decorator.ts",
+    "../common/interfaces/scope-options.interface.ts",
+    "application-config.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "router/router-exception-filters.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/router-execution-context.spec.ts": [
+    "../common/constants.ts",
+    "../common/decorators/http/sse.decorator.ts",
+    "../common/enums/route-paramtypes.enum.ts",
+    "../common/index.ts",
+    "adapters/index.ts",
+    "application-config.ts",
+    "guards/constants.ts",
+    "guards/guards-consumer.ts",
+    "guards/guards-context-creator.ts",
+    "helpers/handler-metadata-storage.ts",
+    "injector/container.ts",
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts",
+    "router/rejected-by-pipes.ts",
+    "router/route-params-factory.ts",
+    "router/router-execution-context.ts",
+    "router/sse-stream.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/router-explorer.spec.ts": [
+    "../common/constants.ts",
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "../common/enums/request-method.enum.ts",
+    "../common/enums/version-type.enum.ts",
+    "../common/exceptions/not-found.exception.ts",
+    "application-config.ts",
+    "errors/exceptions/unknown-request-mapping.exception.ts",
+    "helpers/execution-context-host.ts",
+    "injector/constants.ts",
+    "injector/container.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "inspector/graph-inspector.ts",
+    "metadata-scanner.ts",
+    "router/interfaces/route-path-metadata.interface.ts",
+    "router/route-path-factory.ts",
+    "router/router-exception-filters.ts",
+    "router/router-explorer.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/router-module.spec.ts": [
+    "injector/index.ts",
+    "injector/module.ts",
+    "router/interfaces/index.ts",
+    "router/router-module.ts"
+  ],
+  "test/router/router-proxy.spec.ts": [
+    "../common/exceptions/http.exception.ts",
+    "exceptions/exceptions-handler.ts",
+    "helpers/execution-context-host.ts",
+    "router/router-proxy.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/router-response-controller.spec.ts": [
+    "../common/index.ts",
+    "interceptors/interceptors-consumer.ts",
+    "router/router-response-controller.ts",
+    "router/sse-stream.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/routes-resolver.spec.ts": [
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/http/request-mapping.decorator.ts",
+    "application-config.ts",
+    "injector/index.ts",
+    "injector/injector.ts",
+    "injector/instance-wrapper.ts",
+    "inspector/graph-inspector.ts",
+    "inspector/serialized-graph.ts",
+    "middleware/utils.ts",
+    "router/routes-resolver.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/sse-options-older-common.spec.ts": [
+    "../common/decorators/http/sse.decorator.ts",
+    "application-config.ts",
+    "guards/guards-consumer.ts",
+    "guards/guards-context-creator.ts",
+    "helpers/handler-metadata-storage.ts",
+    "injector/container.ts",
+    "interceptors/interceptors-consumer.ts",
+    "interceptors/interceptors-context-creator.ts",
+    "pipes/pipes-consumer.ts",
+    "pipes/pipes-context-creator.ts",
+    "router/route-params-factory.ts",
+    "router/router-execution-context.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/router/sse-stream.spec.ts": [
+    "router/sse-stream.ts"
+  ],
+  "test/router/streaming-body.spec.ts": [
+    "../common/utils/is-streaming-body.util.ts",
+    "router/streaming-body.ts"
+  ],
+  "test/router/utils/flat-routes.spec.ts": [
+    "router/utils/index.ts"
+  ],
+  "test/scanner.spec.ts": [
+    "../common/constants.ts",
+    "../common/decorators/core/controller.decorator.ts",
+    "../common/decorators/core/use-guards.decorator.ts",
+    "../common/decorators/modules/module.decorator.ts",
+    "../common/interfaces/index.ts",
+    "application-config.ts",
+    "constants.ts",
+    "errors/exceptions/invalid-class-module.exception.ts",
+    "errors/exceptions/invalid-module.exception.ts",
+    "errors/exceptions/request-scoped-global-enhancer.exception.ts",
+    "errors/exceptions/undefined-module.exception.ts",
+    "errors/exceptions/uninstantiated-global-enhancer.exception.ts",
+    "injector/container.ts",
+    "injector/instance-wrapper.ts",
+    "inspector/graph-inspector.ts",
+    "interfaces/module-override.interface.ts",
+    "metadata-scanner.ts",
+    "scanner.ts"
+  ],
+  "test/scope/transient-scope.spec.ts": [],
+  "test/security/cross-origin-protection.spec.ts": [
+    "application-config.ts",
+    "middleware/route-info-path-extractor.ts",
+    "middleware/utils.ts",
+    "security/cross-origin-protection.ts",
+    "test/utils/noop-adapter.ts"
+  ],
+  "test/security/security-headers.spec.ts": [
+    "security/security-headers.ts"
+  ],
+  "test/services/reflector.service.spec.ts": [
+    "services/reflector.service.ts"
+  ],
+  "test/utils/noop-adapter.ts": [
+    "adapters/index.ts"
+  ],
+  "test/utils/string.cleaner.ts": []
+}

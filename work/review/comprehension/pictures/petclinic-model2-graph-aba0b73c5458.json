@@ -1,0 +1,909 @@
+{
+  "id": "packed",
+  "components": [
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g0",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,176)"
+          },
+          "labels": [
+            {
+              "text": "PetClinicApplication.java",
+              "width": 147.9140625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n0",
+              "width": 153,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g1",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,191)"
+          },
+          "labels": [
+            {
+              "text": "PetClinicRuntimeHints.java",
+              "width": 162.4453125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n1",
+              "width": 169,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g2",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,163)"
+          },
+          "labels": [
+            {
+              "text": "model/BaseEntity.java",
+              "width": 134.619140625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n2",
+              "width": 94,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g3",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,177)"
+          },
+          "labels": [
+            {
+              "text": "model/NamedEntity.java",
+              "width": 148.41796875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "width": 109,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g4",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,140)"
+          },
+          "labels": [
+            {
+              "text": "model/Person.java",
+              "width": 111.1171875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n4",
+              "width": 69,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g5",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,138)"
+          },
+          "labels": [
+            {
+              "text": "owner/Owner.java",
+              "width": 109.259765625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n5",
+              "width": 67,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g8",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,118)"
+          },
+          "labels": [
+            {
+              "text": "owner/Pet.java",
+              "width": 89.40234375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n8",
+              "width": 48,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g10",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,147)"
+          },
+          "labels": [
+            {
+              "text": "owner/PetType.java",
+              "width": 118.833984375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n10",
+              "width": 77,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g14",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,124)"
+          },
+          "labels": [
+            {
+              "text": "owner/Visit.java",
+              "width": 95.912109375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n14",
+              "width": 52,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g20",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,136)"
+          },
+          "labels": [
+            {
+              "text": "vet/Specialty.java",
+              "width": 107.232421875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n20",
+              "width": 84,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g21",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,101)"
+          },
+          "labels": [
+            {
+              "text": "vet/Vet.java",
+              "width": 72.486328125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n21",
+              "width": 48,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g24",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,107)"
+          },
+          "labels": [
+            {
+              "text": "vet/Vets.java",
+              "width": 78.73828125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n24",
+              "width": 53,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "sources": [
+            "n3"
+          ],
+          "targets": [
+            "n2"
+          ]
+        },
+        {
+          "id": "e1",
+          "sources": [
+            "n4"
+          ],
+          "targets": [
+            "n2"
+          ]
+        },
+        {
+          "id": "e2",
+          "sources": [
+            "n5"
+          ],
+          "targets": [
+            "n4"
+          ]
+        },
+        {
+          "id": "e3",
+          "sources": [
+            "n5"
+          ],
+          "targets": [
+            "n8"
+          ]
+        },
+        {
+          "id": "e5",
+          "sources": [
+            "n8"
+          ],
+          "targets": [
+            "n3"
+          ]
+        },
+        {
+          "id": "e6",
+          "sources": [
+            "n8"
+          ],
+          "targets": [
+            "n10"
+          ]
+        },
+        {
+          "id": "e7",
+          "sources": [
+            "n8"
+          ],
+          "targets": [
+            "n14"
+          ]
+        },
+        {
+          "id": "e10",
+          "sources": [
+            "n10"
+          ],
+          "targets": [
+            "n3"
+          ]
+        },
+        {
+          "id": "e12",
+          "sources": [
+            "n14"
+          ],
+          "targets": [
+            "n2"
+          ]
+        },
+        {
+          "id": "e14",
+          "sources": [
+            "n20"
+          ],
+          "targets": [
+            "n3"
+          ]
+        },
+        {
+          "id": "e15",
+          "sources": [
+            "n21"
+          ],
+          "targets": [
+            "n4"
+          ]
+        },
+        {
+          "id": "e16",
+          "sources": [
+            "n21"
+          ],
+          "targets": [
+            "n20"
+          ]
+        },
+        {
+          "id": "e18",
+          "sources": [
+            "n24"
+          ],
+          "targets": [
+            "n21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g6",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,197)"
+          },
+          "labels": [
+            {
+              "text": "owner/OwnerController.java",
+              "width": 168.55078125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n6",
+              "width": 131,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g7",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,202)"
+          },
+          "labels": [
+            {
+              "text": "owner/OwnerRepository.java",
+              "width": 173.607421875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n7",
+              "width": 137,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g9",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,177)"
+          },
+          "labels": [
+            {
+              "text": "owner/PetController.java",
+              "width": 148.693359375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n9",
+              "width": 110,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g11",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,207)"
+          },
+          "labels": [
+            {
+              "text": "owner/PetTypeFormatter.java",
+              "width": 178.78125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n11",
+              "width": 142,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g12",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,212)"
+          },
+          "labels": [
+            {
+              "text": "owner/PetTypeRepository.java",
+              "width": 183.181640625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n12",
+              "width": 147,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g15",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,184)"
+          },
+          "labels": [
+            {
+              "text": "owner/VisitController.java",
+              "width": 155.203125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n15",
+              "width": 117,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e4",
+          "sources": [
+            "n6"
+          ],
+          "targets": [
+            "n7"
+          ]
+        },
+        {
+          "id": "e8",
+          "sources": [
+            "n9"
+          ],
+          "targets": [
+            "n7"
+          ]
+        },
+        {
+          "id": "e9",
+          "sources": [
+            "n9"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e11",
+          "sources": [
+            "n11"
+          ],
+          "targets": [
+            "n12"
+          ]
+        },
+        {
+          "id": "e13",
+          "sources": [
+            "n15"
+          ],
+          "targets": [
+            "n7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g13",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,172)"
+          },
+          "labels": [
+            {
+              "text": "owner/PetValidator.java",
+              "width": 143.583984375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n13",
+              "width": 104,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g16",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,224)"
+          },
+          "labels": [
+            {
+              "text": "system/CacheConfiguration.java",
+              "width": 195.08203125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n16",
+              "width": 153,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g17",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,199)"
+          },
+          "labels": [
+            {
+              "text": "system/CrashController.java",
+              "width": 170.197265625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n17",
+              "width": 126,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g18",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,213)"
+          },
+          "labels": [
+            {
+              "text": "system/WebConfiguration.java",
+              "width": 184.62890625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n18",
+              "width": 142,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g19",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,220)"
+          },
+          "labels": [
+            {
+              "text": "system/WelcomeController.java",
+              "width": 191.267578125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n19",
+              "width": 149,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "UP",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g22",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,160)"
+          },
+          "labels": [
+            {
+              "text": "vet/VetController.java",
+              "width": 131.77734375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n22",
+              "width": 111,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g23",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(40,165)"
+          },
+          "labels": [
+            {
+              "text": "vet/VetRepository.java",
+              "width": 136.833984375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n23",
+              "width": 116,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e17",
+          "sources": [
+            "n22"
+          ],
+          "targets": [
+            "n23"
+          ]
+        }
+      ]
+    }
+  ]
+}

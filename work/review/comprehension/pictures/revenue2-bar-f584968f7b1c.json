@@ -1,0 +1,46 @@
+{
+  "diagram": "bar",
+  "spec": {
+    "title": "Revenue by region, this year (EUR million)",
+    "width": 1200,
+    "height": 360,
+    "categories": [
+      "Germany",
+      "France",
+      "UK",
+      "Netherlands",
+      "Spain",
+      "Italy",
+      "Nordics",
+      "Poland",
+      "Switzerland",
+      "Austria",
+      "Belg+Lux",
+      "Ireland",
+      "Portugal",
+      "Czech+Slovak"
+    ],
+    "series": [
+      {
+        "name": "Revenue",
+        "values": [
+          41.2,
+          33.8,
+          31.5,
+          18.9,
+          15.1,
+          14.7,
+          12.2,
+          9.8,
+          8.6,
+          6.1,
+          5.9,
+          4.4,
+          3.2,
+          2.7
+        ]
+      }
+    ],
+    "unit": "M"
+  }
+}

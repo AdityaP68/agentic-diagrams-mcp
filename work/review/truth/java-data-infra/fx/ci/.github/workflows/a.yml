@@ -1,0 +1,6 @@
+on: push
+jobs:
+  b: {runs-on: x, steps: [{run: a}]}
+  a: {runs-on: x, needs: [b], steps: [{uses: ./.github/workflows/r.yml}]}
+  c: {needs: a, uses: ./.github/workflows/r.yml}
+  d: {needs: [zzz], runs-on: x}

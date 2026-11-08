@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Shopper (web, mobile app)", width=2.7917, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="shop"];
+  n1 [label="Store picker (handheld app)", width=2.8750, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="pick"];
+  n2 [label="Support agent (back-office web)", width=3.2500, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="sup"];
+  n3 [label="FreshCart platform", width=2.0417, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="fc"];
+  n4 [label="Payment provider", width=1.9583, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="pay"];
+  n5 [label="Delivery partner", width=1.8194, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="del"];
+  n6 [label="Loyalty program", width=1.8333, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="loy"];
+  n7 [label="Store inventory system (stores'\nIT)", width=3.1806, height=0.6944, fillcolor="#e0f2fe", color="#334155", tooltip="inv"];
+  n8 [label="Email and push notification\nservice", width=2.8056, height=0.6944, fillcolor="#e0f2fe", color="#334155", tooltip="notif"];
+  n0 -> n3 [label="place and track orders"];
+  n1 -> n3 [label="pick lists / substitutions"];
+  n2 -> n3 [label="handle cases"];
+  n3 -> n4 [label="charge, refund (card)"];
+  n3 -> n5 [label="book slots, hand over orders"];
+  n5 -> n3 [label="delivery status"];
+  n3 -> n6 [label="award points"];
+  n3 -> n7 [label="poll stock every 5 min"];
+  n3 -> n8 [label="order updates"];
+}

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "bar-wrong-keys",
+  "tool": "render_diagram",
+  "ok": false,
+  "err": "MCP error -32602: Input validation error: Invalid arguments for tool render_diagram: Invalid option: expected one of \"sequence\"|\"fishbone\"|\"swot\"|\"venn\"|\"comparison-matrix\"|\"timeline\"|\"railroad\"|\"two-by-two\"|\"pyramid\"|\"layer-stack\"|\"cycle\"|\"gantt\"|\"bar\"|\"line\"|\"area\"|\"scatter\"|\"pie\"|\"donut\"|\"histogram\"|\"boxplot\"|\"heatmap\"|\"radar\"|\"waterfall\"|\"chart-funnel\"|\"chart-treemap\"|\"chart-sunburst\"|\"sankey\"",
+  "ms": 19,
+  "argBytes": 66,
+  "textChars": 416,
+  "files": [],
+  "pngs": [],
+  "text": "MCP error -32602: Input validation error: Invalid arguments for tool render_diagram: Invalid option: expected one of \"sequence\"|\"fishbone\"|\"swot\"|\"venn\"|\"comparison-matrix\"|\"timeline\"|\"railroad\"|\"two-by-two\"|\"pyramid\"|\"layer-stack\"|\"cycle\"|\"gantt\"|\"bar\"|\"line\"|\"area\"|\"scatter\"|\"pie\"|\"donut\"|\"histogram\"|\"boxplot\"|\"heatmap\"|\"radar\"|\"waterfall\"|\"chart-funnel\"|\"chart-treemap\"|\"chart-sunburst\"|\"sankey\"|\"chord\" at kind"
+ },
+ {
+  "id": "pie-wrong-keys",
+  "tool": "render_diagram",
+  "ok": false,
+  "err": "MCP error -32602: Input validation error: Invalid arguments for tool render_diagram: Invalid option: expected one of \"sequence\"|\"fishbone\"|\"swot\"|\"venn\"|\"comparison-matrix\"|\"timeline\"|\"railroad\"|\"two-by-two\"|\"pyramid\"|\"layer-stack\"|\"cycle\"|\"gantt\"|\"bar\"|\"line\"|\"area\"|\"scatter\"|\"pie\"|\"donut\"|\"histogram\"|\"boxplot\"|\"heatmap\"|\"radar\"|\"waterfall\"|\"chart-funnel\"|\"chart-treemap\"|\"chart-sunburst\"|\"sankey\"",
+  "ms": 3,
+  "argBytes": 40,
+  "textChars": 416,
+  "files": [],
+  "pngs": [],
+  "text": "MCP error -32602: Input validation error: Invalid arguments for tool render_diagram: Invalid option: expected one of \"sequence\"|\"fishbone\"|\"swot\"|\"venn\"|\"comparison-matrix\"|\"timeline\"|\"railroad\"|\"two-by-two\"|\"pyramid\"|\"layer-stack\"|\"cycle\"|\"gantt\"|\"bar\"|\"line\"|\"area\"|\"scatter\"|\"pie\"|\"donut\"|\"histogram\"|\"boxplot\"|\"heatmap\"|\"radar\"|\"waterfall\"|\"chart-funnel\"|\"chart-treemap\"|\"chart-sunburst\"|\"sankey\"|\"chord\" at kind"
+ },
+ {
+  "id": "edge-style-key",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at edges[0]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[0]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[0]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"}]}}",
+  "ms": 21,
+  "argBytes": 150,
+  "textChars": 355,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at edges[0]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[0]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[0]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"}]}}"
+ },
+ {
+  "id": "group-node-collision",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at groups[0].id: group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"path\":\"groups[0].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"iss",
+  "ms": 27,
+  "argBytes": 154,
+  "textChars": 629,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at groups[0].id: group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"path\":\"groups[0].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"issues\":[{\"path\":\"groups[0].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\"}]}}"
+ },
+ {
+  "id": "oversized-graph",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 2233,
+  "argBytes": 29699,
+  "textChars": 588,
+  "files": [
+   "graph-73c6885fc655.dot",
+   "graph-73c6885fc655.svg"
+  ],
+  "pngs": [
+   {
+    "file": "graph-73c6885fc655.png",
+    "w": 1341,
+    "h": 4000
+   }
+  ],
+  "stats": {
+   "nodes": 300,
+   "edges": 600,
+   "groups": 0,
+   "unresolved": 0,
+   "pngWidth": 1341,
+   "pngHeight": 4000,
+   "durationMs": 2213
+  },
+  "text": "{\"engine\":\"graphviz\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/cost/out/graph-73c6885fc655.svg\",\"bytes\":368483},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/cost/out/graph-73c6885fc655.dot\",\"bytes\":42307},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/cost/out/graph-73c6885fc655.png\",\"bytes\":846653}],\"stats\":{\"nodes\":300,\"edges\":600,\"groups\":0,\"unresolved\":0,\"pngWidth\":1341,\"pngHeight\":4000,\"durationMs\":2213}}"
+ },
+ {
+  "id": "wrong-rankdir",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "MCP error -32602: Input validation error: Invalid arguments for tool render_graph: Invalid option: expected one of \"TB\"|\"LR\"|\"BT\"|\"RL\" at rankdir",
+  "ms": 2,
+  "argBytes": 109,
+  "textChars": 145,
+  "files": [],
+  "pngs": [],
+  "text": "MCP error -32602: Input validation error: Invalid arguments for tool render_graph: Invalid option: expected one of \"TB\"|\"LR\"|\"BT\"|\"RL\" at rankdir"
+ },
+ {
+  "id": "calls-no-entry",
+  "tool": "analyze_calls",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"mode \\\"forward\\\" needs an entry\",\"path\":\"entry\",\"expected\":\"path#Class.method, Class.method or a function name\"}}",
+  "ms": 5,
+  "argBytes": 38,
+  "textChars": 157,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"mode \\\"forward\\\" needs an entry\",\"path\":\"entry\",\"expected\":\"path#Class.method, Class.method or a function name\"}}"
+ }
+]

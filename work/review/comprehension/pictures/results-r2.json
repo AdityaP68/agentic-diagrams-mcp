@@ -1,0 +1,92 @@
+[
+ {
+  "id": "auth-grocery-context/engineer",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 343,
+  "argBytes": 1239,
+  "textChars": 657,
+  "files": [
+   "grocery-eng-graph-4327ca047a18.dot",
+   "grocery-eng-graph-4327ca047a18.svg"
+  ],
+  "pngs": [
+   {
+    "file": "grocery-eng-graph-4327ca047a18.png",
+    "w": 1371,
+    "h": 493
+   }
+  ],
+  "stats": {
+   "nodes": 9,
+   "edges": 9,
+   "groups": 0,
+   "unresolved": 0,
+   "pngWidth": 1371,
+   "pngHeight": 493,
+   "durationMs": 336
+  },
+  "text": "{\"engine\":\"graphviz\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-eng-graph-4327ca047a18.svg\",\"bytes\":11776},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-eng-graph-4327ca047a18.dot\",\"bytes\":1902},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-eng-graph-4327ca047a18.png\",\"bytes\":69791}],\"stats\":{\"nodes\":9,\"edges\":9,\"groups\":0,\"unresolved\":0,\"pngWidth\":1371,\"pngHeight\":493,\"durationMs\":336}}"
+ },
+ {
+  "id": "auth-purchase-approval",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 551,
+  "argBytes": 1661,
+  "textChars": 645,
+  "files": [
+   "approval-graph-0b518250149b.json",
+   "approval-graph-0b518250149b.svg"
+  ],
+  "pngs": [
+   {
+    "file": "approval-graph-0b518250149b.png",
+    "w": 2294,
+    "h": 344
+   }
+  ],
+  "stats": {
+   "nodes": 11,
+   "edges": 13,
+   "groups": 4,
+   "unresolved": 0,
+   "pngWidth": 2294,
+   "pngHeight": 344,
+   "durationMs": 550
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval-graph-0b518250149b.svg\",\"bytes\":8213},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval-graph-0b518250149b.json\",\"bytes\":5626},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval-graph-0b518250149b.png\",\"bytes\":62054}],\"stats\":{\"nodes\":11,\"edges\":13,\"groups\":4,\"unresolved\":0,\"pngWidth\":2294,\"pngHeight\":344,\"durationMs\":550}}"
+ },
+ {
+  "id": "auth-event-mesh",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 552,
+  "argBytes": 1766,
+  "textChars": 651,
+  "files": [
+   "event-mesh-graph-1eb19d68d57c.json",
+   "event-mesh-graph-1eb19d68d57c.svg"
+  ],
+  "pngs": [
+   {
+    "file": "event-mesh-graph-1eb19d68d57c.png",
+    "w": 1323,
+    "h": 435
+   }
+  ],
+  "stats": {
+   "nodes": 16,
+   "edges": 23,
+   "groups": 2,
+   "unresolved": 0,
+   "pngWidth": 1323,
+   "pngHeight": 435,
+   "durationMs": 551
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/event-mesh-graph-1eb19d68d57c.svg\",\"bytes\":9309},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/event-mesh-graph-1eb19d68d57c.json\",\"bytes\":5583},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/event-mesh-graph-1eb19d68d57c.png\",\"bytes\":58670}],\"stats\":{\"nodes\":16,\"edges\":23,\"groups\":2,\"unresolved\":0,\"pngWidth\":1323,\"pngHeight\":435,\"durationMs\":551}}"
+ }
+]

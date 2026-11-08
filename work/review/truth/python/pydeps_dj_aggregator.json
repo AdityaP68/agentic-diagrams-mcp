@@ -1,0 +1,614 @@
+{
+    "__main__": {
+        "bacon": 0,
+        "imports": [
+            "aggregator",
+            "aggregator.admin",
+            "aggregator.context_processors",
+            "aggregator.feeds",
+            "aggregator.forms",
+            "aggregator.management",
+            "aggregator.management.commands",
+            "aggregator.management.commands.send_pending_approval_email",
+            "aggregator.management.commands.update_subscriptions",
+            "aggregator.models",
+            "aggregator.tests",
+            "aggregator.urls",
+            "aggregator.utils",
+            "aggregator.views"
+        ],
+        "name": "__main__",
+        "path": null
+    },
+    "accounts": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "name": "accounts",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/__init__.py"
+    },
+    "accounts.forms": {
+        "bacon": 5,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "imports": [
+            "accounts.models"
+        ],
+        "name": "accounts.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/forms.py"
+    },
+    "accounts.models": {
+        "bacon": 5,
+        "imported_by": [
+            "accounts.forms",
+            "accounts.views"
+        ],
+        "name": "accounts.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/models.py"
+    },
+    "accounts.views": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "accounts.forms",
+            "accounts.models",
+            "tracdb",
+            "tracdb.stats"
+        ],
+        "name": "accounts.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/accounts/views.py"
+    },
+    "aggregator": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "aggregator.tests",
+            "aggregator.urls",
+            "djangoproject.urls.www"
+        ],
+        "name": "aggregator",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/__init__.py"
+    },
+    "aggregator.admin": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.admin",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/admin.py"
+    },
+    "aggregator.context_processors": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "aggregator.context_processors",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/context_processors.py"
+    },
+    "aggregator.feeds": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "aggregator.tests",
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/feeds.py"
+    },
+    "aggregator.forms": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "aggregator.tests",
+            "aggregator.views"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/forms.py"
+    },
+    "aggregator.management": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "aggregator.management",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/management/__init__.py"
+    },
+    "aggregator.management.commands": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "aggregator.management.commands",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/management/commands/__init__.py"
+    },
+    "aggregator.management.commands.send_pending_approval_email": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.management.commands.send_pending_approval_email",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/management/commands/send_pending_approval_email.py"
+    },
+    "aggregator.management.commands.update_subscriptions": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "aggregator.models"
+        ],
+        "name": "aggregator.management.commands.update_subscriptions",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/management/commands/update_subscriptions.py"
+    },
+    "aggregator.models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "aggregator.admin",
+            "aggregator.feeds",
+            "aggregator.forms",
+            "aggregator.management.commands.send_pending_approval_email",
+            "aggregator.management.commands.update_subscriptions",
+            "aggregator.tests",
+            "aggregator.views"
+        ],
+        "name": "aggregator.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/models.py"
+    },
+    "aggregator.tests": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "aggregator",
+            "aggregator.feeds",
+            "aggregator.forms",
+            "aggregator.models",
+            "docs",
+            "docs.models",
+            "releases",
+            "releases.models"
+        ],
+        "name": "aggregator.tests",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/tests.py"
+    },
+    "aggregator.urls": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "aggregator",
+            "aggregator.views"
+        ],
+        "name": "aggregator.urls",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/urls.py"
+    },
+    "aggregator.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "aggregator.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/utils.py"
+    },
+    "aggregator.views": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "aggregator.urls"
+        ],
+        "imports": [
+            "aggregator.forms",
+            "aggregator.models"
+        ],
+        "name": "aggregator.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/aggregator/views.py"
+    },
+    "blog": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "foundation.models"
+        ],
+        "name": "blog",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/__init__.py"
+    },
+    "blog.feeds": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "blog.models"
+        ],
+        "name": "blog.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/feeds.py"
+    },
+    "blog.models": {
+        "bacon": 5,
+        "imported_by": [
+            "blog.feeds",
+            "blog.sitemaps",
+            "foundation.models"
+        ],
+        "name": "blog.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/models.py"
+    },
+    "blog.sitemaps": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "blog.models"
+        ],
+        "name": "blog.sitemaps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/blog/sitemaps.py"
+    },
+    "contact": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "fundraising.views"
+        ],
+        "name": "contact",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/__init__.py"
+    },
+    "contact.forms": {
+        "bacon": 5,
+        "imported_by": [
+            "contact.views",
+            "fundraising.views"
+        ],
+        "imports": [
+            "fundraising",
+            "fundraising.sponsor_programs"
+        ],
+        "name": "contact.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/forms.py"
+    },
+    "contact.views": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "contact.forms",
+            "fundraising",
+            "fundraising.sponsor_programs"
+        ],
+        "name": "contact.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/contact/views.py"
+    },
+    "djangoproject": {
+        "bacon": 3,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "docs.models",
+            "fundraising.models",
+            "members.models"
+        ],
+        "name": "djangoproject",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/__init__.py"
+    },
+    "djangoproject.sitemaps": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "fundraising",
+            "fundraising.sponsorship"
+        ],
+        "name": "djangoproject.sitemaps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/sitemaps.py"
+    },
+    "djangoproject.thumbnails": {
+        "bacon": 6,
+        "imported_by": [
+            "fundraising.models",
+            "members.models"
+        ],
+        "name": "djangoproject.thumbnails",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/thumbnails.py"
+    },
+    "djangoproject.urls": {
+        "bacon": 3,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "djangoproject.urls",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/urls/__init__.py"
+    },
+    "djangoproject.urls.www": {
+        "bacon": 3,
+        "imported_by": [
+            "docs.models"
+        ],
+        "imports": [
+            "accounts",
+            "accounts.views",
+            "aggregator",
+            "aggregator.feeds",
+            "blog",
+            "blog.feeds",
+            "blog.sitemaps",
+            "contact",
+            "contact.views",
+            "djangoproject",
+            "djangoproject.sitemaps",
+            "foundation",
+            "foundation.feeds",
+            "foundation.views",
+            "fundraising",
+            "fundraising.views"
+        ],
+        "name": "djangoproject.urls.www",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/djangoproject/urls/www.py"
+    },
+    "docs": {
+        "bacon": 2,
+        "imported_by": [
+            "aggregator.tests",
+            "docs.models"
+        ],
+        "name": "docs",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/__init__.py"
+    },
+    "docs.models": {
+        "bacon": 2,
+        "imported_by": [
+            "aggregator.tests"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.urls",
+            "djangoproject.urls.www",
+            "docs",
+            "docs.search",
+            "docs.utils",
+            "releases",
+            "releases.models"
+        ],
+        "name": "docs.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/models.py"
+    },
+    "docs.search": {
+        "bacon": 3,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "docs.search",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/search.py"
+    },
+    "docs.utils": {
+        "bacon": 3,
+        "imported_by": [
+            "docs.models"
+        ],
+        "name": "docs.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/docs/utils.py"
+    },
+    "foundation": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www",
+            "foundation.views"
+        ],
+        "name": "foundation",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/__init__.py"
+    },
+    "foundation.feeds": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "foundation.models"
+        ],
+        "name": "foundation.feeds",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/feeds.py"
+    },
+    "foundation.models": {
+        "bacon": 5,
+        "imported_by": [
+            "foundation.feeds",
+            "foundation.views"
+        ],
+        "imports": [
+            "blog",
+            "blog.models"
+        ],
+        "name": "foundation.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/models.py"
+    },
+    "foundation.views": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "foundation",
+            "foundation.models"
+        ],
+        "name": "foundation.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/foundation/views.py"
+    },
+    "fundraising": {
+        "bacon": 4,
+        "imported_by": [
+            "contact.forms",
+            "contact.views",
+            "djangoproject.sitemaps",
+            "djangoproject.urls.www"
+        ],
+        "name": "fundraising",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/__init__.py"
+    },
+    "fundraising.forms": {
+        "bacon": 5,
+        "imported_by": [
+            "fundraising.views"
+        ],
+        "imports": [
+            "fundraising.models"
+        ],
+        "name": "fundraising.forms",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/forms.py"
+    },
+    "fundraising.models": {
+        "bacon": 5,
+        "imported_by": [
+            "fundraising.forms",
+            "fundraising.views"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.thumbnails"
+        ],
+        "name": "fundraising.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/models.py"
+    },
+    "fundraising.sponsor_programs": {
+        "bacon": 5,
+        "imported_by": [
+            "contact.forms",
+            "contact.views",
+            "fundraising.views"
+        ],
+        "name": "fundraising.sponsor_programs",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/sponsor_programs.py"
+    },
+    "fundraising.sponsorship": {
+        "bacon": 5,
+        "imported_by": [
+            "djangoproject.sitemaps",
+            "fundraising.views"
+        ],
+        "name": "fundraising.sponsorship",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/sponsorship.py"
+    },
+    "fundraising.views": {
+        "bacon": 4,
+        "imported_by": [
+            "djangoproject.urls.www"
+        ],
+        "imports": [
+            "contact",
+            "contact.forms",
+            "fundraising.forms",
+            "fundraising.models",
+            "fundraising.sponsor_programs",
+            "fundraising.sponsorship",
+            "members",
+            "members.models"
+        ],
+        "name": "fundraising.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/fundraising/views.py"
+    },
+    "members": {
+        "bacon": 5,
+        "imported_by": [
+            "fundraising.views"
+        ],
+        "name": "members",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/members/__init__.py"
+    },
+    "members.models": {
+        "bacon": 5,
+        "imported_by": [
+            "fundraising.views"
+        ],
+        "imports": [
+            "djangoproject",
+            "djangoproject.thumbnails"
+        ],
+        "name": "members.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/members/models.py"
+    },
+    "releases": {
+        "bacon": 2,
+        "imported_by": [
+            "aggregator.tests",
+            "docs.models"
+        ],
+        "name": "releases",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/__init__.py"
+    },
+    "releases.models": {
+        "bacon": 2,
+        "imported_by": [
+            "aggregator.tests",
+            "docs.models"
+        ],
+        "imports": [
+            "releases.utils"
+        ],
+        "name": "releases.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/models.py"
+    },
+    "releases.utils": {
+        "bacon": 3,
+        "imported_by": [
+            "releases.models"
+        ],
+        "name": "releases.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/utils.py"
+    },
+    "tracdb": {
+        "bacon": 5,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "name": "tracdb",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/__init__.py"
+    },
+    "tracdb.models": {
+        "bacon": 6,
+        "imported_by": [
+            "tracdb.stats"
+        ],
+        "imports": [
+            "tracdb.tractime"
+        ],
+        "name": "tracdb.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/models.py"
+    },
+    "tracdb.stats": {
+        "bacon": 5,
+        "imported_by": [
+            "accounts.views"
+        ],
+        "imports": [
+            "tracdb.models"
+        ],
+        "name": "tracdb.stats",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/stats.py"
+    },
+    "tracdb.tractime": {
+        "bacon": 7,
+        "imported_by": [
+            "tracdb.models"
+        ],
+        "name": "tracdb.tractime",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/tracdb/tractime.py"
+    }
+}

@@ -1,0 +1,462 @@
+[
+{
+"source": "docs_src/app_testing/tutorial003_py310.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs_src/body_nested_models/tutorial008_py310.py",
+"target": "ext:pydantic",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "docs_src/custom_response/tutorial007_py310.py",
+"target": "fastapi/responses.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "docs_src/events/tutorial001_py310.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs_src/header_params/tutorial001_py310.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs_src/pydantic_v1_in_v2/tutorial004_an_py310.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs_src/query_params_str_validations/tutorial015_an_py310.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "docs_src/response_model/tutorial001_01_py310.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "docs_src/security/tutorial005_an_py310.py",
+"target": "ext:pydantic",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 13
+}
+},
+{
+"source": "docs_src/sql_databases/tutorial002_an_py310.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "fastapi/applications.py",
+"target": "ext:os",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "fastapi/encoders.py",
+"target": "ext:pydantic_extra_types",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 45
+}
+},
+{
+"source": "fastapi/params.py",
+"target": "fastapi/datastructures.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 17
+}
+},
+{
+"source": "fastapi/sse.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "scripts/docs.py",
+"target": "ext:logging",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "scripts/tests/test_translation_fixer/test_code_blocks/test_code_blocks_mermaid.py",
+"target": "ext:typer",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "tests/main.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "tests/test_body_alias_choices.py",
+"target": "ext:inline_snapshot",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "tests/test_dependency_contextmanager.py",
+"target": "ext:json",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_duplicate_models_openapi.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "tests/test_frontend.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "tests/test_list_bytes_file_order_preserved_issue_14811.py",
+"target": "ext:anyio",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+},
+{
+"source": "tests/test_orjson_response_class.py",
+"target": "fastapi/responses.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+},
+{
+"source": "tests/test_repeated_dependency_schema.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_request_params/test_field_options.py",
+"target": "ext:pytest",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "tests/test_request_params/test_header/test_optional_list.py",
+"target": "ext:pytest",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "tests/test_response_model_as_return_annotation.py",
+"target": "fastapi/exceptions.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "tests/test_schema_ref_pydantic_v2.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_security_http_bearer_description.py",
+"target": "fastapi/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_security_scopes.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "tests/test_strict_content_type_nested.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "tests/test_telemetry/test_data.py",
+"target": "unresolved:opentelemetry.proto.collector.logs.v1.logs_service_pb2",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 324
+},
+"unresolved": true,
+"reason": "module is not found in the project package it names"
+},
+{
+"source": "tests/test_telemetry/test_native_integrations.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 13
+}
+},
+{
+"source": "tests/test_tutorial/test_additional_responses/test_tutorial001.py",
+"target": "ext:inline_snapshot",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 2
+}
+},
+{
+"source": "tests/test_tutorial/test_body/test_tutorial002.py",
+"target": "ext:inline_snapshot",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "tests/test_tutorial/test_body_nested_models/test_tutorial006.py",
+"target": "unresolved:non-literal-python-import",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 18
+},
+"unresolved": true,
+"reason": "importlib.import_module()/__import__() with a non-literal argument"
+},
+{
+"source": "tests/test_tutorial/test_custom_request_and_route/test_tutorial001.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "tests/test_tutorial/test_dataclasses/test_tutorial003.py",
+"target": "unresolved:non-literal-python-import",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 17
+},
+"unresolved": true,
+"reason": "importlib.import_module()/__import__() with a non-literal argument"
+},
+{
+"source": "tests/test_tutorial/test_encoder/test_tutorial001.py",
+"target": "ext:pytest",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "tests/test_tutorial/test_handling_errors/test_tutorial001.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_tutorial/test_middleware/test_tutorial001.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_tutorial/test_path_operation_configurations/test_tutorial005.py",
+"target": "tests/utils.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "tests/test_tutorial/test_python_types/test_tutorial011.py",
+"target": "tests/utils.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "tests/test_tutorial/test_query_params_str_validations/test_tutorial005.py",
+"target": "ext:pytest",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "tests/test_tutorial/test_request_files/test_tutorial001_03.py",
+"target": "ext:inline_snapshot",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "tests/test_tutorial/test_response_headers/test_tutorial002.py",
+"target": "fastapi/testclient.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "tests/test_tutorial/test_schema_extra_example/test_tutorial003.py",
+"target": "tests/utils.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "tests/test_tutorial/test_server_sent_events/test_tutorial002.py",
+"target": "unresolved:non-literal-python-import",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 15
+},
+"unresolved": true,
+"reason": "importlib.import_module()/__import__() with a non-literal argument"
+},
+{
+"source": "tests/test_tutorial/test_stream_json_lines/test_tutorial001.py",
+"target": "unresolved:non-literal-python-import",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 16
+},
+"unresolved": true,
+"reason": "importlib.import_module()/__import__() with a non-literal argument"
+},
+{
+"source": "tests/test_union_form_normalization.py",
+"target": "ext:inline_snapshot",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+}
+]

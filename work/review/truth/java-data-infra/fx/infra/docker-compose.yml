@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx
+    depends_on: [api, db]
+    links: ["cache:redis"]
+    volumes: ["data:/d"]
+    networks: [front]
+  api:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment: {DB_HOST: db}
+  db:
+    image: postgres
+  cache:
+    extends: {service: db}
+  worker:
+    image: ${WORKER_IMAGE:-w}
+    depends_on: [ghost]
+volumes: {data: {}}
+networks: {front: {}}

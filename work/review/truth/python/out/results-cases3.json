@@ -1,0 +1,148 @@
+[
+ {
+  "id": "call-flask-src",
+  "tool": "analyze_calls",
+  "ok": true,
+  "err": "",
+  "ms": 513,
+  "argBytes": 77,
+  "textChars": 870,
+  "files": [
+   "call-flask-src-calls-04d7a8702f40.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 555,
+   "edges": 702,
+   "functions": 359,
+   "files": 24,
+   "callSites": {
+    "total": 1176,
+    "resolved": 220,
+    "external": 314,
+    "unresolved": 360,
+    "skipped": {
+     "builtin": 274,
+     "nested": 8,
+     "selfCtor": 0
+    }
+   },
+   "unresolved": {
+    "nodes": 179,
+    "edges": 503,
+    "byReason": {
+     "ambiguous": 4,
+     "computed-callee": 42,
+     "dynamic-receiver": 275,
+     "external-package": 314,
+     "not-found": 39
+    }
+   },
+   "externals": 39,
+   "byLanguage": {
+    "Python": 376
+   }
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"nodes\":555,\"edges\":702,\"functions\":359,\"files\":24,\"callSites\":{\"total\":1176,\"resolved\":220,\"external\":314,\"unresolved\":360,\"skipped\":{\"builtin\":274,\"nested\":8,\"selfCtor\":0}},\"unresolved\":{\"nodes\":179,\"edges\":503,\"byReason\":{\"ambiguous\":4,\"computed-callee\":42,\"dynamic-receiver\":275,\"external-package\":314,\"not-found\":39}},\"externals\":39,\"byLanguage\":{\"Python\":376}},\"files\":{\"discovered\":26,\"sources\":24,\"analyzed\":24,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"call-flask-src-calls-04d7a8702f40.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/call-flask-src-calls-04d7a8702f40.json\",\"bytes\":240616},\"truncated\":[],\"durationMs\":504}"
+ },
+ {
+  "id": "typ-flask-src",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 453,
+  "argBytes": 76,
+  "textChars": 815,
+  "files": [
+   "typ-flask-src-types-f1f496566288.json"
+  ],
+  "pngs": [],
+  "truncated": [
+   "members"
+  ],
+  "summary": {
+   "nodes": 71,
+   "edges": 74,
+   "types": 52,
+   "files": 24,
+   "byKind": {
+    "class": 51,
+    "protocol": 1
+   },
+   "byLanguage": {
+    "Python": 52
+   },
+   "edgesByKind": {
+    "association": 25,
+    "extends": 49
+   },
+   "members": {
+    "fields": 167,
+    "methods": 257,
+    "dropped": 30
+   },
+   "unresolved": {
+    "nodes": 19,
+    "edges": 21,
+    "byReason": {
+     "external-package": 15,
+     "not-found": 6
+    }
+   },
+   "externals": 15
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"nodes\":71,\"edges\":74,\"types\":52,\"files\":24,\"byKind\":{\"class\":51,\"protocol\":1},\"byLanguage\":{\"Python\":52},\"edgesByKind\":{\"association\":25,\"extends\":49},\"members\":{\"fields\":167,\"methods\":257,\"dropped\":30},\"unresolved\":{\"nodes\":19,\"edges\":21,\"byReason\":{\"external-package\":15,\"not-found\":6}},\"externals\":15},\"files\":{\"discovered\":26,\"sources\":24,\"analyzed\":24,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"typ-flask-src-types-f1f496566288.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/typ-flask-src-types-f1f496566288.json\",\"bytes\":45416},\"truncated\":[\"members\"],\"durationMs\":446}"
+ },
+ {
+  "id": "call-fwd-wsgi",
+  "tool": "analyze_calls",
+  "ok": true,
+  "err": "",
+  "ms": 376,
+  "argBytes": 128,
+  "textChars": 918,
+  "files": [
+   "call-fwd-wsgi-calls-5f851ee9e22c.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 36,
+   "edges": 47,
+   "functions": 20,
+   "files": 24,
+   "callSites": {
+    "total": 1176,
+    "resolved": 220,
+    "external": 314,
+    "unresolved": 360,
+    "skipped": {
+     "builtin": 274,
+     "nested": 8,
+     "selfCtor": 0
+    }
+   },
+   "unresolved": {
+    "nodes": 16,
+    "edges": 23,
+    "byReason": {
+     "ambiguous": 4,
+     "computed-callee": 42,
+     "dynamic-receiver": 275,
+     "external-package": 314,
+     "not-found": 39
+    }
+   },
+   "externals": 4,
+   "byLanguage": {
+    "Python": 20
+   },
+   "entry": {
+    "id": "fn:flask/app.py#Flask.wsgi_app",
+    "count": 1
+   }
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"nodes\":36,\"edges\":47,\"functions\":20,\"files\":24,\"callSites\":{\"total\":1176,\"resolved\":220,\"external\":314,\"unresolved\":360,\"skipped\":{\"builtin\":274,\"nested\":8,\"selfCtor\":0}},\"unresolved\":{\"nodes\":16,\"edges\":23,\"byReason\":{\"ambiguous\":4,\"computed-callee\":42,\"dynamic-receiver\":275,\"external-package\":314,\"not-found\":39}},\"externals\":4,\"byLanguage\":{\"Python\":20},\"entry\":{\"id\":\"fn:flask/app.py#Flask.wsgi_app\",\"count\":1}},\"files\":{\"discovered\":26,\"sources\":24,\"analyzed\":24,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"call-fwd-wsgi-calls-5f851ee9e22c.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/call-fwd-wsgi-calls-5f851ee9e22c.json\",\"bytes\":15171},\"truncated\":[],\"durationMs\":373}"
+ }
+]

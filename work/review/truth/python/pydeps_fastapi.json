@@ -1,0 +1,877 @@
+{
+    "__main__": {
+        "bacon": 0,
+        "imports": [
+            "fastapi",
+            "fastapi.__main__",
+            "fastapi._compat",
+            "fastapi._compat.shared",
+            "fastapi._compat.v2",
+            "fastapi.applications",
+            "fastapi.background",
+            "fastapi.cli",
+            "fastapi.concurrency",
+            "fastapi.datastructures",
+            "fastapi.dependencies",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.exception_handlers",
+            "fastapi.exceptions",
+            "fastapi.logger",
+            "fastapi.middleware",
+            "fastapi.middleware.asyncexitstack",
+            "fastapi.middleware.cors",
+            "fastapi.middleware.gzip",
+            "fastapi.middleware.httpsredirect",
+            "fastapi.middleware.trustedhost",
+            "fastapi.middleware.wsgi",
+            "fastapi.openapi",
+            "fastapi.openapi.constants",
+            "fastapi.openapi.docs",
+            "fastapi.openapi.models",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.requests",
+            "fastapi.responses",
+            "fastapi.routing",
+            "fastapi.security",
+            "fastapi.security.api_key",
+            "fastapi.security.base",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url",
+            "fastapi.security.utils",
+            "fastapi.sse",
+            "fastapi.staticfiles",
+            "fastapi.telemetry",
+            "fastapi.telemetry._api",
+            "fastapi.telemetry._asgi",
+            "fastapi.telemetry._runtime",
+            "fastapi.templating",
+            "fastapi.testclient",
+            "fastapi.types",
+            "fastapi.utils",
+            "fastapi.websockets"
+        ],
+        "name": "__main__",
+        "path": null
+    },
+    "fastapi": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.__main__",
+            "fastapi._compat.shared",
+            "fastapi._compat.v2",
+            "fastapi.applications",
+            "fastapi.background",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.exception_handlers",
+            "fastapi.openapi.docs",
+            "fastapi.openapi.models",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.responses",
+            "fastapi.routing",
+            "fastapi.security.api_key",
+            "fastapi.security.base",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url",
+            "fastapi.telemetry._api",
+            "fastapi.telemetry._asgi",
+            "fastapi.telemetry._runtime",
+            "fastapi.utils"
+        ],
+        "imports": [
+            "fastapi.applications",
+            "fastapi.background",
+            "fastapi.datastructures",
+            "fastapi.exceptions",
+            "fastapi.param_functions",
+            "fastapi.requests",
+            "fastapi.responses",
+            "fastapi.routing",
+            "fastapi.websockets"
+        ],
+        "name": "fastapi",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/__init__.py"
+    },
+    "fastapi.__main__": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.cli"
+        ],
+        "name": "fastapi.__main__",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/__main__.py"
+    },
+    "fastapi._compat": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat.v2",
+            "fastapi.datastructures",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.openapi.models",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.routing",
+            "fastapi.utils"
+        ],
+        "imports": [
+            "fastapi._compat.shared",
+            "fastapi._compat.v2"
+        ],
+        "name": "fastapi._compat",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/_compat/__init__.py"
+    },
+    "fastapi._compat.shared": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat",
+            "fastapi._compat.v2"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.types"
+        ],
+        "name": "fastapi._compat.shared",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/_compat/shared.py"
+    },
+    "fastapi._compat.v2": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat",
+            "fastapi.datastructures",
+            "fastapi.utils"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi._compat.shared",
+            "fastapi.openapi",
+            "fastapi.openapi.constants",
+            "fastapi.params",
+            "fastapi.types"
+        ],
+        "name": "fastapi._compat.v2",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/_compat/v2.py"
+    },
+    "fastapi.applications": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.datastructures",
+            "fastapi.exception_handlers",
+            "fastapi.exceptions",
+            "fastapi.middleware",
+            "fastapi.middleware.asyncexitstack",
+            "fastapi.openapi",
+            "fastapi.openapi.docs",
+            "fastapi.openapi.utils",
+            "fastapi.params",
+            "fastapi.routing",
+            "fastapi.telemetry",
+            "fastapi.telemetry._asgi",
+            "fastapi.telemetry._runtime",
+            "fastapi.types",
+            "fastapi.utils"
+        ],
+        "name": "fastapi.applications",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/applications.py"
+    },
+    "fastapi.background": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.dependencies.utils"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.telemetry",
+            "fastapi.telemetry._api"
+        ],
+        "name": "fastapi.background",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/background.py"
+    },
+    "fastapi.cli": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.__main__"
+        ],
+        "name": "fastapi.cli",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/cli.py"
+    },
+    "fastapi.concurrency": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.utils"
+        ],
+        "name": "fastapi.concurrency",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/concurrency.py"
+    },
+    "fastapi.datastructures": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.applications",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.routing",
+            "fastapi.utils"
+        ],
+        "imports": [
+            "fastapi._compat",
+            "fastapi._compat.v2"
+        ],
+        "name": "fastapi.datastructures",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/datastructures.py"
+    },
+    "fastapi.dependencies": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.utils",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "name": "fastapi.dependencies",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/dependencies/__init__.py"
+    },
+    "fastapi.dependencies.models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.utils",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.security",
+            "fastapi.security.base",
+            "fastapi.types"
+        ],
+        "name": "fastapi.dependencies.models",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/dependencies/models.py"
+    },
+    "fastapi.dependencies.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.background",
+            "fastapi.concurrency",
+            "fastapi.dependencies",
+            "fastapi.dependencies.models",
+            "fastapi.exceptions",
+            "fastapi.logger",
+            "fastapi.params",
+            "fastapi.security",
+            "fastapi.security.oauth2",
+            "fastapi.types",
+            "fastapi.utils"
+        ],
+        "name": "fastapi.dependencies.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/dependencies/utils.py"
+    },
+    "fastapi.encoders": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.exception_handlers",
+            "fastapi.openapi.docs",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.exceptions",
+            "fastapi.types"
+        ],
+        "name": "fastapi.encoders",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/encoders.py"
+    },
+    "fastapi.exception_handlers": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.encoders",
+            "fastapi.exceptions",
+            "fastapi.utils",
+            "fastapi.websockets"
+        ],
+        "name": "fastapi.exception_handlers",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/exception_handlers.py"
+    },
+    "fastapi.exceptions": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.applications",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.exception_handlers",
+            "fastapi.openapi.utils",
+            "fastapi.params",
+            "fastapi.responses",
+            "fastapi.routing",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.telemetry._api",
+            "fastapi.telemetry._runtime",
+            "fastapi.utils"
+        ],
+        "name": "fastapi.exceptions",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/exceptions.py"
+    },
+    "fastapi.logger": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.utils",
+            "fastapi.openapi.models",
+            "fastapi.telemetry._runtime"
+        ],
+        "name": "fastapi.logger",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/logger.py"
+    },
+    "fastapi.middleware": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "name": "fastapi.middleware",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/__init__.py"
+    },
+    "fastapi.middleware.asyncexitstack": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "name": "fastapi.middleware.asyncexitstack",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/asyncexitstack.py"
+    },
+    "fastapi.middleware.cors": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.middleware.cors",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/cors.py"
+    },
+    "fastapi.middleware.gzip": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.middleware.gzip",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/gzip.py"
+    },
+    "fastapi.middleware.httpsredirect": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.middleware.httpsredirect",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/httpsredirect.py"
+    },
+    "fastapi.middleware.trustedhost": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.middleware.trustedhost",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/trustedhost.py"
+    },
+    "fastapi.middleware.wsgi": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.middleware.wsgi",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/middleware/wsgi.py"
+    },
+    "fastapi.openapi": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat.v2",
+            "fastapi.applications",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.security.api_key",
+            "fastapi.security.base",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url"
+        ],
+        "name": "fastapi.openapi",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/openapi/__init__.py"
+    },
+    "fastapi.openapi.constants": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat.v2",
+            "fastapi.openapi.utils"
+        ],
+        "name": "fastapi.openapi.constants",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/openapi/constants.py"
+    },
+    "fastapi.openapi.docs": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.encoders"
+        ],
+        "name": "fastapi.openapi.docs",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/openapi/docs.py"
+    },
+    "fastapi.openapi.models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.params",
+            "fastapi.security.api_key",
+            "fastapi.security.base",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.logger"
+        ],
+        "name": "fastapi.openapi.models",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/openapi/models.py"
+    },
+    "fastapi.openapi.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.datastructures",
+            "fastapi.dependencies",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.exceptions",
+            "fastapi.openapi",
+            "fastapi.openapi.constants",
+            "fastapi.openapi.models",
+            "fastapi.params",
+            "fastapi.responses",
+            "fastapi.routing",
+            "fastapi.sse",
+            "fastapi.types",
+            "fastapi.utils"
+        ],
+        "name": "fastapi.openapi.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/openapi/utils.py"
+    },
+    "fastapi.param_functions": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.security.oauth2"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.datastructures",
+            "fastapi.openapi",
+            "fastapi.openapi.models",
+            "fastapi.params"
+        ],
+        "name": "fastapi.param_functions",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/param_functions.py"
+    },
+    "fastapi.params": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat.v2",
+            "fastapi.applications",
+            "fastapi.dependencies.utils",
+            "fastapi.openapi.utils",
+            "fastapi.param_functions",
+            "fastapi.routing"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.datastructures",
+            "fastapi.exceptions",
+            "fastapi.openapi",
+            "fastapi.openapi.models"
+        ],
+        "name": "fastapi.params",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/params.py"
+    },
+    "fastapi.requests": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi"
+        ],
+        "name": "fastapi.requests",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/requests.py"
+    },
+    "fastapi.responses": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.openapi.utils"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.exceptions",
+            "fastapi.sse"
+        ],
+        "name": "fastapi.responses",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/responses.py"
+    },
+    "fastapi.routing": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.applications",
+            "fastapi.openapi.utils",
+            "fastapi.utils"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi.datastructures",
+            "fastapi.dependencies",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.exceptions",
+            "fastapi.params",
+            "fastapi.sse",
+            "fastapi.telemetry",
+            "fastapi.telemetry._api",
+            "fastapi.types",
+            "fastapi.utils"
+        ],
+        "name": "fastapi.routing",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/routing.py"
+    },
+    "fastapi.security": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.security.api_key",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url"
+        ],
+        "imports": [
+            "fastapi.security.api_key",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url"
+        ],
+        "name": "fastapi.security",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/__init__.py"
+    },
+    "fastapi.security.api_key": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.security"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.openapi",
+            "fastapi.openapi.models",
+            "fastapi.security",
+            "fastapi.security.base"
+        ],
+        "name": "fastapi.security.api_key",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/api_key.py"
+    },
+    "fastapi.security.base": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.models",
+            "fastapi.security.api_key",
+            "fastapi.security.http",
+            "fastapi.security.oauth2",
+            "fastapi.security.open_id_connect_url"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.openapi",
+            "fastapi.openapi.models"
+        ],
+        "name": "fastapi.security.base",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/base.py"
+    },
+    "fastapi.security.http": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.security"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.exceptions",
+            "fastapi.openapi",
+            "fastapi.openapi.models",
+            "fastapi.security",
+            "fastapi.security.base",
+            "fastapi.security.utils"
+        ],
+        "name": "fastapi.security.http",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/http.py"
+    },
+    "fastapi.security.oauth2": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.dependencies.utils",
+            "fastapi.security"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.exceptions",
+            "fastapi.openapi",
+            "fastapi.openapi.models",
+            "fastapi.param_functions",
+            "fastapi.security",
+            "fastapi.security.base",
+            "fastapi.security.utils"
+        ],
+        "name": "fastapi.security.oauth2",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/oauth2.py"
+    },
+    "fastapi.security.open_id_connect_url": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.security"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.openapi",
+            "fastapi.openapi.models",
+            "fastapi.security",
+            "fastapi.security.base"
+        ],
+        "name": "fastapi.security.open_id_connect_url",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/open_id_connect_url.py"
+    },
+    "fastapi.security.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.security.http",
+            "fastapi.security.oauth2"
+        ],
+        "name": "fastapi.security.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/security/utils.py"
+    },
+    "fastapi.sse": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.openapi.utils",
+            "fastapi.responses",
+            "fastapi.routing"
+        ],
+        "name": "fastapi.sse",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/sse.py"
+    },
+    "fastapi.staticfiles": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.staticfiles",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/staticfiles.py"
+    },
+    "fastapi.telemetry": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications",
+            "fastapi.background",
+            "fastapi.routing",
+            "fastapi.telemetry._asgi",
+            "fastapi.telemetry._runtime"
+        ],
+        "imports": [
+            "fastapi.telemetry._api"
+        ],
+        "name": "fastapi.telemetry",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/telemetry/__init__.py"
+    },
+    "fastapi.telemetry._api": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.background",
+            "fastapi.routing",
+            "fastapi.telemetry",
+            "fastapi.telemetry._asgi",
+            "fastapi.telemetry._runtime"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.exceptions"
+        ],
+        "name": "fastapi.telemetry._api",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/telemetry/_api.py"
+    },
+    "fastapi.telemetry._asgi": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.telemetry",
+            "fastapi.telemetry._api"
+        ],
+        "name": "fastapi.telemetry._asgi",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/telemetry/_asgi.py"
+    },
+    "fastapi.telemetry._runtime": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi.exceptions",
+            "fastapi.logger",
+            "fastapi.telemetry",
+            "fastapi.telemetry._api"
+        ],
+        "name": "fastapi.telemetry._runtime",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/telemetry/_runtime.py"
+    },
+    "fastapi.templating": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.templating",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/templating.py"
+    },
+    "fastapi.testclient": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "fastapi.testclient",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/testclient.py"
+    },
+    "fastapi.types": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi._compat.shared",
+            "fastapi._compat.v2",
+            "fastapi.applications",
+            "fastapi.dependencies.models",
+            "fastapi.dependencies.utils",
+            "fastapi.encoders",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "name": "fastapi.types",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/types.py"
+    },
+    "fastapi.utils": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi.applications",
+            "fastapi.dependencies.utils",
+            "fastapi.exception_handlers",
+            "fastapi.openapi.utils",
+            "fastapi.routing"
+        ],
+        "imports": [
+            "fastapi",
+            "fastapi._compat",
+            "fastapi._compat.v2",
+            "fastapi.datastructures",
+            "fastapi.exceptions",
+            "fastapi.routing"
+        ],
+        "name": "fastapi.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/utils.py"
+    },
+    "fastapi.websockets": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "fastapi",
+            "fastapi.exception_handlers"
+        ],
+        "name": "fastapi.websockets",
+        "path": "/Users/adityaprakash/trial-repos/review/fastapi/fastapi/websockets.py"
+    }
+}

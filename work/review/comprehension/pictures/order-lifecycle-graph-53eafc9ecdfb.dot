@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  n0 [label="Pending", width=1.0694, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="pe"];
+  n1 [label="Paid", width=0.7222, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="pa"];
+  n2 [label="Payment failed", width=1.6944, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="pf"];
+  n3 [label="Picking", width=0.9861, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="pi"];
+  n4 [label="Ready", width=0.9028, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="re"];
+  n5 [label="Out for delivery", width=1.7500, height=0.4583, fillcolor="#ffffff", color="#334155", tooltip="od"];
+  n6 [label="Delivered (final)", width=1.7917, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="de"];
+  n7 [label="Cancelled (final)", width=1.8194, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="ca"];
+  n8 [label="Refunded (final)", width=1.7917, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="rf"];
+  n0 -> n1 [label="payment captured"];
+  n0 -> n2 [label="declined or timed out"];
+  n2 -> n0 [label="shopper retries, within 30\nmin"];
+  n2 -> n7 [label="30 min without retry\n(system)"];
+  n1 -> n3 [label="store starts picking"];
+  n3 -> n4 [label="all picked or substituted"];
+  n4 -> n5 [label="driver collects"];
+  n5 -> n6 [label="driver confirms"];
+  n1 -> n7 [label="shopper cancels (refund)"];
+  n3 -> n7 [label="shopper cancels (refund)"];
+  n7 -> n8 [label="refund completed (if\ncaptured)"];
+}

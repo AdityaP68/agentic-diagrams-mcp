@@ -1,0 +1,720 @@
+{
+ "oursOnly": [
+  "infra/index.ts#analyzeInfra -> m7a/ir.ts#Report.Report",
+  "mermaid/graph-types.ts#classDiagram -> ctor:mermaid/text.ts#Lines",
+  "mermaid/graph-types.ts#c4 -> ctor:mermaid/text.ts#Lines",
+  "mermaid/graph-types.ts#mindMap -> ctor:mermaid/text.ts#Lines",
+  "mermaid/graph-types.ts#flowchart -> ctor:mermaid/text.ts#Lines",
+  "mermaid/graph-types.ts#stateMachine -> ctor:mermaid/text.ts#Lines",
+  "mermaid/index.ts#exportMermaid -> mermaid/text.ts#Warnings.Warnings",
+  "mermaid/native-types.ts#kanban -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#quadrantChart -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#userJourney -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#gitGraph -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#sequence -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#timeline -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#gantt -> ctor:mermaid/text.ts#Lines",
+  "mermaid/native-types.ts#erDiagram -> ctor:mermaid/text.ts#Lines",
+  "mermaid/validate.ts#validateMermaid -> ctor:mermaid/validate.ts#Run",
+  "openapi/index.ts#analyzeOpenapi -> m7a/ir.ts#Report.Report",
+  "parse/extract.ts#parseFile -> ctor:parse/extract.ts#Collector",
+  "render/elk.ts#packElk -> render/elk.ts#ElkEngine.layout",
+  "schema/index.ts#analyzeSchema -> m7a/ir.ts#Report.Report",
+  "bpmn/index.ts#analyzeBpmn -> m7a/ir.ts#Report.Report",
+  "diagrams/railroad.ts#repeat -> diagrams/railroad.ts#Box.draw",
+  "ds/build/btree.ts#buildBTree -> ctor:ds/common.ts#Warnings",
+  "ds/build/graphs.ts#buildGraph -> ctor:ds/common.ts#Warnings",
+  "ds/build/graphs.ts#buildUnionFind -> ctor:ds/common.ts#Warnings",
+  "ds/build/linear.ts#buildLinear -> ctor:ds/common.ts#Warnings",
+  "ds/build/tables.ts#buildHash -> ctor:ds/common.ts#Warnings",
+  "ds/build/tables.ts#buildSkipList -> ctor:ds/common.ts#Warnings",
+  "ds/build/trees.ts#buildTree -> ctor:ds/common.ts#Warnings",
+  "fs/tree.ts#select -> ctor:fs/tree.ts#Heap",
+  "gitlog/analyze.ts#analyzeGit -> m7a/ir.ts#Report.Report",
+  "imports/resolve-js.ts#JsResolver.constructor -> imports/discover.ts#FsView.readText",
+  "imports/resolve-js.ts#JsResolver.tryFile -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-js.ts#JsResolver.resolvePath -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-js.ts#JsResolver.resolvePath -> imports/discover.ts#FsView.hasDir",
+  "imports/resolve-js.ts#JsResolver.loadConfig -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-js.ts#JsResolver.loadConfig -> imports/discover.ts#FsView.readText",
+  "imports/resolve-js.ts#JsResolver.configFor -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-py.ts#PyResolver.constructor -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-py.ts#PyResolver.lookup -> imports/discover.ts#FsView.hasFile",
+  "imports/resolve-py.ts#PyResolver.resolve -> imports/discover.ts#FsView.hasFile",
+  "ir/schema.ts#(module) -> ir/schema.ts#add",
+  "ir/schema.ts#(module) -> ir/schema.ts#depthOf",
+  "diagrams/chart-flow.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/chart-grid.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/chart-network.ts#(module) -> diagrams/chart-network.ts#topoLayers",
+  "diagrams/chart-network.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/chart-scatter.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/chart-stats.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/chart-xy.ts#(module) -> diagrams/chart-xy.ts#refine",
+  "diagrams/comparison-matrix.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/gantt.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/gantt.ts#(module) -> diagrams/common.ts#showText",
+  "diagrams/gantt.ts#(module) -> diagrams/gantt.ts#dayNumber",
+  "diagrams/gantt.ts#(module) -> diagrams/gantt.ts#at",
+  "diagrams/layer-stack.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/layer-stack.ts#(module) -> diagrams/common.ts#showText",
+  "diagrams/layer-stack.ts#(module) -> diagrams/layer-stack.ts#boxWidths",
+  "diagrams/railroad.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/railroad.ts#(module) -> diagrams/common.ts#uniqueIds",
+  "diagrams/sequence.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/sequence.ts#(module) -> diagrams/common.ts#uniqueIds",
+  "diagrams/venn.ts#(module) -> diagrams/common.ts#addIssue",
+  "diagrams/venn.ts#(module) -> diagrams/common.ts#uniqueIds"
+ ],
+ "refOnly": [
+  {
+   "outer": "fs/render/sunburst.ts#renderSunburst",
+   "inner": "fs/render/sunburst.ts#renderSunburst",
+   "callee": "fs/tree.ts#valueOf",
+   "nested": false,
+   "lines": [
+    "fs/render/sunburst.ts:47",
+    "fs/render/sunburst.ts:108"
+   ]
+  },
+  {
+   "outer": "fs/render/sunburst.ts#renderSunburst",
+   "inner": "fs/render/sunburst.ts#place",
+   "callee": "fs/tree.ts#valueOf",
+   "nested": false,
+   "lines": [
+    "fs/render/sunburst.ts:87"
+   ]
+  },
+  {
+   "outer": "fs/render/tree.ts#renderTree",
+   "inner": "fs/render/tree.ts#renderTree",
+   "callee": "fs/tree.ts#valueOf",
+   "nested": false,
+   "lines": [
+    "fs/render/tree.ts:40",
+    "fs/render/tree.ts:74"
+   ]
+  },
+  {
+   "outer": "fs/render/treemap.ts#renderTreemap",
+   "inner": "fs/render/treemap.ts#place",
+   "callee": "fs/tree.ts#valueOf",
+   "nested": false,
+   "lines": [
+    "fs/render/treemap.ts:122"
+   ]
+  },
+  {
+   "outer": "fs/render/treemap.ts#renderTreemap",
+   "inner": "fs/render/treemap.ts#renderTreemap",
+   "callee": "fs/tree.ts#valueOf",
+   "nested": false,
+   "lines": [
+    "fs/render/treemap.ts:142"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-common.ts#sectorPath",
+   "inner": "diagrams/chart-common.ts#seg",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:564",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:566",
+    "diagrams/chart-common.ts:567",
+    "diagrams/chart-common.ts:567"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/chart-xy.ts#refine",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-xy.ts:73",
+    "diagrams/chart-xy.ts:74",
+    "diagrams/chart-xy.ts:77"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-xy.ts#drawLines",
+   "inner": "diagrams/chart-xy.ts#drawLines",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-xy.ts:257",
+    "diagrams/chart-xy.ts:257",
+    "diagrams/chart-xy.ts:266",
+    "diagrams/chart-xy.ts:266"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/common.ts#addIssue",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-flow.ts:49",
+    "diagrams/chart-flow.ts:55",
+    "diagrams/chart-grid.ts:53",
+    "diagrams/chart-grid.ts:56",
+    "diagrams/chart-grid.ts:160",
+    "diagrams/chart-grid.ts:166",
+    "diagrams/chart-network.ts:51",
+    "diagrams/chart-network.ts:60",
+    "diagrams/chart-network.ts:61",
+    "diagrams/chart-network.ts:63",
+    "diagrams/chart-network.ts:65",
+    "diagrams/chart-network.ts:72",
+    "diagrams/chart-network.ts:75",
+    "diagrams/chart-network.ts:258",
+    "diagrams/chart-network.ts:261",
+    "diagrams/chart-network.ts:264",
+    "diagrams/chart-network.ts:267",
+    "diagrams/chart-scatter.ts:47",
+    "diagrams/chart-stats.ts:152",
+    "diagrams/gantt.ts:65",
+    "diagrams/gantt.ts:68",
+    "diagrams/gantt.ts:73",
+    "diagrams/gantt.ts:75",
+    "diagrams/gantt.ts:86",
+    "diagrams/comparison-matrix.ts:31",
+    "diagrams/layer-stack.ts:56",
+    "diagrams/layer-stack.ts:69",
+    "diagrams/layer-stack.ts:78",
+    "diagrams/layer-stack.ts:80",
+    "diagrams/railroad.ts:73",
+    "diagrams/sequence.ts:50",
+    "diagrams/sequence.ts:51",
+    "diagrams/sequence.ts:57",
+    "diagrams/sequence.ts:64",
+    "diagrams/venn.ts:48",
+    "diagrams/venn.ts:53",
+    "diagrams/venn.ts:54",
+    "diagrams/venn.ts:58",
+    "diagrams/venn.ts:61"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-grid.ts#renderRadar",
+   "inner": "diagrams/chart-grid.ts#renderRadar",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-grid.ts:252",
+    "diagrams/chart-grid.ts:252"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/chart-network.ts#topoLayers",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-network.ts:74"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-network.ts#renderSankey",
+   "inner": "diagrams/chart-network.ts#renderSankey",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:191",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192",
+    "diagrams/chart-network.ts:192"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-network.ts#renderChord",
+   "inner": "diagrams/chart-network.ts#arc",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-network.ts:300",
+    "diagrams/chart-network.ts:300",
+    "diagrams/chart-network.ts:300",
+    "diagrams/chart-network.ts:300"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-network.ts#renderChord",
+   "inner": "diagrams/chart-network.ts#pt",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-network.ts:302",
+    "diagrams/chart-network.ts:302"
+   ]
+  },
+  {
+   "outer": "diagrams/chart-network.ts#renderChord",
+   "inner": "diagrams/chart-network.ts#renderChord",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/chart-network.ts:312",
+    "diagrams/chart-network.ts:312",
+    "diagrams/chart-network.ts:312",
+    "diagrams/chart-network.ts:312"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/gantt.ts#dayNumber",
+   "nested": false,
+   "lines": [
+    "diagrams/gantt.ts:42",
+    "diagrams/gantt.ts:70",
+    "diagrams/gantt.ts:72"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/common.ts#showText",
+   "nested": false,
+   "lines": [
+    "diagrams/gantt.ts:68",
+    "diagrams/layer-stack.ts:59"
+   ]
+  },
+  {
+   "outer": "diagrams/layer-stack.ts#(module)",
+   "inner": "diagrams/layer-stack.ts#(module)",
+   "callee": "diagrams/common.ts#list",
+   "nested": false,
+   "lines": [
+    "diagrams/layer-stack.ts:29",
+    "diagrams/layer-stack.ts:33",
+    "diagrams/layer-stack.ts:41"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/layer-stack.ts#boxWidths",
+   "nested": false,
+   "lines": [
+    "diagrams/layer-stack.ts:68"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/common.ts#label",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:31",
+    "diagrams/railroad.ts:32"
+   ]
+  },
+  {
+   "outer": null,
+   "inner": null,
+   "callee": "diagrams/common.ts#uniqueIds",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:54",
+    "diagrams/sequence.ts:42",
+    "diagrams/venn.ts:41"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#arc",
+   "inner": "diagrams/railroad.ts#arc",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:96",
+    "diagrams/railroad.ts:96"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#leaf",
+   "inner": "diagrams/railroad.ts#leaf",
+   "callee": "diagrams/common.ts#Canvas.rect",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:107"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#leaf",
+   "inner": "diagrams/railroad.ts#leaf",
+   "callee": "diagrams/common.ts#Canvas.text",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:115"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#sequence",
+   "inner": "diagrams/railroad.ts#sequence",
+   "callee": "diagrams/common.ts#Canvas.line",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:130"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#choice",
+   "inner": "diagrams/railroad.ts#choice",
+   "callee": "diagrams/common.ts#Canvas.line",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:154",
+    "diagrams/railroad.ts:155"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#choice",
+   "inner": "diagrams/railroad.ts#choice",
+   "callee": "diagrams/common.ts#Canvas.path",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:158",
+    "diagrams/railroad.ts:159"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#choice",
+   "inner": "diagrams/railroad.ts#choice",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:158",
+    "diagrams/railroad.ts:158",
+    "diagrams/railroad.ts:158",
+    "diagrams/railroad.ts:160",
+    "diagrams/railroad.ts:160",
+    "diagrams/railroad.ts:160",
+    "diagrams/railroad.ts:160"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#repeat",
+   "inner": "diagrams/railroad.ts#repeat",
+   "callee": "diagrams/common.ts#Canvas.line",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:183",
+    "diagrams/railroad.ts:184",
+    "diagrams/railroad.ts:193",
+    "diagrams/railroad.ts:194",
+    "diagrams/railroad.ts:198"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#repeat",
+   "inner": "diagrams/railroad.ts#repeat",
+   "callee": "diagrams/common.ts#Canvas.path",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:189",
+    "diagrams/railroad.ts:190"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#repeat",
+   "inner": "diagrams/railroad.ts#repeat",
+   "callee": "render/svg.ts#n",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:189",
+    "diagrams/railroad.ts:189",
+    "diagrams/railroad.ts:189",
+    "diagrams/railroad.ts:190",
+    "diagrams/railroad.ts:190",
+    "diagrams/railroad.ts:190"
+   ]
+  },
+  {
+   "outer": "diagrams/railroad.ts#repeat",
+   "inner": "diagrams/railroad.ts#repeat",
+   "callee": "diagrams/common.ts#Canvas.arrowHead",
+   "nested": false,
+   "lines": [
+    "diagrams/railroad.ts:196",
+    "diagrams/railroad.ts:199"
+   ]
+  },
+  {
+   "outer": "render/pool.ts#withRenderSlot",
+   "inner": "render/pool.ts#withRenderSlot",
+   "callee": "worker-slots.ts#SlotPool.hold",
+   "nested": false,
+   "lines": [
+    "render/pool.ts:16"
+   ]
+  },
+  {
+   "outer": "render/pool.ts#runInWorker",
+   "inner": "render/pool.ts#runInWorker",
+   "callee": "worker-slots.ts#SlotPool.hold",
+   "nested": false,
+   "lines": [
+    "render/pool.ts:38"
+   ]
+  },
+  {
+   "outer": "mermaid/validate.ts#checkC4",
+   "inner": "mermaid/validate.ts#want",
+   "callee": "mermaid/validate.ts#Run.add",
+   "nested": false,
+   "lines": [
+    "mermaid/validate.ts:316"
+   ]
+  },
+  {
+   "outer": "mermaid/validate.ts#checkC4",
+   "inner": "mermaid/validate.ts#checkC4",
+   "callee": "mermaid/validate.ts#Run.add",
+   "nested": false,
+   "lines": [
+    "mermaid/validate.ts:321",
+    "mermaid/validate.ts:329",
+    "mermaid/validate.ts:333",
+    "mermaid/validate.ts:339",
+    "mermaid/validate.ts:341",
+    "mermaid/validate.ts:343"
+   ]
+  },
+  {
+   "outer": "imports/analyze.ts#analyzeImports",
+   "inner": "imports/analyze.ts#flush",
+   "callee": "parse/pool.ts#ParsePool.submit",
+   "nested": false,
+   "lines": [
+    "imports/analyze.ts:111"
+   ]
+  },
+  {
+   "outer": "imports/analyze.ts#analyzeImports",
+   "inner": "imports/analyze.ts#analyzeImports",
+   "callee": "parse/pool.ts#ParsePool.close",
+   "nested": false,
+   "lines": [
+    "imports/analyze.ts:144"
+   ]
+  },
+  {
+   "outer": "tools/transform-graph.ts#register",
+   "inner": "tools/transform-graph.ts#register",
+   "callee": "sandbox.ts#Sandbox.resolveOutPath",
+   "nested": false,
+   "lines": [
+    "tools/transform-graph.ts:121"
+   ]
+  },
+  {
+   "outer": "m7a/jobs.ts#runJob",
+   "inner": "m7a/jobs.ts#runJob",
+   "callee": "schema/index.ts#analyzeSchema",
+   "nested": false,
+   "lines": [
+    "m7a/jobs.ts:17"
+   ]
+  },
+  {
+   "outer": "m7a/jobs.ts#runJob",
+   "inner": "m7a/jobs.ts#runJob",
+   "callee": "infra/index.ts#analyzeInfra",
+   "nested": false,
+   "lines": [
+    "m7a/jobs.ts:19"
+   ]
+  },
+  {
+   "outer": "m7a/jobs.ts#runJob",
+   "inner": "m7a/jobs.ts#runJob",
+   "callee": "bpmn/index.ts#analyzeBpmn",
+   "nested": false,
+   "lines": [
+    "m7a/jobs.ts:21"
+   ]
+  },
+  {
+   "outer": "m7a/jobs.ts#runJob",
+   "inner": "m7a/jobs.ts#runJob",
+   "callee": "openapi/index.ts#analyzeOpenapi",
+   "nested": false,
+   "lines": [
+    "m7a/jobs.ts:23"
+   ]
+  },
+  {
+   "outer": "m7a/pool.ts#runAnalysis",
+   "inner": "m7a/pool.ts#runAnalysis",
+   "callee": "worker-slots.ts#SlotPool.hold",
+   "nested": false,
+   "lines": [
+    "m7a/pool.ts:25"
+   ]
+  },
+  {
+   "outer": "symbols/load.ts#loadSources",
+   "inner": "symbols/load.ts#flush",
+   "callee": "parse/pool.ts#ParsePool.submit",
+   "nested": false,
+   "lines": [
+    "symbols/load.ts:171"
+   ]
+  },
+  {
+   "outer": "symbols/load.ts#loadSources",
+   "inner": "symbols/load.ts#loadSources",
+   "callee": "parse/pool.ts#ParsePool.close",
+   "nested": false,
+   "lines": [
+    "symbols/load.ts:209"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.resolve",
+   "inner": "calls/resolve.ts#CallResolver.resolve",
+   "callee": "symbols/index.ts#SymbolIndex.basesOf",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:147"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.resolve",
+   "inner": "calls/resolve.ts#CallResolver.resolve",
+   "callee": "symbols/index.ts#SymbolIndex.resolveName",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:155"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.bare",
+   "inner": "calls/resolve.ts#CallResolver.bare",
+   "callee": "symbols/index.ts#SymbolIndex.findMethods",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:179"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.bare",
+   "inner": "calls/resolve.ts#CallResolver.bare",
+   "callee": "symbols/index.ts#SymbolIndex.resolveStaticImport",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:184"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.bare",
+   "inner": "calls/resolve.ts#CallResolver.bare",
+   "callee": "symbols/index.ts#SymbolIndex.resolveName",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:192"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.resolveName",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:210",
+    "calls/resolve.ts:253"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.basesOf",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:221"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.findMethods",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:223"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.entOfTypeText",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:242"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.fieldType",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:248",
+    "calls/resolve.ts:249",
+    "calls/resolve.ts:279",
+    "calls/resolve.ts:280"
+   ]
+  },
+  {
+   "outer": "calls/resolve.ts#CallResolver.member",
+   "inner": "calls/resolve.ts#CallResolver.member",
+   "callee": "symbols/index.ts#SymbolIndex.lookupExport",
+   "nested": false,
+   "lines": [
+    "calls/resolve.ts:270",
+    "calls/resolve.ts:289"
+   ]
+  },
+  {
+   "outer": "tools/m8.ts#register",
+   "inner": "tools/m8.ts#register",
+   "callee": "sandbox.ts#Sandbox.resolveOutPath",
+   "nested": false,
+   "lines": [
+    "tools/m8.ts:46"
+   ]
+  },
+  {
+   "outer": "tools/m8.ts#register",
+   "inner": "tools/m8.ts#register",
+   "callee": "sandbox.ts#Sandbox.writeOutFile",
+   "nested": false,
+   "lines": [
+    "tools/m8.ts:47"
+   ]
+  }
+ ]
+}

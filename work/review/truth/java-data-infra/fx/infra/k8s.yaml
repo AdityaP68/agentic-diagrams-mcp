@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: app, namespace: ns1}
+spec:
+  selector: {matchLabels: {app: app}}
+  template:
+    metadata: {labels: {app: app}}
+    spec:
+      serviceAccountName: sa1
+      containers:
+      - name: c
+        image: x
+        envFrom: [{configMapRef: {name: cfg}}]
+        env: [{name: P, valueFrom: {secretKeyRef: {name: sec, key: k}}}]
+      volumes: [{name: v, persistentVolumeClaim: {claimName: pvc1}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: app-svc, namespace: ns1}
+spec: {selector: {app: app}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: ing, namespace: ns1}
+spec: {rules: [{http: {paths: [{backend: {service: {name: app-svc}}}]}}]}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: cfg, namespace: ns1}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orphan, namespace: ns1}
+spec: {selector: {app: nothing}}

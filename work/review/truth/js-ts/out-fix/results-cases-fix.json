@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c",
+  "tool": "analyze_calls",
+  "ok": true,
+  "err": "",
+  "ms": 78,
+  "argBytes": 120,
+  "textChars": 771,
+  "files": [
+   "fix-g-calls-1ad95eba420e.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 8,
+   "edges": 4,
+   "functions": 3,
+   "files": 3,
+   "callSites": {
+    "total": 6,
+    "resolved": 0,
+    "external": 0,
+    "unresolved": 6,
+    "skipped": {
+     "builtin": 0,
+     "nested": 0,
+     "selfCtor": 0
+    }
+   },
+   "unresolved": {
+    "nodes": 4,
+    "edges": 4,
+    "byReason": {
+     "computed-callee": 3,
+     "dynamic-receiver": 3
+    }
+   },
+   "externals": 0,
+   "byLanguage": {
+    "TypeScript": 4
+   }
+  },
+  "text": "{\"root\":\"g\",\"summary\":{\"nodes\":8,\"edges\":4,\"functions\":3,\"files\":3,\"callSites\":{\"total\":6,\"resolved\":0,\"external\":0,\"unresolved\":6,\"skipped\":{\"builtin\":0,\"nested\":0,\"selfCtor\":0}},\"unresolved\":{\"nodes\":4,\"edges\":4,\"byReason\":{\"computed-callee\":3,\"dynamic-receiver\":3}},\"externals\":0,\"byLanguage\":{\"TypeScript\":4}},\"files\":{\"discovered\":3,\"sources\":3,\"analyzed\":3,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"fix-g-calls-1ad95eba420e.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out-fix/fix-g-calls-1ad95eba420e.json\",\"bytes\":1990},\"truncated\":[],\"durationMs\":75}"
+ }
+]

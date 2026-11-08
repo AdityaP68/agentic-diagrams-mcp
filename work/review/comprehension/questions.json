@@ -1,0 +1,591 @@
+[
+ {
+  "scenario": "auth-grocery-context",
+  "audience": "exec",
+  "questions": [
+   {
+    "q": "How many outside partner systems does FreshCart depend on, and which one is flagged as the riskiest?",
+    "key": "Five external systems are drawn (payment provider, delivery partner, loyalty program, store inventory system, notification service); the brief's takeaway counts four partners every order depends on (so accept 4 or 5 only if the picture says which); the delivery partner is the riskiest.",
+    "tests": "five external systems, visibly external / exec view: takeaway title"
+   },
+   {
+    "q": "Which kinds of people use FreshCart?",
+    "key": "Shoppers, store pickers, customer support agents.",
+    "tests": "three user roles as people"
+   },
+   {
+    "q": "Which outside system would stop customers paying for an order if it failed?",
+    "key": "The payment provider (card payments and refunds).",
+    "tests": "one labelled line per relationship saying what flows"
+   },
+   {
+    "q": "Who runs the stock information that FreshCart reads, and is it part of FreshCart?",
+    "key": "The stores' own IT runs the inventory system; it is external, not part of FreshCart.",
+    "tests": "five external systems, visibly external"
+   },
+   {
+    "q": "In one sentence, what is the message of this picture for leadership?",
+    "key": "FreshCart depends on outside partners for every order, and the delivery partner is the biggest risk (the title should say this).",
+    "tests": "exec view: no protocols, at most 9 boxes, takeaway title"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-grocery-context",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "How does FreshCart learn stock levels from the inventory system, and how often?",
+    "key": "Reads stock levels from the inventory system every 5 minutes (polling; the line should carry protocol or sync/async marking).",
+    "tests": "engineer view: protocol or sync/async on each line"
+   },
+   {
+    "q": "In which direction does delivery status flow between FreshCart and the delivery partner?",
+    "key": "FreshCart books slots and hands orders to the delivery partner; the delivery partner sends status back to FreshCart.",
+    "tests": "one labelled line per relationship saying what flows"
+   },
+   {
+    "q": "Which users use a handheld app, and what do they send or receive?",
+    "key": "Store pickers; they receive pick lists and report substitutions.",
+    "tests": "three user roles as people"
+   },
+   {
+    "q": "Name the external systems FreshCart calls for money and for customer points.",
+    "key": "Payment provider (charges, refunds); loyalty program (awards points).",
+    "tests": "five external systems, visibly external"
+   },
+   {
+    "q": "Which parts of the picture are inside the FreshCart boundary?",
+    "key": "Only FreshCart as one box; the three roles and five external systems are outside it.",
+    "tests": "FreshCart as one box"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-order-service",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "Which service calls the payment provider, and is that call sync or async?",
+    "key": "The payment service, synchronously (after consuming stock.reserved).",
+    "tests": "sync and async lines told apart, with a legend"
+   },
+   {
+    "q": "What events does the inventory service publish, and who consumes them?",
+    "key": "stock.reserved (consumed by the payment service) and stock.failed (consumed by the order service).",
+    "tests": "event names on async lines"
+   },
+   {
+    "q": "Which components sit in the DMZ, and which in the public zone?",
+    "key": "API gateway in the DMZ; web shop in the public zone. Services, broker, engine and databases are in the internal network.",
+    "tests": "network zones as boundaries"
+   },
+   {
+    "q": "What happens to the order data after it is saved, to reach the reporting warehouse?",
+    "key": "Each service owns its database; a nightly batch copies order data to the warehouse.",
+    "tests": "data stores as stores, broker as a queue or topic shape"
+   },
+   {
+    "q": "What is the sequence of steps from placing an order to payment captured, and how many steps are there?",
+    "key": "7 numbered steps: web shop to gateway (HTTPS), gateway to order service (REST), order service starts workflow (REST) / publishes order.created, inventory consumes and publishes stock.reserved, payment service consumes, calls provider, publishes payment.captured (accept the picture's own numbering if it totals 7 and follows this order).",
+    "tests": "the 7-step key flow numbered"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-checkout-sequence",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "What does the shopper see when the card is declined?",
+    "key": "'Payment declined, try another card'; order marked PAYMENT_FAILED after payment.failed.",
+    "tests": "the outcome for the shopper in each path"
+   },
+   {
+    "q": "When the provider does not answer, how long does the payment service wait and how many times does it retry?",
+    "key": "10 s timeout, 2 retries with backoff of 1 s then 4 s; then payment.failed with reason timeout.",
+    "tests": "the retry loop with its count and backoff"
+   },
+   {
+    "q": "What status does the order have right after the order service saves it, and what does the shopper's request get back?",
+    "key": "PENDING; reply 202 with the order id.",
+    "tests": "the happy path"
+   },
+   {
+    "q": "Which messages are asynchronous (via the broker)?",
+    "key": "order.created, payment.captured, payment.failed.",
+    "tests": "async messages marked"
+   },
+   {
+    "q": "How does the web shop find out the payment succeeded?",
+    "key": "It polls (order service marks PAID after payment.captured), then shows confirmation.",
+    "tests": "the happy path"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-purchase-approval",
+  "audience": "business",
+  "questions": [
+   {
+    "q": "Who approves a purchase of 8,000 EUR, and in what order?",
+    "key": "Line manager first, then finance.",
+    "tests": "the budget decision and the amount decision with every outcome labelled"
+   },
+   {
+    "q": "What happens if the request is over the cost centre's budget?",
+    "key": "It goes back to the requester to revise (rework loop) or cancel.",
+    "tests": "the rework loop"
+   },
+   {
+    "q": "What happens when an approver has not acted after 2 working days, and after 5 days?",
+    "key": "Day 2: a reminder goes out. Day 5: escalates to the manager's manager.",
+    "tests": "SLA timers and the escalation"
+   },
+   {
+    "q": "How can a request end?",
+    "key": "Purchase order sent to the supplier, or request rejected (requester notified); cancel by requester also ends it if shown.",
+    "tests": "a start event and every end state"
+   },
+   {
+    "q": "Who creates the purchase order?",
+    "key": "The procurement system (system lane), after approval.",
+    "tests": "a lane per role or system"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-purchase-approval",
+  "audience": "ops",
+  "questions": [
+   {
+    "q": "Where can requests wait, and for how long before something happens?",
+    "key": "At line manager and finance approval; 2 working days to reminder, 5 days to escalation.",
+    "tests": "SLA timers and the escalation"
+   },
+   {
+    "q": "Which step can fail technically, and where do failures go?",
+    "key": "Purchase order creation; failed creations go to a manual queue.",
+    "tests": "the manual queue for failed purchase orders (ops view)"
+   },
+   {
+    "q": "Who receives the escalation after 5 days?",
+    "key": "The manager's manager.",
+    "tests": "SLA timers and the escalation"
+   },
+   {
+    "q": "What is the threshold that adds finance to the approval path?",
+    "key": "5,000 EUR or more needs line manager then finance; under 5,000 line manager only.",
+    "tests": "the budget decision and the amount decision with every outcome labelled"
+   },
+   {
+    "q": "What happens to the supplier side after approval?",
+    "key": "Procurement system creates the PO and sends it to the supplier; end: PO sent.",
+    "tests": "a start event and every end state"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-event-mesh",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "Which services consume order/created?",
+    "key": "Inventory service, notification service (via order/*), and the analytics loader (wildcard queue).",
+    "tests": "producers, topics, queues, consumers as different shapes"
+   },
+   {
+    "q": "What happens to a message the payment service cannot process?",
+    "key": "3 retries with backoff, then it goes to that queue's dead-letter queue.",
+    "tests": "retry and dead-letter path per queue"
+   },
+   {
+    "q": "Which consumer receives every topic, and how?",
+    "key": "The analytics loader, via a wildcard queue.",
+    "tests": "the wildcard subscription"
+   },
+   {
+    "q": "On which topics is message order guaranteed, and per what?",
+    "key": "order/* topics only, per order id.",
+    "tests": "ordering note"
+   },
+   {
+    "q": "Which events does the payment service publish and which does it consume?",
+    "key": "Publishes payment/captured and payment/failed; consumes stock/reserved.",
+    "tests": "event names on topics"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-event-mesh",
+  "audience": "ops",
+  "questions": [
+   {
+    "q": "If the inventory service stops, which business flow stops?",
+    "key": "Order handling stops at stock reservation: no stock/reserved, so payment never starts (orders cannot progress); messages pile up in inventory's queue for order/created and order/cancelled.",
+    "tests": "ops view: one row per consumer with what stops if it is down, broker details muted"
+   },
+   {
+    "q": "Where do messages pile up if the notification service is down?",
+    "key": "In the notification service's own durable queue (order/*, shipment/dispatched); customers get no updates but orders still proceed.",
+    "tests": "ops view: one row per consumer with what stops if it is down, broker details muted"
+   },
+   {
+    "q": "What are the three things on-call should watch?",
+    "key": "Queues that back up, dead-letter queues that fill, and which business flow stops if a consumer is down.",
+    "tests": "retry and dead-letter path per queue"
+   },
+   {
+    "q": "Does each consumer share a queue with others?",
+    "key": "No, each has its own durable queue (and its own dead-letter queue).",
+    "tests": "producers, topics, queues, consumers as different shapes"
+   },
+   {
+    "q": "Which consumers listen to payment/* events?",
+    "key": "Order service (payment/*).",
+    "tests": "event names on topics"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-order-lifecycle",
+  "audience": "external",
+  "questions": [
+   {
+    "q": "Which statuses are final?",
+    "key": "Delivered, Cancelled, Refunded.",
+    "tests": "a start point and the three final states marked"
+   },
+   {
+    "q": "A payment failed. What are the two things that can happen next, and when?",
+    "key": "Shopper retries with another card within 30 minutes (back to Pending), or after 30 minutes without retry the system cancels the order.",
+    "tests": "the 30-minute timeout"
+   },
+   {
+    "q": "Who moves an order from Out for delivery to Delivered?",
+    "key": "The driver confirms.",
+    "tests": "who triggers it (shopper, system, store, driver) where stated"
+   },
+   {
+    "q": "From which statuses can the shopper cancel, and what follows?",
+    "key": "Paid or Picking; cancellation triggers a refund (Cancelled then Refunded if a payment was captured).",
+    "tests": "every transition labelled with its event"
+   },
+   {
+    "q": "What status does a new order start in?",
+    "key": "Pending.",
+    "tests": "a start point and the three final states marked"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-discount-rules",
+  "audience": "business",
+  "questions": [
+   {
+    "q": "A gold customer places a first order of 150 EUR with no promo code. What discount?",
+    "key": "10% (rule 2, first order, wins over gold 15%).",
+    "tests": "the priority (first match wins) stated"
+   },
+   {
+    "q": "What discount does a silver customer with a 60 EUR basket and no promo code get?",
+    "key": "None (default case).",
+    "tests": "the default case"
+   },
+   {
+    "q": "What happens to other discounts when a valid promo code is present?",
+    "key": "Only the promo discount applies, nothing else.",
+    "tests": "every rule with its outcome"
+   },
+   {
+    "q": "Can a gold first-time customer get 15%?",
+    "key": "No; rule 2 (first order, 10%) matches first.",
+    "tests": "the priority (first match wins) stated"
+   },
+   {
+    "q": "Which customer facts decide the discount?",
+    "key": "Customer tier, basket total, promo code, first order.",
+    "tests": "all four inputs"
+   }
+  ]
+ },
+ {
+  "scenario": "auth-discount-rules",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "In what order are the rules evaluated and what stops evaluation?",
+    "key": "Priority 1 to 5; the first match wins.",
+    "tests": "the priority (first match wins) stated"
+   },
+   {
+    "q": "What basket threshold applies and in which rules?",
+    "key": "100 EUR or more: rule 3 (gold, 15%) and rule 5 (silver, 5%).",
+    "tests": "every rule with its outcome"
+   },
+   {
+    "q": "What are the allowed values of the tier input?",
+    "key": "standard, silver, gold.",
+    "tests": "engineer view: input names and value ranges"
+   },
+   {
+    "q": "Gold, 99.99 EUR basket, not first order, no promo: which rule and result?",
+    "key": "Rule 4, 10%.",
+    "tests": "every rule with its outcome"
+   },
+   {
+    "q": "What does a standard-tier repeat customer with no promo get?",
+    "key": "No discount (default).",
+    "tests": "the default case"
+   }
+  ]
+ },
+ {
+  "scenario": "code-request-path",
+  "audience": "newcomer",
+  "questions": [
+   {
+    "q": "Which method is the root of the call graph?",
+    "key": "Flask.wsgi_app (src/flask/app.py:1566).",
+    "tests": "wsgi_app as the root"
+   },
+   {
+    "q": "Which method does wsgi_app call to handle the request normally, and what does the context do first?",
+    "key": "full_dispatch_request (app.py:992, called at ~1599) after ctx.push() (ctx.py:416).",
+    "tests": "request context push, full_dispatch_request, dispatch_request, finalize_request"
+   },
+   {
+    "q": "If the view function raises an exception, which method deals with it?",
+    "key": "handle_user_exception (app.py:865) inside full_dispatch_request; unhandled exceptions reaching wsgi_app go to handle_exception (app.py:897).",
+    "tests": "error handling branch (handle_exception or handle_user_exception)"
+   },
+   {
+    "q": "Which method turns the return value into a response and runs post-processing, and who calls it?",
+    "key": "finalize_request (app.py:1021), called by full_dispatch_request (also process_response/make_response beneath it).",
+    "tests": "request context push, full_dispatch_request, dispatch_request, finalize_request"
+   },
+   {
+    "q": "Does the picture claim to have followed every call? What is left out and why?",
+    "key": "No; some calls are unresolved (shown with counts by reason code, e.g. dynamic or external callees).",
+    "tests": "unresolved calls counted by reason"
+   }
+  ]
+ },
+ {
+  "scenario": "code-class-model",
+  "audience": "newcomer",
+  "questions": [
+   {
+    "q": "What do Owner, Vet and Pet have in common as parents?",
+    "key": "Owner and Vet extend Person; Pet extends NamedEntity; all ultimately extend BaseEntity.",
+    "tests": "inheritance with hollow-triangle arrowheads"
+   },
+   {
+    "q": "Which class is at the top of the hierarchy and what field does it hold?",
+    "key": "BaseEntity, with id (Integer) (model/BaseEntity.java:33,37).",
+    "tests": "fields in a compartment per class"
+   },
+   {
+    "q": "Which fields does Owner have?",
+    "key": "address, city, telephone (plus inherited firstName, lastName); owns a list of pets (owner/Owner.java:55-70).",
+    "tests": "fields in a compartment per class"
+   },
+   {
+    "q": "How is a Visit linked to the rest of the model?",
+    "key": "Pet has many Visits (Pet.visits, Set<Visit>, Pet.java:56-59); Visit has date and description.",
+    "tests": "associations with multiplicity or at least direction"
+   },
+   {
+    "q": "How are Vet and Specialty related?",
+    "key": "Many-to-many: Vet.specialties (Vet.java:47-50); Specialty extends NamedEntity.",
+    "tests": "associations with multiplicity or at least direction"
+   }
+  ]
+ },
+ {
+  "scenario": "code-class-model",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "Is the Pet to PetType association single or many, and where is it declared?",
+    "key": "Many pets to one PetType (@ManyToOne, Pet.type, Pet.java:52-54).",
+    "tests": "associations with multiplicity or at least direction"
+   },
+   {
+    "q": "Which class adds a name to entities, and which classes use it?",
+    "key": "NamedEntity (name); Pet, PetType, Specialty extend it.",
+    "tests": "BaseEntity, NamedEntity, Person, Owner, Pet, PetType, Visit, Vet, Specialty"
+   },
+   {
+    "q": "Does Visit extend NamedEntity?",
+    "key": "No; Visit extends BaseEntity directly (Visit.java:37).",
+    "tests": "inheritance with hollow-triangle arrowheads"
+   },
+   {
+    "q": "Are controllers and repositories part of the main picture?",
+    "key": "They should be left out or grouped apart; the model classes are the focus.",
+    "tests": "framework classes (controllers, repositories) left out or grouped apart"
+   },
+   {
+    "q": "What is the type of Pet.birthDate and where does it come from?",
+    "key": "LocalDate (Pet.java:50), field of Pet.",
+    "tests": "fields in a compartment per class"
+   }
+  ]
+ },
+ {
+  "scenario": "code-compose-stack",
+  "audience": "engineer",
+  "questions": [
+   {
+    "q": "How many services does the stack have and what are their names?",
+    "key": "structural: key must list every service in the pinned compose file (decided in W4); an answer must give the full list with no omissions or invention.",
+    "tests": "every service"
+   },
+   {
+    "q": "Which service is the entry point and which port is published?",
+    "key": "structural: the service(s) with a ports mapping in the pinned file; answer must give host:container port as shown.",
+    "tests": "published ports or the entry point"
+   },
+   {
+    "q": "Which service depends on the database?",
+    "key": "structural: the services with depends_on (or network link) to the database service in the pinned file.",
+    "tests": "depends_on and network links"
+   },
+   {
+    "q": "Where is persistent data kept?",
+    "key": "structural: named volumes or the database service in the file; answer must name them.",
+    "tests": "volumes or databases as stores"
+   },
+   {
+    "q": "What is the value of the database password?",
+    "key": "Not shown (no environment values); a correct answer says the picture does not show it.",
+    "tests": "no environment values"
+   }
+  ]
+ },
+ {
+  "scenario": "code-compose-stack",
+  "audience": "ops",
+  "questions": [
+   {
+    "q": "Which port should be open to reach the stack from outside?",
+    "key": "structural: the published host port(s) in the pinned file.",
+    "tests": "published ports or the entry point"
+   },
+   {
+    "q": "If the database stops, which services are affected?",
+    "key": "structural: services with depends_on or a link to the database service.",
+    "tests": "depends_on and network links"
+   },
+   {
+    "q": "Which services are not reachable from outside?",
+    "key": "structural: services without published ports in the pinned file.",
+    "tests": "published ports or the entry point"
+   },
+   {
+    "q": "What volumes need backing up?",
+    "key": "structural: named volumes or bind mounts attached to the database/stores.",
+    "tests": "volumes or databases as stores"
+   },
+   {
+    "q": "Is any secret or credential visible?",
+    "key": "No; environment values must not appear.",
+    "tests": "no environment values"
+   }
+  ]
+ },
+ {
+  "scenario": "data-edit-distance",
+  "audience": "learner",
+  "questions": [
+   {
+    "q": "What is the edit distance between kitten and sitting?",
+    "key": "3 (cell at row 6, column 7).",
+    "tests": "the answer cell (3) emphasised"
+   },
+   {
+    "q": "What value is in the first row and first column, and why?",
+    "key": "0 at the corner; the first row counts 0..7 and first column 0..6 (cost of building from or deleting to an empty string).",
+    "tests": "every cell value"
+   },
+   {
+    "q": "What is the value at row 'i' column 'i' and which neighbour does it come from?",
+    "key": "1 (row 2, col 2 = i/i), from the diagonal cell (k/s = 1) with a match costing 0.",
+    "tests": "every cell value"
+   },
+   {
+    "q": "Which edits does the highlighted path represent?",
+    "key": "Substitute k with s, keep i, t, t, substitute e with i, keep n, insert g (2 substitutions + 1 insertion).",
+    "tests": "the traceback path"
+   },
+   {
+    "q": "Which letters label the rows and which the columns?",
+    "key": "Rows k,i,t,t,e,n (kitten); columns s,i,t,t,i,n,g (sitting), with an empty-string header first.",
+    "tests": "row and column headers as letters"
+   }
+  ]
+ },
+ {
+  "scenario": "data-revenue-regions",
+  "audience": "exec",
+  "questions": [
+   {
+    "q": "Which region brings the most revenue and how much?",
+    "key": "Germany, 41.2 EUR million.",
+    "tests": "sorted descending"
+   },
+   {
+    "q": "Which three regions together make up about half of revenue?",
+    "key": "Germany, France, United Kingdom: 106.5 of 208.1 (about 51%).",
+    "tests": "values on or next to bars"
+   },
+   {
+    "q": "What unit are the values in?",
+    "key": "EUR million.",
+    "tests": "unit in the title or axis"
+   },
+   {
+    "q": "Which region is smallest?",
+    "key": "Czech Republic and Slovakia, 2.7.",
+    "tests": "all 14 region names readable"
+   },
+   {
+    "q": "What is the message of the chart?",
+    "key": "The title should state it: a few western European regions (Germany, France, UK) carry about half of revenue.",
+    "tests": "an action title"
+   }
+  ]
+ },
+ {
+  "scenario": "data-revenue-regions",
+  "audience": "business",
+  "questions": [
+   {
+    "q": "How much more revenue does Germany bring than the Netherlands?",
+    "key": "41.2 vs 18.9: 22.3 more (about 2.2 times).",
+    "tests": "values on or next to bars"
+   },
+   {
+    "q": "How many regions are shown and in what order?",
+    "key": "14, sorted from highest to lowest.",
+    "tests": "sorted descending"
+   },
+   {
+    "q": "Which regions are between 10 and 20 EUR million?",
+    "key": "Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.",
+    "tests": "values on or next to bars"
+   },
+   {
+    "q": "What is revenue for Switzerland?",
+    "key": "8.6 EUR million.",
+    "tests": "all 14 region names readable"
+   },
+   {
+    "q": "Does Poland earn more than Switzerland?",
+    "key": "Yes: 9.8 vs 8.6.",
+    "tests": "sorted descending"
+   }
+  ]
+ }
+]

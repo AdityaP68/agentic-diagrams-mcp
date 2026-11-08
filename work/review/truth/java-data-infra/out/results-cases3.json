@@ -1,0 +1,32 @@
+[
+ {
+  "id": "fx-infra",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 232,
+  "argBytes": 151,
+  "textChars": 939,
+  "files": [
+   "fxinfra-infra-72733a305f25.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"infra\",\"files\":{\"analyzed\":2,\"byKind\":{\"compose\":1,\"kubernetes\":1},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":16,\"edges\":14,\"groups\":2},\"unresolved\":{\"nodes\":4,\"edges\":4,\"byReason\":{\"selector-matches-nothing\":2,\"undefined-pvc\":2,\"undefined-secret\":2,\"undefined-service\":2}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":5,\"k8sResources\":5,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":0,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/fxinfra-infra-72733a305f25.json\",\"bytes\":5376},\"durationMs\":226}"
+ },
+ {
+  "id": "fx-ci",
+  "tool": "analyze_infra",
+  "ok": true,
+  "err": "",
+  "ms": 97,
+  "argBytes": 145,
+  "textChars": 874,
+  "files": [
+   "fxci-infra-69abd59de060.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "text": "{\"analyzer\":\"infra\",\"root\":\"ci\",\"files\":{\"analyzed\":1,\"byKind\":{\"github-actions\":1},\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"hostileName\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"unclassified\":0}},\"counts\":{\"nodes\":7,\"edges\":4,\"groups\":1},\"unresolved\":{\"nodes\":2,\"edges\":2,\"byReason\":{\"unanalyzed-workflow\":2,\"undefined-job\":2}},\"unsupported\":{},\"parseErrors\":{\"count\":0,\"items\":[]},\"truncated\":[],\"composeServices\":0,\"k8sResources\":0,\"helm\":{\"charts\":0,\"templates\":{\"analyzed\":0,\"unresolved\":0,\"helpers\":0},\"droppedFragments\":0},\"ciJobs\":4,\"terraform\":{\"modules\":0,\"resources\":0,\"dataSources\":0,\"variables\":0,\"outputs\":0,\"locals\":0,\"providers\":0,\"moduleCalls\":0,\"backends\":[]},\"ir\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/fxci-infra-69abd59de060.json\",\"bytes\":2320},\"durationMs\":94}"
+ }
+]

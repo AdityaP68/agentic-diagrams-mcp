@@ -1,0 +1,51 @@
+[
+ {
+  "id": "types-fx",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 316,
+  "argBytes": 145,
+  "textChars": 812,
+  "files": [
+   "tfx-types-5ffdf0fd42c4.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 11,
+   "edges": 12,
+   "types": 8,
+   "files": 5,
+   "byKind": {
+    "class": 4,
+    "enum": 1,
+    "interface": 2,
+    "record": 1
+   },
+   "byLanguage": {
+    "Java": 8
+   },
+   "edgesByKind": {
+    "association": 5,
+    "extends": 4,
+    "implements": 3
+   },
+   "members": {
+    "fields": 10,
+    "methods": 3,
+    "dropped": 0
+   },
+   "unresolved": {
+    "nodes": 3,
+    "edges": 3,
+    "byReason": {
+     "external-package": 1,
+     "not-found": 2
+    }
+   },
+   "externals": 1
+  },
+  "text": "{\"root\":\"java\",\"summary\":{\"nodes\":11,\"edges\":12,\"types\":8,\"files\":5,\"byKind\":{\"class\":4,\"enum\":1,\"interface\":2,\"record\":1},\"byLanguage\":{\"Java\":8},\"edgesByKind\":{\"association\":5,\"extends\":4,\"implements\":3},\"members\":{\"fields\":10,\"methods\":3,\"dropped\":0},\"unresolved\":{\"nodes\":3,\"edges\":3,\"byReason\":{\"external-package\":1,\"not-found\":2}},\"externals\":1},\"files\":{\"discovered\":5,\"sources\":5,\"analyzed\":5,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"tfx-types-5ffdf0fd42c4.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/java-data-infra/out/tfx-types-5ffdf0fd42c4.json\",\"bytes\":3669},\"truncated\":[],\"durationMs\":305}"
+ }
+]

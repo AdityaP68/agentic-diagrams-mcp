@@ -1,0 +1,135 @@
+<svg width="1028pt" height="370pt"
+ viewBox="0.00 0.00 1028.00 370.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 348.1)">
+<title>G</title>
+<polygon fill="#ffffff" stroke="none" points="-21.6,21.6 -21.6,-348.1 1006.33,-348.1 1006.33,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="shop">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M206.5,-270.5C206.5,-270.5 27.5,-270.5 27.5,-270.5 22,-270.5 16.5,-265 16.5,-259.5 16.5,-259.5 16.5,-248.5 16.5,-248.5 16.5,-243 22,-237.5 27.5,-237.5 27.5,-237.5 206.5,-237.5 206.5,-237.5 212,-237.5 217.5,-243 217.5,-248.5 217.5,-248.5 217.5,-259.5 217.5,-259.5 217.5,-265 212,-270.5 206.5,-270.5"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-250.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Shopper (web, mobile app)</text>
+</a>
+</g>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<g id="a_node4"><a xlink:title="fc">
+<path fill="#fef3c7" stroke="#334155" stroke-width="1.2" d="M543.41,-208.5C543.41,-208.5 418.41,-208.5 418.41,-208.5 412.91,-208.5 407.41,-203 407.41,-197.5 407.41,-197.5 407.41,-186.5 407.41,-186.5 407.41,-181 412.91,-175.5 418.41,-175.5 418.41,-175.5 543.41,-175.5 543.41,-175.5 548.91,-175.5 554.41,-181 554.41,-186.5 554.41,-186.5 554.41,-197.5 554.41,-197.5 554.41,-203 548.91,-208.5 543.41,-208.5"/>
+<text xml:space="preserve" text-anchor="middle" x="480.91" y="-188.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">FreshCart platform</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M217.9,-239.59C268.25,-232 330.18,-222.17 385.41,-212 389.46,-211.25 393.61,-210.46 397.79,-209.65"/>
+<polygon fill="#475569" stroke="#475569" points="398.2,-212.43 405.5,-208.13 397.11,-206.93 398.2,-212.43"/>
+<text xml:space="preserve" text-anchor="middle" x="320.71" y="-236.25" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">place and track orders</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="pick">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M209.5,-208.5C209.5,-208.5 24.5,-208.5 24.5,-208.5 19,-208.5 13.5,-203 13.5,-197.5 13.5,-197.5 13.5,-186.5 13.5,-186.5 13.5,-181 19,-175.5 24.5,-175.5 24.5,-175.5 209.5,-175.5 209.5,-175.5 215,-175.5 220.5,-181 220.5,-186.5 220.5,-186.5 220.5,-197.5 220.5,-197.5 220.5,-203 215,-208.5 209.5,-208.5"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-188.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Store picker (handheld app)</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M220.74,-192C276.83,-192 345.33,-192 397.82,-192"/>
+<polygon fill="#475569" stroke="#475569" points="397.58,-194.8 405.58,-192 397.58,-189.2 397.58,-194.8"/>
+<text xml:space="preserve" text-anchor="middle" x="320.71" y="-195.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">pick lists / substitutions</text>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<g id="a_node3"><a xlink:title="sup">
+<path fill="#dcfce7" stroke="#334155" stroke-width="1.2" d="M223,-146.5C223,-146.5 11,-146.5 11,-146.5 5.5,-146.5 0,-141 0,-135.5 0,-135.5 0,-124.5 0,-124.5 0,-119 5.5,-113.5 11,-113.5 11,-113.5 223,-113.5 223,-113.5 228.5,-113.5 234,-119 234,-124.5 234,-124.5 234,-135.5 234,-135.5 234,-141 228.5,-146.5 223,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-126.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Support agent (back&#45;office web)</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M234.4,-146.76C281.4,-153.9 336.09,-162.68 385.41,-171.8 389.46,-172.55 393.61,-173.34 397.79,-174.16"/>
+<polygon fill="#475569" stroke="#475569" points="397.11,-176.88 405.51,-175.69 398.21,-171.39 397.11,-176.88"/>
+<text xml:space="preserve" text-anchor="middle" x="320.71" y="-175.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">handle cases</text>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<g id="a_node5"><a xlink:title="pay">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M929.72,-326.5C929.72,-326.5 810.72,-326.5 810.72,-326.5 805.22,-326.5 799.72,-321 799.72,-315.5 799.72,-315.5 799.72,-304.5 799.72,-304.5 799.72,-299 805.22,-293.5 810.72,-293.5 810.72,-293.5 929.72,-293.5 929.72,-293.5 935.22,-293.5 940.72,-299 940.72,-304.5 940.72,-304.5 940.72,-315.5 940.72,-315.5 940.72,-321 935.22,-326.5 929.72,-326.5"/>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-306.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Payment provider</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#475569" d="M497.54,-208.81C514.97,-226.41 544.89,-253.36 576.41,-267 644.7,-296.54 729.43,-306.42 790.15,-309.43"/>
+<polygon fill="#475569" stroke="#475569" points="789.67,-312.21 797.79,-309.77 789.92,-306.62 789.67,-312.21"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-308" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">charge, refund (card)</text>
+</g>
+<g id="node6" class="node">
+<title>n5</title>
+<g id="a_node6"><a xlink:title="del">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M924.72,-260.5C924.72,-260.5 815.72,-260.5 815.72,-260.5 810.22,-260.5 804.73,-255 804.73,-249.5 804.73,-249.5 804.73,-238.5 804.73,-238.5 804.73,-233 810.22,-227.5 815.72,-227.5 815.72,-227.5 924.72,-227.5 924.72,-227.5 930.22,-227.5 935.72,-233 935.72,-238.5 935.72,-238.5 935.72,-249.5 935.72,-249.5 935.72,-255 930.22,-260.5 924.72,-260.5"/>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-240.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Delivery partner</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>n3&#45;&gt;n5</title>
+<path fill="none" stroke="#475569" d="M516.03,-208.94C533.62,-216.84 555.68,-225.47 576.41,-230 649.45,-245.95 735.08,-248.21 794.8,-247.23"/>
+<polygon fill="#475569" stroke="#475569" points="794.7,-250.03 802.64,-247.08 794.59,-244.43 794.7,-250.03"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-250.01" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">book slots, hand over orders</text>
+</g>
+<g id="node7" class="node">
+<title>n6</title>
+<g id="a_node7"><a xlink:title="loy">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M925.22,-190.5C925.22,-190.5 815.22,-190.5 815.22,-190.5 809.72,-190.5 804.22,-185 804.22,-179.5 804.22,-179.5 804.22,-168.5 804.22,-168.5 804.22,-163 809.72,-157.5 815.22,-157.5 815.22,-157.5 925.22,-157.5 925.22,-157.5 930.72,-157.5 936.22,-163 936.22,-168.5 936.22,-168.5 936.22,-179.5 936.22,-179.5 936.22,-185 930.72,-190.5 925.22,-190.5"/>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-170.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Loyalty program</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>n3&#45;&gt;n6</title>
+<path fill="none" stroke="#475569" d="M535.9,-175.02C549.02,-171.61 563.11,-168.54 576.41,-166.8 650.12,-157.14 735.12,-160.86 794.49,-165.83"/>
+<polygon fill="#475569" stroke="#475569" points="794.07,-168.6 802.28,-166.5 794.56,-163.02 794.07,-168.6"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-170.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">award points</text>
+</g>
+<g id="node8" class="node">
+<title>n7</title>
+<g id="a_node8"><a xlink:title="inv">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M972.73,-129C972.73,-129 767.72,-129 767.72,-129 761.72,-129 755.72,-123 755.72,-117 755.72,-117 755.72,-91 755.72,-91 755.72,-85 761.72,-79 767.72,-79 767.72,-79 972.73,-79 972.73,-79 978.73,-79 984.73,-85 984.73,-91 984.73,-91 984.73,-117 984.73,-117 984.73,-123 978.73,-129 972.73,-129"/>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-107.9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Store inventory system (stores&#39;</text>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-92.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">IT)</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>n3&#45;&gt;n7</title>
+<path fill="none" stroke="#475569" d="M507.22,-174.91C525.61,-163.35 551.54,-148.79 576.41,-140.8 630.48,-123.43 692.63,-114.21 745.71,-109.33"/>
+<polygon fill="#475569" stroke="#475569" points="745.94,-112.12 753.67,-108.63 745.45,-106.54 745.94,-112.12"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-144.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">poll stock every 5 min</text>
+</g>
+<g id="node9" class="node">
+<title>n8</title>
+<g id="a_node9"><a xlink:title="notif">
+<path fill="#e0f2fe" stroke="#334155" stroke-width="1.2" d="M959.23,-50C959.23,-50 781.22,-50 781.22,-50 775.22,-50 769.22,-44 769.22,-38 769.22,-38 769.22,-12 769.22,-12 769.22,-6 775.22,0 781.22,0 781.22,0 959.23,0 959.23,0 965.23,0 971.23,-6 971.23,-12 971.23,-12 971.23,-38 971.23,-38 971.23,-44 965.23,-50 959.23,-50"/>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-28.9" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">Email and push notification</text>
+<text xml:space="preserve" text-anchor="middle" x="870.22" y="-13.3" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#0f172a">service</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>n3&#45;&gt;n8</title>
+<path fill="none" stroke="#475569" d="M492.81,-175.08C508.45,-152.23 539.5,-111.95 576.41,-90.8 632.2,-58.83 702.24,-42.4 759.83,-33.94"/>
+<polygon fill="#475569" stroke="#475569" points="759.93,-36.76 767.46,-32.87 759.15,-31.21 759.93,-36.76"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-94.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">order updates</text>
+</g>
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n3</title>
+<path fill="none" stroke="#475569" d="M804.46,-227.09C782.18,-221.81 756.98,-216.42 733.72,-212.8 677.53,-204.05 613.67,-198.83 564.32,-195.81"/>
+<polygon fill="#475569" stroke="#475569" points="564.63,-193.02 556.48,-195.34 564.3,-198.61 564.63,-193.02"/>
+<text xml:space="preserve" text-anchor="middle" x="655.07" y="-216.1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="11.00" fill="#475569">delivery status</text>
+</g>
+</g>
+</svg>

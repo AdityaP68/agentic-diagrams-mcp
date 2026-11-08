@@ -1,0 +1,719 @@
+{
+ "types": [
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+   "name": "PetClinicApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java",
+   "name": "PetClinicRuntimeHints",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "RuntimeHintsRegistrar"
+   ],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java",
+   "name": "BaseEntity",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "Serializable"
+   ],
+   "fields": [
+    [
+     "Integer"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java",
+   "name": "NamedEntity",
+   "kind": "class",
+   "ext": [
+    "BaseEntity"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/model/Person.java",
+   "name": "Person",
+   "kind": "class",
+   "ext": [
+    "BaseEntity"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "String"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+   "name": "Owner",
+   "kind": "class",
+   "ext": [
+    "Person"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "List",
+     "Pet"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+   "name": "OwnerController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "OwnerRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+   "name": "OwnerRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+   "name": "Pet",
+   "kind": "class",
+   "ext": [
+    "NamedEntity"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "LocalDate"
+    ],
+    [
+     "PetType"
+    ],
+    [
+     "Set",
+     "Visit"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+   "name": "PetController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "OwnerRepository"
+    ],
+    [
+     "PetTypeRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/PetType.java",
+   "name": "PetType",
+   "kind": "class",
+   "ext": [
+    "NamedEntity"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+   "name": "PetTypeFormatter",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "Formatter"
+   ],
+   "fields": [
+    [
+     "PetTypeRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java",
+   "name": "PetTypeRepository",
+   "kind": "interface",
+   "ext": [
+    "JpaRepository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java",
+   "name": "PetValidator",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "Validator"
+   ],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "int"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+   "name": "Visit",
+   "kind": "class",
+   "ext": [
+    "BaseEntity"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "LocalDate"
+    ],
+    [
+     "String"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+   "name": "VisitController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "OwnerRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+   "name": "CacheConfiguration",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/system/CrashController.java",
+   "name": "CrashController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/system/WebConfiguration.java",
+   "name": "WebConfiguration",
+   "kind": "class",
+   "ext": [],
+   "imp": [
+    "WebMvcConfigurer"
+   ],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java",
+   "name": "WelcomeController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+   "name": "Specialty",
+   "kind": "class",
+   "ext": [
+    "NamedEntity"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+   "name": "Vet",
+   "kind": "class",
+   "ext": [
+    "Person"
+   ],
+   "imp": [],
+   "fields": [
+    [
+     "Set",
+     "Specialty"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+   "name": "VetController",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "VetRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+   "name": "VetRepository",
+   "kind": "interface",
+   "ext": [
+    "Repository"
+   ],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/main/java/org/springframework/samples/petclinic/vet/Vets.java",
+   "name": "Vets",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "List",
+     "Vet"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java",
+   "name": "MySqlIntegrationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "MySQLContainer"
+    ],
+    [
+     "int"
+    ],
+    [
+     "VetRepository"
+    ],
+    [
+     "RestTemplateBuilder"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/MysqlTestApplication.java",
+   "name": "MysqlTestApplication",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java",
+   "name": "PetClinicConcurrencyTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "OwnerRepository"
+    ],
+    [
+     "RestTemplateBuilder"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/PetClinicIntegrationTests.java",
+   "name": "PetClinicIntegrationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "VetRepository"
+    ],
+    [
+     "RestTemplateBuilder"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+   "name": "ValidatorTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java",
+   "name": "OwnerControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "MockMvc"
+    ],
+    [
+     "OwnerRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java",
+   "name": "OwnerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+   "name": "PetControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "int"
+    ],
+    [
+     "MockMvc"
+    ],
+    [
+     "OwnerRepository"
+    ],
+    [
+     "PetTypeRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+   "name": "ProcessCreationFormHasErrors",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": "PetControllerTests"
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+   "name": "ProcessUpdateFormHasErrors",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": "PetControllerTests"
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java",
+   "name": "PetTypeFormatterTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "PetTypeRepository"
+    ],
+    [
+     "PetTypeFormatter"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java",
+   "name": "PetValidatorTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "PetValidator"
+    ],
+    [
+     "Pet"
+    ],
+    [
+     "PetType"
+    ],
+    [
+     "Errors"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "LocalDate"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java",
+   "name": "ValidateHasErrors",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": "PetValidatorTests"
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java",
+   "name": "VisitControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "int"
+    ],
+    [
+     "MockMvc"
+    ],
+    [
+     "OwnerRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+   "name": "ClinicServiceTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "OwnerRepository"
+    ],
+    [
+     "PetTypeRepository"
+    ],
+    [
+     "VetRepository"
+    ],
+    [
+     "Pageable"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/service/EntityUtils.java",
+   "name": "EntityUtils",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java",
+   "name": "CrashControllerIntegrationTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "int"
+    ],
+    [
+     "TestRestTemplate"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerIntegrationTests.java",
+   "name": "TestConfiguration",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": "CrashControllerIntegrationTests"
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/system/CrashControllerTests.java",
+   "name": "CrashControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "CrashController"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+   "name": "I18nPropertiesSyncTest",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "String"
+    ],
+    [
+     "Pattern"
+    ],
+    [
+     "Pattern"
+    ],
+    [
+     "Pattern"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/system/WelcomeControllerTests.java",
+   "name": "WelcomeControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "MockMvc"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java",
+   "name": "VetControllerTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [
+    [
+     "MockMvc"
+    ],
+    [
+     "VetRepository"
+    ]
+   ],
+   "outer": null
+  },
+  {
+   "file": "src/test/java/org/springframework/samples/petclinic/vet/VetTests.java",
+   "name": "VetTests",
+   "kind": "class",
+   "ext": [],
+   "imp": [],
+   "fields": [],
+   "outer": null
+  }
+ ],
+ "parse_fail": [
+  "src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java"
+ ]
+}

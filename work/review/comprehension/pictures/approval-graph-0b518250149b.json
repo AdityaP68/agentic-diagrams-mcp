@@ -1,0 +1,322 @@
+{
+  "id": "root",
+  "layoutOptions": {
+    "elk.algorithm": "layered",
+    "elk.direction": "RIGHT",
+    "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+    "elk.json.edgeCoords": "ROOT",
+    "elk.randomSeed": "1",
+    "elk.spacing.nodeNode": "28",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+    "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+    "elk.edgeRouting": "ORTHOGONAL",
+    "elk.layered.thoroughness": "7"
+  },
+  "children": [
+    {
+      "id": "g0",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(127,40)"
+      },
+      "labels": [
+        {
+          "text": "Lane: Requester",
+          "width": 98.484375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n0",
+          "width": 163,
+          "height": 33
+        },
+        {
+          "id": "n1",
+          "width": 185,
+          "height": 33
+        },
+        {
+          "id": "n2",
+          "width": 137,
+          "height": 33
+        },
+        {
+          "id": "n3",
+          "width": 165,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(190,40)"
+      },
+      "labels": [
+        {
+          "text": "Lane: Procurement system",
+          "width": 161.49609375,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n4",
+          "width": 192,
+          "height": 33
+        },
+        {
+          "id": "n5",
+          "width": 113,
+          "height": 33
+        },
+        {
+          "id": "n6",
+          "width": 181,
+          "height": 33
+        },
+        {
+          "id": "n7",
+          "width": 235,
+          "height": 67
+        },
+        {
+          "id": "n8",
+          "width": 189,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(148,40)"
+      },
+      "labels": [
+        {
+          "text": "Lane: Line manager",
+          "width": 119.642578125,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n9",
+          "width": 244,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "layoutOptions": {
+        "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+        "elk.nodeSize.constraints": "MINIMUM_SIZE",
+        "elk.nodeSize.minimum": "(112,40)"
+      },
+      "labels": [
+        {
+          "text": "Lane: Finance",
+          "width": 83.666015625,
+          "height": 17
+        }
+      ],
+      "children": [
+        {
+          "id": "n10",
+          "width": 205,
+          "height": 50
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "sources": [
+        "n0"
+      ],
+      "targets": [
+        "n4"
+      ]
+    },
+    {
+      "id": "e1",
+      "sources": [
+        "n4"
+      ],
+      "targets": [
+        "n5"
+      ]
+    },
+    {
+      "id": "e2",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n1"
+      ],
+      "labels": [
+        {
+          "text": "yes",
+          "width": 26,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "sources": [
+        "n1"
+      ],
+      "targets": [
+        "n4"
+      ],
+      "labels": [
+        {
+          "text": "revise",
+          "width": 40,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "sources": [
+        "n5"
+      ],
+      "targets": [
+        "n6"
+      ],
+      "labels": [
+        {
+          "text": "no",
+          "width": 20,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "sources": [
+        "n6"
+      ],
+      "targets": [
+        "n9"
+      ],
+      "labels": [
+        {
+          "text": "< 5,000 / >= 5,000",
+          "width": 115,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "sources": [
+        "n9"
+      ],
+      "targets": [
+        "n10"
+      ],
+      "labels": [
+        {
+          "text": "approved, >= 5,000",
+          "width": 119,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "sources": [
+        "n9"
+      ],
+      "targets": [
+        "n7"
+      ],
+      "labels": [
+        {
+          "text": "approved, < 5,000",
+          "width": 110,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "sources": [
+        "n10"
+      ],
+      "targets": [
+        "n7"
+      ],
+      "labels": [
+        {
+          "text": "approved",
+          "width": 59,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e9",
+      "sources": [
+        "n9"
+      ],
+      "targets": [
+        "n2"
+      ],
+      "labels": [
+        {
+          "text": "rejected",
+          "width": 52,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "sources": [
+        "n10"
+      ],
+      "targets": [
+        "n2"
+      ],
+      "labels": [
+        {
+          "text": "rejected",
+          "width": 52,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "sources": [
+        "n2"
+      ],
+      "targets": [
+        "n3"
+      ]
+    },
+    {
+      "id": "e12",
+      "sources": [
+        "n7"
+      ],
+      "targets": [
+        "n8"
+      ]
+    }
+  ]
+}

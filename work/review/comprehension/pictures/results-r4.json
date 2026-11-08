@@ -1,0 +1,154 @@
+[
+ {
+  "id": "data-revenue-regions",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 761,
+  "argBytes": 394,
+  "textChars": 645,
+  "files": [
+   "revenue2-bar-f584968f7b1c.json",
+   "revenue2-bar-f584968f7b1c.svg"
+  ],
+  "pngs": [
+   {
+    "file": "revenue2-bar-f584968f7b1c.png",
+    "w": 1265,
+    "h": 451
+   }
+  ],
+  "stats": {
+   "drawn": 14,
+   "width": 1265,
+   "height": 451,
+   "truncatedLabels": 0,
+   "pngWidth": 1265,
+   "pngHeight": 451,
+   "durationMs": 748
+  },
+  "text": "{\"kind\":\"bar\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/revenue2-bar-f584968f7b1c.svg\",\"bytes\":6567},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/revenue2-bar-f584968f7b1c.json\",\"bytes\":733},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/revenue2-bar-f584968f7b1c.png\",\"bytes\":29039}],\"stats\":{\"drawn\":14,\"width\":1265,\"height\":451,\"truncatedLabels\":0,\"pngWidth\":1265,\"pngHeight\":451,\"durationMs\":748}}"
+ },
+ {
+  "id": "code-class-model",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 1549,
+  "argBytes": 221,
+  "textChars": 1948,
+  "files": [
+   "petclinic-model2-graph-aba0b73c5458.json",
+   "petclinic-model2-graph-aba0b73c5458.svg",
+   "petclinic-model2-types-2fec8488a839.mmd",
+   "petclinic-model2-types-bd3a341d0aa7.json"
+  ],
+  "pngs": [
+   {
+    "file": "petclinic-model2-graph-aba0b73c5458.png",
+    "w": 1110,
+    "h": 1251
+   }
+  ],
+  "status": "rendered",
+  "truncated": [],
+  "stats": {
+   "nodes": 25,
+   "edges": 19,
+   "groups": 25,
+   "unresolved": 0,
+   "pngWidth": 1110,
+   "pngHeight": 1251,
+   "durationMs": 1272
+  },
+  "summary": {
+   "nodes": 25,
+   "edges": 19,
+   "types": 25,
+   "files": 30,
+   "byKind": {
+    "class": 22,
+    "interface": 3
+   },
+   "byLanguage": {
+    "Java": 25
+   },
+   "edgesByKind": {
+    "association": 11,
+    "extends": 8
+   },
+   "members": {
+    "fields": 25,
+    "methods": 93,
+    "dropped": 0
+   },
+   "unresolved": {
+    "nodes": 0,
+    "edges": 0,
+    "byReason": {}
+   },
+   "externals": 0
+  },
+  "text": "{\"root\":\"petclinic\",\"summary\":{\"nodes\":25,\"edges\":19,\"types\":25,\"files\":30,\"byKind\":{\"class\":22,\"interface\":3},\"byLanguage\":{\"Java\":25},\"edgesByKind\":{\"association\":11,\"extends\":8},\"members\":{\"fields\":25,\"methods\":93,\"dropped\":0},\"unresolved\":{\"nodes\":0,\"edges\":0,\"byReason\":{}},\"externals\":0},\"files\":{\"discovered\":30,\"sources\":30,\"analyzed\":30,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"petclinic-model2-types-bd3a341d0aa7.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/petclinic-model2-types-bd3a341d0aa7.json\",\"bytes\":16563},\"mermaid\":{\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/petclinic-model2-types-2fec8488a839.mmd\",\"bytes\":7479,\"validate\":{\"ok\":true},\"warnings\":[\"group labels are not representable in class diagram namespaces (generated ids are used)\",\"3 text(s) had characters substituted (no escape in that context)\"],\"truncated\":[]},\"truncated\":[],\"durationMs\":1510,\"render\":{\"status\":\"rendered\",\"cycles\":0,\"highlighted\":{\"nodes\":0,\"edges\":0},\"shown\":{\"nodes\":25,\"edges\":19},\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/petclinic-model2-graph-aba0b73c5458.svg\",\"bytes\":15876},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/petclinic-model2-graph-aba0b73c5458.json\",\"bytes\":22786},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/petclinic-model2-graph-aba0b73c5458.png\",\"bytes\":104636}],\"stats\":{\"nodes\":25,\"edges\":19,\"groups\":25,\"unresolved\":0,\"pngWidth\":1110,\"pngHeight\":1251,\"durationMs\":1272}}}"
+ },
+ {
+  "id": "auth-purchase-approval",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 1786,
+  "argBytes": 1631,
+  "textChars": 650,
+  "files": [
+   "approval2-graph-2bacff7f1002.json",
+   "approval2-graph-2bacff7f1002.svg"
+  ],
+  "pngs": [
+   {
+    "file": "approval2-graph-2bacff7f1002.png",
+    "w": 1024,
+    "h": 1042
+   }
+  ],
+  "stats": {
+   "nodes": 12,
+   "edges": 15,
+   "groups": 4,
+   "unresolved": 0,
+   "pngWidth": 1024,
+   "pngHeight": 1042,
+   "durationMs": 1773
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval2-graph-2bacff7f1002.svg\",\"bytes\":8873},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval2-graph-2bacff7f1002.json\",\"bytes\":6101},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/approval2-graph-2bacff7f1002.png\",\"bytes\":75094}],\"stats\":{\"nodes\":12,\"edges\":15,\"groups\":4,\"unresolved\":0,\"pngWidth\":1024,\"pngHeight\":1042,\"durationMs\":1773}}"
+ },
+ {
+  "id": "auth-order-service",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 1761,
+  "argBytes": 1725,
+  "textChars": 667,
+  "files": [
+   "order-platform2-graph-5b961b0e9d92.json",
+   "order-platform2-graph-5b961b0e9d92.svg"
+  ],
+  "pngs": [
+   {
+    "file": "order-platform2-graph-5b961b0e9d92.png",
+    "w": 1433,
+    "h": 946
+   }
+  ],
+  "stats": {
+   "nodes": 12,
+   "edges": 14,
+   "groups": 4,
+   "unresolved": 0,
+   "pngWidth": 1433,
+   "pngHeight": 946,
+   "durationMs": 1746
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform2-graph-5b961b0e9d92.svg\",\"bytes\":8958},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform2-graph-5b961b0e9d92.json\",\"bytes\":6520},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform2-graph-5b961b0e9d92.png\",\"bytes\":61223}],\"stats\":{\"nodes\":12,\"edges\":14,\"groups\":4,\"unresolved\":0,\"pngWidth\":1433,\"pngHeight\":946,\"durationMs\":1746}}"
+ }
+]

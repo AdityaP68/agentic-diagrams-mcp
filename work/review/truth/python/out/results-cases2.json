@@ -1,0 +1,481 @@
+[
+ {
+  "id": "imp-fastapi-root",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 1085,
+  "argBytes": 84,
+  "textChars": 2172,
+  "files": [
+   "imp-fastapi-root-imports-8584bac556e6.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "Python",
+     "files": 1219,
+     "loc": 131902
+    },
+    {
+     "language": "JavaScript",
+     "files": 4,
+     "loc": 614
+    }
+   ],
+   "imports": 4342,
+   "edges": 4072,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 90,
+    "top": [
+     {
+      "name": "pytest",
+      "importedBy": 331
+     },
+     {
+      "name": "inline_snapshot",
+      "importedBy": 307
+     },
+     {
+      "name": "pydantic",
+      "importedBy": 270
+     },
+     {
+      "name": "typing",
+      "importedBy": 254
+     },
+     {
+      "name": "importlib",
+      "importedBy": 172
+     },
+     {
+      "name": "collections",
+      "importedBy": 57
+     },
+     {
+      "name": "starlette",
+      "importedBy": 53
+     },
+     {
+      "name": "pathlib",
+      "importedBy": 38
+     },
+     {
+      "name": "dirty_equals",
+      "importedBy": 33
+     },
+     {
+      "name": "os",
+      "importedBy": 23
+     },
+     {
+      "name": "datetime",
+      "importedBy": 20
+     },
+     {
+      "name": "unittest",
+      "importedBy": 20
+     },
+     {
+      "name": "functools",
+      "importedBy": 19
+     },
+     {
+      "name": "subprocess",
+      "importedBy": 19
+     },
+     {
+      "name": "sys",
+      "importedBy": 19
+     },
+     {
+      "name": "types",
+      "importedBy": 19
+     },
+     {
+      "name": "warnings",
+      "importedBy": 19
+     },
+     {
+      "name": "json",
+      "importedBy": 18
+     },
+     {
+      "name": "contextlib",
+      "importedBy": 17
+     },
+     {
+      "name": "typer",
+      "importedBy": 16
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 309,
+    "edges": 286,
+    "nodes": 28,
+    "byReason": [
+     {
+      "code": "non-literal-python-import",
+      "reason": "importlib.import_module()/__import__() with a non-literal argument",
+      "imports": 170,
+      "edges": 167
+     },
+     {
+      "code": "python-module-not-found",
+      "reason": "module is not found in the project package it names",
+      "imports": 139,
+      "edges": 119
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 0,
+    "byStatus": {},
+    "files": []
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 19,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 0,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"fastapi\",\"summary\":{\"languages\":[{\"language\":\"Python\",\"files\":1219,\"loc\":131902},{\"language\":\"JavaScript\",\"files\":4,\"loc\":614}],\"imports\":4342,\"edges\":4072,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":90,\"top\":[{\"name\":\"pytest\",\"importedBy\":331},{\"name\":\"inline_snapshot\",\"importedBy\":307},{\"name\":\"pydantic\",\"importedBy\":270},{\"name\":\"typing\",\"importedBy\":254},{\"name\":\"importlib\",\"importedBy\":172},{\"name\":\"collections\",\"importedBy\":57},{\"name\":\"starlette\",\"importedBy\":53},{\"name\":\"pathlib\",\"importedBy\":38},{\"name\":\"dirty_equals\",\"importedBy\":33},{\"name\":\"os\",\"importedBy\":23},{\"name\":\"datetime\",\"importedBy\":20},{\"name\":\"unittest\",\"importedBy\":20},{\"name\":\"functools\",\"importedBy\":19},{\"name\":\"subprocess\",\"importedBy\":19},{\"name\":\"sys\",\"importedBy\":19},{\"name\":\"types\",\"importedBy\":19},{\"name\":\"warnings\",\"importedBy\":19},{\"name\":\"json\",\"importedBy\":18},{\"name\":\"contextlib\",\"importedBy\":17},{\"name\":\"typer\",\"importedBy\":16}]},\"unresolved\":{\"imports\":309,\"edges\":286,\"nodes\":28,\"byReason\":[{\"code\":\"non-literal-python-import\",\"reason\":\"importlib.import_module()/__import__() with a non-literal argument\",\"imports\":170,\"edges\":167},{\"code\":\"python-module-not-found\",\"reason\":\"module is not found in the project package it names\",\"imports\":139,\"edges\":119}]},\"parseErrors\":{\"count\":0,\"byStatus\":{},\"files\":[]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":19,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":0,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":3239,\"sources\":1223,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":2,\"nodes\":13,\"countIgnoringTypeOnly\":2},\"graphFile\":{\"name\":\"imp-fastapi-root-imports-8584bac556e6.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/imp-fastapi-root-imports-8584bac556e6.json\",\"bytes\":841803},\"truncated\":[],\"durationMs\":1075}"
+ },
+ {
+  "id": "imp-flask-root",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 269,
+  "argBytes": 73,
+  "textChars": 1929,
+  "files": [
+   "imp-flask-root-imports-2daa22677463.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "Python",
+     "files": 83,
+     "loc": 18333
+    }
+   ],
+   "imports": 650,
+   "edges": 442,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 66,
+    "top": [
+     {
+      "name": "werkzeug",
+      "importedBy": 26
+     },
+     {
+      "name": "pytest",
+      "importedBy": 23
+     },
+     {
+      "name": "typing",
+      "importedBy": 23
+     },
+     {
+      "name": "os",
+      "importedBy": 15
+     },
+     {
+      "name": "datetime",
+      "importedBy": 11
+     },
+     {
+      "name": "functools",
+      "importedBy": 9
+     },
+     {
+      "name": "sys",
+      "importedBy": 9
+     },
+     {
+      "name": "collections",
+      "importedBy": 8
+     },
+     {
+      "name": "click",
+      "importedBy": 7
+     },
+     {
+      "name": "importlib",
+      "importedBy": 7
+     },
+     {
+      "name": "types",
+      "importedBy": 7
+     },
+     {
+      "name": "_typeshed",
+      "importedBy": 5
+     },
+     {
+      "name": "jinja2",
+      "importedBy": 5
+     },
+     {
+      "name": "uuid",
+      "importedBy": 5
+     },
+     {
+      "name": "io",
+      "importedBy": 4
+     },
+     {
+      "name": "json",
+      "importedBy": 4
+     },
+     {
+      "name": "logging",
+      "importedBy": 4
+     },
+     {
+      "name": "markupsafe",
+      "importedBy": 4
+     },
+     {
+      "name": "warnings",
+      "importedBy": 4
+     },
+     {
+      "name": "celery",
+      "importedBy": 3
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 2,
+    "edges": 2,
+    "nodes": 1,
+    "byReason": [
+     {
+      "code": "non-literal-python-import",
+      "reason": "importlib.import_module()/__import__() with a non-literal argument",
+      "imports": 2,
+      "edges": 2
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 0,
+    "byStatus": {},
+    "files": []
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 0,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"flask\",\"summary\":{\"languages\":[{\"language\":\"Python\",\"files\":83,\"loc\":18333}],\"imports\":650,\"edges\":442,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":66,\"top\":[{\"name\":\"werkzeug\",\"importedBy\":26},{\"name\":\"pytest\",\"importedBy\":23},{\"name\":\"typing\",\"importedBy\":23},{\"name\":\"os\",\"importedBy\":15},{\"name\":\"datetime\",\"importedBy\":11},{\"name\":\"functools\",\"importedBy\":9},{\"name\":\"sys\",\"importedBy\":9},{\"name\":\"collections\",\"importedBy\":8},{\"name\":\"click\",\"importedBy\":7},{\"name\":\"importlib\",\"importedBy\":7},{\"name\":\"types\",\"importedBy\":7},{\"name\":\"_typeshed\",\"importedBy\":5},{\"name\":\"jinja2\",\"importedBy\":5},{\"name\":\"uuid\",\"importedBy\":5},{\"name\":\"io\",\"importedBy\":4},{\"name\":\"json\",\"importedBy\":4},{\"name\":\"logging\",\"importedBy\":4},{\"name\":\"markupsafe\",\"importedBy\":4},{\"name\":\"warnings\",\"importedBy\":4},{\"name\":\"celery\",\"importedBy\":3}]},\"unresolved\":{\"imports\":2,\"edges\":2,\"nodes\":1,\"byReason\":[{\"code\":\"non-literal-python-import\",\"reason\":\"importlib.import_module()/__import__() with a non-literal argument\",\"imports\":2,\"edges\":2}]},\"parseErrors\":{\"count\":0,\"byStatus\":{},\"files\":[]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":0,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":235,\"sources\":83,\"skipped\":{\"ignored\":0,\"secret\":1,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":2,\"nodes\":22,\"countIgnoringTypeOnly\":2},\"graphFile\":{\"name\":\"imp-flask-root-imports-2daa22677463.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/imp-flask-root-imports-2daa22677463.json\",\"bytes\":70613},\"truncated\":[],\"durationMs\":266}"
+ },
+ {
+  "id": "imp-flask-src",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 183,
+  "argBytes": 76,
+  "textChars": 1942,
+  "files": [
+   "imp-flask-src-imports-696313091492.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "Python",
+     "files": 24,
+     "loc": 9507
+    }
+   ],
+   "imports": 368,
+   "edges": 236,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 45,
+    "top": [
+     {
+      "name": "typing",
+      "importedBy": 21
+     },
+     {
+      "name": "werkzeug",
+      "importedBy": 16
+     },
+     {
+      "name": "os",
+      "importedBy": 8
+     },
+     {
+      "name": "collections",
+      "importedBy": 7
+     },
+     {
+      "name": "datetime",
+      "importedBy": 7
+     },
+     {
+      "name": "functools",
+      "importedBy": 6
+     },
+     {
+      "name": "sys",
+      "importedBy": 6
+     },
+     {
+      "name": "types",
+      "importedBy": 6
+     },
+     {
+      "name": "_typeshed",
+      "importedBy": 5
+     },
+     {
+      "name": "click",
+      "importedBy": 4
+     },
+     {
+      "name": "importlib",
+      "importedBy": 4
+     },
+     {
+      "name": "jinja2",
+      "importedBy": 3
+     },
+     {
+      "name": "json",
+      "importedBy": 3
+     },
+     {
+      "name": "typing_extensions",
+      "importedBy": 3
+     },
+     {
+      "name": "warnings",
+      "importedBy": 3
+     },
+     {
+      "name": "contextvars",
+      "importedBy": 2
+     },
+     {
+      "name": "inspect",
+      "importedBy": 2
+     },
+     {
+      "name": "itertools",
+      "importedBy": 2
+     },
+     {
+      "name": "logging",
+      "importedBy": 2
+     },
+     {
+      "name": "urllib",
+      "importedBy": 2
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 2,
+    "edges": 2,
+    "nodes": 1,
+    "byReason": [
+     {
+      "code": "non-literal-python-import",
+      "reason": "importlib.import_module()/__import__() with a non-literal argument",
+      "imports": 2,
+      "edges": 2
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 0,
+    "byStatus": {},
+    "files": []
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 0,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"languages\":[{\"language\":\"Python\",\"files\":24,\"loc\":9507}],\"imports\":368,\"edges\":236,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":45,\"top\":[{\"name\":\"typing\",\"importedBy\":21},{\"name\":\"werkzeug\",\"importedBy\":16},{\"name\":\"os\",\"importedBy\":8},{\"name\":\"collections\",\"importedBy\":7},{\"name\":\"datetime\",\"importedBy\":7},{\"name\":\"functools\",\"importedBy\":6},{\"name\":\"sys\",\"importedBy\":6},{\"name\":\"types\",\"importedBy\":6},{\"name\":\"_typeshed\",\"importedBy\":5},{\"name\":\"click\",\"importedBy\":4},{\"name\":\"importlib\",\"importedBy\":4},{\"name\":\"jinja2\",\"importedBy\":3},{\"name\":\"json\",\"importedBy\":3},{\"name\":\"typing_extensions\",\"importedBy\":3},{\"name\":\"warnings\",\"importedBy\":3},{\"name\":\"contextvars\",\"importedBy\":2},{\"name\":\"inspect\",\"importedBy\":2},{\"name\":\"itertools\",\"importedBy\":2},{\"name\":\"logging\",\"importedBy\":2},{\"name\":\"urllib\",\"importedBy\":2}]},\"unresolved\":{\"imports\":2,\"edges\":2,\"nodes\":1,\"byReason\":[{\"code\":\"non-literal-python-import\",\"reason\":\"importlib.import_module()/__import__() with a non-literal argument\",\"imports\":2,\"edges\":2}]},\"parseErrors\":{\"count\":0,\"byStatus\":{},\"files\":[]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":0,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":26,\"sources\":24,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":1,\"nodes\":20,\"countIgnoringTypeOnly\":1},\"graphFile\":{\"name\":\"imp-flask-src-imports-696313091492.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/python/out/imp-flask-src-imports-696313091492.json\",\"bytes\":32600},\"truncated\":[],\"durationMs\":182}"
+ }
+]

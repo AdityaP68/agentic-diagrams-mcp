@@ -1,0 +1,231 @@
+{
+    "__main__": {
+        "bacon": 0,
+        "imports": [
+            "checklists",
+            "checklists.admin",
+            "checklists.apps",
+            "checklists.models",
+            "checklists.templatetags",
+            "checklists.templatetags.checklist_extras",
+            "checklists.tests",
+            "checklists.tests.factory",
+            "checklists.tests.test_models",
+            "checklists.tests.test_templatetags",
+            "checklists.tests.test_views",
+            "checklists.urls",
+            "checklists.views"
+        ],
+        "name": "__main__",
+        "path": null
+    },
+    "checklists": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.tests.factory",
+            "checklists.tests.test_models",
+            "checklists.tests.test_templatetags",
+            "checklists.tests.test_views",
+            "checklists.urls"
+        ],
+        "name": "checklists",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/__init__.py"
+    },
+    "checklists.admin": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "checklists.models"
+        ],
+        "name": "checklists.admin",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/admin.py"
+    },
+    "checklists.apps": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "name": "checklists.apps",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/apps.py"
+    },
+    "checklists.models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.admin",
+            "checklists.tests.factory",
+            "checklists.tests.test_models",
+            "checklists.tests.test_templatetags",
+            "checklists.views"
+        ],
+        "imports": [
+            "checklists.templatetags",
+            "checklists.templatetags.checklist_extras",
+            "releases",
+            "releases.models"
+        ],
+        "name": "checklists.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/models.py"
+    },
+    "checklists.templatetags": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.models",
+            "checklists.tests.test_templatetags"
+        ],
+        "name": "checklists.templatetags",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/templatetags/__init__.py"
+    },
+    "checklists.templatetags.checklist_extras": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.models",
+            "checklists.tests.test_templatetags"
+        ],
+        "imports": [
+            "releases",
+            "releases.utils"
+        ],
+        "name": "checklists.templatetags.checklist_extras",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/templatetags/checklist_extras.py"
+    },
+    "checklists.tests": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.tests.test_models",
+            "checklists.tests.test_templatetags",
+            "checklists.tests.test_views"
+        ],
+        "name": "checklists.tests",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/tests/__init__.py"
+    },
+    "checklists.tests.factory": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.tests.test_models",
+            "checklists.tests.test_templatetags",
+            "checklists.tests.test_views"
+        ],
+        "imports": [
+            "checklists",
+            "checklists.models",
+            "releases",
+            "releases.models"
+        ],
+        "name": "checklists.tests.factory",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/tests/factory.py"
+    },
+    "checklists.tests.test_models": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "checklists",
+            "checklists.models",
+            "checklists.tests",
+            "checklists.tests.factory"
+        ],
+        "name": "checklists.tests.test_models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/tests/test_models.py"
+    },
+    "checklists.tests.test_templatetags": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "checklists",
+            "checklists.models",
+            "checklists.templatetags",
+            "checklists.templatetags.checklist_extras",
+            "checklists.tests",
+            "checklists.tests.factory",
+            "releases",
+            "releases.models"
+        ],
+        "name": "checklists.tests.test_templatetags",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/tests/test_templatetags.py"
+    },
+    "checklists.tests.test_views": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "checklists",
+            "checklists.tests",
+            "checklists.tests.factory"
+        ],
+        "name": "checklists.tests.test_views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/tests/test_views.py"
+    },
+    "checklists.urls": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__"
+        ],
+        "imports": [
+            "checklists",
+            "checklists.views"
+        ],
+        "name": "checklists.urls",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/urls.py"
+    },
+    "checklists.views": {
+        "bacon": 1,
+        "imported_by": [
+            "__main__",
+            "checklists.urls"
+        ],
+        "imports": [
+            "checklists.models",
+            "releases",
+            "releases.models"
+        ],
+        "name": "checklists.views",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/checklists/views.py"
+    },
+    "releases": {
+        "bacon": 2,
+        "imported_by": [
+            "checklists.models",
+            "checklists.templatetags.checklist_extras",
+            "checklists.tests.factory",
+            "checklists.tests.test_templatetags",
+            "checklists.views"
+        ],
+        "name": "releases",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/__init__.py"
+    },
+    "releases.models": {
+        "bacon": 2,
+        "imported_by": [
+            "checklists.models",
+            "checklists.tests.factory",
+            "checklists.tests.test_templatetags",
+            "checklists.views"
+        ],
+        "imports": [
+            "releases.utils"
+        ],
+        "name": "releases.models",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/models.py"
+    },
+    "releases.utils": {
+        "bacon": 2,
+        "imported_by": [
+            "checklists.templatetags.checklist_extras",
+            "releases.models"
+        ],
+        "name": "releases.utils",
+        "path": "/Users/adityaprakash/trial-repos/review/djangoproject.com/releases/utils.py"
+    }
+}

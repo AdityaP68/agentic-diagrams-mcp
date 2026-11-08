@@ -1,0 +1,162 @@
+[
+ {
+  "fn": "calls/build.ts#findEntries",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "diagrams/chart-common.ts#mix",
+  "ours": 4,
+  "oracle": 4,
+  "both": 4,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "diagrams/common.ts#Canvas.finish",
+  "ours": 26,
+  "oracle": 26,
+  "both": 26,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "diagrams/railroad.ts#repeat",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "ds/common.ts#cmpKeys",
+  "ours": 6,
+  "oracle": 6,
+  "both": 6,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "fs/analyze.ts#prefixTree",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "graph/aliases.ts#applyEdgeAliases",
+  "ours": 2,
+  "oracle": 2,
+  "both": 2,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "graph/view.ts#edgePasses",
+  "ours": 2,
+  "oracle": 2,
+  "both": 2,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "imports/resolve-py.ts#PyResolver.resolve",
+  "ours": 2,
+  "oracle": 2,
+  "both": 2,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "m7a/ir.ts#IrBuilder.edge",
+  "ours": 10,
+  "oracle": 10,
+  "both": 10,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "mermaid/graph-types.ts#flowchart",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "mermaid/validate.ts#leadOk",
+  "ours": 4,
+  "oracle": 4,
+  "both": 4,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "parse/symbols.ts#State.addBinding",
+  "ours": 4,
+  "oracle": 4,
+  "both": 4,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "parse/symbols.ts#line",
+  "ours": 11,
+  "oracle": 11,
+  "both": 11,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "render/dot.ts#px",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "render/m5/graphs.ts#hitsBox",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "render/model.ts#buildModel",
+  "ours": 2,
+  "oracle": 2,
+  "both": 2,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "sandbox.ts#Sandbox.readFile",
+  "ours": 6,
+  "oracle": 6,
+  "both": 6,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "schema/parse.ts#skipGroup",
+  "ours": 2,
+  "oracle": 2,
+  "both": 2,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "fn": "symbols/render.ts#fits",
+  "ours": 1,
+  "oracle": 1,
+  "both": 1,
+  "missing": [],
+  "extra": []
+ }
+]

@@ -1,0 +1,54 @@
+{
+  "diagram": "comparison-matrix",
+  "spec": {
+    "title": "Discount rules, first match wins",
+    "columns": [
+      "Condition",
+      "Discount"
+    ],
+    "rows": [
+      {
+        "label": "1 (highest)",
+        "cells": [
+          "Valid promo code present",
+          "Promo discount only, nothing else"
+        ]
+      },
+      {
+        "label": "2",
+        "cells": [
+          "First order",
+          "10%"
+        ]
+      },
+      {
+        "label": "3",
+        "cells": [
+          "Gold tier and basket >= 100 EUR",
+          "15%"
+        ]
+      },
+      {
+        "label": "4",
+        "cells": [
+          "Gold tier",
+          "10%"
+        ]
+      },
+      {
+        "label": "5",
+        "cells": [
+          "Silver tier and basket >= 100 EUR",
+          "5%"
+        ]
+      },
+      {
+        "label": "Default",
+        "cells": [
+          "None of the above",
+          "No discount"
+        ]
+      }
+    ]
+  }
+}

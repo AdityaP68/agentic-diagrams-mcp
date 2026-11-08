@@ -1,0 +1,461 @@
+[
+{
+"source": "flask/__init__.py",
+"target": "flask/config.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "flask/__init__.py",
+"target": "flask/json/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 1
+}
+},
+{
+"source": "flask/__main__.py",
+"target": "flask/cli.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1
+}
+},
+{
+"source": "flask/app.py",
+"target": "ext:collections",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "flask/app.py",
+"target": "ext:itertools",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 12
+}
+},
+{
+"source": "flask/app.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "flask/app.py",
+"target": "ext:werkzeug",
+"kind": "import",
+"attrs": {
+"count": 13,
+"line": 18
+}
+},
+{
+"source": "flask/app.py",
+"target": "flask/globals.py",
+"kind": "import",
+"attrs": {
+"count": 5,
+"line": 34
+}
+},
+{
+"source": "flask/app.py",
+"target": "flask/signals.py",
+"kind": "import",
+"attrs": {
+"count": 5,
+"line": 47
+}
+},
+{
+"source": "flask/app.py",
+"target": "flask/wrappers.py",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 53
+}
+},
+{
+"source": "flask/blueprints.py",
+"target": "flask/cli.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "flask/blueprints.py",
+"target": "flask/sansio/scaffold.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 12
+}
+},
+{
+"source": "flask/cli.py",
+"target": "ext:click",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 17
+}
+},
+{
+"source": "flask/cli.py",
+"target": "ext:dotenv",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 497
+}
+},
+{
+"source": "flask/cli.py",
+"target": "ext:operator",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 14
+}
+},
+{
+"source": "flask/cli.py",
+"target": "ext:readline",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 1033
+}
+},
+{
+"source": "flask/cli.py",
+"target": "ext:traceback",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 11
+}
+},
+{
+"source": "flask/cli.py",
+"target": "flask/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 45
+}
+},
+{
+"source": "flask/cli.py",
+"target": "unresolved:non-literal-python-import",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 245
+},
+"unresolved": true,
+"reason": "importlib.import_module()/__import__() with a non-literal argument"
+},
+{
+"source": "flask/config.py",
+"target": "ext:types",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "flask/config.py",
+"target": "flask/sansio/app.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 14,
+"typeOnly": true
+}
+},
+{
+"source": "flask/ctx.py",
+"target": "ext:types",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "flask/ctx.py",
+"target": "ext:werkzeug",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 8
+}
+},
+{
+"source": "flask/ctx.py",
+"target": "flask/sessions.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 22,
+"typeOnly": true
+}
+},
+{
+"source": "flask/debughelpers.py",
+"target": "ext:jinja2",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "flask/debughelpers.py",
+"target": "flask/globals.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9
+}
+},
+{
+"source": "flask/globals.py",
+"target": "ext:contextvars",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "flask/globals.py",
+"target": "flask/app.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 9,
+"typeOnly": true
+}
+},
+{
+"source": "flask/helpers.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "flask/helpers.py",
+"target": "ext:sys",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "flask/helpers.py",
+"target": "flask/globals.py",
+"kind": "import",
+"attrs": {
+"count": 5,
+"line": 17
+}
+},
+{
+"source": "flask/json/__init__.py",
+"target": "ext:json",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 3
+}
+},
+{
+"source": "flask/json/__init__.py",
+"target": "flask/wrappers.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 10,
+"typeOnly": true
+}
+},
+{
+"source": "flask/json/provider.py",
+"target": "ext:json",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 5
+}
+},
+{
+"source": "flask/json/provider.py",
+"target": "ext:werkzeug",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 11
+}
+},
+{
+"source": "flask/json/tag.py",
+"target": "ext:markupsafe",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 52
+}
+},
+{
+"source": "flask/json/tag.py",
+"target": "flask/json/__init__.py",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 56
+}
+},
+{
+"source": "flask/logging.py",
+"target": "ext:werkzeug",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "flask/sansio/app.py",
+"target": "ext:datetime",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 8
+}
+},
+{
+"source": "flask/sansio/app.py",
+"target": "ext:sys",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 6
+}
+},
+{
+"source": "flask/sansio/app.py",
+"target": "flask/ctx.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 24
+}
+},
+{
+"source": "flask/sansio/app.py",
+"target": "flask/sansio/blueprints.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 42,
+"typeOnly": true
+}
+},
+{
+"source": "flask/sansio/app.py",
+"target": "flask/typing.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 21
+}
+},
+{
+"source": "flask/sansio/blueprints.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 4
+}
+},
+{
+"source": "flask/sansio/scaffold.py",
+"target": "ext:click",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 22,
+"typeOnly": true
+}
+},
+{
+"source": "flask/sansio/scaffold.py",
+"target": "ext:jinja2",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 11
+}
+},
+{
+"source": "flask/sansio/scaffold.py",
+"target": "ext:typing",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 7
+}
+},
+{
+"source": "flask/sansio/scaffold.py",
+"target": "flask/typing.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 17
+}
+},
+{
+"source": "flask/sessions.py",
+"target": "ext:itsdangerous",
+"kind": "import",
+"attrs": {
+"count": 2,
+"line": 10
+}
+},
+{
+"source": "flask/sessions.py",
+"target": "flask/app.py",
+"kind": "import",
+"attrs": {
+"count": 1,
+"line": 19,
+"typeOnly": true
+}
+}
+]

@@ -1,0 +1,433 @@
+{
+ "tables": {
+  "customer": {
+   "cols": [
+    "id",
+    "email",
+    "full_name",
+    "default_address_id",
+    "created_at"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "address": {
+   "cols": [
+    "id",
+    "customer_id",
+    "line1",
+    "city",
+    "postcode",
+    "country"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "category": {
+   "cols": [
+    "id",
+    "parent_id",
+    "name"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "brand": {
+   "cols": [
+    "id",
+    "name"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "product": {
+   "cols": [
+    "id",
+    "sku",
+    "name",
+    "brand_id",
+    "category_id",
+    "price_cents"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "warehouse": {
+   "cols": [
+    "id",
+    "code",
+    "city"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "stock": {
+   "cols": [
+    "warehouse_id",
+    "product_id",
+    "quantity"
+   ],
+   "pk": [
+    "warehouse_id",
+    "product_id"
+   ],
+   "file": "shop.sql"
+  },
+  "cart": {
+   "cols": [
+    "id",
+    "customer_id",
+    "updated_at"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "cart_item": {
+   "cols": [
+    "cart_id",
+    "product_id",
+    "quantity"
+   ],
+   "pk": [
+    "cart_id",
+    "product_id"
+   ],
+   "file": "shop.sql"
+  },
+  "promotion": {
+   "cols": [
+    "id",
+    "code",
+    "percent_off"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "customer_order": {
+   "cols": [
+    "id",
+    "customer_id",
+    "shipping_address_id",
+    "promotion_id",
+    "status",
+    "placed_at"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "order_line": {
+   "cols": [
+    "order_id",
+    "line_no",
+    "product_id",
+    "quantity",
+    "unit_price_cents"
+   ],
+   "pk": [
+    "order_id",
+    "line_no"
+   ],
+   "file": "shop.sql"
+  },
+  "payment": {
+   "cols": [
+    "id",
+    "order_id",
+    "provider_ref",
+    "amount_cents",
+    "status"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "refund": {
+   "cols": [
+    "id",
+    "payment_id",
+    "amount_cents"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "shipment": {
+   "cols": [
+    "id",
+    "order_id",
+    "warehouse_id",
+    "carrier",
+    "tracking_no"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "shipment_line": {
+   "cols": [
+    "shipment_id",
+    "order_id",
+    "line_no",
+    "quantity"
+   ],
+   "pk": [
+    "shipment_id",
+    "order_id",
+    "line_no"
+   ],
+   "file": "shop.sql"
+  },
+  "review": {
+   "cols": [
+    "id",
+    "product_id",
+    "customer_id",
+    "rating"
+   ],
+   "pk": [
+    "id"
+   ],
+   "file": "shop.sql"
+  },
+  "wishlist": {
+   "cols": [
+    "customer_id",
+    "product_id"
+   ],
+   "pk": [
+    "customer_id",
+    "product_id"
+   ],
+   "file": "shop.sql"
+  }
+ },
+ "fks": [
+  [
+   "address",
+   [
+    "customer_id"
+   ],
+   "customer",
+   "shop.sql"
+  ],
+  [
+   "customer",
+   [
+    "default_address_id"
+   ],
+   "address",
+   "shop.sql"
+  ],
+  [
+   "category",
+   [
+    "parent_id"
+   ],
+   "category",
+   "shop.sql"
+  ],
+  [
+   "product",
+   [
+    "brand_id"
+   ],
+   "brand",
+   "shop.sql"
+  ],
+  [
+   "product",
+   [
+    "category_id"
+   ],
+   "category",
+   "shop.sql"
+  ],
+  [
+   "stock",
+   [
+    "warehouse_id"
+   ],
+   "warehouse",
+   "shop.sql"
+  ],
+  [
+   "stock",
+   [
+    "product_id"
+   ],
+   "product",
+   "shop.sql"
+  ],
+  [
+   "cart",
+   [
+    "customer_id"
+   ],
+   "customer",
+   "shop.sql"
+  ],
+  [
+   "cart_item",
+   [
+    "cart_id"
+   ],
+   "cart",
+   "shop.sql"
+  ],
+  [
+   "cart_item",
+   [
+    "product_id"
+   ],
+   "product",
+   "shop.sql"
+  ],
+  [
+   "customer_order",
+   [
+    "customer_id"
+   ],
+   "customer",
+   "shop.sql"
+  ],
+  [
+   "customer_order",
+   [
+    "shipping_address_id"
+   ],
+   "address",
+   "shop.sql"
+  ],
+  [
+   "customer_order",
+   [
+    "promotion_id"
+   ],
+   "promotion",
+   "shop.sql"
+  ],
+  [
+   "order_line",
+   [
+    "order_id"
+   ],
+   "customer_order",
+   "shop.sql"
+  ],
+  [
+   "order_line",
+   [
+    "product_id"
+   ],
+   "product",
+   "shop.sql"
+  ],
+  [
+   "payment",
+   [
+    "order_id"
+   ],
+   "customer_order",
+   "shop.sql"
+  ],
+  [
+   "refund",
+   [
+    "payment_id"
+   ],
+   "payment",
+   "shop.sql"
+  ],
+  [
+   "shipment",
+   [
+    "order_id"
+   ],
+   "customer_order",
+   "shop.sql"
+  ],
+  [
+   "shipment",
+   [
+    "warehouse_id"
+   ],
+   "warehouse",
+   "shop.sql"
+  ],
+  [
+   "shipment_line",
+   [
+    "shipment_id"
+   ],
+   "shipment",
+   "shop.sql"
+  ],
+  [
+   "shipment_line",
+   [
+    "order_id",
+    "line_no"
+   ],
+   "order_line",
+   "shop.sql"
+  ],
+  [
+   "review",
+   [
+    "product_id"
+   ],
+   "product",
+   "shop.sql"
+  ],
+  [
+   "review",
+   [
+    "customer_id"
+   ],
+   "customer",
+   "shop.sql"
+  ],
+  [
+   "wishlist",
+   [
+    "customer_id"
+   ],
+   "customer",
+   "shop.sql"
+  ],
+  [
+   "wishlist",
+   [
+    "product_id"
+   ],
+   "product",
+   "shop.sql"
+  ]
+ ],
+ "errs": [],
+ "kinds": {
+  "Create": 20,
+  "Alter": 1
+ }
+}

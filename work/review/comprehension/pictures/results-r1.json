@@ -1,0 +1,128 @@
+[
+ {
+  "id": "auth-grocery-context/exec",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 378,
+  "argBytes": 1226,
+  "textChars": 655,
+  "files": [
+   "grocery-exec-graph-fbb6eae2fac5.json",
+   "grocery-exec-graph-fbb6eae2fac5.svg"
+  ],
+  "pngs": [
+   {
+    "file": "grocery-exec-graph-fbb6eae2fac5.png",
+    "w": 1034,
+    "h": 378
+   }
+  ],
+  "stats": {
+   "nodes": 9,
+   "edges": 9,
+   "groups": 1,
+   "unresolved": 0,
+   "pngWidth": 1034,
+   "pngHeight": 378,
+   "durationMs": 371
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-exec-graph-fbb6eae2fac5.svg\",\"bytes\":6060},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-exec-graph-fbb6eae2fac5.json\",\"bytes\":3733},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/grocery-exec-graph-fbb6eae2fac5.png\",\"bytes\":38509}],\"stats\":{\"nodes\":9,\"edges\":9,\"groups\":1,\"unresolved\":0,\"pngWidth\":1034,\"pngHeight\":378,\"durationMs\":371}}"
+ },
+ {
+  "id": "auth-grocery-context/engineer",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at edges[7]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[7]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[7]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"}]}}",
+  "ms": 3,
+  "argBytes": 1256,
+  "textChars": 355,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 1 issue(s); first at edges[7]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[7]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[7]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"}]}}"
+ },
+ {
+  "id": "auth-order-service",
+  "tool": "render_graph",
+  "ok": true,
+  "err": "",
+  "ms": 439,
+  "argBytes": 1766,
+  "textChars": 663,
+  "files": [
+   "order-platform-graph-3cbf15d4c181.json",
+   "order-platform-graph-3cbf15d4c181.svg"
+  ],
+  "pngs": [
+   {
+    "file": "order-platform-graph-3cbf15d4c181.png",
+    "w": 1986,
+    "h": 500
+   }
+  ],
+  "stats": {
+   "nodes": 12,
+   "edges": 14,
+   "groups": 4,
+   "unresolved": 0,
+   "pngWidth": 1986,
+   "pngHeight": 500,
+   "durationMs": 437
+  },
+  "text": "{\"engine\":\"elk\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform-graph-3cbf15d4c181.svg\",\"bytes\":9305},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform-graph-3cbf15d4c181.json\",\"bytes\":6519},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/order-platform-graph-3cbf15d4c181.png\",\"bytes\":68931}],\"stats\":{\"nodes\":12,\"edges\":14,\"groups\":4,\"unresolved\":0,\"pngWidth\":1986,\"pngHeight\":500,\"durationMs\":437}}"
+ },
+ {
+  "id": "auth-checkout-sequence",
+  "tool": "render_diagram",
+  "ok": true,
+  "err": "",
+  "ms": 406,
+  "argBytes": 1838,
+  "textChars": 670,
+  "files": [
+   "checkout-sequence-570b85085cdc.json",
+   "checkout-sequence-570b85085cdc.svg"
+  ],
+  "pngs": [
+   {
+    "file": "checkout-sequence-570b85085cdc.png",
+    "w": 1374,
+    "h": 1101
+   }
+  ],
+  "stats": {
+   "drawn": 31,
+   "width": 1374,
+   "height": 1101,
+   "truncatedLabels": 0,
+   "pngWidth": 1374,
+   "pngHeight": 1101,
+   "durationMs": 405
+  },
+  "text": "{\"kind\":\"sequence\",\"files\":[{\"kind\":\"svg\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/checkout-sequence-570b85085cdc.svg\",\"bytes\":11121},{\"kind\":\"source\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/checkout-sequence-570b85085cdc.json\",\"bytes\":3382},{\"kind\":\"png\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/comprehension/pictures/checkout-sequence-570b85085cdc.png\",\"bytes\":111235}],\"stats\":{\"drawn\":31,\"width\":1374,\"height\":1101,\"truncatedLabels\":0,\"pngWidth\":1374,\"pngHeight\":1101,\"durationMs\":405}}"
+ },
+ {
+  "id": "auth-purchase-approval",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 2 issue(s); first at groups[2].id: group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"path\":\"groups[2].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"iss",
+  "ms": 1,
+  "argBytes": 1657,
+  "textChars": 853,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 2 issue(s); first at groups[2].id: group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"path\":\"groups[2].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"issues\":[{\"path\":\"groups[2].id\",\"expected\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"lm\",\"hint\":\"group id \\\"lm\\\" collides with a node id (nodes and groups share one id namespace)\"},{\"path\":\"groups[3].id\",\"expected\":\"group id \\\"fin\\\" collides with a node id (nodes and groups share one id namespace)\",\"got\":\"fin\",\"hint\":\"group id \\\"fin\\\" collides with a node id (nodes and groups share one id namespace)\"}]}}"
+ },
+ {
+  "id": "auth-event-mesh",
+  "tool": "render_graph",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 3 issue(s); first at edges[20]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[20]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[20]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"},{\"path\":\"edges[21]\",\"expected\":\"Unrecognized",
+  "ms": 1,
+  "argBytes": 1817,
+  "textChars": 586,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid graph: 3 issue(s); first at edges[20]: Unrecognized key: \\\"style\\\"\",\"path\":\"edges[20]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\",\"issues\":[{\"path\":\"edges[20]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"},{\"path\":\"edges[21]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"},{\"path\":\"edges[22]\",\"expected\":\"Unrecognized key: \\\"style\\\"\",\"got\":\"object\",\"hint\":\"Unrecognized key: \\\"style\\\"\"}]}}"
+ }
+]

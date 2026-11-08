@@ -1,0 +1,181 @@
+{
+  "diagram": "sequence",
+  "spec": {
+    "title": "Checkout with payment failure and retry",
+    "participants": [
+      {
+        "id": "sh",
+        "label": "Shopper"
+      },
+      {
+        "id": "web",
+        "label": "Web shop"
+      },
+      {
+        "id": "gw",
+        "label": "API gateway"
+      },
+      {
+        "id": "ord",
+        "label": "Order service"
+      },
+      {
+        "id": "bus",
+        "label": "Event broker"
+      },
+      {
+        "id": "pay",
+        "label": "Payment service"
+      },
+      {
+        "id": "pp",
+        "label": "Payment provider"
+      }
+    ],
+    "messages": [
+      {
+        "from": "sh",
+        "to": "web",
+        "text": "click pay"
+      },
+      {
+        "from": "web",
+        "to": "gw",
+        "text": "POST order"
+      },
+      {
+        "from": "gw",
+        "to": "ord",
+        "text": "create order"
+      },
+      {
+        "from": "ord",
+        "to": "ord",
+        "text": "save PENDING"
+      },
+      {
+        "from": "ord",
+        "to": "bus",
+        "text": "order.created",
+        "kind": "async"
+      },
+      {
+        "from": "ord",
+        "to": "web",
+        "text": "202 + order id",
+        "kind": "reply"
+      },
+      {
+        "from": "bus",
+        "to": "pay",
+        "text": "order.created",
+        "kind": "async"
+      },
+      {
+        "from": "pay",
+        "to": "pp",
+        "text": "charge (timeout 10 s)"
+      },
+      {
+        "from": "pp",
+        "to": "pay",
+        "text": "approved",
+        "kind": "reply"
+      },
+      {
+        "from": "pay",
+        "to": "bus",
+        "text": "payment.captured",
+        "kind": "async"
+      },
+      {
+        "from": "bus",
+        "to": "ord",
+        "text": "payment.captured",
+        "kind": "async"
+      },
+      {
+        "from": "ord",
+        "to": "ord",
+        "text": "mark PAID"
+      },
+      {
+        "from": "web",
+        "to": "ord",
+        "text": "poll status"
+      },
+      {
+        "from": "web",
+        "to": "sh",
+        "text": "confirmation",
+        "kind": "reply"
+      },
+      {
+        "from": "pp",
+        "to": "pay",
+        "text": "declined",
+        "kind": "reply"
+      },
+      {
+        "from": "pay",
+        "to": "bus",
+        "text": "payment.failed",
+        "kind": "async"
+      },
+      {
+        "from": "bus",
+        "to": "ord",
+        "text": "payment.failed",
+        "kind": "async"
+      },
+      {
+        "from": "ord",
+        "to": "ord",
+        "text": "mark PAYMENT_FAILED"
+      },
+      {
+        "from": "web",
+        "to": "sh",
+        "text": "payment declined, try another card",
+        "kind": "reply"
+      },
+      {
+        "from": "pay",
+        "to": "pp",
+        "text": "retry 1 after 1 s, retry 2 after 4 s"
+      },
+      {
+        "from": "pay",
+        "to": "bus",
+        "text": "payment.failed (reason timeout)",
+        "kind": "async"
+      }
+    ],
+    "notes": [
+      {
+        "over": [
+          "pay",
+          "pp"
+        ],
+        "text": "HAPPY PATH above",
+        "after": 0
+      },
+      {
+        "over": [
+          "pp",
+          "pay"
+        ],
+        "text": "FAILURE: provider declines",
+        "after": 14
+      },
+      {
+        "over": [
+          "pay",
+          "pp"
+        ],
+        "text": "TIMEOUT: no answer in 10 s",
+        "after": 19
+      }
+    ]
+  }
+}

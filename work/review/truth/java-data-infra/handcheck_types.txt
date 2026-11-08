@@ -1,0 +1,32 @@
+petclinic extends NamedEntity -> BaseEntity via None evidence src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java:31
+petclinic extends Owner -> Person via None evidence src/main/java/org/springframework/samples/petclinic/owner/Owner.java:50
+petclinic association OwnerController -> OwnerRepository via owners evidence src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java:53
+petclinic association Pet -> PetType via type evidence src/main/java/org/springframework/samples/petclinic/owner/Pet.java:54
+petclinic association PetController -> OwnerRepository via owners evidence src/main/java/org/springframework/samples/petclinic/owner/PetController.java:53
+petclinic extends PetType -> NamedEntity via None evidence src/main/java/org/springframework/samples/petclinic/owner/PetType.java:28
+petclinic extends Visit -> BaseEntity via None evidence src/main/java/org/springframework/samples/petclinic/owner/Visit.java:37
+petclinic extends Specialty -> NamedEntity via None evidence src/main/java/org/springframework/samples/petclinic/vet/Specialty.java:30
+petclinic association Vet -> Specialty via specialties evidence src/main/java/org/springframework/samples/petclinic/vet/Vet.java:50
+petclinic association Vets -> Vet via vets evidence src/main/java/org/springframework/samples/petclinic/vet/Vets.java:33
+petclinic association PetClinicConcurrencyTests -> OwnerRepository via ownerRepository evidence src/test/java/org/springframework/samples/petclinic/PetClinicConcurrencyTests.java:35
+petclinic association PostgresIntegrationTests -> VetRepository via vets evidence src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java:61
+petclinic association PetControllerTests -> OwnerRepository via owners evidence src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java:65
+petclinic association PetTypeFormatterTests -> PetTypeFormatter via petTypeFormatter evidence src/test/java/org/springframework/samples/petclinic/owner/PetTypeFormatterTests.java:48
+petclinic association PetValidatorTests -> Pet via pet evidence src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java:45
+petclinic verified 15 of 15
+microservices association ApiGatewayController -> CustomersServiceClient via customersServiceClient evidence spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java:40
+microservices association OwnerDetails -> PetDetails via pets evidence spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java:32
+microservices association PetDetails -> PetType via type evidence spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java:29
+microservices association PetDetails.PetDetailsBuilder -> PetType via type evidence spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java:29
+microservices association Visits -> VisitDetails via items evidence spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/Visits.java:26
+microservices association ApiGatewayControllerTest -> CustomersServiceClient via customersServiceClient evidence spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java:29
+microservices association Owner -> Pet via pets evidence spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/Owner.java:67
+microservices association Pet -> PetType via type evidence spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/model/Pet.java:50
+microservices association OwnerResource -> OwnerEntityMapper via ownerEntityMapper evidence spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java:47
+microservices association PetResource -> OwnerRepository via ownerRepository evidence spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java:43
+microservices implements OwnerEntityMapper -> Mapper via None evidence spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/mapper/OwnerEntityMapper.java:8
+microservices association PetResourceTest -> PetRepository via petRepository evidence spring-petclinic-customers-service/src/test/java/org/springframework/samples/petclinic/customers/web/PetResourceTest.java:42
+microservices association OwnerDetails -> PetDetails via pets evidence spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/OwnerDetails.java:32
+microservices association PetDetails -> VisitDetails via visits evidence spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/dto/PetDetails.java:30
+microservices association Vet -> Specialty via specialties evidence spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/model/Vet.java:55
+microservices verified 15 of 15

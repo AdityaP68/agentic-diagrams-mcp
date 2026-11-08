@@ -1,0 +1,26 @@
+[
+ {
+  "id": "bar-wrong-keys",
+  "tool": "render_diagram",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid bar spec: 3 issue(s); first at categories: Invalid input: expected array, received undefined\",\"path\":\"spec.categories\",\"expected\":\"array\",\"got\":\"undefined\",\"hint\":\"Invalid input: expected array, received undefined\",\"issues\":[{\"path\":\"spec.categories\",\"expected\":\"array\",\"got\":\"undefined\",\"hint\":\"Invalid input: expected array, received undefined\"},",
+  "ms": 82,
+  "argBytes": 66,
+  "textChars": 669,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid bar spec: 3 issue(s); first at categories: Invalid input: expected array, received undefined\",\"path\":\"spec.categories\",\"expected\":\"array\",\"got\":\"undefined\",\"hint\":\"Invalid input: expected array, received undefined\",\"issues\":[{\"path\":\"spec.categories\",\"expected\":\"array\",\"got\":\"undefined\",\"hint\":\"Invalid input: expected array, received undefined\"},{\"path\":\"spec.series\",\"expected\":\"array\",\"got\":\"undefined\",\"hint\":\"Invalid input: expected array, received undefined\"},{\"path\":\"spec.data\",\"expected\":\"Unrecognized keys: \\\"data\\\", \\\"horizontal\\\"\",\"got\":\"array(1)\",\"hint\":\"Unrecognized keys: \\\"data\\\", \\\"horizontal\\\"\"}]}}"
+ },
+ {
+  "id": "pie-wrong-keys",
+  "tool": "render_diagram",
+  "ok": false,
+  "err": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid pie spec: 1 issue(s); first at slices: Invalid input: expected array, received object\",\"path\":\"spec.slices\",\"expected\":\"array\",\"got\":\"object\",\"hint\":\"Invalid input: expected array, received object\",\"issues\":[{\"path\":\"spec.slices\",\"expected\":\"array\",\"got\":\"object\",\"hint\":\"Invalid input: expected array, received object\"}]}}",
+  "ms": 5,
+  "argBytes": 40,
+  "textChars": 375,
+  "files": [],
+  "pngs": [],
+  "text": "{\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid pie spec: 1 issue(s); first at slices: Invalid input: expected array, received object\",\"path\":\"spec.slices\",\"expected\":\"array\",\"got\":\"object\",\"hint\":\"Invalid input: expected array, received object\",\"issues\":[{\"path\":\"spec.slices\",\"expected\":\"array\",\"got\":\"object\",\"hint\":\"Invalid input: expected array, received object\"}]}}"
+ }
+]

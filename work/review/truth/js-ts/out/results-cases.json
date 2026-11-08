@@ -1,0 +1,741 @@
+[
+ {
+  "id": "imp-axios",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 253,
+  "argBytes": 72,
+  "textChars": 1789,
+  "files": [
+   "imp-axios-imports-348bfcac2c94.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "JavaScript",
+     "files": 70,
+     "loc": 9225
+    }
+   ],
+   "imports": 196,
+   "edges": 196,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 14,
+    "top": [
+     {
+      "name": "node:stream",
+      "importedBy": 4
+     },
+     {
+      "name": "node:util",
+      "importedBy": 3
+     },
+     {
+      "name": "node:http2",
+      "importedBy": 2
+     },
+     {
+      "name": "node:url",
+      "importedBy": 2
+     },
+     {
+      "name": "follow-redirects",
+      "importedBy": 1
+     },
+     {
+      "name": "form-data",
+      "importedBy": 1
+     },
+     {
+      "name": "https-proxy-agent",
+      "importedBy": 1
+     },
+     {
+      "name": "node:crypto",
+      "importedBy": 1
+     },
+     {
+      "name": "node:events",
+      "importedBy": 1
+     },
+     {
+      "name": "node:http",
+      "importedBy": 1
+     },
+     {
+      "name": "node:https",
+      "importedBy": 1
+     },
+     {
+      "name": "node:path",
+      "importedBy": 1
+     },
+     {
+      "name": "node:zlib",
+      "importedBy": 1
+     },
+     {
+      "name": "proxy-from-env",
+      "importedBy": 1
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 4,
+    "edges": 4,
+    "nodes": 1,
+    "byReason": [
+     {
+      "code": "relative-not-found",
+      "reason": "relative import matches no analyzed file (missing, ignored by .gitignore, or generated)",
+      "imports": 4,
+      "edges": 4
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 0,
+    "byStatus": {},
+    "files": []
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 0,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"lib\",\"summary\":{\"languages\":[{\"language\":\"JavaScript\",\"files\":70,\"loc\":9225}],\"imports\":196,\"edges\":196,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":14,\"top\":[{\"name\":\"node:stream\",\"importedBy\":4},{\"name\":\"node:util\",\"importedBy\":3},{\"name\":\"node:http2\",\"importedBy\":2},{\"name\":\"node:url\",\"importedBy\":2},{\"name\":\"follow-redirects\",\"importedBy\":1},{\"name\":\"form-data\",\"importedBy\":1},{\"name\":\"https-proxy-agent\",\"importedBy\":1},{\"name\":\"node:crypto\",\"importedBy\":1},{\"name\":\"node:events\",\"importedBy\":1},{\"name\":\"node:http\",\"importedBy\":1},{\"name\":\"node:https\",\"importedBy\":1},{\"name\":\"node:path\",\"importedBy\":1},{\"name\":\"node:zlib\",\"importedBy\":1},{\"name\":\"proxy-from-env\",\"importedBy\":1}]},\"unresolved\":{\"imports\":4,\"edges\":4,\"nodes\":1,\"byReason\":[{\"code\":\"relative-not-found\",\"reason\":\"relative import matches no analyzed file (missing, ignored by .gitignore, or generated)\",\"imports\":4,\"edges\":4}]},\"parseErrors\":{\"count\":0,\"byStatus\":{},\"files\":[]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":0,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":73,\"sources\":70,\"skipped\":{\"ignored\":0,\"secret\":1,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":0,\"nodes\":0,\"countIgnoringTypeOnly\":0},\"graphFile\":{\"name\":\"imp-axios-imports-348bfcac2c94.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/imp-axios-imports-348bfcac2c94.json\",\"bytes\":33995},\"truncated\":[],\"durationMs\":249}"
+ },
+ {
+  "id": "imp-express",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 321,
+  "argBytes": 79,
+  "textChars": 1987,
+  "files": [
+   "imp-express-imports-28636aa0136e.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "JavaScript",
+     "files": 142,
+     "loc": 22046
+    }
+   ],
+   "imports": 408,
+   "edges": 401,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 53,
+    "top": [
+     {
+      "name": "supertest",
+      "importedBy": 80
+     },
+     {
+      "name": "node:assert",
+      "importedBy": 33
+     },
+     {
+      "name": "node:path",
+      "importedBy": 21
+     },
+     {
+      "name": "node:buffer",
+      "importedBy": 13
+     },
+     {
+      "name": "after",
+      "importedBy": 11
+     },
+     {
+      "name": "morgan",
+      "importedBy": 8
+     },
+     {
+      "name": "node:async_hooks",
+      "importedBy": 6
+     },
+     {
+      "name": "node:fs",
+      "importedBy": 5
+     },
+     {
+      "name": "cookie-parser",
+      "importedBy": 4
+     },
+     {
+      "name": "express-session",
+      "importedBy": 4
+     },
+     {
+      "name": "node:http",
+      "importedBy": 4
+     },
+     {
+      "name": "escape-html",
+      "importedBy": 3
+     },
+     {
+      "name": "debug",
+      "importedBy": 2
+     },
+     {
+      "name": "ejs",
+      "importedBy": 2
+     },
+     {
+      "name": "http-errors",
+      "importedBy": 2
+     },
+     {
+      "name": "marked",
+      "importedBy": 2
+     },
+     {
+      "name": "method-override",
+      "importedBy": 2
+     },
+     {
+      "name": "mime-types",
+      "importedBy": 2
+     },
+     {
+      "name": "node:url",
+      "importedBy": 2
+     },
+     {
+      "name": "on-finished",
+      "importedBy": 2
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 3,
+    "edges": 3,
+    "nodes": 1,
+    "byReason": [
+     {
+      "code": "non-literal-require",
+      "reason": "require() with a non-literal argument cannot be resolved statically",
+      "imports": 3,
+      "edges": 3
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 0,
+    "byStatus": {},
+    "files": []
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 1,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"express\",\"summary\":{\"languages\":[{\"language\":\"JavaScript\",\"files\":142,\"loc\":22046}],\"imports\":408,\"edges\":401,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":53,\"top\":[{\"name\":\"supertest\",\"importedBy\":80},{\"name\":\"node:assert\",\"importedBy\":33},{\"name\":\"node:path\",\"importedBy\":21},{\"name\":\"node:buffer\",\"importedBy\":13},{\"name\":\"after\",\"importedBy\":11},{\"name\":\"morgan\",\"importedBy\":8},{\"name\":\"node:async_hooks\",\"importedBy\":6},{\"name\":\"node:fs\",\"importedBy\":5},{\"name\":\"cookie-parser\",\"importedBy\":4},{\"name\":\"express-session\",\"importedBy\":4},{\"name\":\"node:http\",\"importedBy\":4},{\"name\":\"escape-html\",\"importedBy\":3},{\"name\":\"debug\",\"importedBy\":2},{\"name\":\"ejs\",\"importedBy\":2},{\"name\":\"http-errors\",\"importedBy\":2},{\"name\":\"marked\",\"importedBy\":2},{\"name\":\"method-override\",\"importedBy\":2},{\"name\":\"mime-types\",\"importedBy\":2},{\"name\":\"node:url\",\"importedBy\":2},{\"name\":\"on-finished\",\"importedBy\":2}]},\"unresolved\":{\"imports\":3,\"edges\":3,\"nodes\":1,\"byReason\":[{\"code\":\"non-literal-require\",\"reason\":\"require() with a non-literal argument cannot be resolved statically\",\"imports\":3,\"edges\":3}]},\"parseErrors\":{\"count\":0,\"byStatus\":{},\"files\":[]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":1,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":215,\"sources\":142,\"skipped\":{\"ignored\":0,\"secret\":1,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":0,\"nodes\":0,\"countIgnoringTypeOnly\":0},\"graphFile\":{\"name\":\"imp-express-imports-28636aa0136e.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/imp-express-imports-28636aa0136e.json\",\"bytes\":70532},\"truncated\":[],\"durationMs\":319}"
+ },
+ {
+  "id": "imp-nest",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 550,
+  "argBytes": 87,
+  "textChars": 2258,
+  "files": [
+   "imp-nest-imports-e51834c186ae.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "TypeScript",
+     "files": 313,
+     "loc": 51157
+    }
+   ],
+   "imports": 1505,
+   "edges": 1385,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 33,
+    "top": [
+     {
+      "name": "@nestjs/common",
+      "importedBy": 170
+     },
+     {
+      "name": "rxjs",
+      "importedBy": 21
+     },
+     {
+      "name": "iterare",
+      "importedBy": 19
+     },
+     {
+      "name": "node:stream",
+      "importedBy": 10
+     },
+     {
+      "name": "node:http",
+      "importedBy": 9
+     },
+     {
+      "name": "path-to-regexp",
+      "importedBy": 8
+     },
+     {
+      "name": "node:async_hooks",
+      "importedBy": 4
+     },
+     {
+      "name": "uid",
+      "importedBy": 4
+     },
+     {
+      "name": "@nestjs/microservices",
+      "importedBy": 3
+     },
+     {
+      "name": "node:crypto",
+      "importedBy": 3
+     },
+     {
+      "name": "@nestjs/testing",
+      "importedBy": 2
+     },
+     {
+      "name": "@standard-schema/spec",
+      "importedBy": 2
+     },
+     {
+      "name": "node:events",
+      "importedBy": 2
+     },
+     {
+      "name": "node:repl",
+      "importedBy": 2
+     },
+     {
+      "name": "@fastify/error",
+      "importedBy": 1
+     },
+     {
+      "name": "@nestjs/platform-express",
+      "importedBy": 1
+     },
+     {
+      "name": "@nestjs/platform-fastify",
+      "importedBy": 1
+     },
+     {
+      "name": "@nestjs/websockets",
+      "importedBy": 1
+     },
+     {
+      "name": "cookie-signature",
+      "importedBy": 1
+     },
+     {
+      "name": "eventsource",
+      "importedBy": 1
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 70,
+    "edges": 70,
+    "nodes": 28,
+    "byReason": [
+     {
+      "code": "outside-root",
+      "reason": "relative import resolves outside the analyzed directory",
+      "imports": 68,
+      "edges": 68
+     },
+     {
+      "code": "non-literal-dynamic-import",
+      "reason": "dynamic import() with a non-literal argument cannot be resolved statically",
+      "imports": 2,
+      "edges": 2
+     }
+    ]
+   },
+   "parseErrors": {
+    "count": 1,
+    "byStatus": {
+     "syntax-error": 1
+    },
+    "files": [
+     "test/router/sse-options-older-common.spec.ts"
+    ]
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 1,
+    "tsconfigs": 2,
+    "extendsUnresolved": 2
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"core\",\"summary\":{\"languages\":[{\"language\":\"TypeScript\",\"files\":313,\"loc\":51157}],\"imports\":1505,\"edges\":1385,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":33,\"top\":[{\"name\":\"@nestjs/common\",\"importedBy\":170},{\"name\":\"rxjs\",\"importedBy\":21},{\"name\":\"iterare\",\"importedBy\":19},{\"name\":\"node:stream\",\"importedBy\":10},{\"name\":\"node:http\",\"importedBy\":9},{\"name\":\"path-to-regexp\",\"importedBy\":8},{\"name\":\"node:async_hooks\",\"importedBy\":4},{\"name\":\"uid\",\"importedBy\":4},{\"name\":\"@nestjs/microservices\",\"importedBy\":3},{\"name\":\"node:crypto\",\"importedBy\":3},{\"name\":\"@nestjs/testing\",\"importedBy\":2},{\"name\":\"@standard-schema/spec\",\"importedBy\":2},{\"name\":\"node:events\",\"importedBy\":2},{\"name\":\"node:repl\",\"importedBy\":2},{\"name\":\"@fastify/error\",\"importedBy\":1},{\"name\":\"@nestjs/platform-express\",\"importedBy\":1},{\"name\":\"@nestjs/platform-fastify\",\"importedBy\":1},{\"name\":\"@nestjs/websockets\",\"importedBy\":1},{\"name\":\"cookie-signature\",\"importedBy\":1},{\"name\":\"eventsource\",\"importedBy\":1}]},\"unresolved\":{\"imports\":70,\"edges\":70,\"nodes\":28,\"byReason\":[{\"code\":\"outside-root\",\"reason\":\"relative import resolves outside the analyzed directory\",\"imports\":68,\"edges\":68},{\"code\":\"non-literal-dynamic-import\",\"reason\":\"dynamic import() with a non-literal argument cannot be resolved statically\",\"imports\":2,\"edges\":2}]},\"parseErrors\":{\"count\":1,\"byStatus\":{\"syntax-error\":1},\"files\":[\"test/router/sse-options-older-common.spec.ts\"]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":1,\"tsconfigs\":2,\"extendsUnresolved\":2},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":319,\"sources\":313,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":2,\"nodes\":68,\"countIgnoringTypeOnly\":2},\"graphFile\":{\"name\":\"imp-nest-imports-e51834c186ae.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/imp-nest-imports-e51834c186ae.json\",\"bytes\":257736},\"truncated\":[],\"durationMs\":548}"
+ },
+ {
+  "id": "imp-self",
+  "tool": "analyze_imports",
+  "ok": true,
+  "err": "",
+  "ms": 363,
+  "argBytes": 97,
+  "textChars": 1848,
+  "files": [
+   "imp-self-imports-d51e52840615.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "languages": [
+    {
+     "language": "TypeScript",
+     "files": 188,
+     "loc": 35812
+    }
+   ],
+   "imports": 767,
+   "edges": 749,
+   "assets": 0,
+   "externals": {
+    "omitted": 0,
+    "packages": 18,
+    "top": [
+     {
+      "name": "zod",
+      "importedBy": 43
+     },
+     {
+      "name": "node:path",
+      "importedBy": 18
+     },
+     {
+      "name": "node:crypto",
+      "importedBy": 11
+     },
+     {
+      "name": "node:fs",
+      "importedBy": 9
+     },
+     {
+      "name": "node:module",
+      "importedBy": 6
+     },
+     {
+      "name": "node:worker_threads",
+      "importedBy": 6
+     },
+     {
+      "name": "@modelcontextprotocol/sdk",
+      "importedBy": 4
+     },
+     {
+      "name": "@vscode/tree-sitter-wasm",
+      "importedBy": 3
+     },
+     {
+      "name": "node:async_hooks",
+      "importedBy": 2
+     },
+     {
+      "name": "node:os",
+      "importedBy": 2
+     },
+     {
+      "name": "@resvg/resvg-wasm",
+      "importedBy": 1
+     },
+     {
+      "name": "@viz-js/viz",
+      "importedBy": 1
+     },
+     {
+      "name": "elkjs",
+      "importedBy": 1
+     },
+     {
+      "name": "fast-xml-parser",
+      "importedBy": 1
+     },
+     {
+      "name": "ignore",
+      "importedBy": 1
+     },
+     {
+      "name": "node:child_process",
+      "importedBy": 1
+     },
+     {
+      "name": "node:url",
+      "importedBy": 1
+     },
+     {
+      "name": "yaml",
+      "importedBy": 1
+     }
+    ]
+   },
+   "unresolved": {
+    "imports": 0,
+    "edges": 0,
+    "nodes": 0,
+    "byReason": []
+   },
+   "parseErrors": {
+    "count": 1,
+    "byStatus": {
+     "syntax-error": 1
+    },
+    "files": [
+     "parse/types.ts"
+    ]
+   },
+   "notEdges": {
+    "selfImports": 0,
+    "namespacePackages": 0,
+    "unusedWildcards": 0
+   },
+   "resolution": {
+    "localPackages": 0,
+    "tsconfigs": 0,
+    "extendsUnresolved": 0
+   },
+   "skipped": {
+    "tooLarge": 0,
+    "unreadable": 0,
+    "notParsed": 0,
+    "binary": 0,
+    "notResolved": 0
+   },
+   "droppedForCaps": {
+    "nodes": 0,
+    "edges": 0,
+    "groupDepth": 0,
+    "groups": 0
+   },
+   "importsTruncatedFiles": 0,
+   "truncated": []
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"languages\":[{\"language\":\"TypeScript\",\"files\":188,\"loc\":35812}],\"imports\":767,\"edges\":749,\"assets\":0,\"externals\":{\"omitted\":0,\"packages\":18,\"top\":[{\"name\":\"zod\",\"importedBy\":43},{\"name\":\"node:path\",\"importedBy\":18},{\"name\":\"node:crypto\",\"importedBy\":11},{\"name\":\"node:fs\",\"importedBy\":9},{\"name\":\"node:module\",\"importedBy\":6},{\"name\":\"node:worker_threads\",\"importedBy\":6},{\"name\":\"@modelcontextprotocol/sdk\",\"importedBy\":4},{\"name\":\"@vscode/tree-sitter-wasm\",\"importedBy\":3},{\"name\":\"node:async_hooks\",\"importedBy\":2},{\"name\":\"node:os\",\"importedBy\":2},{\"name\":\"@resvg/resvg-wasm\",\"importedBy\":1},{\"name\":\"@viz-js/viz\",\"importedBy\":1},{\"name\":\"elkjs\",\"importedBy\":1},{\"name\":\"fast-xml-parser\",\"importedBy\":1},{\"name\":\"ignore\",\"importedBy\":1},{\"name\":\"node:child_process\",\"importedBy\":1},{\"name\":\"node:url\",\"importedBy\":1},{\"name\":\"yaml\",\"importedBy\":1}]},\"unresolved\":{\"imports\":0,\"edges\":0,\"nodes\":0,\"byReason\":[]},\"parseErrors\":{\"count\":1,\"byStatus\":{\"syntax-error\":1},\"files\":[\"parse/types.ts\"]},\"notEdges\":{\"selfImports\":0,\"namespacePackages\":0,\"unusedWildcards\":0},\"resolution\":{\"localPackages\":0,\"tsconfigs\":0,\"extendsUnresolved\":0},\"skipped\":{\"tooLarge\":0,\"unreadable\":0,\"notParsed\":0,\"binary\":0,\"notResolved\":0},\"droppedForCaps\":{\"nodes\":0,\"edges\":0,\"groupDepth\":0,\"groups\":0},\"importsTruncatedFiles\":0,\"truncated\":[]},\"files\":{\"discovered\":188,\"sources\":188,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"cycles\":{\"count\":2,\"nodes\":6,\"countIgnoringTypeOnly\":0},\"graphFile\":{\"name\":\"imp-self-imports-d51e52840615.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/imp-self-imports-d51e52840615.json\",\"bytes\":105365},\"truncated\":[],\"durationMs\":363}"
+ },
+ {
+  "id": "calls-express",
+  "tool": "analyze_calls",
+  "ok": true,
+  "err": "",
+  "ms": 111,
+  "argBytes": 85,
+  "textChars": 844,
+  "files": [
+   "calls-express-calls-0411430f71d3.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 130,
+   "edges": 158,
+   "functions": 17,
+   "files": 6,
+   "callSites": {
+    "total": 407,
+    "resolved": 21,
+    "external": 44,
+    "unresolved": 260,
+    "skipped": {
+     "builtin": 79,
+     "nested": 3,
+     "selfCtor": 0
+    }
+   },
+   "unresolved": {
+    "nodes": 108,
+    "edges": 151,
+    "byReason": {
+     "computed-callee": 50,
+     "dynamic-receiver": 207,
+     "external-package": 44,
+     "not-found": 3
+    }
+   },
+   "externals": 25,
+   "byLanguage": {
+    "JavaScript": 22
+   }
+  },
+  "text": "{\"root\":\"lib\",\"summary\":{\"nodes\":130,\"edges\":158,\"functions\":17,\"files\":6,\"callSites\":{\"total\":407,\"resolved\":21,\"external\":44,\"unresolved\":260,\"skipped\":{\"builtin\":79,\"nested\":3,\"selfCtor\":0}},\"unresolved\":{\"nodes\":108,\"edges\":151,\"byReason\":{\"computed-callee\":50,\"dynamic-receiver\":207,\"external-package\":44,\"not-found\":3}},\"externals\":25,\"byLanguage\":{\"JavaScript\":22}},\"files\":{\"discovered\":6,\"sources\":6,\"analyzed\":6,\"syntaxErrors\":0,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"calls-express-calls-0411430f71d3.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/calls-express-calls-0411430f71d3.json\",\"bytes\":47163},\"truncated\":[],\"durationMs\":110}"
+ },
+ {
+  "id": "calls-self",
+  "tool": "analyze_calls",
+  "ok": true,
+  "err": "",
+  "ms": 499,
+  "argBytes": 99,
+  "textChars": 868,
+  "files": [
+   "calls-self-calls-a2fe91ab1275.json"
+  ],
+  "pngs": [],
+  "truncated": [],
+  "summary": {
+   "nodes": 1218,
+   "edges": 4949,
+   "functions": 952,
+   "files": 188,
+   "callSites": {
+    "total": 13138,
+    "resolved": 4777,
+    "external": 863,
+    "unresolved": 4400,
+    "skipped": {
+     "builtin": 2368,
+     "nested": 727,
+     "selfCtor": 3
+    }
+   },
+   "unresolved": {
+    "nodes": 207,
+    "edges": 2463,
+    "byReason": {
+     "computed-callee": 88,
+     "dynamic-receiver": 4185,
+     "external-package": 863,
+     "not-found": 127
+    }
+   },
+   "externals": 17,
+   "byLanguage": {
+    "TypeScript": 1011
+   }
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"nodes\":1218,\"edges\":4949,\"functions\":952,\"files\":188,\"callSites\":{\"total\":13138,\"resolved\":4777,\"external\":863,\"unresolved\":4400,\"skipped\":{\"builtin\":2368,\"nested\":727,\"selfCtor\":3}},\"unresolved\":{\"nodes\":207,\"edges\":2463,\"byReason\":{\"computed-callee\":88,\"dynamic-receiver\":4185,\"external-package\":863,\"not-found\":127}},\"externals\":17,\"byLanguage\":{\"TypeScript\":1011}},\"files\":{\"discovered\":188,\"sources\":188,\"analyzed\":188,\"syntaxErrors\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"calls-self-calls-a2fe91ab1275.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/calls-self-calls-a2fe91ab1275.json\",\"bytes\":1043209},\"truncated\":[],\"durationMs\":498}"
+ },
+ {
+  "id": "types-self",
+  "tool": "analyze_types",
+  "ok": true,
+  "err": "",
+  "ms": 483,
+  "argBytes": 99,
+  "textChars": 809,
+  "files": [
+   "types-self-types-611851a8115f.json"
+  ],
+  "pngs": [],
+  "truncated": [
+   "members"
+  ],
+  "summary": {
+   "nodes": 322,
+   "edges": 169,
+   "types": 319,
+   "files": 188,
+   "byKind": {
+    "class": 23,
+    "interface": 292,
+    "type": 4
+   },
+   "byLanguage": {
+    "TypeScript": 319
+   },
+   "edgesByKind": {
+    "association": 156,
+    "extends": 13
+   },
+   "members": {
+    "fields": 1533,
+    "methods": 183,
+    "dropped": 2
+   },
+   "unresolved": {
+    "nodes": 3,
+    "edges": 5,
+    "byReason": {
+     "not-found": 5
+    }
+   },
+   "externals": 0
+  },
+  "text": "{\"root\":\"src\",\"summary\":{\"nodes\":322,\"edges\":169,\"types\":319,\"files\":188,\"byKind\":{\"class\":23,\"interface\":292,\"type\":4},\"byLanguage\":{\"TypeScript\":319},\"edgesByKind\":{\"association\":156,\"extends\":13},\"members\":{\"fields\":1533,\"methods\":183,\"dropped\":2},\"unresolved\":{\"nodes\":3,\"edges\":5,\"byReason\":{\"not-found\":5}},\"externals\":0},\"files\":{\"discovered\":188,\"sources\":188,\"analyzed\":188,\"syntaxErrors\":1,\"skipped\":{\"ignored\":0,\"secret\":0,\"symlink\":0,\"special\":0,\"binary\":0,\"tooLarge\":0,\"unreadable\":0,\"hostileName\":0,\"vendored\":0,\"longPath\":0,\"reservedName\":0}},\"graphFile\":{\"name\":\"types-self-types-611851a8115f.json\",\"path\":\"/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/work/review/truth/js-ts/out/types-self-types-611851a8115f.json\",\"bytes\":133996},\"truncated\":[\"members\"],\"durationMs\":481}"
+ }
+]
