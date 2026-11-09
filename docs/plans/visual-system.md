@@ -104,3 +104,13 @@ Match-the-rivals order 1 to 5 maps to D1, D2, D3, then milestones 3 to 5 here pl
 - Font option A or B (recommend A now, B only after the A/B mock).
 - Dark variant yes or no; human raters yes or no.
 - When board becomes the default for code-derived kinds (recommend after the panel; it changes output).
+
+## Owner's eye check (2026-11-10, first look at the pictures)
+
+Seen side by side (same content, different looks):
+
+- **Architecture picture, three looks: studio** (warm neutral, one accent) liked most. The two AI judges had board and studio tied, so this breaks the tie for architecture; the plan's "board as default for architecture" should be revisited: studio's look with board's content features (legend, badges, role fills, zones in flow order).
+- **Order platform: the board mock** liked better than the Excalidraw rival.
+- **Order platform, rival pictures: Mermaid** liked better than D2 and better than ours today, but "even Mermaid's can be made much better". Mermaid's look is not the target; it is the best of the three non-board ones.
+
+Open: which look decides the default for process and decision kinds (not asked yet). Raters and the AI-only decision are still open.
