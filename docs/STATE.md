@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-3 done (latest report `docs/reviews/market-phase-report.md`); **waiting for the owner's go for Phase 4**; parity plan parked in `docs/plans/match-the-rivals.md`. Review page work is on branch `claude/peaceful-edison-3428c2` (own session).
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-4 done (latest report `docs/reviews/design-phase-report.md`); **waiting for the owner's go for Phase 5**; parity plan `docs/plans/match-the-rivals.md`, build plans `docs/plans/authored-diagrams.md` and `docs/plans/visual-system.md`. Review page on branch `claude/peaceful-edison-3428c2` (own worktree).
 
 ## Where we left off (2026-11-02)
 

@@ -1,0 +1,260 @@
+{
+ "scores": {
+  "slot01-A": {
+   "C": 3,
+   "S": 3,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 2,
+   "flaw": "Navy-on-navy edges are low contrast and the parallel grey bundle is spaghetti; mono text is small."
+  },
+  "slot01-B": {
+   "C": 4,
+   "S": 3,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Long parallel edge bundle runs through the whole module and cannot be traced edge by edge."
+  },
+  "slot01-C": {
+   "C": 4,
+   "S": 3,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Role tints (cream, peach, stone) are too close to tell apart; same edge bundle."
+  },
+  "slot02-A": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Four diamonds crowd the base of Graph and edge labels are tiny."
+  },
+  "slot02-B": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Thin, low-contrast edges; all headers identical so only green fields carry colour."
+  },
+  "slot02-C": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Every header is the same cream, so colour only marks the orange fields; weak hierarchy between types."
+  },
+  "slot03-A": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Step 7 reply runs as a dotted line along the top, crossing zone edges and crowding its badge."
+  },
+  "slot03-B": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Nodes mostly white or cream, so roles barely differ; small labels."
+  },
+  "slot03-C": {
+   "C": 3,
+   "S": 3,
+   "L": 3,
+   "H": 2,
+   "T": 3,
+   "K": 3,
+   "D": 2,
+   "flaw": "Every node the same navy fill, small mono text, wide flat canvas: little hierarchy, tiny at laptop size."
+  },
+  "slot04-A": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "opt fragment label runs together with its guard, error text touches the Agent lifeline; open arrowheads on solid sync calls."
+  },
+  "slot04-B": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Sandbox lifeline cuts through the 'submit render job' label; fragment text touches the lifeline."
+  },
+  "slot04-C": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Hairline lifelines and small mono text are faint; same lifeline-through-label collisions."
+  },
+  "slot05-A": {
+   "C": 4,
+   "S": 4,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Secondary text ('86 of 95', axis ticks) is low contrast on navy; gridlines and axis duplicate the direct labels."
+  },
+  "slot05-B": {
+   "C": 5,
+   "S": 4,
+   "L": 4,
+   "H": 5,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Gridlines and axis still repeat the in-bar numbers; target line cuts the 86% bar."
+  },
+  "slot05-C": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Heavy black outlines and saturated blue bars compete with the focus bar; red reads as 'bad' not 'ours'."
+  },
+  "slot06-A": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Quadrant colour is only a thin stripe and Opportunities is a dull taupe; bottom third of each card is empty."
+  },
+  "slot06-B": {
+   "C": 3,
+   "S": 4,
+   "L": 4,
+   "H": 2,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Four identical cards: no colour or emphasis tells the quadrants apart or says which matters."
+  },
+  "slot06-C": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Loud saturated fills with heavy outlines; empty bottom third in each card."
+  },
+  "slot07-A": {
+   "C": 3,
+   "S": 2,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 3,
+   "D": 2,
+   "flaw": "Tangled broker arrows, labels clipped by white patches at the broker border, 'charge (sync)' sits on the zone border; DBs and externals are plain boxes."
+  },
+  "slot07-B": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Several labels collide with borders (payment.captured on broker edge, 'charge (sync)', HTTPS on zone edge); labels shrink to about 11px at laptop width."
+  },
+  "slot07-C": {
+   "C": 2,
+   "S": 2,
+   "L": 2,
+   "H": 1,
+   "T": 3,
+   "K": 3,
+   "D": 2,
+   "flaw": "No colour or roles; edge labels sit in one band so you cannot tell which line they belong to, long lines hug zone borders, text about 10px at native size."
+  }
+ },
+ "rank": {
+  "01-import-graph": [
+   "B",
+   "C",
+   "A"
+  ],
+  "02-class-diagram": [
+   "A",
+   "C",
+   "B"
+  ],
+  "03-architecture": [
+   "A",
+   "B",
+   "C"
+  ],
+  "04-sequence": [
+   "B",
+   "A",
+   "C"
+  ],
+  "05-bar-chart": [
+   "B",
+   "A",
+   "C"
+  ],
+  "06-swot": [
+   "A",
+   "C",
+   "B"
+  ],
+  "07-order-platform": [
+   "B",
+   "A",
+   "C"
+  ]
+ },
+ "copy": {
+  "01-import-graph": "B",
+  "02-class-diagram": "A",
+  "03-architecture": "A",
+  "04-sequence": "B",
+  "05-bar-chart": "B",
+  "06-swot": "A",
+  "07-order-platform": "B"
+ }
+}

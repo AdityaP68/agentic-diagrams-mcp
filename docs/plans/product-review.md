@@ -1,6 +1,6 @@
 # Product review after v1: does diagram-mcp solve the problem, how does it compare, and how do we make the pictures great
 
-Status: **Phase 3 done, waiting for the owner's go for Phase 4** (Phase 1 done 2026-11-08, report `docs/reviews/facts-phase-report.md`; Phase 2 done 2026-11-09, report `docs/reviews/truth-and-cost-phase-report.md`; Phase 3 done 2026-11-09, report `docs/reviews/market-phase-report.md`).
+Status: **Phase 4 done, waiting for the owner's go for Phase 5** (Phase 1 done 2026-11-08, report `docs/reviews/facts-phase-report.md`; Phase 2 done 2026-11-09, report `docs/reviews/truth-and-cost-phase-report.md`; Phase 3 done 2026-11-09, report `docs/reviews/market-phase-report.md`; Phase 4 done 2026-11-10, report `docs/reviews/design-phase-report.md`).
 
 ## 0. The questions this plan answers
 

@@ -1,0 +1,8 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#0f172a", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#cbd5e1"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#f1f5f9", color="#94a3b8", penwidth=1.2];
+  edge [color="#94a3b8", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#cbd5e1"];
+  n0 [label="a", width=0.6667, height=0.4583, fillcolor="#1e293b", color="#94a3b8", tooltip="a"];
+  n1 [label="b", width=0.6667, height=0.4583, fillcolor="#1e293b", color="#94a3b8", tooltip="b"];
+  n0 -> n1;
+}

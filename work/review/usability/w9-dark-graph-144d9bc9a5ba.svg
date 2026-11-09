@@ -1,0 +1,28 @@
+<svg width="91pt" height="152pt"
+ viewBox="0.00 0.00 91.00 152.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 130.6)">
+<title>G</title>
+<polygon fill="#0f172a" stroke="none" points="-21.6,21.6 -21.6,-130.6 69.6,-130.6 69.6,21.6 -21.6,21.6"/>
+<g id="node1" class="node">
+<title>n0</title>
+<g id="a_node1"><a xlink:title="a">
+<path fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" d="M37,-109C37,-109 11,-109 11,-109 5.5,-109 0,-103.5 0,-98 0,-98 0,-87 0,-87 0,-81.5 5.5,-76 11,-76 11,-76 37,-76 37,-76 42.5,-76 48,-81.5 48,-87 48,-87 48,-98 48,-98 48,-103.5 42.5,-109 37,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="24" y="-88.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#f1f5f9">a</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<g id="a_node2"><a xlink:title="b">
+<path fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" d="M37,-33C37,-33 11,-33 11,-33 5.5,-33 0,-27.5 0,-22 0,-22 0,-11 0,-11 0,-5.5 5.5,0 11,0 11,0 37,0 37,0 42.5,0 48,-5.5 48,-11 48,-11 48,-22 48,-22 48,-27.5 42.5,-33 37,-33"/>
+<text xml:space="preserve" text-anchor="middle" x="24" y="-12.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, DejaVu Sans, sans-serif" font-size="13.00" fill="#f1f5f9">b</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#94a3b8" d="M24,-75.44C24,-65.94 24,-53.69 24,-42.9"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="26.8,-43.04 24,-35.04 21.2,-43.04 26.8,-43.04"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+[
+ {
+  "slot": "01-import-graph",
+  "pictures": {
+   "A": "pics/slot01-A.png",
+   "B": "pics/slot01-B.png",
+   "C": "pics/slot01-C.png"
+  }
+ },
+ {
+  "slot": "02-class-diagram",
+  "pictures": {
+   "A": "pics/slot02-A.png",
+   "B": "pics/slot02-B.png",
+   "C": "pics/slot02-C.png"
+  }
+ },
+ {
+  "slot": "03-architecture",
+  "pictures": {
+   "A": "pics/slot03-A.png",
+   "B": "pics/slot03-B.png",
+   "C": "pics/slot03-C.png"
+  }
+ },
+ {
+  "slot": "04-sequence",
+  "pictures": {
+   "A": "pics/slot04-A.png",
+   "B": "pics/slot04-B.png",
+   "C": "pics/slot04-C.png"
+  }
+ },
+ {
+  "slot": "05-bar-chart",
+  "pictures": {
+   "A": "pics/slot05-A.png",
+   "B": "pics/slot05-B.png",
+   "C": "pics/slot05-C.png"
+  }
+ },
+ {
+  "slot": "06-swot",
+  "pictures": {
+   "A": "pics/slot06-A.png",
+   "B": "pics/slot06-B.png",
+   "C": "pics/slot06-C.png"
+  }
+ },
+ {
+  "slot": "07-order-platform",
+  "pictures": {
+   "A": "pics/slot07-A.png",
+   "B": "pics/slot07-B.png",
+   "C": "pics/slot07-C.png"
+  }
+ }
+]

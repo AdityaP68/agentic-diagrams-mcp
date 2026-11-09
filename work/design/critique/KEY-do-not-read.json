@@ -1,0 +1,37 @@
+{
+ "01-import-graph": {
+  "A": "blueprint",
+  "B": "board",
+  "C": "studio"
+ },
+ "02-class-diagram": {
+  "A": "board",
+  "B": "blueprint",
+  "C": "studio"
+ },
+ "03-architecture": {
+  "A": "board",
+  "B": "studio",
+  "C": "blueprint"
+ },
+ "04-sequence": {
+  "A": "board",
+  "B": "studio",
+  "C": "blueprint"
+ },
+ "05-bar-chart": {
+  "A": "blueprint",
+  "B": "studio",
+  "C": "board"
+ },
+ "06-swot": {
+  "A": "studio",
+  "B": "blueprint",
+  "C": "board"
+ },
+ "07-order-platform": {
+  "A": "excalidraw",
+  "B": "board",
+  "C": "ours-today"
+ }
+}

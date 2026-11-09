@@ -1,0 +1,281 @@
+{
+ "scores": {
+  "slot01-A": {
+   "C": 2,
+   "S": 2,
+   "L": 2,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 2,
+   "flaw": "Dim blue-grey edges on navy and ~10px mono labels; a bus of ~15 parallel long lines cannot be traced.",
+   "a11y": "Edge contrast about 3:1 against navy, node text about 10px at laptop width; green path is also numbered so not colour-only."
+  },
+  "slot01-B": {
+   "C": 3,
+   "S": 2,
+   "L": 3,
+   "H": 4,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Same bus of ~15 parallel grey edges; step badges 1 and 4 sit on line crossings and the real hierarchy is hidden.",
+   "a11y": "Dark text on pastel fills passes; grey edges about 3:1; role meaning is colour-only but legend and names back it up; text about 11px."
+  },
+  "slot01-C": {
+   "C": 3,
+   "S": 2,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Same edge spaghetti; role tints (cream, white, peach, stone) are too close to tell apart.",
+   "a11y": "Text contrast fine; tan edges on tan zone about 2.5:1; tint-only role meaning is weak; text about 11px."
+  },
+  "slot02-A": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Four composition diamonds crowd the Graph bottom edge and the meta link takes a long detour around the right side.",
+   "a11y": "Dark on white and pastel pass; red fields also carry the names unresolved/reason so not colour-only; smallest text about 12px edge labels."
+  },
+  "slot02-B": {
+   "C": 3,
+   "S": 4,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Dark grid and mono type with dim grey-blue edge labels; box headers do not differ so no entity hierarchy.",
+   "a11y": "Edge labels about 4:1 on navy, 12px; green fields explained in legend and by names."
+  },
+  "slot02-C": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Uniform beige headers leave no focal entity; Graph does not stand out from leaf types.",
+   "a11y": "Brown-orange fields about 5:1 on cream, fine; grey type text about 4.5:1; smallest text about 12px."
+  },
+  "slot03-A": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Edge labels about 10px and a big dead band between the pipeline row and the sandbox; step 7 return line hugs the zone top.",
+   "a11y": "Edge labels at about 10px on laptop width are marginal; red numbers plus line style so not colour-only."
+  },
+  "slot03-B": {
+   "C": 4,
+   "S": 3,
+   "L": 3,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Beige zone fill on beige page lowers box contrast; hierarchy rests on faint tints; edge labels tiny.",
+   "a11y": "Grey labels on beige about 4:1 and about 10px; orange step numbers white on orange about 4:1."
+  },
+  "slot03-C": {
+   "C": 3,
+   "S": 3,
+   "L": 2,
+   "H": 2,
+   "T": 3,
+   "K": 4,
+   "D": 2,
+   "flaw": "All boxes look the same and the wide short canvas shrinks the mono text to about 10px; nothing marks the main path except numbers.",
+   "a11y": "Smallest text about 9-10px, grey labels on navy about 4:1; not comfortable at laptop width."
+  },
+  "slot04-A": {
+   "C": 4,
+   "S": 3,
+   "L": 4,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "The opt frame title is cut by the Agent lifeline and the frame crosses the activation bar; sync calls use open arrowheads, which in UML means async.",
+   "a11y": "Dark on light and pastel pass; step numbers white on red about 4.5:1; smallest text about 11px; not colour-only (line style plus numbers)."
+  },
+  "slot04-B": {
+   "C": 4,
+   "S": 3,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Participant headers are all near-identical beige, so who is who relies on reading; opt frame is a muddy fill crossed by lifeline.",
+   "a11y": "Grey frame text about 3.5:1 on beige; orange badges about 4:1; smallest text about 11px."
+  },
+  "slot04-C": {
+   "C": 3,
+   "S": 3,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 3,
+   "flaw": "Thin strokes and dim dotted lifelines on navy; opt frame text nearly vanishes.",
+   "a11y": "Frame text and lifelines about 3:1, smallest text about 10px mono; green only on dark so no dual colour channel but numbers help."
+  },
+  "slot05-A": {
+   "C": 4,
+   "S": 4,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Dark page with dim axis ticks and 12px grey captions; rival bars deep blue on navy are low contrast for a doc.",
+   "a11y": "Tick labels about 3.5:1 on navy, caption about 5:1; 64% dark text on green fine; highlight is not colour-only (label and arrow)."
+  },
+  "slot05-B": {
+   "C": 5,
+   "S": 4,
+   "L": 4,
+   "H": 5,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Axis ticks are very light grey on cream and the target line cuts through the Mermaid bar.",
+   "a11y": "Tick labels about 2.3:1 on cream (fail); main labels and white-on-orange 64% about 4.6:1 pass; ours is also named and labelled."
+  },
+  "slot05-C": {
+   "C": 4,
+   "S": 4,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Heavy black outlines on saturated blue bars add chart ink and the rivals compete with our red bar; target line cuts through the Mermaid bar.",
+   "a11y": "Tick labels about 3:1 grey; red/blue difference also coded by label so not colour-only; red text about 4:1."
+  },
+  "slot06-A": {
+   "C": 4,
+   "S": 3,
+   "L": 4,
+   "H": 3,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Cards are half empty at the bottom and the four accent bars are too subtle to code the quadrants.",
+   "a11y": "Dark on cream well above 7:1; accent colours not needed for meaning; smallest text about 13px footer."
+  },
+  "slot06-B": {
+   "C": 3,
+   "S": 3,
+   "L": 3,
+   "H": 3,
+   "T": 3,
+   "K": 4,
+   "D": 2,
+   "flaw": "Dark grid canvas with identical card fills; quadrants are not distinguished and it will not drop into a light doc.",
+   "a11y": "Light text on navy about 9:1 ok; grey footer about 5:1; 13px footer is the smallest text."
+  },
+  "slot06-C": {
+   "C": 4,
+   "S": 3,
+   "L": 5,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 4,
+   "flaw": "Cards have a dead lower third and the red accent bar beside the subtitle has no meaning.",
+   "a11y": "Black on pastel fills above 10:1; quadrant colour is backed by headings so not colour-only; footer about 13px."
+  },
+  "slot07-A": {
+   "C": 3,
+   "S": 2,
+   "L": 3,
+   "H": 3,
+   "T": 4,
+   "K": 3,
+   "D": 3,
+   "flaw": "Step numbers are red text inside labels, not badges; double arrowheads on broker links and several edge labels sit on zone borders or edge lines (7, charge).",
+   "a11y": "Red label text about 4.5:1 on white; step order is colour-only plus number text; smallest text about 12px at laptop width; Payment provider arrowhead tiny."
+  },
+  "slot07-B": {
+   "C": 3,
+   "S": 2,
+   "L": 3,
+   "H": 4,
+   "T": 4,
+   "K": 4,
+   "D": 3,
+   "flaw": "Several labels collide with lines or borders (payment.captured over the broker edge, charge over the External border, HTTPS cut by a zone line) and the 6th publish has no step number.",
+   "a11y": "Red text on white about 4.5:1; red numbered badges give a non-colour channel; sub-labels grey on pastel about 5:1; smallest text about 12px."
+  },
+  "slot07-C": {
+   "C": 2,
+   "S": 2,
+   "L": 2,
+   "H": 2,
+   "T": 3,
+   "K": 3,
+   "D": 1,
+   "flaw": "Mermaid-style stacked zones with long tangled orthogonal edges and 10px labels; flows between services and broker are untraceable and the layout is not the left-to-right zone story.",
+   "a11y": "Edge labels about 10px grey on white, text not readable at laptop width; no colour meaning at all; not usable at laptop size."
+  }
+ },
+ "rank": {
+  "slot01": [
+   "B",
+   "C",
+   "A"
+  ],
+  "slot02": [
+   "A",
+   "C",
+   "B"
+  ],
+  "slot03": [
+   "A",
+   "B",
+   "C"
+  ],
+  "slot04": [
+   "A",
+   "B",
+   "C"
+  ],
+  "slot05": [
+   "B",
+   "C",
+   "A"
+  ],
+  "slot06": [
+   "C",
+   "A",
+   "B"
+  ],
+  "slot07": [
+   "B",
+   "A",
+   "C"
+  ]
+ },
+ "copy": {
+  "slot01": "B",
+  "slot02": "A",
+  "slot03": "A",
+  "slot04": "A",
+  "slot05": "B",
+  "slot06": "C",
+  "slot07": "B"
+ }
+}

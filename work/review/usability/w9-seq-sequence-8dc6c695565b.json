@@ -1,0 +1,27 @@
+{
+  "diagram": "sequence",
+  "spec": {
+    "participants": [
+      {
+        "id": "u",
+        "label": "User"
+      },
+      {
+        "id": "s",
+        "label": "Server"
+      }
+    ],
+    "messages": [
+      {
+        "from": "u",
+        "to": "s",
+        "text": "request"
+      },
+      {
+        "from": "s",
+        "to": "u",
+        "text": "response"
+      }
+    ]
+  }
+}

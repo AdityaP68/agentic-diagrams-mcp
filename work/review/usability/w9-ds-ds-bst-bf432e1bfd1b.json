@@ -1,0 +1,51 @@
+{
+ "version": 1,
+ "tool": "render_data_structure",
+ "kind": "bst",
+ "params": {
+  "keys": [
+   5,
+   3,
+   8,
+   1,
+   4
+  ],
+  "ops": []
+ },
+ "summary": {
+  "size": 5,
+  "height": 3
+ },
+ "warnings": [],
+ "model": {
+  "kind": "bst",
+  "nodes": [
+   {
+    "key": 5,
+    "left": 1,
+    "right": 4
+   },
+   {
+    "key": 3,
+    "left": 2,
+    "right": 3
+   },
+   {
+    "key": 1,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 4,
+    "left": -1,
+    "right": -1
+   },
+   {
+    "key": 8,
+    "left": -1,
+    "right": -1
+   }
+  ],
+  "root": 0
+ }
+}
