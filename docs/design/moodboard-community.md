@@ -1,6 +1,6 @@
 # Community moodboard: pictures looked at (second pass)
 
-Date: 2026-11-10. Method: built-in browser pane, own tab, browsing and search only (nothing saved, liked, followed or pinned; no sign-in; nothing downloaded). Screenshots were viewed at 0.6 to 1.0 scale; every note is our own wording. URLs are page links only. The first pass (`moodboard.md`, `patterns-2026.md`) read text only; this pass looked at finished pictures.
+Date: 2026-11-10. Method: built-in browser pane, own tab, browsing and search only (nothing saved, liked, followed or pinned; the helper never signed in itself; Pinterest was open in the owner's signed-in browser pane; nothing downloaded). Screenshots were viewed at 0.6 to 1.0 scale; every note is our own wording. URLs are page links only. The first pass (`moodboard.md`, `patterns-2026.md`) read text only; this pass looked at finished pictures.
 
 Verdicts: copy, avoid, maybe. Tag key: palette, type, stroke, radius, shadow, density, icons, edge, legend, caption, emphasis, layout, spacing.
 
