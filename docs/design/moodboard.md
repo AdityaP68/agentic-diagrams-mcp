@@ -108,3 +108,5 @@ Avoid: dense text boxes, more than four tints.
 ## Leads not opened (search results only, unverified)
 
 tldraw reference pages for DefaultColorThemePalette and DefaultColorStyle, Whimsical help "getting started with flowcharts", Vercel "life of a request" blog series, Cloudflare Workers bindings canvas changelog, Eraser examples gallery. Fetch these next if a second pass is wanted.
+
+**Second pass (2026-11-10, after the owner signed in to Pinterest in the browser pane):** 44 pictures looked at on Pinterest, Dribbble and Behance, in `docs/design/moodboard-community.md`. The sign-in list above is resolved; Dribbble and Behance needed none.

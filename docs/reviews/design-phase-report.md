@@ -23,7 +23,7 @@ Phase 3 showed that content capacity decides comprehension; Phase 4 shows that *
 - Judges are AI (Sonnet), two of them, 1500 px previews of hand-made mocks, 7 slots: differences under about 0.3 points are noise. Board and studio are tied on the six shared slots (3.76 and 3.79). Blueprint is clearly lowest, mostly from dim lines and small monospace text.
 - Judge-found defects every direction needs fixed before it is a design target: sync calls drawn with open arrowheads in one sequence mock (notation slip), import-graph edge bundles unreadable in every direction (a layout problem), edge labels near 11 px, grey tick text on cream at 2.76:1, dark-style captions at 3 to 4:1, labels sitting on lines or zone borders, one step badge missing on board 07.
 - The mocks maker opened 1500 px previews for most pictures, and checked studio and blueprint 01 to 04 only by text search after its last legend change; the main thread and the Opus lead opened board 01, 04, 07, studio 03, 05 and blueprint 03.
-- The moodboard has half the planned references and no finished-picture sources (needs the owner's sign-in); its look claims are inferences.
+- The first moodboard pass had 30 text-only references; the second pass (`docs/design/moodboard-community.md`, 44 pictures looked at in the built-in browser on Pinterest, Dribbble and Behance, about 130k tokens) saw real pictures but only as thumbnails in a narrow pane, so text inside them is unreadable. Its findings: our mocks are ahead of the community on most counts; gaps are a single hero node, left-edge tier labels, a legend of fills (ours explains line styles only), a caption line, numbered tile sets, direct bar-end labels. Pinterest yielded mostly building drawings and AI isometric art; Dribbble was the best source.
 - The usability review states GitHub, Notion, Confluence, Slides and Keynote behaviour from general knowledge (marked GK); only our own files were tested.
 
 ## How the work was done
@@ -46,7 +46,7 @@ Ledger (`npm run ledger -- usage <transcript>`): output for the whole session ma
 2. **Decisions** from `docs/reviews/visual-quality.md`: font (recommendation: keep DejaVu Sans plus DejaVu Sans Bold; Inter only after an A/B mock and dependency vetting), a dark variant (later or never), moving the board tokens from the authored plan's D7 into the visual-system plan (recommended: yes), when board becomes the default for code-derived kinds (recommended: after the human panel, classic stays selectable).
 3. **Decisions** from `docs/plans/authored-diagrams.md` section E (E1 to E7: additive `draw` block in version 1; content errors do not block a render; up to three audience views per call; profile numbers as starting values; system context as a level of `architecture`; first-wave order; font) and from `docs/reviews/trust.md` (TR1 fix, TR2 default).
 4. **Raters**: 5 to 10 colleagues for the blind pairwise test, or accept AI-only scores; Phase 5 and the Phase 6 acceptance run need the answer.
-5. **Sign-in** (optional): Dribbble, Behance, Pinterest with the search terms at the end of `docs/design/moodboard.md`; save 10 to 15 liked pictures to a private folder. Skip it and the moodboard stays at 30 text-only references.
+5. **Sign-in**: done (Pinterest signed in by the owner in the browser pane; Dribbble and Behance need none).
 6. Still open from earlier phases: `npm run evals` (three times), trial batches with `--budget 1`, `npm run net:linux`, the quiet scale rerun, dogfooding, optional `plantuml.jar`.
 
 ## Next: Phase 5 (verdict)
