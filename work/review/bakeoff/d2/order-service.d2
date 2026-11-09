@@ -1,0 +1,40 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+public: Public zone {style.fill: "#ecfeff"
+  web: "Web shop\n[React SPA]"
+}
+dmz: DMZ {style.fill: "#fff7ed"
+  gw: API gateway
+}
+internal: Internal network {style.fill: "#f8fafc"
+  order: "Order service\n[Spring Boot]"
+  payment: "Payment service\n[Spring Boot]"
+  inventory: "Inventory service\n[Spring Boot]"
+  wf: "Workflow engine\n[BPMN: order approval]"
+  broker: Event broker {shape: queue; style.fill: "#fef9c3"}
+  odb: "Order DB\n[PostgreSQL]" {shape: cylinder}
+  idb: "Inventory DB\n[PostgreSQL]" {shape: cylinder}
+  wh: Reporting warehouse {shape: cylinder}
+}
+extz: External {style.fill: "#f1f5f9"
+  pp: Payment provider
+  idp: "Identity provider\n[OpenID Connect]"
+}
+public.web -> dmz.gw: "1 HTTPS: place order"
+dmz.gw -> internal.order: "2 REST"
+internal.order -> internal.wf: "3 REST: start process"
+internal.order -> internal.broker: "4 publish order.created" {style.stroke-dash: 4}
+internal.broker -> internal.inventory: "5a order.created" {style.stroke-dash: 4}
+internal.inventory -> internal.broker: "5b stock.reserved / stock.failed" {style.stroke-dash: 4}
+internal.broker -> internal.payment: "6a stock.reserved" {style.stroke-dash: 4}
+internal.payment -> extz.pp: "6b charge (sync)"
+internal.payment -> internal.broker: "7 payment.captured / failed" {style.stroke-dash: 4}
+internal.broker -> internal.order: "payment.* and stock.failed" {style.stroke-dash: 4}
+internal.order -> internal.odb: owns
+internal.inventory -> internal.idb: owns
+internal.odb -> internal.wh: "nightly batch" {style.stroke: "#6b7280"}
+public.web -> extz.idp: "login (OIDC)" {style.stroke: "#6b7280"}
+legend: |md
+  solid = sync, dashed = async via broker
+  numbers 1-7 = place order to payment captured
+| {near: bottom-center}

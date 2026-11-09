@@ -1,0 +1,36 @@
+---
+title: Petclinic domain model
+config:
+  theme: base
+  layout: elk
+---
+classDiagram
+  direction TB
+  class BaseEntity { -Integer id }
+  class NamedEntity { -String name }
+  class Person { -String firstName
+    -String lastName }
+  class Owner { -String address
+    -String city
+    -String telephone
+    -List~Pet~ pets }
+  class Pet { -LocalDate birthDate
+    -PetType type
+    -Set~Visit~ visits }
+  class PetType
+  class Visit { -LocalDate date
+    -String description }
+  class Vet { -Set~Specialty~ specialties }
+  class Specialty
+  BaseEntity <|-- NamedEntity
+  BaseEntity <|-- Person
+  BaseEntity <|-- Visit
+  NamedEntity <|-- Pet
+  NamedEntity <|-- PetType
+  NamedEntity <|-- Specialty
+  Person <|-- Owner
+  Person <|-- Vet
+  Owner "1" --> "0..*" Pet : pets
+  Pet "0..*" --> "1" PetType : type
+  Pet "1" --> "0..*" Visit : visits
+  Vet "0..*" --> "0..*" Specialty : specialties

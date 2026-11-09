@@ -38,3 +38,16 @@ Wrong in the picture: the order-service flow numbers 8 steps where the scenario 
 **Reading.** Only 3 of 19 sets pass, so the authored pillar's first number is well short of the target. The losses are mostly content the picture cannot hold (shapes, fields, ports, frames, takeaways) rather than layout, so the Phase 6 work list starts from the anatomy cards' "must have" elements, not from layout tuning. The Mermaid baseline on the same questions runs in Phase 3 (W5 bake-off).
 
 **Limits.** One run, one judge model, questions and keys written by one agent, 5 questions per set (one miss drops a set to 80%). The judge read PNGs at full size; a person on a laptop sees less.
+
+## Against local rivals on the same questions (Phase 3, 2026-11-09)
+
+The W5 bake-off (`docs/reviews/market-comparison.md`) ran the same 19 sets with pictures made by an agent writing Mermaid, D2 or Excalidraw scenes, all rendered locally, judged blind and graded question by question across all four conditions. Our pictures were judged again in the same run.
+
+| condition                       | answered in full | sets at 85% |
+| ------------------------------- | ---------------- | ----------- |
+| diagram-mcp (Phase 2 / again)   | 66% / 64%        | 3 / 4 of 19 |
+| Mermaid, written by an agent    | 86%              | 9 of 19     |
+| D2, written by an agent         | 82%              | 8 of 19     |
+| Excalidraw, placed by an agent  | 91%              | 14 of 19    |
+
+The W13h target (at least 15 points above model-written Mermaid) is missed by 37 points: diagram-mcp is 22 below. The losses confirm the reading above: our lost answers are mostly "missing in the picture" (22 of 34; rivals 6 to 9), the class model sets score 0 against 80-100% for every rival, and Excalidraw, with no layout engine, scored highest. Ties where the server owns the notation: order lifecycle, discount rules for the business reader, checkout sequence.

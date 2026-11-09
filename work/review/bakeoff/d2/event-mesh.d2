@@ -1,0 +1,72 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+title: "Event mesh: publishers, topics, per-consumer durable queues, dead-letter queues. Red = on-call watch points" {near: top-center; shape: text; style.font-size: 20}
+prod: Producers {
+  order: Order service
+  pay: Payment service
+  inv: Inventory service
+  ship: Shipping service
+}
+topics: Topics {
+  style.fill: "#fef9c3"
+  oc: order/created {shape: hexagon}
+  ox: order/cancelled {shape: hexagon}
+  pc: payment/captured {shape: hexagon}
+  pf: payment/failed {shape: hexagon}
+  sr: stock/reserved {shape: hexagon}
+  sf: stock/failed {shape: hexagon}
+  sd: shipment/dispatched {shape: hexagon}
+}
+cons: "Consumers (own durable queue each; 3 retries with backoff, then DLQ)" {
+  qinv: Inventory queue {shape: queue}
+  qpay: Payment queue {shape: queue}
+  qord: Order queue {shape: queue}
+  qnot: Notification queue {shape: queue}
+  qana: Analytics wildcard queue {shape: queue}
+  inv: Inventory service
+  pay: Payment service
+  ord: Order service
+  not: Notification service
+  ana: Analytics loader
+  qinv -> inv
+  qpay -> pay
+  qord -> ord
+  qnot -> not
+  qana -> ana
+}
+dlq: Dead-letter queues {
+  style.fill: "#fee2e2"
+  d1: DLQ inventory {shape: queue}
+  d2: DLQ payment {shape: queue}
+  d3: DLQ order {shape: queue}
+  d4: DLQ notification {shape: queue}
+  d5: DLQ analytics {shape: queue}
+}
+prod.order -> topics.oc
+prod.order -> topics.ox
+prod.pay -> topics.pc
+prod.pay -> topics.pf
+prod.inv -> topics.sr
+prod.inv -> topics.sf
+prod.ship -> topics.sd
+topics.oc -> cons.qinv
+topics.ox -> cons.qinv
+topics.sr -> cons.qpay
+topics.pc -> cons.qord
+topics.pf -> cons.qord
+topics.sf -> cons.qord
+topics.sd -> cons.qord
+topics.oc -> cons.qnot
+topics.ox -> cons.qnot
+topics.sd -> cons.qnot
+topics.oc -> cons.qana {style.stroke-dash: 4}
+cons.qinv -> dlq.d1: failed {style.stroke: "#b91c1c"; style.stroke-dash: 3}
+cons.qpay -> dlq.d2: failed {style.stroke: "#b91c1c"; style.stroke-dash: 3}
+cons.qord -> dlq.d3: failed {style.stroke: "#b91c1c"; style.stroke-dash: 3}
+cons.qnot -> dlq.d4: failed {style.stroke: "#b91c1c"; style.stroke-dash: 3}
+cons.qana -> dlq.d5: failed {style.stroke: "#b91c1c"; style.stroke-dash: 3}
+note: |md
+  Analytics queue also binds all other topics (wildcard, edges omitted).
+  Per-order-id ordering on order/* topics only.
+  If Inventory down: orders never reserve stock. Payment down: no charge. Order down: statuses stall.
+| {near: bottom-center}

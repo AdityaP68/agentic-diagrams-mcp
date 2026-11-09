@@ -1,0 +1,44 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+shape: sequence_diagram
+s: Shopper (browser)
+w: Web shop
+g: API gateway
+o: Order service
+p: Payment service
+pp: Payment provider
+b: Event broker
+s -> w: click pay
+w -> g: POST order
+g -> o: POST order
+o -> o: save order PENDING
+o -> b: publish order.created
+o -> g: 202 + order id
+g -> w: 202 + order id
+b -> p: order.created
+Payment attempt: {
+  p -> pp: charge (timeout 10 s)
+  Happy path: {
+    pp -> p: approved
+    p -> b: publish payment.captured
+    b -> o: payment.captured
+    o -> o: mark PAID
+  }
+  Declined: {
+    pp -> p: declined
+    p -> b: publish payment.failed
+    b -> o: payment.failed
+    o -> o: mark PAYMENT_FAILED
+  }
+  Timeout (no answer in 10 s): {
+    p -> p: retry x2 (backoff 1 s, 4 s)
+    p -> b: publish payment.failed (reason timeout)
+    b -> o: payment.failed
+    o -> o: mark PAYMENT_FAILED
+  }
+}
+Web shop polls: {
+  w -> g: poll order status
+  g -> o: GET status
+  o -> w: PAID / PAYMENT_FAILED
+  w -> s: "PAID: confirmation  |  FAILED: payment declined, try another card"
+}

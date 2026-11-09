@@ -1,0 +1,28 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+title: "FreshCart: system context (C4 level 1)" {near: top-center; shape: text; style.font-size: 26; style.bold: true}
+shopper: Shopper {shape: c4-person; description: "web and mobile app"}
+picker: Store picker {shape: c4-person}
+agent: Support agent {shape: c4-person}
+fc: |md
+  **FreshCart**
+  [software system]
+  order, pick, deliver, refund
+| {style.fill: "#1168bd"; style.font-color: white; width: 300; height: 150}
+ext: External systems {
+  style.stroke-dash: 4
+  pay: "Payment provider\n[external]" {style.fill: "#999999"; style.font-color: white}
+  dlv: "Delivery partner\n[external]" {style.fill: "#999999"; style.font-color: white}
+  loy: "Loyalty program\n[external]" {style.fill: "#999999"; style.font-color: white}
+  inv: "Store inventory system\n[external, run by store IT]" {style.fill: "#999999"; style.font-color: white}
+  ntf: "Email and push notification service\n[external]" {style.fill: "#999999"; style.font-color: white}
+}
+shopper -> fc: "places and tracks orders\n[web, mobile app]"
+picker -> fc: "receives pick lists, reports substitutions\n[handheld app]"
+agent -> fc: "handles orders and disputes\n[back-office web]"
+fc -> ext.pay: "charges, refunds"
+fc -> ext.dlv: "books delivery slots, hands over orders"
+ext.dlv -> fc: "sends delivery status" {style.stroke-dash: 4}
+ext.inv -> fc: "stock levels, polled every 5 min" {style.stroke-dash: 4}
+fc -> ext.loy: "awards points"
+fc -> ext.ntf: "sends order updates"

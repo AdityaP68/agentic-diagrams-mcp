@@ -1,0 +1,15 @@
+{
+ "grocery-exec.mmd.png": "pics/set-01.png",
+ "grocery-eng-2.mmd.png": "pics/set-02.png",
+ "order-service-2.mmd.png": "pics/set-03.png",
+ "checkout-sequence.mmd.png": "pics/set-04.png",
+ "purchase-approval-4.mmd.png": "pics/set-05.png",
+ "event-mesh.mmd.png": "pics/set-06.png",
+ "order-lifecycle-4.mmd.png": "pics/set-07.png",
+ "discount-rules.mmd.png": "pics/set-08.png",
+ "request-path.mmd.png": "pics/set-09.png",
+ "class-model.mmd.png": "pics/set-10.png",
+ "compose-stack-2.mmd.png": "pics/set-11.png",
+ "edit-distance.mmd.png": "pics/set-12.png",
+ "revenue-regions-3.mmd.png": "pics/set-13.png"
+}

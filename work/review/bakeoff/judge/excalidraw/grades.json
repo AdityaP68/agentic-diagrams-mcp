@@ -1,0 +1,495 @@
+[
+ {
+  "set": "auth-grocery-context/exec",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/exec",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/exec",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/exec",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/exec",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "n": 3,
+  "score": 0,
+  "cause": "missing-in-picture",
+  "reason": "No watch list in picture; says cannot tell"
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "n": 4,
+  "score": 1,
+  "cause": "unreadable",
+  "reason": "finalize_request right; caller only inferred, arrow drawn from dispatch_request"
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "n": 5,
+  "score": 0,
+  "cause": "missing-in-picture",
+  "reason": "Picture has no statement of what is left out"
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/engineer",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/engineer",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "code-class-model/engineer",
+  "n": 5,
+  "score": 1,
+  "cause": "judge-error",
+  "reason": "LocalDate right; misread question, never says it is a field of Pet"
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "n": 2,
+  "score": 1,
+  "cause": "missing-in-picture",
+  "reason": "api-gateway 8080 only a guess"
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "n": 4,
+  "score": 1,
+  "cause": "missing-in-picture",
+  "reason": "Says no volumes shown, cannot tell absent from undrawn"
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "n": 1,
+  "score": 1,
+  "cause": "missing-in-picture",
+  "reason": "8080 only a guess; notes every service publishes a port"
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "n": 3,
+  "score": 1,
+  "cause": "key-ambiguous",
+  "reason": "Notes every service shows a port but frames as cannot tell; key is none"
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "n": 4,
+  "score": 1,
+  "cause": "missing-in-picture",
+  "reason": "No volumes shown, cannot tell absent from undrawn"
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "n": 5,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "n": 1,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "n": 2,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "n": 3,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "n": 4,
+  "score": 2
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "n": 5,
+  "score": 2
+ }
+]

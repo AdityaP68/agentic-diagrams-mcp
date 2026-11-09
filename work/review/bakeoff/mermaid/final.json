@@ -1,0 +1,15 @@
+{
+ "auth-grocery-context/exec": "grocery-exec.mmd.png",
+ "auth-grocery-context/engineer": "grocery-eng-2.mmd.png",
+ "auth-order-service": "order-service-2.mmd.png",
+ "auth-checkout-sequence": "checkout-sequence.mmd.png",
+ "auth-purchase-approval": "purchase-approval-4.mmd.png",
+ "auth-event-mesh": "event-mesh.mmd.png",
+ "auth-order-lifecycle": "order-lifecycle-4.mmd.png",
+ "auth-discount-rules": "discount-rules.mmd.png",
+ "code-request-path": "request-path.mmd.png",
+ "code-class-model": "class-model.mmd.png",
+ "code-compose-stack": "compose-stack-2.mmd.png",
+ "data-edit-distance": "edit-distance.mmd.png",
+ "data-revenue-regions": "revenue-regions-3.mmd.png"
+}

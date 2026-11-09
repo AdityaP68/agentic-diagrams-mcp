@@ -1,0 +1,1000 @@
+{
+ "W": [
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Names gold and silver only; standard not listed"
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 4,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "finalize_request right; caller only inferred, arrow shown from other methods"
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 5,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Picture has no statement of what is left out"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 5,
+   "score": 1,
+   "cause": "judge-error",
+   "reason": "LocalDate right; misread question, never says it is a field of Pet"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "api-gateway 8080 only inferred; entry point not marked"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Says no volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "8080 only a probable guess; all 11 publish a port"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 3,
+   "score": 1,
+   "cause": "key-ambiguous",
+   "reason": "Notes every service shows a port but frames as cannot tell; key is none"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "No volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 3,
+   "score": 0,
+   "cause": "unreadable",
+   "reason": "Grid misaligned with labels, could not locate cell"
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 5,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Message only inferred from highlight; title does not state it"
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "X": [
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 4,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "finalize_request right; caller only inferred, arrow drawn from dispatch_request"
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 5,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Picture has no statement of what is left out"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 5,
+   "score": 1,
+   "cause": "judge-error",
+   "reason": "LocalDate right; misread question, never says it is a field of Pet"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "api-gateway 8080 only a guess"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Says no volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "8080 only a guess; notes every service publishes a port"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 3,
+   "score": 1,
+   "cause": "key-ambiguous",
+   "reason": "Notes every service shows a port but frames as cannot tell; key is none"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "No volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "Y": [
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Names gold and silver only; standard only guessed"
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "full_dispatch_request right, but context step given as request_context/from_environ, not ctx.push"
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 3,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Names both handlers but treats handle_exception as the answer for view errors"
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 5,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Picture has no statement of what is left out"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 1,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Owner/Vet to Person, Pet to NamedEntity only inferred from tangled arrows; BaseEntity root not stated"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "BaseEntity right; no fields shown so id missing"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No fields shown"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 4,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Line Visit-Pet seen but cardinality (many visits) not shown"
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Link seen but many-to-many not labelled"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 1,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No multiplicity or declaring class shown"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "NamedEntity users inferred; name field not shown"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 3,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Correct but only inferred from line routing"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "score": 0,
+   "cause": "wrong-in-picture",
+   "reason": "Says controllers/repositories are shown with the entities"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 5,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No field types shown"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No ports shown"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Says no volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No ports shown"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No ports or exposure shown"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "No volumes shown, cannot tell absent from undrawn"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Ranges right; reason not in picture, inferred"
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 5,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Message only inferred; title says Germany highest"
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "Z": [
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-request-path/newcomer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 1,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Single PetType right but multiplicity notation judged ambiguous"
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-class-model/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 3,
+   "score": 1,
+   "cause": "key-ambiguous",
+   "reason": "Notes every service shows a port but frames as cannot tell; key is none"
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "code-compose-stack/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Ranges right; reason not in picture, inferred"
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-edit-distance/learner",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 4,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Right answer but hedged: picture clipped at bottom"
+  },
+  {
+   "set": "data-revenue-regions/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 2,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Count not confirmed: picture clipped, label cut off"
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "data-revenue-regions/business",
+   "n": 5,
+   "score": 2
+  }
+ ]
+}

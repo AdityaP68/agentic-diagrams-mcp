@@ -1,0 +1,116 @@
+[
+{"set":"auth-grocery-context/exec","picture":"pics/set-01.png","fiveSecond":"FreshCart, an online grocery platform, relies on outside partners (delivery partner flagged red as riskiest) for every order.","readable":"yes","answers":[
+{"n":1,"answer":"The title says four, but the dashed 'Outside partners' box shows five (delivery, payment, loyalty, store inventory, email/push). The delivery partner is flagged riskiest (red box, red subtitle).","basis":"seen"},
+{"n":2,"answer":"Shoppers (web and mobile app), store pickers (handheld app), support agents (back-office web).","basis":"seen"},
+{"n":3,"answer":"The payment provider (cards and refunds; 'charges, refunds'). The picture does not say what happens if it fails, so that is inferred from its role.","basis":"inferred"},
+{"n":4,"answer":"The stores' own IT runs the store inventory system. It sits in the Outside partners box, so it is not part of FreshCart.","basis":"seen"},
+{"n":5,"answer":"FreshCart's orders depend on outside partners, and the delivery partner is the biggest risk.","basis":"seen"}]},
+{"set":"auth-grocery-context/engineer","picture":"pics/set-02.png","fiveSecond":"System context for FreshCart: three kinds of people on the left, six external systems on the right.","readable":"yes","answers":[
+{"n":1,"answer":"By periodic polling ('read stock, every 5 min', dashed line). Arrow direction is hard to reconcile: the legend says arrow = initiating call, but the arrowhead points at FreshCart.","basis":"seen"},
+{"n":2,"answer":"Two-way arrow: 'book slots, hand over orders; status returns'. FreshCart initiates the booking and handover; status comes back from the partner.","basis":"seen"},
+{"n":3,"answer":"Store pickers (handheld). They receive pick lists and report substitutions.","basis":"seen"},
+{"n":4,"answer":"Payment provider (charge, refund, REST) for money. Loyalty program (award points) for customer points.","basis":"seen"},
+{"n":5,"answer":"No boundary is drawn. Only the blue FreshCart [software system] box is FreshCart. Everything else is tagged [person] or [external].","basis":"inferred"}]},
+{"set":"auth-order-service/engineer","picture":"pics/set-03.png","fiveSecond":"Container view of an order platform: web shop, gateway, services and event broker, with the 7 steps of placing an order.","readable":"with effort","answers":[
+{"n":1,"answer":"The Payment service calls the Payment provider ('charge (sync)'). The label says sync, but the arrow is tiny and the line is dashed, which the footer calls async. The label wins.","basis":"seen"},
+{"n":2,"answer":"Inventory service publishes stock.reserved / failed. The Payment service consumes stock.reserved (step 6). Order service gets payment.captured / failed and stock.failed (step 7). Inventory service itself consumes order.created.","basis":"seen"},
+{"n":3,"answer":"DMZ: API gateway. Public zone: Web shop.","basis":"seen"},
+{"n":4,"answer":"A nightly batch (dashed) copies from the Order DB to the Reporting warehouse.","basis":"seen"},
+{"n":5,"answer":"7 steps. 1 HTTPS, 2 REST, 3 start process (workflow), 4 publish order.created, 5 inventory publishes stock.reserved/failed, 6 payment consumes stock.reserved, 7 payment.captured/failed and stock.failed reach the Order service.","basis":"seen"}]},
+{"set":"auth-checkout-sequence/engineer","picture":"pics/set-04.png","fiveSecond":"Sequence diagram of checkout: happy path, declined card, and timeout with retries.","readable":"yes","answers":[
+{"n":1,"answer":"The message \"payment declined, try another card\".","basis":"seen"},
+{"n":2,"answer":"Timeout is 10 s. It retries 2 times, after waits of 1 s and 4 s. Then it publishes payment.failed with reason timeout.","basis":"seen"},
+{"n":3,"answer":"PENDING. The shopper's request gets back 202 + order id.","basis":"seen"},
+{"n":4,"answer":"Via the Event broker (dashed): publish order.created and its delivery to Payment service, publish payment.captured and its delivery to Order service, and the same for payment.failed. Other dashed lines are plain responses, so dashed alone does not mean async here.","basis":"seen"},
+{"n":5,"answer":"Web shop polls Order service for order status, gets 'status PAID', then shows confirmation to the shopper.","basis":"seen"}]},
+{"set":"auth-purchase-approval/business","picture":"pics/set-05.png","fiveSecond":"Swimlane process for approving a purchase request, with budget check, manager and finance approval, and waiting times.","readable":"yes","answers":[
+{"n":1,"answer":"Line manager first. 5,000 EUR or more also needs Finance, so Finance second. Then the purchase order is created.","basis":"seen"},
+{"n":2,"answer":"Over budget ('yes'): the request goes back to the requester to revise or cancel.","basis":"seen"},
+{"n":3,"answer":"Line manager: reminder after 2 working days, escalate to the manager's manager on day 5. Finance has the same SLA with 'escalate' (to whom is not stated).","basis":"seen"},
+{"n":4,"answer":"Cancelled by the requester, rejected (the requester is notified), or approved with PO sent.","basis":"seen"},
+{"n":5,"answer":"The procurement system ('Create purchase order and send to supplier').","basis":"seen"}]},
+{"set":"auth-purchase-approval/ops","picture":"pics/set-05.png","fiveSecond":"Swimlane process for approving a purchase request, with budget check, manager and finance approval, and waiting times.","readable":"yes","answers":[
+{"n":1,"answer":"At Line manager approval and at Finance approval. Reminder after 2 working days, escalation at day 5.","basis":"seen"},
+{"n":2,"answer":"Purchase order creation ('creation fails'). Failures go to a manual queue (failed PO creation).","basis":"seen"},
+{"n":3,"answer":"For the line manager step: the manager's manager. For the finance step, cannot tell: it only says 'escalate'.","basis":"seen"},
+{"n":4,"answer":"5,000 EUR. Under it, the manager's approval is enough. At 5,000 or more, Finance is added.","basis":"seen"},
+{"n":5,"answer":"The purchase order is sent to the supplier and the flow ends at 'PO sent'. Nothing further on the supplier side is shown.","basis":"seen"}]},
+{"set":"auth-event-mesh/engineer","picture":"pics/set-06.png","fiveSecond":"Event mesh: producers, topics, per-consumer queues with dead-letter queues, and the impact if a consumer is down.","readable":"yes","answers":[
+{"n":1,"answer":"Inventory service queue (blue), Notification service queue (orange), and the Analytics loader (wildcard).","basis":"seen"},
+{"n":2,"answer":"3 retries with backoff, then the message goes to that queue's dead-letter queue (DLQ: Payment service).","basis":"seen"},
+{"n":3,"answer":"The Analytics loader, through a wildcard queue that takes all 7 topics.","basis":"seen"},
+{"n":4,"answer":"Order/* topics only (order/created, order/cancelled), per order id.","basis":"seen"},
+{"n":5,"answer":"Publishes payment/captured and payment/failed. Consumes stock/reserved.","basis":"seen"}]},
+{"set":"auth-event-mesh/ops","picture":"pics/set-06.png","fiveSecond":"Event mesh: producers, topics, per-consumer queues with dead-letter queues, and the impact if a consumer is down.","readable":"yes","answers":[
+{"n":1,"answer":"Checkout: stock is not reserved, so new orders stall before payment.","basis":"seen"},
+{"n":2,"answer":"In the Notification service queue (each consumer has its own durable queue). After 3 retries messages go to DLQ: Notification service.","basis":"seen"},
+{"n":3,"answer":"cannot tell: no watch list is given. Elements that could be watched are the consumer queues and the DLQs, but a third item is not shown.","basis":"cannot tell"},
+{"n":4,"answer":"No. Each consumer has its own durable queue.","basis":"seen"},
+{"n":5,"answer":"The Order service queue (payment/captured, payment/failed) and the Analytics loader (wildcard).","basis":"seen"}]},
+{"set":"auth-order-lifecycle/external","picture":"pics/set-07.png","fiveSecond":"State diagram of order statuses from Pending through Delivered, with cancel and refund paths.","readable":"yes","answers":[
+{"n":1,"answer":"Delivered, Cancelled, Refunded (double outline).","basis":"seen"},
+{"n":2,"answer":"The shopper retries with another card within 30 min, which returns to Pending. Or after 30 min without retry the system moves it to Cancelled.","basis":"seen"},
+{"n":3,"answer":"The driver ('driver confirms').","basis":"seen"},
+{"n":4,"answer":"From Paid and from Picking. It moves to Cancelled, then Refunded when the refund is completed, if a payment was captured.","basis":"seen"},
+{"n":5,"answer":"Pending.","basis":"seen"}]},
+{"set":"auth-discount-rules/business","picture":"pics/set-08.png","fiveSecond":"Decision flow for discounts: five rules checked in order, first match wins.","readable":"yes","answers":[
+{"n":1,"answer":"10% off. Rule 2 (first order) matches first.","basis":"seen"},
+{"n":2,"answer":"No discount. Silver needs a basket of 100 EUR or more, and 60 is below it.","basis":"seen"},
+{"n":3,"answer":"The promo discount applies and nothing else.","basis":"seen"},
+{"n":4,"answer":"No. Rule 2 (10%) matches first, so rule 3 is never checked.","basis":"seen"},
+{"n":5,"answer":"Customer tier, basket total in EUR, promo code present or not, and whether it is a first order.","basis":"seen"}]},
+{"set":"auth-discount-rules/engineer","picture":"pics/set-08.png","fiveSecond":"Decision flow for discounts: five rules checked in order, first match wins.","readable":"yes","answers":[
+{"n":1,"answer":"Rule 1 promo, 2 first order, 3 gold and basket of 100 or more, 4 gold, 5 silver and basket of 100 or more, then default no discount. The first yes stops evaluation.","basis":"seen"},
+{"n":2,"answer":"100 EUR or more, in rule 3 (gold) and rule 5 (silver).","basis":"seen"},
+{"n":3,"answer":"standard, silver, gold.","basis":"seen"},
+{"n":4,"answer":"Rules 1, 2 and 3 do not match. Rule 4 (gold) matches: 10% off.","basis":"seen"},
+{"n":5,"answer":"No discount (default).","basis":"seen"}]},
+{"set":"code-request-path/newcomer","picture":"pics/set-09.png","fiveSecond":"The numbered steps Flask takes to handle one web request, with the error path in red.","readable":"yes","answers":[
+{"n":1,"answer":"wsgi_app(environ, start_response).","basis":"seen"},
+{"n":2,"answer":"full_dispatch_request(). First the context builds the request object (request_context) and ctx.push() opens the session and matches the URL to a route.","basis":"seen"},
+{"n":3,"answer":"handle_user_exception(), which runs your @errorhandler if there is one. Without a handler, handle_exception() logs it and makes an HTTP 500.","basis":"seen"},
+{"n":4,"answer":"finalize_request() turns the return value into a response via make_response (7a). process_response (7b) runs after_request functions and saves the session. The arrow into step 7 comes from dispatch_request, but full_dispatch_request is the one that 'runs the steps', so that is the implied caller.","basis":"inferred"},
+{"n":5,"answer":"cannot tell: it does not say whether every call is followed or what is omitted. It is titled as what Flask does for one request, and shows only selected methods.","basis":"cannot tell"}]},
+{"set":"code-class-model/newcomer","picture":"pics/set-10.png","fiveSecond":"Class diagram of the Petclinic domain: Owner, Pet, Vet, Visit and their relations.","readable":"yes","answers":[
+{"n":1,"answer":"Owner and Vet extend Person. Pet extends NamedEntity, not Person. All of them end up under BaseEntity.","basis":"seen"},
+{"n":2,"answer":"BaseEntity, which holds id : Integer.","basis":"seen"},
+{"n":3,"answer":"address, city, telephone (String) and pets : List<Pet>. It also inherits firstName and lastName from Person and id.","basis":"seen"},
+{"n":4,"answer":"Pet has visits (0..*) to Visit. Visit also extends BaseEntity.","basis":"seen"},
+{"n":5,"answer":"Vet has a specialties field (Set<Specialty>) and an association to Specialty marked '*..*'.","basis":"seen"}]},
+{"set":"code-class-model/engineer","picture":"pics/set-10.png","fiveSecond":"Class diagram of the Petclinic domain: Owner, Pet, Vet, Visit and their relations.","readable":"yes","answers":[
+{"n":1,"answer":"Single. Pet has the field 'type : PetType', and the line is labelled 'type *..1'. It is declared in Pet.","basis":"seen"},
+{"n":2,"answer":"NamedEntity adds name : String. PetType, Pet and Specialty extend it.","basis":"seen"},
+{"n":3,"answer":"No. Its inheritance line goes to BaseEntity.","basis":"seen"},
+{"n":4,"answer":"No, none are shown. Only domain classes appear.","basis":"seen"},
+{"n":5,"answer":"LocalDate. Where it comes from (which package) cannot tell.","basis":"cannot tell"}]},
+{"set":"code-compose-stack/engineer","picture":"pics/set-11.png","fiveSecond":"Docker-compose stack of petclinic microservices: start-order dependencies and published ports.","readable":"yes","answers":[
+{"n":1,"answer":"11: config-server, discovery-server, api-gateway, customers-service, visits-service, vets-service, genai-service, admin-server, tracing-server (zipkin), prometheus-server, grafana-server.","basis":"seen"},
+{"n":2,"answer":"An entry point is not marked. api-gateway (port 8080) is a plausible guess. Every box shows a published port.","basis":"inferred"},
+{"n":3,"answer":"cannot tell: no database appears.","basis":"cannot tell"},
+{"n":4,"answer":"cannot tell: no volumes or storage are shown.","basis":"cannot tell"},
+{"n":5,"answer":"cannot tell: no database password is shown. Only genai-service's env var names (OPENAI_API_KEY and others) appear, with no values.","basis":"cannot tell"}]},
+{"set":"code-compose-stack/ops","picture":"pics/set-11.png","fiveSecond":"Docker-compose stack of petclinic microservices: start-order dependencies and published ports.","readable":"yes","answers":[
+{"n":1,"answer":"Every service publishes a port. Which one is for outside access is not stated. api-gateway 8080 is a guess from its name.","basis":"inferred"},
+{"n":2,"answer":"cannot tell: no database is shown. The picture shows only start-order dependencies on config-server and discovery-server.","basis":"cannot tell"},
+{"n":3,"answer":"cannot tell: all show published ports, with no network or reachability information.","basis":"cannot tell"},
+{"n":4,"answer":"cannot tell: no volumes are shown.","basis":"cannot tell"},
+{"n":5,"answer":"No secret or credential value is visible. Only the names OPENAI_API_KEY, AZURE_OPENAI_KEY and AZURE_OPENAI_ENDPOINT are listed as needed for genai-service.","basis":"seen"}]},
+{"set":"data-edit-distance/learner","picture":"pics/set-12.png","fiveSecond":"A table showing how kitten becomes sitting in 3 edits, with the path highlighted.","readable":"yes","answers":[
+{"n":1,"answer":"3.","basis":"seen"},
+{"n":2,"answer":"The top-left cell (empty vs empty) is 0: no edits are needed. The first row then counts 1, 2, 3 and so on (one insert per letter), and the first column counts the same for deletes.","basis":"seen"},
+{"n":3,"answer":"Taking row i and the first i column: 1. It comes from the diagonal neighbour (k, s) = 1, and keeping i costs 0, as the path shows.","basis":"seen"},
+{"n":4,"answer":"Replace k with s, keep i, keep t, keep t, replace e with i, keep n, insert g.","basis":"seen"},
+{"n":5,"answer":"Rows (down): k, i, t, t, e, n. Columns (across): s, i, t, t, i, n, g. Each has an (empty) first label.","basis":"seen"}]},
+{"set":"data-revenue-regions/exec","picture":"pics/set-13.png","fiveSecond":"Bar chart: Germany, France and the UK bring in 51% of revenue.","readable":"yes","answers":[
+{"n":1,"answer":"Germany, 41.2 EUR million.","basis":"seen"},
+{"n":2,"answer":"Germany, France and the United Kingdom (dark bars; 41.2 + 33.8 + 31.5).","basis":"seen"},
+{"n":3,"answer":"EUR million (total 208.1).","basis":"seen"},
+{"n":4,"answer":"Czech Republic and Slovakia, 2.7.","basis":"seen"},
+{"n":5,"answer":"Revenue is concentrated: three markets bring in 51%.","basis":"seen"}]},
+{"set":"data-revenue-regions/business","picture":"pics/set-13.png","fiveSecond":"Bar chart: Germany, France and the UK bring in 51% of revenue.","readable":"yes","answers":[
+{"n":1,"answer":"22.3 EUR million (41.2 minus 18.9).","basis":"seen"},
+{"n":2,"answer":"14 regions, largest to smallest: Germany, France, United Kingdom, Netherlands, Spain, Italy, Nordics, Poland, Switzerland, Austria, Belgium and Luxembourg, Ireland, Portugal, Czech Republic and Slovakia.","basis":"seen"},
+{"n":3,"answer":"Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.","basis":"seen"},
+{"n":4,"answer":"8.6 EUR million.","basis":"seen"},
+{"n":5,"answer":"Yes: Poland 9.8 versus Switzerland 8.6.","basis":"seen"}]}
+]

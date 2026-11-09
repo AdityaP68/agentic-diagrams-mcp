@@ -1,0 +1,29 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: down
+BaseEntity: {shape: class; "-id": Integer}
+NamedEntity: {shape: class; "-name": String}
+Person: {shape: class; "-firstName": String; "-lastName": String}
+Owner: {shape: class; "-address": String; "-city": String; "-telephone": String; "-pets": "List<Pet>"}
+Pet: {shape: class; "-birthDate": LocalDate; "-type": PetType; "-visits": "Set<Visit>"}
+PetType: {shape: class}
+Visit: {shape: class; "-date": LocalDate; "-description": String}
+Vet: {shape: class; "-specialties": "Set<Specialty>"}
+Specialty: {shape: class}
+Vets: {shape: class; "-vets": "List<Vet>"}
+NamedEntity -> BaseEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Person -> BaseEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Visit -> BaseEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Owner -> Person: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Vet -> Person: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Pet -> NamedEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+PetType -> NamedEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Specialty -> NamedEntity: extends {target-arrowhead.shape: triangle; target-arrowhead.style.filled: false}
+Owner -> Pet: "pets 1..*" {source-arrowhead.shape: diamond; source-arrowhead.style.filled: true}
+Pet -> Visit: "visits 0..*" {source-arrowhead.shape: diamond; source-arrowhead.style.filled: true}
+Pet -> PetType: "type *..1"
+Vet -> Specialty: "specialties *..*"
+Vets -> Vet: "vets" {source-arrowhead.shape: diamond}
+note: |md
+  Owner, Person, BaseEntity, NamedEntity are JPA entities or mapped superclasses.
+  Vets is a plain wrapper for the vets list.
+| {near: bottom-right}

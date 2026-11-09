@@ -1,0 +1,52 @@
+---
+title: Purchase approval (business view)
+config:
+  theme: base
+  flowchart: {curve: basis}
+---
+flowchart LR
+  classDef ev fill:#d5f5d5,stroke:#2e7d32,stroke-width:2px
+  classDef endx fill:#f7d5d5,stroke:#b03030,stroke-width:3px
+  classDef gw fill:#fff3d6,stroke:#b58105
+  subgraph R["Requester"]
+    s((Start)):::ev
+    a1["Submit purchase request"]
+    a2["Revise request"]
+    n["Receive rejection notice"]
+    e2(((Request rejected))):::endx
+    e3(((Request cancelled))):::endx
+  end
+  subgraph M["Line manager"]
+    d2{"Amount under 5,000 EUR?"}:::gw
+    m1["Approve or reject (2-day SLA)"]
+    m2["Approve or reject (2-day SLA)"]
+    esc["Manager's manager decides after 5 days"]
+  end
+  subgraph F["Finance"]
+    f1["Approve or reject (2-day SLA)"]
+  end
+  subgraph P["Procurement system"]
+    b1["Check cost-centre budget"]
+    d1{"Within budget?"}:::gw
+    po["Create and send purchase order"]
+    e1(((Purchase order sent))):::endx
+  end
+  s --> a1 --> b1 --> d1
+  d1 -- "over budget" --> a2
+  a2 -- "resubmit" --> b1
+  a2 -- "cancel" --> e3
+  d1 -- "within budget" --> d2
+  d2 -- "yes, under 5,000" --> m1
+  d2 -- "no, 5,000 or more" --> m2
+  m1 -- "approved" --> po
+  m1 -- "rejected" --> n
+  m2 -- "approved" --> f1
+  m2 -- "rejected" --> n
+  f1 -- "approved" --> po
+  f1 -- "rejected" --> n
+  m1 -. "no answer: reminder at 2 days, escalate at 5" .-> esc
+  m2 -. "same SLA" .-> esc
+  f1 -. "same SLA" .-> esc
+  esc --> n
+  n --> e2
+  po --> e1

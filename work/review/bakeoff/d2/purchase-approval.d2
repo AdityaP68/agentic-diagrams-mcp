@@ -1,0 +1,40 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+req: Requester {
+  start: Submit purchase request\n(amount, supplier, cost centre) {shape: oval}
+  rev: Revise or cancel
+  notify: Notified of rejection
+  rejected: Request rejected {shape: oval; style.stroke-width: 4}
+}
+mgr: Line manager {
+  appr: Approve or reject
+  d_amt: ">= 5,000 EUR?" {shape: diamond}
+  rem: "SLA 2 days: reminder\n5 days: escalate to manager's manager" {shape: callout; style.fill: "#fef3c7"}
+}
+fin: Finance {
+  appr2: Approve or reject (SLA 2 days, escalation at 5)
+}
+sys: Procurement system {
+  chk: Check cost centre budget
+  d_bud: Over budget? {shape: diamond}
+  po: Create purchase order {style.stroke: "#b91c1c"; style.stroke-width: 3}
+  send: Send PO to supplier
+  manual: Manual queue (creation failed) {shape: queue; style.fill: "#fee2e2"}
+  done: Purchase order sent {shape: oval; style.stroke-width: 4}
+}
+req.start -> sys.chk
+sys.chk -> sys.d_bud
+sys.d_bud -> req.rev: yes
+req.rev -> sys.chk: revise {style.stroke-dash: 4}
+sys.d_bud -> mgr.d_amt: no
+mgr.d_amt -> mgr.appr: "< 5,000"
+mgr.d_amt -> mgr.appr: ">= 5,000: manager first"
+mgr.appr -> fin.appr2: ">= 5,000, approved"
+mgr.appr -> sys.po: "< 5,000, approved"
+fin.appr2 -> sys.po: approved
+mgr.appr -> req.notify: rejected
+fin.appr2 -> req.notify: rejected
+req.notify -> req.rejected
+sys.po -> sys.send: ok
+sys.po -> sys.manual: fails {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+sys.send -> sys.done

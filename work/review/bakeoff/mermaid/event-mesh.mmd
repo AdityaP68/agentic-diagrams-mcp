@@ -1,0 +1,65 @@
+---
+title: "Event mesh: publishers, topics, per-consumer queues with retry and dead-letter queue"
+config:
+  theme: base
+  layout: elk
+---
+flowchart LR
+  classDef prod fill:#e3f0ff,stroke:#1f5fa8
+  classDef topic fill:#e8f7e4,stroke:#2e7d32
+  classDef q fill:#fff7d6,stroke:#b58105
+  classDef dlq fill:#fde0dc,stroke:#c0392b
+  subgraph P["Producers"]
+    po[Order service]:::prod
+    pp[Payment service]:::prod
+    pi[Inventory service]:::prod
+    ps[Shipping service]:::prod
+  end
+  subgraph T["Topics (ordered per order id on order/* only)"]
+    t1{{order/created}}:::topic
+    t2{{order/cancelled}}:::topic
+    t3{{payment/captured, payment/failed}}:::topic
+    t4{{stock/reserved}}:::topic
+    t5{{stock/failed}}:::topic
+    t6{{shipment/dispatched}}:::topic
+  end
+  subgraph Q["Durable queue per consumer (3 retries with backoff, then DLQ)"]
+    qi[/inventory queue/]:::q
+    qp[/payment queue/]:::q
+    qo[/order queue/]:::q
+    qn[/notification queue/]:::q
+    qa[/analytics queue: wildcard #/]:::q
+  end
+  subgraph D["Dead-letter queues"]
+    di[/inventory DLQ/]:::dlq
+    dp[/payment DLQ/]:::dlq
+    do[/order DLQ/]:::dlq
+    dn[/notification DLQ/]:::dlq
+    da[/analytics DLQ/]:::dlq
+  end
+  subgraph C["Consumers"]
+    ci[Inventory service]:::prod
+    cp[Payment service]:::prod
+    co[Order service]:::prod
+    cn[Notification service]:::prod
+    ca[Analytics loader]:::prod
+  end
+  po --> t1 & t2
+  pp --> t3
+  pi --> t4 & t5
+  ps --> t6
+  t1 & t2 --> qi
+  t4 --> qp
+  t3 & t5 & t6 --> qo
+  t1 & t2 & t6 --> qn
+  t1 & t2 & t3 & t4 & t5 & t6 -.-> qa
+  qi --> ci
+  qp --> cp
+  qo --> co
+  qn --> cn
+  qa --> ca
+  qi -. fails .-> di
+  qp -. fails .-> dp
+  qo -. fails .-> do
+  qn -. fails .-> dn
+  qa -. fails .-> da

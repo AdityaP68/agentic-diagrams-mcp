@@ -1,0 +1,2 @@
+[<actor>User] -> [Order API]
+[Order API] -> [<database>Orders DB]

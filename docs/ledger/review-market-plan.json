@@ -1,0 +1,6 @@
+[
+  { "task_id": "review-market-tools", "milestone": "product-review", "title": "Product review: local rival tools installed outside the repo (Mermaid, D2, PlantUML, Graphviz, nomnoml, Excalidraw rendering)", "estimate_fresh_tokens": 30000, "baseline_est_fresh_tokens": 30000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
+  { "task_id": "review-market-matrix", "milestone": "product-review", "title": "Product review: market feature matrix with verified activity and licence data", "estimate_fresh_tokens": 80000, "baseline_est_fresh_tokens": 80000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
+  { "task_id": "review-bakeoff", "milestone": "product-review", "title": "Product review: same-task bake-off against local rivals on the 95 comprehension questions", "estimate_fresh_tokens": 120000, "baseline_est_fresh_tokens": 120000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
+  { "task_id": "review-trust", "milestone": "product-review", "title": "Product review: trust, security and privacy spot audit", "estimate_fresh_tokens": 50000, "baseline_est_fresh_tokens": 50000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" }
+]

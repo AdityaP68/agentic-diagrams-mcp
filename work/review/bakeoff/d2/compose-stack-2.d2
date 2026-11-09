@@ -1,0 +1,26 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+title: "docker-compose: what waits for what (depends_on, service_healthy) and published ports" {near: top-center; shape: text; style.font-size: 22}
+cfg: "config-server :8888" {style.fill: "#fde68a"}
+disc: "discovery-server :8761" {style.fill: "#fde68a"}
+app: "Wait for config-server AND discovery-server (healthy)" {
+  style.fill: "#eff6ff"
+  grid-columns: 1
+  gw: "api-gateway :8080" {style.fill: "#bbf7d0"}
+  cust: "customers-service :8081"
+  vis: "visits-service :8082"
+  vet: "vets-service :8083"
+  gen: "genai-service :8084 (OPENAI / AZURE keys from env)"
+  adm: "admin-server :9090"
+}
+obs: "No depends_on, standalone" {
+  style.fill: "#f3f4f6"
+  grid-columns: 1
+  zip: "tracing-server (zipkin) :9411"
+  prom: "prometheus-server :9091"
+  graf: "grafana-server :3030"
+}
+disc -> cfg: "waits for healthy"
+app -> disc: "depends_on"
+app -> cfg: "depends_on"
+note: "Compose declares startup order only; runtime calls between services are not in this file." {near: bottom-center; shape: text}

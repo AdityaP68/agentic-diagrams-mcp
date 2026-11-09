@@ -1,0 +1,229 @@
+{
+ "engine": "excalidraw",
+ "scenarios": [
+  {
+   "scenario": "auth-grocery-context/exec",
+   "attempts": [
+    {
+     "file": "grocery-exec.excalidraw",
+     "result": "ok 2819x1520",
+     "why_retry": "elbow arrows and label boxes collided; arrow directions garbled"
+    },
+    {
+     "file": "grocery-exec-2.excalidraw",
+     "result": "ok 2640x1500"
+    }
+   ],
+   "final_png": "grocery-exec-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "clear, delivery partner highlighted in red",
+   "gap": "No auto layout and no auto edge routing: every anchor, elbow and label position was hand-placed; the \"four partners\" count is only a title, nothing in the geometry encodes it."
+  },
+  {
+   "scenario": "auth-grocery-context/engineer",
+   "attempts": [
+    {
+     "file": "grocery-eng.excalidraw",
+     "result": "ok 2580x1460",
+     "why_retry": "elbow routes overlapped labels"
+    },
+    {
+     "file": "grocery-eng-2.excalidraw",
+     "result": "ok 2580x1460"
+    }
+   ],
+   "final_png": "grocery-eng-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "good enough; dashed stock arrow partly hidden by its label background",
+   "gap": "Arrow labels are separate text elements; a white backing rectangle had to be faked so labels read over lines."
+  },
+  {
+   "scenario": "auth-order-service",
+   "attempts": [
+    {
+     "file": "order-service.excalidraw",
+     "result": "ok 3420x1672",
+     "why_retry": "subtitle crossed by IdP arrow; label inside gateway box"
+    },
+    {
+     "file": "order-service-2.excalidraw",
+     "result": "ok 3420x1747"
+    }
+   ],
+   "final_png": "order-service-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "good enough",
+   "gap": "Zones are plain dashed rectangles (no real containment); broker-to-service arrows share endpoints and look doubled; 7-step numbering done as label text."
+  },
+  {
+   "scenario": "auth-checkout-sequence",
+   "attempts": [
+    {
+     "file": "checkout-sequence.excalidraw",
+     "result": "ok 2740x3120"
+    }
+   ],
+   "final_png": "checkout-sequence.excalidraw.png",
+   "calls_to_final": 1,
+   "stopped": "clean on the first render",
+   "gap": "No sequence primitive: lifelines, activations, alt frames all drawn as lines and rectangles with computed y offsets; alt frames are visual only."
+  },
+  {
+   "scenario": "auth-purchase-approval",
+   "attempts": [
+    {
+     "file": "purchase-approval.excalidraw",
+     "result": "ok 3600x1711",
+     "why_retry": "SLA notes covered tasks; manual queue overlapped an arrow; missing arrowhead"
+    },
+    {
+     "file": "purchase-approval-2.excalidraw",
+     "result": "ok 3600x1680",
+     "why_retry": "tried moving an SLA note"
+    },
+    {
+     "file": "purchase-approval-3.excalidraw",
+     "result": "ok 3600x1680 (not opened; moving the note would sit on an arrow, so -2 kept)"
+    }
+   ],
+   "final_png": "purchase-approval-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "out of attempts; one SLA note sits over a connector",
+   "gap": "No BPMN shapes or swimlane support: lanes, gateways, events built by hand; one picture for two audiences (no ops/business split); crossing connectors had to be accepted."
+  },
+  {
+   "scenario": "auth-event-mesh",
+   "attempts": [
+    {
+     "file": "event-mesh.excalidraw",
+     "result": "ok 3240x1580",
+     "why_retry": "wildcard bracket arrow was confusing"
+    },
+    {
+     "file": "event-mesh-2.excalidraw",
+     "result": "ok 3240x1580"
+    }
+   ],
+   "final_png": "event-mesh-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "acceptable; crossings remain",
+   "gap": "One picture combines engineer and on-call views; colour-per-queue used to cope with crossing arrows; no automatic crossing minimisation."
+  },
+  {
+   "scenario": "auth-order-lifecycle",
+   "attempts": [
+    {
+     "file": "order-lifecycle.excalidraw",
+     "result": "ok 3200x1066",
+     "why_retry": "cancel label detached from its arrow"
+    },
+    {
+     "file": "order-lifecycle-2.excalidraw",
+     "result": "ok 3200x1066 (not re-opened)"
+    }
+   ],
+   "final_png": "order-lifecycle-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "fine",
+   "gap": "No state-machine shape: final states are a double rectangle; start dot is an ellipse."
+  },
+  {
+   "scenario": "auth-discount-rules",
+   "attempts": [
+    {
+     "file": "discount-rules.excalidraw",
+     "result": "error: Cannot read properties of undefined (reading x) (my generator referenced a box before creating it)",
+     "why_retry": "generator bug"
+    },
+    {
+     "file": "discount-rules.excalidraw",
+     "result": "ok 2660x1880"
+    }
+   ],
+   "final_png": "discount-rules.excalidraw.png",
+   "calls_to_final": 1,
+   "stopped": "clear; one picture for both audiences",
+   "gap": "No decision-table primitive; flow drawn as a diamond chain."
+  },
+  {
+   "scenario": "code-request-path",
+   "attempts": [
+    {
+     "file": "request-path.excalidraw",
+     "result": "ok 2680x1576",
+     "why_retry": "error arrows crossed boxes"
+    },
+    {
+     "file": "request-path-2.excalidraw",
+     "result": "ok 2680x1768"
+    }
+   ],
+   "final_png": "request-path-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "good",
+   "gap": "Call list was read by hand from app.py (no analyzer); layout and numbering by hand; one crossing remains."
+  },
+  {
+   "scenario": "code-class-model",
+   "attempts": [
+    {
+     "file": "class-model.excalidraw",
+     "result": "ok 2920x1552",
+     "why_retry": "cramped Pet/PetType/Owner associations; filled inheritance heads"
+    },
+    {
+     "file": "class-model-2.excalidraw",
+     "result": "ok 3080x1552"
+    }
+   ],
+   "final_png": "class-model-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "good",
+   "gap": "No class box primitive (built from rectangles, line and text); hollow triangle head via triangle_outline; fields typed by reading the Java by hand; association labels crowd."
+  },
+  {
+   "scenario": "code-compose-stack",
+   "attempts": [
+    {
+     "file": "compose-stack.excalidraw",
+     "result": "ok 2780x1300"
+    }
+   ],
+   "final_png": "compose-stack.excalidraw.png",
+   "calls_to_final": 1,
+   "stopped": "clear on the first render",
+   "gap": "compose only gives start dependencies, not runtime calls; picture says so; no parser, read by hand."
+  },
+  {
+   "scenario": "data-edit-distance",
+   "attempts": [
+    {
+     "file": "edit-distance.excalidraw",
+     "result": "ok 2240x1598",
+     "why_retry": "side panel collided with last column"
+    },
+    {
+     "file": "edit-distance-2.excalidraw",
+     "result": "ok 2248x1598"
+    }
+   ],
+   "final_png": "edit-distance-2.excalidraw.png",
+   "calls_to_final": 2,
+   "stopped": "good",
+   "gap": "DP table computed in my own script; table is 56 rectangles and arrows placed by arithmetic."
+  },
+  {
+   "scenario": "data-revenue-regions",
+   "attempts": [
+    {
+     "file": "revenue-regions.excalidraw",
+     "result": "ok 2260x1606"
+    }
+   ],
+   "final_png": "revenue-regions.excalidraw.png",
+   "calls_to_final": 1,
+   "stopped": "good",
+   "gap": "Bars and axis computed by script; no chart primitive."
+  }
+ ]
+}

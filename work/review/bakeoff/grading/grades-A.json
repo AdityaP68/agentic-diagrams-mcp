@@ -1,0 +1,1066 @@
+{
+ "W": [
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 4,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Says external but picture does not say stores run it"
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 1,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Correct set only by inference through tangled lines"
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 5,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Consume side inferred from tangled edge"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Partly touches DLQ and impact footnote; no watch list"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 5,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Tangled lines; hedged, names order queue"
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "score": 1,
+   "cause": "judge-error",
+   "reason": "Excludes Cancelled though it is final"
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "X": [
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No watch list in picture; says cannot tell"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "Y": [
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 4,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Says external but picture does not say stores run it"
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Arrow direction only to FreshCart; says receiving not shown"
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 5,
+   "score": 1,
+   "cause": "judge-error",
+   "reason": "Says cannot tell but describes the single FreshCart node; key is that"
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 2,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Stock.failed consumer not resolved; crossing lines"
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "score": 0,
+   "cause": "wrong-in-picture",
+   "reason": "Picture numbers eight steps; key is seven"
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "No escalation target drawn"
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 4,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "No end drawn for cancellation"
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Escalation target not drawn"
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 1,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Correct set but unsure if Q order also receives it"
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 5,
+   "score": 1,
+   "cause": "wrong-in-picture",
+   "reason": "Adds stock/failed to payment consumption; tangled"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 1,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Names payment/order stall by inference; flow not shown"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No watch list in picture; says cannot tell"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 5,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Order plus analytics by inference through tangled lines"
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "score": 2
+  }
+ ],
+ "Z": [
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "score": 1,
+   "cause": "key-ambiguous",
+   "reason": "Gives both four (title) and five (boxes) without choosing"
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 4,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "Says external but picture does not say stores run it"
+  },
+  {
+   "set": "auth-grocery-context/exec",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 3,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Single arrow, cannot say who receives or sends"
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-grocery-context/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-checkout-sequence/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 2,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No manual queue drawn"
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-purchase-approval/ops",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 1,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Correct set only by inference through tangled lines"
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/engineer",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 1,
+   "score": 1,
+   "cause": "missing-in-picture",
+   "reason": "Flow not named; stock handling stall only inferred"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "score": 0,
+   "cause": "missing-in-picture",
+   "reason": "No watch list in picture; says cannot tell"
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-event-mesh/ops",
+   "n": 5,
+   "score": 1,
+   "cause": "unreadable",
+   "reason": "Order plus analytics by inference through tangled lines"
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-order-lifecycle/external",
+   "n": 5,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 1,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 2,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 3,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 4,
+   "score": 2
+  },
+  {
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "score": 2
+  }
+ ]
+}

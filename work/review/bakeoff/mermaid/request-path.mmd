@@ -1,0 +1,38 @@
+---
+title: "Flask.wsgi_app: calls when a request arrives (src/flask/app.py, ctx.py)"
+config:
+  theme: base
+  layout: elk
+---
+flowchart TB
+  classDef err fill:#fde0dc,stroke:#c0392b
+  w["Flask.wsgi_app"]
+  rc["request_context(environ)"]
+  push["ctx.push()<br/>sets context, opens session, match_request()"]
+  fdr["full_dispatch_request(ctx)"]
+  he["handle_exception(ctx, e)"]:::err
+  pre["preprocess_request(ctx)<br/>url_value_preprocessors, before_request funcs"]
+  dr["dispatch_request(ctx)<br/>calls the view function"]
+  hue["handle_user_exception(ctx, e)"]:::err
+  hhe["handle_http_exception(ctx, e)"]:::err
+  fin["finalize_request(ctx, rv)"]
+  mr["make_response(rv)"]
+  pr["process_response(ctx, response)<br/>after_request funcs, save_session"]
+  le["log_exception"]:::err
+  pop["ctx.pop(error)<br/>teardown (do_teardown_request)"]
+  w --> rc
+  w --> push
+  w --> fdr
+  w -. "exception" .-> he
+  w --> pop
+  fdr --> pre
+  fdr --> dr
+  fdr -. "exception in preprocess/dispatch" .-> hue
+  fdr --> fin
+  hue --> hhe
+  fin --> mr
+  fin --> pr
+  he --> le
+  he --> fin
+  unres["Unresolved: dynamic calls to ensure_sync(view)(...), signals .send(), user error handlers"]
+  dr -.-> unres

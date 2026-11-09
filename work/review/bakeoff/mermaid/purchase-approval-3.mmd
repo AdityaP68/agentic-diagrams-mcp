@@ -1,0 +1,46 @@
+---
+title: Purchase approval (business view)
+config:
+  theme: base
+  layout: elk
+---
+flowchart LR
+  classDef ev fill:#d5f5d5,stroke:#2e7d32,stroke-width:2px
+  classDef endx fill:#f7d5d5,stroke:#b03030,stroke-width:3px
+  classDef gw fill:#fff3d6,stroke:#b58105
+  s((Start)):::ev
+  subgraph R["Requester"]
+    a1["Submit purchase request"]
+    a2["Revise request"]
+    e3(((Cancelled))):::endx
+    e2(((Request rejected))):::endx
+  end
+  subgraph S["Procurement system"]
+    b1["Check cost-centre budget"]
+    d1{"Within budget?"}:::gw
+    po["Create and send purchase order"]
+    e1(((Purchase order sent))):::endx
+  end
+  subgraph M["Line manager"]
+    d2{"Amount under 5,000 EUR?"}:::gw
+    m1["Approve or reject"]
+  end
+  subgraph F["Finance"]
+    f1["Approve or reject"]
+  end
+  s --> a1 --> b1 --> d1
+  d1 -- "over budget" --> a2
+  a2 -- "resubmit" --> b1
+  a2 -- "cancel" --> e3
+  d1 -- "within budget" --> d2
+  d2 -- "under 5,000" --> m1
+  d2 -- "5,000 or more" --> m1
+  m1 -- "approved, 5,000 or more" --> f1
+  m1 -- "approved, under 5,000" --> po
+  f1 -- "approved" --> po
+  m1 -- "rejected" --> e2
+  f1 -- "rejected" --> e2
+  po --> e1
+  T["Each approval: reminder after 2 working days, escalates to the manager's manager after 5"]:::gw
+  m1 -.-> T
+  f1 -.-> T

@@ -1,0 +1,28 @@
+---
+title: Order status lifecycle
+config:
+  theme: base
+  layout: elk
+---
+stateDiagram-v2
+  direction TB
+  [*] --> Pending: order placed
+  Pending --> Paid: payment captured
+  Pending --> PaymentFailed: declined or timed out
+  PaymentFailed --> Pending: retry, new card<br/>within 30 min
+  PaymentFailed --> Cancelled: 30 min, no retry<br/>by system
+  Paid --> Picking: store starts picking
+  Picking --> Ready: all picked or substituted
+  Ready --> OutForDelivery: driver collects
+  OutForDelivery --> Delivered: driver confirms
+  Paid --> Cancelled: shopper cancels
+  Picking --> Cancelled: shopper cancels
+  Cancelled --> Refunded: refund done<br/>if paid
+  Delivered --> [*]
+  Refunded --> [*]
+  Cancelled --> [*]
+  state "Payment failed" as PaymentFailed
+  state "Out for delivery" as OutForDelivery
+  note right of Delivered
+    Final: Delivered, Cancelled, Refunded
+  end note

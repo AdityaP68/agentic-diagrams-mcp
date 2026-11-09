@@ -1,0 +1,41 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: down
+title: "Flask.wsgi_app: what runs for one request (src/flask/app.py, ctx.py)" {near: top-center; shape: text; style.font-size: 24}
+w: "wsgi_app(environ, start_response)" {style.fill: "#bfdbfe"; style.bold: true}
+rc: "request_context(environ)"
+push: "ctx.push()" {tooltip: x}
+push_sub: "ctx.push() steps" {
+  style.fill: "#f8fafc"
+  s1: "open session (_get_session)"
+  s2: "match_request(): URL routing"
+  s1 -> s2
+}
+fd: "full_dispatch_request(ctx)" {style.fill: "#bbf7d0"}
+fd_sub: "inside full_dispatch_request" {
+  style.fill: "#f0fdf4"
+  rs: "request_started signal"
+  pre: "preprocess_request: url_value_preprocessors, before_request funcs"
+  disp: "dispatch_request: view_functions[rule.endpoint](**view_args)"
+  fin: "finalize_request(rv)"
+  mk: "make_response(rv)"
+  pr: "process_response: after_request funcs, save_session"
+  rs -> pre -> disp: "no early return value"
+  pre -> fin: "before_request returned a value" {style.stroke-dash: 4}
+  disp -> fin
+  fin -> mk -> pr
+}
+hue: "handle_user_exception(ctx, e)" {style.fill: "#fecaca"}
+he: "handle_exception(ctx, e)" {style.fill: "#fecaca"}
+resp: "response(environ, start_response)" {style.fill: "#bfdbfe"}
+pop: "ctx.pop(error): teardown (finally)"
+w -> rc
+rc -> push
+push -> push_sub
+push -> fd
+fd -> fd_sub
+fd_sub.disp -> hue: "exception in view or preprocess" {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+hue -> fd_sub.fin: "handler's value" {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+push -> he: "unhandled exception" {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+fd -> resp
+he -> resp {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+resp -> pop

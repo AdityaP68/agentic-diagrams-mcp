@@ -1,0 +1,227 @@
+{
+ "engine": "mermaid",
+ "scenarios": [
+  {
+   "scenario": "auth-grocery-context/exec",
+   "attempts": [
+    {
+     "file": "grocery-exec.mmd",
+     "result": "ok 2345x1191"
+    }
+   ],
+   "final_png": "grocery-exec.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough",
+   "gap": "no person icons, no external-system styling beyond dashed boxes; edge label background clashes with theme"
+  },
+  {
+   "scenario": "auth-grocery-context/engineer",
+   "attempts": [
+    {
+     "file": "grocery-eng.mmd",
+     "result": "ok 2325x1912",
+     "why_retry": "edge labels overlapped"
+    },
+    {
+     "file": "grocery-eng-2.mmd",
+     "result": "ok 2514x1445"
+    }
+   ],
+   "final_png": "grocery-eng-2.mmd.png",
+   "calls_to_final": 2,
+   "stopped": "ELK; first had overlapping edge labels",
+   "gap": "C4 layout too weak, used flowchart; no protocol-badge on lines beyond label text"
+  },
+  {
+   "scenario": "auth-order-service",
+   "attempts": [
+    {
+     "file": "order-service.mmd",
+     "result": "ok 2847x2301",
+     "why_retry": "payment edge routed behind identity provider, label overlaps"
+    },
+    {
+     "file": "order-service-2.mmd",
+     "result": "ok 3093x2698"
+    }
+   ],
+   "final_png": "order-service-2.mmd.png",
+   "calls_to_final": 2,
+   "stopped": "ELK fixed overlaps",
+   "gap": "no numbered badges (numbers in label text), no real legend, no queue shape for topics beyond hexagon, boundaries cannot nest/overlap shapes freely"
+  },
+  {
+   "scenario": "auth-checkout-sequence",
+   "attempts": [
+    {
+     "file": "checkout-sequence.mmd",
+     "result": "ok 3643x3444"
+    }
+   ],
+   "final_png": "checkout-sequence.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough (not inspected closely)",
+   "gap": "async vs sync only by arrow style; no per-frame colours"
+  },
+  {
+   "scenario": "auth-purchase-approval",
+   "attempts": [
+    {
+     "file": "purchase-approval.mmd",
+     "result": "ok 6520x2314",
+     "why_retry": "too wide, lanes scattered"
+    },
+    {
+     "file": "purchase-approval-2.mmd",
+     "result": "ok 2119x3833",
+     "why_retry": "flows upside down, long edges"
+    },
+    {
+     "file": "purchase-approval-3.mmd",
+     "result": "ok 5652x1393 (not inspected)"
+    },
+    {
+     "file": "purchase-approval-4.mmd",
+     "result": "ok 5442x1854"
+    }
+   ],
+   "final_png": "purchase-approval-4.mmd.png",
+   "calls_to_final": 4,
+   "stopped": "still wide but more compact than attempt 1 (6520x2314)",
+   "gap": "flowchart subgraphs are not true swimlanes; no BPMN shapes, no timer events; one view only, ops view (manual queue) not drawn"
+  },
+  {
+   "scenario": "auth-event-mesh",
+   "attempts": [
+    {
+     "file": "event-mesh.mmd",
+     "result": "ok 3491x1686"
+    }
+   ],
+   "final_png": "event-mesh.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough (not inspected closely)",
+   "gap": "one combined view only, no separate on-call view; no distinct queue/topic shapes beyond hexagon and parallelogram"
+  },
+  {
+   "scenario": "auth-order-lifecycle",
+   "attempts": [
+    {
+     "file": "order-lifecycle.mmd",
+     "result": "parse error: note right of Delivered: text"
+    },
+    {
+     "file": "order-lifecycle-2.mmd",
+     "result": "ok 5382x720",
+     "why_retry": "very wide"
+    },
+    {
+     "file": "order-lifecycle-3.mmd",
+     "result": "ok 1932x2092",
+     "why_retry": "labels overlap"
+    },
+    {
+     "file": "order-lifecycle-4.mmd",
+     "result": "ok 1080x2533"
+    }
+   ],
+   "final_png": "order-lifecycle-4.mmd.png",
+   "calls_to_final": 4,
+   "stopped": "TB with shortened labels fits a page",
+   "gap": "final states cannot be marked distinctly (only note); no actor markers beyond text; ELK crashes less but widens"
+  },
+  {
+   "scenario": "auth-discount-rules",
+   "attempts": [
+    {
+     "file": "discount-rules.mmd",
+     "result": "ok 959x2796"
+    }
+   ],
+   "final_png": "discount-rules.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough (not inspected closely)",
+   "gap": "no table in Mermaid: drew a priority chain; no decision table"
+  },
+  {
+   "scenario": "code-request-path",
+   "attempts": [
+    {
+     "file": "request-path.mmd",
+     "result": "ok 3553x1680"
+    }
+   ],
+   "final_png": "request-path.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough",
+   "gap": "call order not shown by numbering; unresolved counted by hand"
+  },
+  {
+   "scenario": "code-class-model",
+   "attempts": [
+    {
+     "file": "class-model.mmd",
+     "result": "ok 1218x2520"
+    }
+   ],
+   "final_png": "class-model.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough",
+   "gap": "none major; tall layout"
+  },
+  {
+   "scenario": "code-compose-stack",
+   "attempts": [
+    {
+     "file": "compose-stack.mmd",
+     "result": "ok 4083x2020",
+     "why_retry": "12 identical depends_on labels cluttered"
+    },
+    {
+     "file": "compose-stack-2.mmd",
+     "result": "ok 2151x2164"
+    }
+   ],
+   "final_png": "compose-stack-2.mmd.png",
+   "calls_to_final": 2,
+   "stopped": "dropped repeated edge labels, LR",
+   "gap": "legend node is an orphan box"
+  },
+  {
+   "scenario": "data-edit-distance",
+   "attempts": [
+    {
+     "file": "edit-distance.mmd",
+     "result": "ok 882x772"
+    }
+   ],
+   "final_png": "edit-distance.mmd.png",
+   "calls_to_final": 1,
+   "stopped": "good enough",
+   "gap": "no table type: block-beta grid, no arrows on path, no cell formula"
+  },
+  {
+   "scenario": "data-revenue-regions",
+   "attempts": [
+    {
+     "file": "revenue-regions.mmd",
+     "result": "ok 2200x1400",
+     "why_retry": "no values, clipped labels"
+    },
+    {
+     "file": "revenue-regions-2.mmd",
+     "result": "ok 2600x1520",
+     "why_retry": "clipped"
+    },
+    {
+     "file": "revenue-regions-3.mmd",
+     "result": "ok 2000x1400"
+    }
+   ],
+   "final_png": "revenue-regions-3.mmd.png",
+   "calls_to_final": 3,
+   "stopped": "left labels of 2 long names and bottom still slightly clipped; Mermaid xychart gives no control",
+   "gap": "no data labels (put values in category names), axis clipped at the left and right, horizontal bars put axis on top"
+  }
+ ]
+}

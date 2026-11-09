@@ -1,0 +1,44 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+grid-columns: 4
+grid-gap: 40
+req: Requester {
+  grid-columns: 1
+  style.fill: "#eff6ff"
+  start: "1 Submit request\n(amount, supplier, cost centre)" {shape: oval}
+  rev: "3 Revise (rework) or cancel"
+  notify: "Notified: rejected"
+  rejected: "END: request rejected" {shape: oval; style.stroke-width: 4}
+}
+mgr: Line manager {
+  grid-columns: 1
+  style.fill: "#f0fdf4"
+  appr: "4 Approve or reject\nunder 5,000 EUR: decides alone"
+  sla: "SLA per approval:\n2 days reminder\n5 days escalate to manager's manager" {shape: callout; style.fill: "#fef3c7"}
+}
+fin: Finance {
+  grid-columns: 1
+  style.fill: "#fefce8"
+  appr: "5 Approve or reject\n5,000 EUR or more, after manager\n(same SLA and escalation)"
+}
+sys: Procurement system {
+  grid-columns: 1
+  style.fill: "#faf5ff"
+  chk: "2 Check cost centre budget\nover budget: back to requester" {shape: diamond}
+  po: "6 Create purchase order" {style.stroke: "#b91c1c"; style.stroke-width: 3}
+  manual: "Manual queue\n(creation failed)" {shape: queue; style.fill: "#fee2e2"}
+  send: "7 Send PO to supplier"
+  done: "END: purchase order sent" {shape: oval; style.stroke-width: 4}
+}
+req.start -> sys.chk
+sys.chk -> req.rev: over budget
+req.rev -> sys.chk: revise {style.stroke-dash: 4}
+sys.chk -> mgr.appr: within budget
+mgr.appr -> fin.appr: ">= 5,000 EUR"
+mgr.appr -> sys.po: "< 5,000 EUR, approved"
+fin.appr -> sys.po: approved
+mgr.appr -> req.notify: rejected {style.stroke: "#b91c1c"}
+fin.appr -> req.notify: rejected {style.stroke: "#b91c1c"}
+req.notify -> req.rejected
+sys.po -> sys.manual: fails {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+sys.po -> sys.send
+sys.send -> sys.done

@@ -1,0 +1,1304 @@
+{
+ "sets": [
+  "auth-grocery-context/exec",
+  "auth-grocery-context/engineer",
+  "auth-order-service/engineer",
+  "auth-checkout-sequence/engineer",
+  "auth-purchase-approval/business",
+  "auth-purchase-approval/ops",
+  "auth-event-mesh/engineer",
+  "auth-event-mesh/ops",
+  "auth-order-lifecycle/external",
+  "auth-discount-rules/business"
+ ],
+ "answers": {
+  "W": [
+   {
+    "set": "auth-grocery-context/exec",
+    "fiveSecond": "FreshCart depends on outside partners for every order, and the delivery partner is the riskiest one.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The headline says four outside partners; the delivery partner is flagged riskiest (red box, 'RISKIEST DEPENDENCY'). Note the picture shows five outside boxes (payment, delivery, loyalty, store inventory, notification); the notification box is grey, the other four are yellow/red, so 'four' presumably means the four coloured ones.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shoppers (place and track orders), store pickers (pick lists and substitutions), support agents (handle orders).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The payment provider (cards and refunds, 'charge and refund'). The picture does not say what happens on failure.",
+      "basis": "inferred: it is the only box that handles charging; failure effect is not drawn"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell who runs it. It is a separate yellow box 'Store inventory system, stock levels' outside the FreshCart box, feeding stock every 5 min, so it is not part of FreshCart. The picture does not name an owner.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "FreshCart relies on four outside partners for every order, and a problem with the delivery partner hurts most.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-grocery-context/engineer",
+    "fiveSecond": "A C4 context diagram of FreshCart with its users on the left and external systems on the right.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "FreshCart polls the store inventory system for stock levels every 5 minutes (dashed arrow 'stock levels, polled every 5 min' into FreshCart). Protocol/API not shown.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Both ways: FreshCart books delivery slots and hands over orders to the delivery partner (solid arrow out), and the delivery partner sends delivery status back (dashed arrow into FreshCart).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The store picker ([handheld app]): receives pick lists and reports substitutions.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Payment provider for charges and refunds; Loyalty program for awarding points.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Only the blue FreshCart [software system] box (order, pick, deliver, refund). The people and the External systems group are outside it.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-service/engineer",
+    "fiveSecond": "Architecture of an order and payment platform across zones, with numbered steps from placing an order to payment captured.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The Payment service calls the payment provider, synchronously ('6b charge (sync)').",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Inventory service publishes stock.reserved and stock.failed (5b) via the event broker. stock.reserved goes on to the Payment service (6a); stock.failed goes to the Order service (arrow labelled 'payment.* and stock.failed'). The order.created event is what inventory consumes (5a).",
+      "basis": "inferred: routing of the dashed lines through the broker is tangled; labels support it"
+     },
+     {
+      "n": 3,
+      "answer": "DMZ: the API gateway. Public zone: the Web shop (React SPA).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Order DB (PostgreSQL), owned by the order service, is copied by a 'nightly batch' to the Reporting warehouse.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "1 HTTPS place order, 2 REST via gateway to order service, 3 REST start process (workflow engine), 4 publish order.created, 5a order.created to inventory / 5b stock.reserved or stock.failed back, 6a stock.reserved to payment / 6b charge (sync) to provider, 7 payment.captured / failed published. Seven numbered steps (some split a/b).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-checkout-sequence/engineer",
+    "fiveSecond": "Sequence of a checkout payment: order saved as pending, payment attempted via broker, with success, decline and timeout cases.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "'payment declined, try another card' (the last message to the shopper on FAILED).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Waits 10 s for an answer, then retries twice with backoff of 1 s and 4 s; if still no answer it publishes payment.failed (reason timeout).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Order is PENDING; the request gets back 202 + order id (via gateway to web shop).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "publish order.created, order.created delivery to payment service, publish payment.captured and its delivery to order service, publish payment.failed and its delivery (both declined and timeout cases).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "It polls: poll order status to the gateway, GET status to the order service, which replies PAID / PAYMENT_FAILED; the shopper then sees confirmation or the decline message.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/business",
+    "fiveSecond": "A purchase approval flowchart: budget check, manager and finance approval, then a purchase order or rejection.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "First the line manager, then (because 8,000 is 5,000 EUR or more) finance. Only if both approve is the PO created.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "The requester must revise or cancel (rework loop). Revising sends it back to the budget check; cancelling ends as 'END: cancelled'.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "After 2 days a reminder; after 5 days it escalates (line manager: to the manager's manager; finance: just 'escalate').",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Three ways: cancelled, request rejected (requester notified), or purchase order sent.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The procurement system creates it; if creation fails it goes to a manual queue.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/ops",
+    "fiveSecond": "A purchase approval flowchart with SLA timers and a failure queue.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "At the line manager and finance approval steps (red border): reminder after 2 days, escalation after 5 days. Also potentially with the requester in the rework loop, but no time is shown there.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Procurement system creates purchase order ('fails' dashed red) goes to the Manual queue (creation failed).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "For line manager approval: the manager's manager. For finance approval: 'escalate' with no recipient named (cannot tell who).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "5,000 EUR or more (amount decision after line manager approval).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The procurement system sends the PO to the supplier, then flow ends 'purchase order sent'. Nothing is shown about supplier response.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/engineer",
+    "fiveSecond": "An event mesh of services, topics, per-consumer queues and dead-letter queues.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Inventory service and Notification service (solid lines), plus the Analytics loader through its wildcard queue (dashed line).",
+      "basis": "inferred: the many crossing lines are hard to follow; order/created lines appear to end in the inventory and notification queues"
+     },
+     {
+      "n": 2,
+      "answer": "After 3 retries with backoff it goes to the DLQ payment dead-letter queue (red dashed 'failed' line).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The Analytics loader, via the Analytics wildcard queue (footnote: it also binds all other topics, edges omitted).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "On order/* topics only, per order id.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Publishes payment/captured and payment/failed. Consumes stock/reserved (arrow into the payment queue appears to come from stock/reserved).",
+      "basis": "inferred: the edge trace is hard to follow"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/ops",
+    "fiveSecond": "An event mesh where on-call can see queues, retries and dead-letter queues per service.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Orders never reserve stock (footnote: 'If Inventory down: orders never reserve stock').",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "In the Notification queue (each consumer has its own durable queue); retries then DLQ notification.",
+      "basis": "inferred: queue is per consumer; no explicit statement about notification being down"
+     },
+     {
+      "n": 3,
+      "answer": "The red elements: the 'failed' paths into the dead-letter queues. The footnote also gives three impacts: inventory down, payment down, order down. Whether these are the intended 'three things' is unclear.",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "No: each consumer has its own durable queue (header: 'own durable queue each'); no sharing.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell reliably: lines are tangled. Order queue and probably notification and analytics queue receive them.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-lifecycle/external",
+    "fiveSecond": "The statuses an order goes through, from Pending to Delivered or Refunded.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Delivered and Refunded (thick borders). Cancelled also has a thick border but continues to Refunded.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shopper retries with another card within 30 minutes and goes back to Pending; or after 30 min without retry the system cancels the order.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The driver ('driver confirms').",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "From Paid and from Picking ('shopper cancels (triggers refund)'); then Cancelled, then Refunded when refund completed (only if payment was captured).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Pending.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-discount-rules/business",
+    "fiveSecond": "A decision list of discount rules where the first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "10% (rule 2, first order, matches before the gold rule).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "No discount, assuming it is not a first order (silver needs basket of 100 EUR or more).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Promo discount only: no other discounts apply.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No: the first order rule matches first, so they get 10%.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Whether a valid promo code exists, whether it is the first order, the tier (gold / silver) and basket value.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "X": [
+   {
+    "set": "auth-grocery-context/exec",
+    "fiveSecond": "FreshCart, an online grocery platform, relies on outside partners (delivery partner flagged red as riskiest) for every order.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The title says four, but the dashed 'Outside partners' box shows five (delivery, payment, loyalty, store inventory, email/push). The delivery partner is flagged riskiest (red box, red subtitle).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shoppers (web and mobile app), store pickers (handheld app), support agents (back-office web).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The payment provider (cards and refunds; 'charges, refunds'). The picture does not say what happens if it fails, so that is inferred from its role.",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "The stores' own IT runs the store inventory system. It sits in the Outside partners box, so it is not part of FreshCart.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "FreshCart's orders depend on outside partners, and the delivery partner is the biggest risk.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-grocery-context/engineer",
+    "fiveSecond": "System context for FreshCart: three kinds of people on the left, six external systems on the right.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "By periodic polling ('read stock, every 5 min', dashed line). Arrow direction is hard to reconcile: the legend says arrow = initiating call, but the arrowhead points at FreshCart.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Two-way arrow: 'book slots, hand over orders; status returns'. FreshCart initiates the booking and handover; status comes back from the partner.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Store pickers (handheld). They receive pick lists and report substitutions.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Payment provider (charge, refund, REST) for money. Loyalty program (award points) for customer points.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "No boundary is drawn. Only the blue FreshCart [software system] box is FreshCart. Everything else is tagged [person] or [external].",
+      "basis": "inferred"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-service/engineer",
+    "fiveSecond": "Container view of an order platform: web shop, gateway, services and event broker, with the 7 steps of placing an order.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The Payment service calls the Payment provider ('charge (sync)'). The label says sync, but the arrow is tiny and the line is dashed, which the footer calls async. The label wins.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Inventory service publishes stock.reserved / failed. The Payment service consumes stock.reserved (step 6). Order service gets payment.captured / failed and stock.failed (step 7). Inventory service itself consumes order.created.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "DMZ: API gateway. Public zone: Web shop.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "A nightly batch (dashed) copies from the Order DB to the Reporting warehouse.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "7 steps. 1 HTTPS, 2 REST, 3 start process (workflow), 4 publish order.created, 5 inventory publishes stock.reserved/failed, 6 payment consumes stock.reserved, 7 payment.captured/failed and stock.failed reach the Order service.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-checkout-sequence/engineer",
+    "fiveSecond": "Sequence diagram of checkout: happy path, declined card, and timeout with retries.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The message \"payment declined, try another card\".",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Timeout is 10 s. It retries 2 times, after waits of 1 s and 4 s. Then it publishes payment.failed with reason timeout.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "PENDING. The shopper's request gets back 202 + order id.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Via the Event broker (dashed): publish order.created and its delivery to Payment service, publish payment.captured and its delivery to Order service, and the same for payment.failed. Other dashed lines are plain responses, so dashed alone does not mean async here.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Web shop polls Order service for order status, gets 'status PAID', then shows confirmation to the shopper.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/business",
+    "fiveSecond": "Swimlane process for approving a purchase request, with budget check, manager and finance approval, and waiting times.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Line manager first. 5,000 EUR or more also needs Finance, so Finance second. Then the purchase order is created.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Over budget ('yes'): the request goes back to the requester to revise or cancel.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Line manager: reminder after 2 working days, escalate to the manager's manager on day 5. Finance has the same SLA with 'escalate' (to whom is not stated).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Cancelled by the requester, rejected (the requester is notified), or approved with PO sent.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The procurement system ('Create purchase order and send to supplier').",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/ops",
+    "fiveSecond": "Swimlane process for approving a purchase request, with budget check, manager and finance approval, and waiting times.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "At Line manager approval and at Finance approval. Reminder after 2 working days, escalation at day 5.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Purchase order creation ('creation fails'). Failures go to a manual queue (failed PO creation).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "For the line manager step: the manager's manager. For the finance step, cannot tell: it only says 'escalate'.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "5,000 EUR. Under it, the manager's approval is enough. At 5,000 or more, Finance is added.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The purchase order is sent to the supplier and the flow ends at 'PO sent'. Nothing further on the supplier side is shown.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/engineer",
+    "fiveSecond": "Event mesh: producers, topics, per-consumer queues with dead-letter queues, and the impact if a consumer is down.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Inventory service queue (blue), Notification service queue (orange), and the Analytics loader (wildcard).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "3 retries with backoff, then the message goes to that queue's dead-letter queue (DLQ: Payment service).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The Analytics loader, through a wildcard queue that takes all 7 topics.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Order/* topics only (order/created, order/cancelled), per order id.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Publishes payment/captured and payment/failed. Consumes stock/reserved.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/ops",
+    "fiveSecond": "Event mesh: producers, topics, per-consumer queues with dead-letter queues, and the impact if a consumer is down.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Checkout: stock is not reserved, so new orders stall before payment.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "In the Notification service queue (each consumer has its own durable queue). After 3 retries messages go to DLQ: Notification service.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no watch list is given. Elements that could be watched are the consumer queues and the DLQs, but a third item is not shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "No. Each consumer has its own durable queue.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The Order service queue (payment/captured, payment/failed) and the Analytics loader (wildcard).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-lifecycle/external",
+    "fiveSecond": "State diagram of order statuses from Pending through Delivered, with cancel and refund paths.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Delivered, Cancelled, Refunded (double outline).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "The shopper retries with another card within 30 min, which returns to Pending. Or after 30 min without retry the system moves it to Cancelled.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The driver ('driver confirms').",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "From Paid and from Picking. It moves to Cancelled, then Refunded when the refund is completed, if a payment was captured.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Pending.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-discount-rules/business",
+    "fiveSecond": "Decision flow for discounts: five rules checked in order, first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "10% off. Rule 2 (first order) matches first.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "No discount. Silver needs a basket of 100 EUR or more, and 60 is below it.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The promo discount applies and nothing else.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No. Rule 2 (10%) matches first, so rule 3 is never checked.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Customer tier, basket total in EUR, promo code present or not, and whether it is a first order.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "Y": [
+   {
+    "set": "auth-grocery-context/exec",
+    "fiveSecond": "FreshCart online grocery platform used by shoppers, pickers and support agents, depending on four outside partners plus a notification service.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Four partners (the box titled 'Four partners every order depends on'): store inventory system, payment provider, delivery partner, loyalty program. Delivery partner is flagged '(riskiest)'. Notification service sits outside the box.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shoppers, store pickers, support agents.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Payment provider (arrow labelled 'charge, refund').",
+      "basis": "inferred: label says charge/refund; picture does not say what happens on failure"
+     },
+     {
+      "n": 4,
+      "answer": "The store inventory system, shown as an outside partner (not FreshCart). Who runs it is not stated.",
+      "basis": "inferred"
+     },
+     {
+      "n": 5,
+      "answer": "FreshCart relies on four outside partners for every order, and the delivery partner is the biggest risk.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-grocery-context/engineer",
+    "fiveSecond": "FreshCart platform with its users on the left and six external systems on the right, with labelled interactions.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "By polling: arrow from FreshCart to the store inventory system labelled 'poll stock every 5 min'.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Delivery status flows from the delivery partner to FreshCart; booking slots and handing over orders flow from FreshCart to the partner.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Store picker (handheld app): pick lists / substitutions on the arrow toward FreshCart. Direction suggests they send to FreshCart; whether they also receive is not shown.",
+      "basis": "inferred: arrow points into FreshCart only"
+     },
+     {
+      "n": 4,
+      "answer": "Payment provider (charge, refund, card) for money; Loyalty program (award points) for points.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no boundary box is drawn; only the single 'FreshCart platform' node is shown, so internals are not visible.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-service/engineer",
+    "fiveSecond": "Architecture of an order system: web shop, gateway, services, event broker, databases and external providers, with numbered steps.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Payment service calls the payment provider, synchronously ('7 sync: charge').",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Inventory service publishes stock.reserved (steps 5 and 6) via the event broker; the broker delivers it to a service on the right side, apparently the payment service. Whether the order service also consumes stock.failed is shown only as 'async: payment.*, stock.failed' on the order-service to workflow-engine link. Edges are tangled.",
+      "basis": "inferred: crossing lines make the consumer hard to confirm"
+     },
+     {
+      "n": 3,
+      "answer": "DMZ: API gateway. Public zone: Web shop (React SPA).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Order DB feeds the Reporting warehouse by a 'nightly batch'.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Eight numbered steps: 1 HTTPS place order, 2 REST to order service, 3 async order.created to broker, 4 order.created to inventory, 5 stock.reserved published, 6 stock.reserved delivered, 7 sync charge to provider, 8 async payment.captured.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-checkout-sequence/engineer",
+    "fiveSecond": "Sequence diagram of checkout showing the happy path, a card decline, and a provider timeout with retries.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "'payment declined, try another card'.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Waits 10 s; retries twice: retry 1 after 1 s, retry 2 after 4 s; then payment.failed (reason timeout).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Status PENDING; the shopper's request gets '202 + order id'.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "order.created, payment.captured, payment.failed (all go through the Event broker; open arrowheads).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "It polls the order service ('poll status'); order service had marked PAID after payment.captured; web shop then shows confirmation.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/business",
+    "fiveSecond": "Swimlane process for purchase approval with budget check, manager and finance approvals, ending in a purchase order.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Line manager first, then Finance (because the amount is >= 5,000 EUR); then the purchase order is created.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "The 'yes' branch of 'Over budget?' leads back to 'Revise or cancel request' for the requester.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Each approval step says 'SLA 2d, reminder, escalate day 5': a reminder after 2 days and escalation at day 5.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Request rejected (notified, end), or purchase order sent (end). Cancel is possible at 'Revise or cancel request' but no end is drawn for it.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The Procurement system ('Create purchase order and send to supplier').",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/ops",
+    "fiveSecond": "Swimlane process for purchase approval with budget check, manager and finance approvals, ending in a purchase order.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "At Line manager approval and Finance approval: reminder after 2 days, escalation at day 5.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Creating the purchase order and sending it to the supplier ('can fail: manual queue'); failures go to a manual queue.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: the escalation target is not drawn.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "Amount >= 5,000 EUR.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The purchase order is sent to the supplier and the process ends ('End: purchase order sent'). Nothing further is shown.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/engineer",
+    "fiveSecond": "Message broker topology: topics feed per-service durable queues, with a dead-letter queue, delivering to six services.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Lines from order/created, order/cancelled go to Q inventory, Q notification, Q analytics (wildcard) and apparently others; so Inventory service, Notification service and Analytics loader. Whether Q order also receives it cannot be confirmed from the tangled lines.",
+      "basis": "inferred: line routing is ambiguous"
+     },
+     {
+      "n": 2,
+      "answer": "After 3 retries ('fail x3') it goes to the dead-letter queue (one per queue).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Analytics loader, through 'Q analytics (wildcard)'.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Topics under order/* ; ordered per order id (topics box header).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Publishes payment/captured and payment/failed; consumes via Q payment, which is fed by stock/reserved, stock/failed.",
+      "basis": "inferred: from line routing"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/ops",
+    "fiveSecond": "Message broker topology: topics feed per-service durable queues, with a dead-letter queue, delivering to six services.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "cannot tell the business flow name; the picture shows Inventory service publishes stock/reserved, stock/failed which feed Q payment and Q order, so payment and order handling would stall.",
+      "basis": "inferred"
+     },
+     {
+      "n": 2,
+      "answer": "In Q notification (its durable queue).",
+      "basis": "inferred: queue per consumer"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no watch list is shown. Visible candidates only: dead-letter queue, 'fail x3' retries, queue backlog.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "No, each consumer has its own queue (Q payment, Q order, Q analytics, Q inventory, Q notification).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Q order and Q analytics (wildcard), so Order service and Analytics loader.",
+      "basis": "inferred: lines from payment/* tangled"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-lifecycle/external",
+    "fiveSecond": "State diagram of an order's statuses from Pending to Delivered, Cancelled or Refunded.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Delivered, Cancelled, Refunded (marked final).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shopper retries within 30 min and the order returns to Pending; or after 30 min without retry the system cancels it.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The driver confirms.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "From Paid and from Picking, with a refund; ends in Cancelled and then Refunded if payment was captured.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Pending.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-discount-rules/business",
+    "fiveSecond": "Table of five discount rules, evaluated top to bottom, first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "10% (rule 2, first order, matches before gold + 100 EUR).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "No discount (silver needs basket >= 100 EUR).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Only the promo discount applies, nothing else.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No: first-match-wins gives 10% from the first-order rule.",
+      "basis": "inferred: from rule order"
+     },
+     {
+      "n": 5,
+      "answer": "Promo code present, first order or not, tier (gold/silver), and basket size (100 EUR).",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "Z": [
+   {
+    "set": "auth-grocery-context/exec",
+    "fiveSecond": "FreshCart, an online grocery platform, sits between its users and several outside partners, and the delivery partner is flagged as the riskiest.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The title says four outside partners and flags the delivery partner as RISKIEST. Note the picture draws five grey dashed external boxes (payment provider, delivery partner, loyalty program, notification service, store inventory system), so the count is ambiguous (title says four, boxes show five).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Shoppers (web and mobile), support agents (back office) and store pickers (in-store handheld).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The payment provider (FreshCart sends charge and refund to it). The picture does not itself say that payment would stop on failure.",
+      "basis": "inferred: the only arrow labelled charge and refund goes to it"
+     },
+     {
+      "n": 4,
+      "answer": "The Store inventory system supplies stock levels every 5 min. Who operates it is not named. It is drawn as a grey dashed box like the other outside systems, so it looks outside FreshCart.",
+      "basis": "inferred: dashed grey style matches the external partners; operator cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "FreshCart depends on a handful of outside partners for every order, and the delivery partner is the one to worry about.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-grocery-context/engineer",
+    "fiveSecond": "Engineering context view of FreshCart: people on the left, five external systems on the right with protocol and sync/async on each arrow.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The store inventory system sends stock levels to FreshCart, labelled 'stock levels poll every 5 min' (dotted arrow). Protocol is not named beyond poll.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "From the delivery partner into FreshCart: 'delivery status, webhook, async'. In the other direction FreshCart sends 'book slot, hand over order, REST, sync' to the partner.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The store picker (handheld app). The label says 'pick lists, substitutions, HTTPS, sync' and the arrow points toward FreshCart; which of the two goes which way is not distinguishable (one arrow only).",
+      "basis": "seen; direction per item cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "Money: Payment provider (charge, refund, REST, sync). Points: Loyalty program (award points, REST, sync).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Only the FreshCart [software system] box. People are in a People group; the other group is labelled 'External systems (not ours)'.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-service/engineer",
+    "fiveSecond": "A container view of an order platform with web shop, gateway, order/inventory/payment services, an event broker, and numbered place-order steps.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "The Payment service calls the Payment provider, labelled '6 charge (sync)'.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Inventory service publishes stock.reserved or stock.failed (step 5). Consumers: stock.reserved goes to the Payment service; stock.failed goes to the Order service (edge 'payment.*, stock.failed' into Order service). The Inventory service itself consumes order.created (step 4).",
+      "basis": "seen (edge tracing is tangled; moderate confidence)"
+     },
+     {
+      "n": 3,
+      "answer": "DMZ: API gateway (routing, auth). Public zone: Web shop (React SPA).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Order DB (PostgreSQL) feeds the Reporting warehouse by a 'nightly batch'.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Seven numbered steps: 1 HTTPS place order, 2 REST, 3 order.created, 4 order.created, 5 stock.reserved or stock.failed, 6 charge (sync), 7 payment.captured / payment.failed. Payment captured is the outcome in step 7 (together with failed). Unnumbered stock.reserved edge between 5 and 6 and unnumbered login (OIDC) are not counted.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-checkout-sequence/engineer",
+    "fiveSecond": "A 24-step checkout sequence diagram with alternatives for payment approved, declined, and provider silent.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "\"Payment declined, try another card\" (steps 20 and 24 for decline and timeout).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Charge timeout is 10 s; retry up to 2 times with backoff 1 s, then 4 s (first try, retry after 1 s, retry after 4 s).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Order is PENDING (step 4 save order PENDING); the request gets back '202 + order id' (steps 6 and 7).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Those marked (async): publish order.created, publish payment.captured, publish payment.failed (also reason timeout); deliveries from the Event broker (order.created, payment.captured, payment.failed) go through the broker too.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "By polling: the web shop loops 'shopper polls' with GET order status to the API gateway, then shows confirmation (steps 14-15). Order service marks PAID (step 13).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/business",
+    "fiveSecond": "Purchase approval flow with budget check, line manager and finance approvals, ending in a purchase order, rejection or cancellation.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "After the procurement system's budget check, the line manager approves or rejects first; because the amount is 5,000 or more, finance then approves or rejects; then the purchase order is created.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "It goes to 'Revise request' with the requester, who can resubmit (back to the budget check) or cancel.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Each approval gets a reminder after 2 days and escalation to the manager's manager after 5 (the note says 'after 5'; unit 'days' is implied by the 2 days).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Three ends: Purchase order sent, Request rejected (by line manager or finance), Cancelled (requester cancels).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The procurement system ('Create and send purchase order').",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-purchase-approval/ops",
+    "fiveSecond": "Purchase approval flow with swimlanes for requester, procurement system, line manager and finance.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "At the approve or reject steps (line manager, finance): reminder after 2 days, escalation after 5. Also with the requester at Revise request, but no time limit is shown there.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no technical failure path or error queue is drawn; the only failure-like exits are business ones (over budget, rejected).",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "The manager's manager.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "5,000 EUR (under 5,000 line manager only; 5,000 or more also finance).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The purchase order is created and sent, ending at 'Purchase order sent'. Nothing about the supplier's response is shown.",
+      "basis": "seen; supplier side beyond that cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/engineer",
+    "fiveSecond": "An event mesh: producers publish to topics, per-consumer queues deliver to consumers, failures go to dead-letter queues.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Notification service and Inventory service (via their queues); the analytics loader also gets it through its wildcard queue (dotted edge). Edges overlap heavily, so tracing is uncertain.",
+      "basis": "inferred: edge tracing through crossing lines"
+     },
+     {
+      "n": 2,
+      "answer": "It is retried 3 times with backoff, then goes to the payment DLQ (edge 'fails').",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The Analytics loader, via the analytics queue with wildcard # (dotted lines from every topic).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Topics are 'ordered per order id on order/* only', i.e. order/created and order/cancelled.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Publishes payment/captured and payment/failed. Consumes stock/reserved (via the payment queue). Whether it consumes anything else cannot be traced reliably.",
+      "basis": "seen; rest cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "auth-event-mesh/ops",
+    "fiveSecond": "An event mesh with producers, topics, queues per consumer, and dead-letter queues.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Inventory service is a producer of stock/reserved and stock/failed and consumes order/created and order/cancelled; so stock handling for orders would stall. The business flow is not named in the picture.",
+      "basis": "inferred: from topic names"
+     },
+     {
+      "n": 2,
+      "answer": "In the notification queue (a durable queue per consumer).",
+      "basis": "inferred: durable queue per consumer"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no monitoring or on-call guidance is shown. Visible candidates would be queues and DLQs, but the picture does not say.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "No. Each consumer has its own durable queue (title and box label).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "The order queue (Order service) and the analytics queue (Analytics loader); others cannot be traced reliably.",
+      "basis": "inferred: tangled edges"
+     }
+    ]
+   },
+   {
+    "set": "auth-order-lifecycle/external",
+    "fiveSecond": "Order status lifecycle from Pending through Paid, Picking, Ready, Out for delivery to Delivered, with cancel and refund side paths.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Delivered, Cancelled, Refunded (per the note; all lead to the end marker).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Either retry with a new card within 30 min (back to Pending), or after 30 min with no retry by the system it moves to Cancelled.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "The driver confirms ('driver confirms').",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "From Paid and from Picking ('shopper cancels'); then Cancelled, and 'refund done if paid' leads to Refunded.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Pending (event 'order placed').",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "auth-discount-rules/business",
+    "fiveSecond": "Discount rules checked top to bottom, first match wins, from promo code down to no discount.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "10% (rule 2, first order = yes, matches before the gold 15% rule).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "No discount if it is not a first order (silver needs 100 EUR or more); if it is a first order, 10%. The question does not say.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Only the promo discount applies, nothing else (rule 1). How the promo value or validity is decided is not shown.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No: a gold first-time customer gets 10%, not 15%.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Customer tier (standard, silver, gold) and whether it is the first order; also basket total and promo code presence as inputs.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ]
+ }
+}

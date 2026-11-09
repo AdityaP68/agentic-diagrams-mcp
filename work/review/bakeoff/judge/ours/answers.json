@@ -1,0 +1,116 @@
+[
+{"set":"auth-grocery-context/exec","picture":"pics/set-01.png","fiveSecond":"FreshCart online grocery platform used by shoppers, pickers and support agents, depending on four outside partners plus a notification service.","readable":"yes","answers":[
+{"n":1,"answer":"Four partners (the box titled 'Four partners every order depends on'): store inventory system, payment provider, delivery partner, loyalty program. Delivery partner is flagged '(riskiest)'. Notification service sits outside the box.","basis":"seen"},
+{"n":2,"answer":"Shoppers, store pickers, support agents.","basis":"seen"},
+{"n":3,"answer":"Payment provider (arrow labelled 'charge, refund').","basis":"inferred: label says charge/refund; picture does not say what happens on failure"},
+{"n":4,"answer":"The store inventory system, shown as an outside partner (not FreshCart). Who runs it is not stated.","basis":"inferred"},
+{"n":5,"answer":"FreshCart relies on four outside partners for every order, and the delivery partner is the biggest risk.","basis":"seen"}]},
+{"set":"auth-grocery-context/engineer","picture":"pics/set-02.png","fiveSecond":"FreshCart platform with its users on the left and six external systems on the right, with labelled interactions.","readable":"yes","answers":[
+{"n":1,"answer":"By polling: arrow from FreshCart to the store inventory system labelled 'poll stock every 5 min'.","basis":"seen"},
+{"n":2,"answer":"Delivery status flows from the delivery partner to FreshCart; booking slots and handing over orders flow from FreshCart to the partner.","basis":"seen"},
+{"n":3,"answer":"Store picker (handheld app): pick lists / substitutions on the arrow toward FreshCart. Direction suggests they send to FreshCart; whether they also receive is not shown.","basis":"inferred: arrow points into FreshCart only"},
+{"n":4,"answer":"Payment provider (charge, refund, card) for money; Loyalty program (award points) for points.","basis":"seen"},
+{"n":5,"answer":"cannot tell: no boundary box is drawn; only the single 'FreshCart platform' node is shown, so internals are not visible.","basis":"cannot tell"}]},
+{"set":"auth-order-service/engineer","picture":"pics/set-03.png","fiveSecond":"Architecture of an order system: web shop, gateway, services, event broker, databases and external providers, with numbered steps.","readable":"with effort","answers":[
+{"n":1,"answer":"Payment service calls the payment provider, synchronously ('7 sync: charge').","basis":"seen"},
+{"n":2,"answer":"Inventory service publishes stock.reserved (steps 5 and 6) via the event broker; the broker delivers it to a service on the right side, apparently the payment service. Whether the order service also consumes stock.failed is shown only as 'async: payment.*, stock.failed' on the order-service to workflow-engine link. Edges are tangled.","basis":"inferred: crossing lines make the consumer hard to confirm"},
+{"n":3,"answer":"DMZ: API gateway. Public zone: Web shop (React SPA).","basis":"seen"},
+{"n":4,"answer":"Order DB feeds the Reporting warehouse by a 'nightly batch'.","basis":"seen"},
+{"n":5,"answer":"Eight numbered steps: 1 HTTPS place order, 2 REST to order service, 3 async order.created to broker, 4 order.created to inventory, 5 stock.reserved published, 6 stock.reserved delivered, 7 sync charge to provider, 8 async payment.captured.","basis":"seen"}]},
+{"set":"auth-checkout-sequence/engineer","picture":"pics/set-04.png","fiveSecond":"Sequence diagram of checkout showing the happy path, a card decline, and a provider timeout with retries.","readable":"yes","answers":[
+{"n":1,"answer":"'payment declined, try another card'.","basis":"seen"},
+{"n":2,"answer":"Waits 10 s; retries twice: retry 1 after 1 s, retry 2 after 4 s; then payment.failed (reason timeout).","basis":"seen"},
+{"n":3,"answer":"Status PENDING; the shopper's request gets '202 + order id'.","basis":"seen"},
+{"n":4,"answer":"order.created, payment.captured, payment.failed (all go through the Event broker; open arrowheads).","basis":"seen"},
+{"n":5,"answer":"It polls the order service ('poll status'); order service had marked PAID after payment.captured; web shop then shows confirmation.","basis":"seen"}]},
+{"set":"auth-purchase-approval/business","picture":"pics/set-05.png","fiveSecond":"Swimlane process for purchase approval with budget check, manager and finance approvals, ending in a purchase order.","readable":"with effort","answers":[
+{"n":1,"answer":"Line manager first, then Finance (because the amount is >= 5,000 EUR); then the purchase order is created.","basis":"seen"},
+{"n":2,"answer":"The 'yes' branch of 'Over budget?' leads back to 'Revise or cancel request' for the requester.","basis":"seen"},
+{"n":3,"answer":"Each approval step says 'SLA 2d, reminder, escalate day 5': a reminder after 2 days and escalation at day 5.","basis":"seen"},
+{"n":4,"answer":"Request rejected (notified, end), or purchase order sent (end). Cancel is possible at 'Revise or cancel request' but no end is drawn for it.","basis":"seen"},
+{"n":5,"answer":"The Procurement system ('Create purchase order and send to supplier').","basis":"seen"}]},
+{"set":"auth-purchase-approval/ops","picture":"pics/set-05.png","fiveSecond":"Swimlane process for purchase approval with budget check, manager and finance approvals, ending in a purchase order.","readable":"with effort","answers":[
+{"n":1,"answer":"At Line manager approval and Finance approval: reminder after 2 days, escalation at day 5.","basis":"seen"},
+{"n":2,"answer":"Creating the purchase order and sending it to the supplier ('can fail: manual queue'); failures go to a manual queue.","basis":"seen"},
+{"n":3,"answer":"cannot tell: the escalation target is not drawn.","basis":"cannot tell"},
+{"n":4,"answer":"Amount >= 5,000 EUR.","basis":"seen"},
+{"n":5,"answer":"The purchase order is sent to the supplier and the process ends ('End: purchase order sent'). Nothing further is shown.","basis":"seen"}]},
+{"set":"auth-event-mesh/engineer","picture":"pics/set-06.png","fiveSecond":"Message broker topology: topics feed per-service durable queues, with a dead-letter queue, delivering to six services.","readable":"with effort","answers":[
+{"n":1,"answer":"Lines from order/created, order/cancelled go to Q inventory, Q notification, Q analytics (wildcard) and apparently others; so Inventory service, Notification service and Analytics loader. Whether Q order also receives it cannot be confirmed from the tangled lines.","basis":"inferred: line routing is ambiguous"},
+{"n":2,"answer":"After 3 retries ('fail x3') it goes to the dead-letter queue (one per queue).","basis":"seen"},
+{"n":3,"answer":"Analytics loader, through 'Q analytics (wildcard)'.","basis":"seen"},
+{"n":4,"answer":"Topics under order/* ; ordered per order id (topics box header).","basis":"seen"},
+{"n":5,"answer":"Publishes payment/captured and payment/failed; consumes via Q payment, which is fed by stock/reserved, stock/failed.","basis":"inferred: from line routing"}]},
+{"set":"auth-event-mesh/ops","picture":"pics/set-06.png","fiveSecond":"Message broker topology: topics feed per-service durable queues, with a dead-letter queue, delivering to six services.","readable":"with effort","answers":[
+{"n":1,"answer":"cannot tell the business flow name; the picture shows Inventory service publishes stock/reserved, stock/failed which feed Q payment and Q order, so payment and order handling would stall.","basis":"inferred"},
+{"n":2,"answer":"In Q notification (its durable queue).","basis":"inferred: queue per consumer"},
+{"n":3,"answer":"cannot tell: no watch list is shown. Visible candidates only: dead-letter queue, 'fail x3' retries, queue backlog.","basis":"cannot tell"},
+{"n":4,"answer":"No, each consumer has its own queue (Q payment, Q order, Q analytics, Q inventory, Q notification).","basis":"seen"},
+{"n":5,"answer":"Q order and Q analytics (wildcard), so Order service and Analytics loader.","basis":"inferred: lines from payment/* tangled"}]},
+{"set":"auth-order-lifecycle/external","picture":"pics/set-07.png","fiveSecond":"State diagram of an order's statuses from Pending to Delivered, Cancelled or Refunded.","readable":"yes","answers":[
+{"n":1,"answer":"Delivered, Cancelled, Refunded (marked final).","basis":"seen"},
+{"n":2,"answer":"Shopper retries within 30 min and the order returns to Pending; or after 30 min without retry the system cancels it.","basis":"seen"},
+{"n":3,"answer":"The driver confirms.","basis":"seen"},
+{"n":4,"answer":"From Paid and from Picking, with a refund; ends in Cancelled and then Refunded if payment was captured.","basis":"seen"},
+{"n":5,"answer":"Pending.","basis":"seen"}]},
+{"set":"auth-discount-rules/business","picture":"pics/set-08.png","fiveSecond":"Table of five discount rules, evaluated top to bottom, first match wins.","readable":"yes","answers":[
+{"n":1,"answer":"10% (rule 2, first order, matches before gold + 100 EUR).","basis":"seen"},
+{"n":2,"answer":"No discount (silver needs basket >= 100 EUR).","basis":"seen"},
+{"n":3,"answer":"Only the promo discount applies, nothing else.","basis":"seen"},
+{"n":4,"answer":"No: first-match-wins gives 10% from the first-order rule.","basis":"inferred: from rule order"},
+{"n":5,"answer":"Promo code present, first order or not, tier (gold/silver), and basket size (100 EUR).","basis":"seen"}]},
+{"set":"auth-discount-rules/engineer","picture":"pics/set-08.png","fiveSecond":"Table of five discount rules, evaluated top to bottom, first match wins.","readable":"yes","answers":[
+{"n":1,"answer":"Top to bottom, rules 1 to 5 then default; the first matching rule stops evaluation.","basis":"seen"},
+{"n":2,"answer":"Basket >= 100 EUR, in rules 3 (gold, 15%) and 5 (silver, 5%).","basis":"seen"},
+{"n":3,"answer":"Gold and silver are named; a third value is not shown ('none of the above' implies others, e.g. standard).","basis":"inferred"},
+{"n":4,"answer":"Rule 4 (Gold tier): 10%.","basis":"seen"},
+{"n":5,"answer":"Default: no discount.","basis":"seen"}]},
+{"set":"code-request-path/newcomer","picture":"pics/set-09.png","fiveSecond":"Call graph of the Flask request handling methods across app.py and a few other files.","readable":"with effort","answers":[
+{"n":1,"answer":"Flask.wsgi_app (leftmost, nothing points into it).","basis":"inferred: leftmost node with no incoming arrows"},
+{"n":2,"answer":"Flask.full_dispatch_request; the context step is Flask.request_context, which calls AppContext.from_environ.","basis":"inferred: from edges"},
+{"n":3,"answer":"Flask.handle_exception (called from wsgi_app); handle_user_exception also appears, called from full_dispatch_request.","basis":"inferred: from names and edges"},
+{"n":4,"answer":"Flask.finalize_request, which calls make_response and process_response; called by full_dispatch_request.","basis":"inferred: edges"},
+{"n":5,"answer":"cannot tell: the picture makes no completeness claim and gives no legend or note. Some labels are truncated with '...'.","basis":"cannot tell"}]},
+{"set":"code-class-model/newcomer","picture":"pics/set-10.png","fiveSecond":"Class hierarchy of a pet clinic app grouped into model, vet, owner and system packages.","readable":"with effort","answers":[
+{"n":1,"answer":"Owner and Vet appear to extend Person; Pet extends NamedEntity.","basis":"inferred: arrow routing is hard to follow"},
+{"n":2,"answer":"BaseEntity is at the top; the field it holds is cannot tell (no fields shown).","basis":"cannot tell"},
+{"n":3,"answer":"cannot tell: no fields are listed.","basis":"cannot tell"},
+{"n":4,"answer":"A line connects Visit to Pet, and one up to BaseEntity.","basis":"inferred"},
+{"n":5,"answer":"An arrow links Vet and Specialty; kind of relation not labelled.","basis":"seen"}]},
+{"set":"code-class-model/engineer","picture":"pics/set-10.png","fiveSecond":"Class hierarchy of a pet clinic app grouped into model, vet, owner and system packages.","readable":"with effort","answers":[
+{"n":1,"answer":"cannot tell: no multiplicity or declaring class shown; only a line between Pet and PetType.","basis":"cannot tell"},
+{"n":2,"answer":"NamedEntity is a class under BaseEntity; used by PetType and Pet (possibly Specialty). That it adds a name is not shown.","basis":"inferred"},
+{"n":3,"answer":"No; Visit appears to connect to BaseEntity directly.","basis":"inferred"},
+{"n":4,"answer":"Yes, they are shown (green repositories, controllers) alongside entities, plus system classes.","basis":"seen"},
+{"n":5,"answer":"cannot tell: no field types shown.","basis":"cannot tell"}]},
+{"set":"code-compose-stack/engineer","picture":"pics/set-11.png","fiveSecond":"Services in a docker-compose file, with most pointing to a discovery server and a config server.","readable":"yes","answers":[
+{"n":1,"answer":"Eleven: admin-server, customers-service, visits-service, vets-service, genai-service, api-gateway, discovery-server, config-server, grafana-server, prometheus-server, tracing-server.","basis":"seen"},
+{"n":2,"answer":"cannot tell: no ports are shown. api-gateway might be the entry point by name only.","basis":"cannot tell"},
+{"n":3,"answer":"cannot tell: no database appears in the picture.","basis":"cannot tell"},
+{"n":4,"answer":"cannot tell: no volumes shown.","basis":"cannot tell"},
+{"n":5,"answer":"cannot tell: no values shown.","basis":"cannot tell"}]},
+{"set":"code-compose-stack/ops","picture":"pics/set-11.png","fiveSecond":"Services in a docker-compose file, with most pointing to a discovery server and a config server.","readable":"yes","answers":[
+{"n":1,"answer":"cannot tell: no ports shown.","basis":"cannot tell"},
+{"n":2,"answer":"cannot tell: no database shown.","basis":"cannot tell"},
+{"n":3,"answer":"cannot tell: network exposure not shown.","basis":"cannot tell"},
+{"n":4,"answer":"cannot tell: no volumes shown.","basis":"cannot tell"},
+{"n":5,"answer":"No secret or credential is visible.","basis":"seen"}]},
+{"set":"data-edit-distance/learner","picture":"pics/set-12.png","fiveSecond":"Step-by-step filling of an edit distance table for kitten and sitting, ending with a highlighted path.","readable":"with effort","answers":[
+{"n":1,"answer":"3 (cell (6,7) = 3 at step 43).","basis":"seen"},
+{"n":2,"answer":"First row 0 to 7 and first column 0 to 6 (boundary cells); why is not explained in the picture (inferred: cost of inserting or deleting that many letters).","basis":"inferred"},
+{"n":3,"answer":"The cell is 1; it matches the diagonal neighbour (1,1)=1 (letters equal, no added cost).","basis":"inferred"},
+{"n":4,"answer":"Diagonal path of values 1,1,1,1 then 2, 2, 3 with a final step: inferred substitution k to s, matches i, t, t, substitution e to i, match n, insert g. Edit types are not labelled.","basis":"inferred"},
+{"n":5,"answer":"Rows: k, i, t, t, e, n. Columns: s, i, t, t, i, n, g.","basis":"seen"}]},
+{"set":"data-revenue-regions/exec","picture":"pics/set-13.png","fiveSecond":"Bar chart of this year's revenue by European region, Germany highest.","readable":"yes","answers":[
+{"n":1,"answer":"Germany, 41.2 (EUR million).","basis":"seen"},
+{"n":2,"answer":"Germany, France, UK (about 106.5 of about 208 total).","basis":"seen"},
+{"n":3,"answer":"EUR million.","basis":"seen"},
+{"n":4,"answer":"Czech+Slovak, 2.7.","basis":"seen"},
+{"n":5,"answer":"Revenue is concentrated in three big markets, with a long tail of smaller regions.","basis":"inferred"}]},
+{"set":"data-revenue-regions/business","picture":"pics/set-13.png","fiveSecond":"Bar chart of this year's revenue by European region, Germany highest.","readable":"yes","answers":[
+{"n":1,"answer":"22.3 EUR million (41.2 minus 18.9).","basis":"seen"},
+{"n":2,"answer":"14 regions, descending: Germany, France, UK, Netherlands, Spain, Italy, Nordics, Poland, Switzerland, Austria, Belg+Lux, Ireland, Portugal, Czech+Slovak.","basis":"seen"},
+{"n":3,"answer":"Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.","basis":"seen"},
+{"n":4,"answer":"8.6 EUR million.","basis":"seen"},
+{"n":5,"answer":"Yes, Poland 9.8 vs Switzerland 8.6.","basis":"seen"}]}
+]

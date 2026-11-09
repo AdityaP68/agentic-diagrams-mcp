@@ -1,0 +1,15 @@
+{
+ "grocery-exec-graph-fbb6eae2fac5.png": "pics/set-01.png",
+ "grocery-eng-graph-4327ca047a18.png": "pics/set-02.png",
+ "order-platform2-graph-5b961b0e9d92.png": "pics/set-03.png",
+ "checkout-sequence-570b85085cdc.png": "pics/set-04.png",
+ "approval-graph-0b518250149b.png": "pics/set-05.png",
+ "event-mesh-graph-1eb19d68d57c.png": "pics/set-06.png",
+ "order-lifecycle-graph-53eafc9ecdfb.png": "pics/set-07.png",
+ "discount-rules-comparison-matrix-c16d6629cd25.png": "pics/set-08.png",
+ "flask-request-graph-4c31fbee90c4.png": "pics/set-09.png",
+ "petclinic-model-graph-99e1be985eb5.png": "pics/set-10.png",
+ "compose-graph-fd6a8aac225c.png": "pics/set-11.png",
+ "edit-distance-trace-dp-table-8af6e997b553.png": "pics/set-12.png",
+ "revenue2-bar-f584968f7b1c.png": "pics/set-13.png"
+}

@@ -1,0 +1,33 @@
+---
+title: "FreshCart system context (engineering view)"
+config:
+  theme: base
+  themeVariables: {fontSize: 15px}
+  layout: elk
+---
+flowchart LR
+  classDef person fill:#fff3d6,stroke:#b58105,stroke-width:2px
+  classDef core fill:#1f5fa8,stroke:#123b6b,color:#fff,stroke-width:2px
+  classDef ext fill:#eee,stroke:#777,stroke-dasharray:5 4
+  subgraph users["People"]
+    shopper(["Shopper<br/>web + mobile app"]):::person
+    picker(["Store picker<br/>handheld app"]):::person
+    support(["Support agent<br/>back-office web"]):::person
+  end
+  fc["FreshCart<br/>[software system]<br/>online grocery ordering"]:::core
+  subgraph ext["External systems (not ours)"]
+    pay["Payment provider<br/>cards, refunds"]:::ext
+    del["Delivery partner<br/>drivers, routing"]:::ext
+    loy["Loyalty program<br/>points"]:::ext
+    inv["Store inventory<br/>run by store IT"]:::ext
+    note["Notification service<br/>email, push"]:::ext
+  end
+  shopper -- "orders, tracking <br/>HTTPS, sync" --> fc
+  picker -- "pick lists, substitutions <br/>HTTPS, sync" --> fc
+  support -- "case handling <br/>HTTPS, sync" --> fc
+  fc -- "charge, refund <br/>REST, sync" --> pay
+  fc -- "book slot, hand over order <br/>REST, sync" --> del
+  del -. "delivery status <br/>webhook, async" .-> fc
+  inv -. "stock levels <br/>poll every 5 min" .-> fc
+  fc -- "award points <br/>REST, sync" --> loy
+  fc -. "order updates <br/>API, async" .-> note

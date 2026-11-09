@@ -1,0 +1,24 @@
+---
+title: "Discount rules: first match wins, top to bottom"
+config:
+  theme: base
+  layout: elk
+---
+flowchart TB
+  classDef rule fill:#e3f0ff,stroke:#1f5fa8
+  classDef def fill:#eee,stroke:#777
+  in["INPUTS: customer tier (standard / silver / gold), basket total (EUR), promo code (present or not), first order (yes / no)"]
+  r1["1. Promo code present and valid<br/>-> promo discount, nothing else"]:::rule
+  r2["2. First order = yes<br/>-> 10%"]:::rule
+  r3["3. Tier = gold AND basket >= 100 EUR<br/>-> 15%"]:::rule
+  r4["4. Tier = gold<br/>-> 10%"]:::rule
+  r5["5. Tier = silver AND basket >= 100 EUR<br/>-> 5%"]:::rule
+  r6["Default: no discount"]:::def
+  in --> r1
+  r1 -- "no match" --> r2
+  r2 -- "no match" --> r3
+  r3 -- "no match" --> r4
+  r4 -- "no match" --> r5
+  r5 -- "no match" --> r6
+  nb["Gold first-time customer gets 10%, not 15%: rule 2 matches before rule 3"]
+  r2 -.-> nb

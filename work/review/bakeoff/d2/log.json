@@ -1,0 +1,225 @@
+{
+ "engine": "d2",
+ "scenarios": [
+  {
+   "scenario": "auth-grocery-context/exec",
+   "attempts": [
+    {
+     "file": "grocery-exec.d2",
+     "result": "ok 3424x1254"
+    }
+   ],
+   "final_png": "grocery-exec.d2.png",
+   "calls_to_final": 1,
+   "stopped": "clear takeaway title, risk colour",
+   "gap": "no swimlane/priority emphasis tooling; inventory box placed by layout, not chosen"
+  },
+  {
+   "scenario": "auth-grocery-context/engineer",
+   "attempts": [
+    {
+     "file": "grocery-eng.d2",
+     "result": "compile error: index:14:26: unexpected text after unquoted string",
+     "why_retry": "[ ] and \\n in unquoted labels"
+    },
+    {
+     "file": "grocery-eng.d2",
+     "result": "ok 4220x1536",
+     "why_retry": "c4-person/md box rendered badly, FreshCart box collapsed"
+    },
+    {
+     "file": "grocery-eng-3.d2",
+     "result": "ok 3978x1536"
+    }
+   ],
+   "final_png": "grocery-eng-3.d2.png",
+   "calls_to_final": 3,
+   "stopped": "good",
+   "gap": "c4-person shape and md in shapes render poorly in PNG; return edges loop around the boundary"
+  },
+  {
+   "scenario": "auth-order-service",
+   "attempts": [
+    {
+     "file": "order-service.d2",
+     "result": "compile error: unexpected text after unquoted string",
+     "why_retry": "[ ] in labels"
+    },
+    {
+     "file": "order-service.d2",
+     "result": "ok 6562x1682"
+    }
+   ],
+   "final_png": "order-service.d2.png",
+   "calls_to_final": 2,
+   "stopped": "readable but very wide, zones are not nested-clean",
+   "gap": "no numbered-flow overlay, wide aspect, edge-label overlaps on shared lines; no trust boundary styling"
+  },
+  {
+   "scenario": "auth-checkout-sequence",
+   "attempts": [
+    {
+     "file": "checkout-sequence.d2",
+     "result": "ok 3180x5396"
+    }
+   ],
+   "final_png": "checkout-sequence.d2.png",
+   "calls_to_final": 1,
+   "stopped": "good; alt branches as nested groups",
+   "gap": "no true alt/opt/loop frames with guards; sequence groups just boxes; very tall"
+  },
+  {
+   "scenario": "auth-purchase-approval",
+   "attempts": [
+    {
+     "file": "purchase-approval.d2",
+     "result": "ok 9088x1438",
+     "why_retry": "lanes as containers gave 9088px unreadable, tangled"
+    },
+    {
+     "file": "purchase-approval-2.d2",
+     "result": "ok 4162x1530",
+     "why_retry": "grid lanes ignore routing, edges cross boxes"
+    },
+    {
+     "file": "purchase-approval-3.d2",
+     "result": "ok 1892x4440"
+    }
+   ],
+   "final_png": "purchase-approval-3.d2.png",
+   "calls_to_final": 3,
+   "stopped": "3 attempts used; flowchart with colour-coded owner, no real lanes",
+   "gap": "D2 has no swimlanes; one picture only (not business and ops variants); no BPMN symbols, timers, events"
+  },
+  {
+   "scenario": "auth-event-mesh",
+   "attempts": [
+    {
+     "file": "event-mesh.d2",
+     "result": "ok 5880x1920"
+    }
+   ],
+   "final_png": "event-mesh.d2.png",
+   "calls_to_final": 1,
+   "stopped": "readable, many crossing edges",
+   "gap": "no per-audience variant; wildcard queue edges omitted; red watch-points weak; edge crossings"
+  },
+  {
+   "scenario": "auth-order-lifecycle",
+   "attempts": [
+    {
+     "file": "order-lifecycle.d2",
+     "result": "ok 5838x654"
+    }
+   ],
+   "final_png": "order-lifecycle.d2.png",
+   "calls_to_final": 1,
+   "stopped": "readable but extremely wide strip",
+   "gap": "ELK made a 9:1 strip; no state-machine final-state symbol, no direction control for aspect"
+  },
+  {
+   "scenario": "auth-discount-rules",
+   "attempts": [
+    {
+     "file": "discount-rules.d2",
+     "result": "ok 3278x2996"
+    }
+   ],
+   "final_png": "discount-rules.d2.png",
+   "calls_to_final": 1,
+   "stopped": "readable decision chain",
+   "gap": "only one picture (not commercial and developer variants); no decision table shape; layout staircase"
+  },
+  {
+   "scenario": "code-request-path",
+   "attempts": [
+    {
+     "file": "request-path.d2",
+     "result": "ok 3244x4486"
+    }
+   ],
+   "final_png": "request-path.d2.png",
+   "calls_to_final": 1,
+   "stopped": "readable, grounded in app.py and ctx.py",
+   "gap": "containers pushed layout tall; stray tooltip icon; no call ordering numbers"
+  },
+  {
+   "scenario": "code-class-model",
+   "attempts": [
+    {
+     "file": "class-model.d2",
+     "result": "ok 4076x3592"
+    }
+   ],
+   "final_png": "class-model.d2.png",
+   "calls_to_final": 1,
+   "stopped": "good: class shapes with fields",
+   "gap": "no cardinality ends, no stereotypes; inheritance edges crossing"
+  },
+  {
+   "scenario": "code-compose-stack",
+   "attempts": [
+    {
+     "file": "compose-stack.d2",
+     "result": "ok 4586x2832",
+     "why_retry": "edge spaghetti: 12 depends_on edges"
+    },
+    {
+     "file": "compose-stack-2.d2",
+     "result": "ok 3064x2530"
+    }
+   ],
+   "final_png": "compose-stack-2.d2.png",
+   "calls_to_final": 2,
+   "stopped": "good",
+   "gap": "compose file only declares startup order, so the picture shows no runtime communication; ports not on edges"
+  },
+  {
+   "scenario": "data-edit-distance",
+   "attempts": [
+    {
+     "file": "edit-distance.d2",
+     "result": "ok 1610x1906",
+     "why_retry": "grid placed cells in wrong order"
+    },
+    {
+     "file": "edit-distance-2.d2",
+     "result": "ok 2894x1642",
+     "why_retry": "values right but labels offset, extra column"
+    },
+    {
+     "file": "edit-distance-3.d2",
+     "result": "ok 2894x1642",
+     "why_retry": "row-major declaration scrambled even more"
+    }
+   ],
+   "final_png": "edit-distance-2.d2.png",
+   "calls_to_final": 2,
+   "stopped": "3 attempts used; best kept but label alignment is wrong",
+   "gap": "grid layout is unpredictable; no table/matrix shape, no path arrows over cells"
+  },
+  {
+   "scenario": "data-revenue-regions",
+   "attempts": [
+    {
+     "file": "revenue-regions.d2",
+     "result": "ok 2988x1560",
+     "why_retry": "grid ordering scrambled"
+    },
+    {
+     "file": "revenue-regions-2.d2",
+     "result": "ok 2548x1480",
+     "why_retry": "grid forces equal widths, bars all same length"
+    },
+    {
+     "file": "revenue-regions-3.d2",
+     "result": "ok 2356x1328"
+    }
+   ],
+   "final_png": "revenue-regions-3.d2.png",
+   "calls_to_final": 3,
+   "stopped": "good after nested grid trick",
+   "gap": "no native charts, no axis or gridlines; bar widths only via grid hack; 0 baseline not drawn"
+  }
+ ]
+}

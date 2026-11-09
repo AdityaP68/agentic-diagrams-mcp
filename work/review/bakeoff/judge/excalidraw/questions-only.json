@@ -1,0 +1,515 @@
+[
+ {
+  "set": "auth-grocery-context/exec",
+  "picture": "pics/set-01.png",
+  "audience": "exec",
+  "questions": [
+   {
+    "n": 1,
+    "q": "How many outside partner systems does FreshCart depend on, and which one is flagged as the riskiest?"
+   },
+   {
+    "n": 2,
+    "q": "Which kinds of people use FreshCart?"
+   },
+   {
+    "n": 3,
+    "q": "Which outside system would stop customers paying for an order if it failed?"
+   },
+   {
+    "n": 4,
+    "q": "Who runs the stock information that FreshCart reads, and is it part of FreshCart?"
+   },
+   {
+    "n": 5,
+    "q": "In one sentence, what is the message of this picture for leadership?"
+   }
+  ]
+ },
+ {
+  "set": "auth-grocery-context/engineer",
+  "picture": "pics/set-02.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "How does FreshCart learn stock levels from the inventory system, and how often?"
+   },
+   {
+    "n": 2,
+    "q": "In which direction does delivery status flow between FreshCart and the delivery partner?"
+   },
+   {
+    "n": 3,
+    "q": "Which users use a handheld app, and what do they send or receive?"
+   },
+   {
+    "n": 4,
+    "q": "Name the external systems FreshCart calls for money and for customer points."
+   },
+   {
+    "n": 5,
+    "q": "Which parts of the picture are inside the FreshCart boundary?"
+   }
+  ]
+ },
+ {
+  "set": "auth-order-service/engineer",
+  "picture": "pics/set-03.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which service calls the payment provider, and is that call sync or async?"
+   },
+   {
+    "n": 2,
+    "q": "What events does the inventory service publish, and who consumes them?"
+   },
+   {
+    "n": 3,
+    "q": "Which components sit in the DMZ, and which in the public zone?"
+   },
+   {
+    "n": 4,
+    "q": "What happens to the order data after it is saved, to reach the reporting warehouse?"
+   },
+   {
+    "n": 5,
+    "q": "What is the sequence of steps from placing an order to payment captured, and how many steps are there?"
+   }
+  ]
+ },
+ {
+  "set": "auth-checkout-sequence/engineer",
+  "picture": "pics/set-04.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "What does the shopper see when the card is declined?"
+   },
+   {
+    "n": 2,
+    "q": "When the provider does not answer, how long does the payment service wait and how many times does it retry?"
+   },
+   {
+    "n": 3,
+    "q": "What status does the order have right after the order service saves it, and what does the shopper's request get back?"
+   },
+   {
+    "n": 4,
+    "q": "Which messages are asynchronous (via the broker)?"
+   },
+   {
+    "n": 5,
+    "q": "How does the web shop find out the payment succeeded?"
+   }
+  ]
+ },
+ {
+  "set": "auth-purchase-approval/business",
+  "picture": "pics/set-05.png",
+  "audience": "business",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Who approves a purchase of 8,000 EUR, and in what order?"
+   },
+   {
+    "n": 2,
+    "q": "What happens if the request is over the cost centre's budget?"
+   },
+   {
+    "n": 3,
+    "q": "What happens when an approver has not acted after 2 working days, and after 5 days?"
+   },
+   {
+    "n": 4,
+    "q": "How can a request end?"
+   },
+   {
+    "n": 5,
+    "q": "Who creates the purchase order?"
+   }
+  ]
+ },
+ {
+  "set": "auth-purchase-approval/ops",
+  "picture": "pics/set-05.png",
+  "audience": "ops",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Where can requests wait, and for how long before something happens?"
+   },
+   {
+    "n": 2,
+    "q": "Which step can fail technically, and where do failures go?"
+   },
+   {
+    "n": 3,
+    "q": "Who receives the escalation after 5 days?"
+   },
+   {
+    "n": 4,
+    "q": "What is the threshold that adds finance to the approval path?"
+   },
+   {
+    "n": 5,
+    "q": "What happens to the supplier side after approval?"
+   }
+  ]
+ },
+ {
+  "set": "auth-event-mesh/engineer",
+  "picture": "pics/set-06.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which services consume order/created?"
+   },
+   {
+    "n": 2,
+    "q": "What happens to a message the payment service cannot process?"
+   },
+   {
+    "n": 3,
+    "q": "Which consumer receives every topic, and how?"
+   },
+   {
+    "n": 4,
+    "q": "On which topics is message order guaranteed, and per what?"
+   },
+   {
+    "n": 5,
+    "q": "Which events does the payment service publish and which does it consume?"
+   }
+  ]
+ },
+ {
+  "set": "auth-event-mesh/ops",
+  "picture": "pics/set-06.png",
+  "audience": "ops",
+  "questions": [
+   {
+    "n": 1,
+    "q": "If the inventory service stops, which business flow stops?"
+   },
+   {
+    "n": 2,
+    "q": "Where do messages pile up if the notification service is down?"
+   },
+   {
+    "n": 3,
+    "q": "What are the three things on-call should watch?"
+   },
+   {
+    "n": 4,
+    "q": "Does each consumer share a queue with others?"
+   },
+   {
+    "n": 5,
+    "q": "Which consumers listen to payment/* events?"
+   }
+  ]
+ },
+ {
+  "set": "auth-order-lifecycle/external",
+  "picture": "pics/set-07.png",
+  "audience": "external",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which statuses are final?"
+   },
+   {
+    "n": 2,
+    "q": "A payment failed. What are the two things that can happen next, and when?"
+   },
+   {
+    "n": 3,
+    "q": "Who moves an order from Out for delivery to Delivered?"
+   },
+   {
+    "n": 4,
+    "q": "From which statuses can the shopper cancel, and what follows?"
+   },
+   {
+    "n": 5,
+    "q": "What status does a new order start in?"
+   }
+  ]
+ },
+ {
+  "set": "auth-discount-rules/business",
+  "picture": "pics/set-08.png",
+  "audience": "business",
+  "questions": [
+   {
+    "n": 1,
+    "q": "A gold customer places a first order of 150 EUR with no promo code. What discount?"
+   },
+   {
+    "n": 2,
+    "q": "What discount does a silver customer with a 60 EUR basket and no promo code get?"
+   },
+   {
+    "n": 3,
+    "q": "What happens to other discounts when a valid promo code is present?"
+   },
+   {
+    "n": 4,
+    "q": "Can a gold first-time customer get 15%?"
+   },
+   {
+    "n": 5,
+    "q": "Which customer facts decide the discount?"
+   }
+  ]
+ },
+ {
+  "set": "auth-discount-rules/engineer",
+  "picture": "pics/set-08.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "In what order are the rules evaluated and what stops evaluation?"
+   },
+   {
+    "n": 2,
+    "q": "What basket threshold applies and in which rules?"
+   },
+   {
+    "n": 3,
+    "q": "What are the allowed values of the tier input?"
+   },
+   {
+    "n": 4,
+    "q": "Gold, 99.99 EUR basket, not first order, no promo: which rule and result?"
+   },
+   {
+    "n": 5,
+    "q": "What does a standard-tier repeat customer with no promo get?"
+   }
+  ]
+ },
+ {
+  "set": "code-request-path/newcomer",
+  "picture": "pics/set-09.png",
+  "audience": "newcomer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which method is the root of the call graph?"
+   },
+   {
+    "n": 2,
+    "q": "Which method does wsgi_app call to handle the request normally, and what does the context do first?"
+   },
+   {
+    "n": 3,
+    "q": "If the view function raises an exception, which method deals with it?"
+   },
+   {
+    "n": 4,
+    "q": "Which method turns the return value into a response and runs post-processing, and who calls it?"
+   },
+   {
+    "n": 5,
+    "q": "Does the picture claim to have followed every call? What is left out and why?"
+   }
+  ]
+ },
+ {
+  "set": "code-class-model/newcomer",
+  "picture": "pics/set-10.png",
+  "audience": "newcomer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "What do Owner, Vet and Pet have in common as parents?"
+   },
+   {
+    "n": 2,
+    "q": "Which class is at the top of the hierarchy and what field does it hold?"
+   },
+   {
+    "n": 3,
+    "q": "Which fields does Owner have?"
+   },
+   {
+    "n": 4,
+    "q": "How is a Visit linked to the rest of the model?"
+   },
+   {
+    "n": 5,
+    "q": "How are Vet and Specialty related?"
+   }
+  ]
+ },
+ {
+  "set": "code-class-model/engineer",
+  "picture": "pics/set-10.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Is the Pet to PetType association single or many, and where is it declared?"
+   },
+   {
+    "n": 2,
+    "q": "Which class adds a name to entities, and which classes use it?"
+   },
+   {
+    "n": 3,
+    "q": "Does Visit extend NamedEntity?"
+   },
+   {
+    "n": 4,
+    "q": "Are controllers and repositories part of the main picture?"
+   },
+   {
+    "n": 5,
+    "q": "What is the type of Pet.birthDate and where does it come from?"
+   }
+  ]
+ },
+ {
+  "set": "code-compose-stack/engineer",
+  "picture": "pics/set-11.png",
+  "audience": "engineer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "How many services does the stack have and what are their names?"
+   },
+   {
+    "n": 2,
+    "q": "Which service is the entry point and which port is published?"
+   },
+   {
+    "n": 3,
+    "q": "Which service depends on the database?"
+   },
+   {
+    "n": 4,
+    "q": "Where is persistent data kept?"
+   },
+   {
+    "n": 5,
+    "q": "What is the value of the database password?"
+   }
+  ]
+ },
+ {
+  "set": "code-compose-stack/ops",
+  "picture": "pics/set-11.png",
+  "audience": "ops",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which port should be open to reach the stack from outside?"
+   },
+   {
+    "n": 2,
+    "q": "If the database stops, which services are affected?"
+   },
+   {
+    "n": 3,
+    "q": "Which services are not reachable from outside?"
+   },
+   {
+    "n": 4,
+    "q": "What volumes need backing up?"
+   },
+   {
+    "n": 5,
+    "q": "Is any secret or credential visible?"
+   }
+  ]
+ },
+ {
+  "set": "data-edit-distance/learner",
+  "picture": "pics/set-12.png",
+  "audience": "learner",
+  "questions": [
+   {
+    "n": 1,
+    "q": "What is the edit distance between kitten and sitting?"
+   },
+   {
+    "n": 2,
+    "q": "What value is in the first row and first column, and why?"
+   },
+   {
+    "n": 3,
+    "q": "What is the value at row 'i' column 'i' and which neighbour does it come from?"
+   },
+   {
+    "n": 4,
+    "q": "Which edits does the highlighted path represent?"
+   },
+   {
+    "n": 5,
+    "q": "Which letters label the rows and which the columns?"
+   }
+  ]
+ },
+ {
+  "set": "data-revenue-regions/exec",
+  "picture": "pics/set-13.png",
+  "audience": "exec",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which region brings the most revenue and how much?"
+   },
+   {
+    "n": 2,
+    "q": "Which three regions together make up about half of revenue?"
+   },
+   {
+    "n": 3,
+    "q": "What unit are the values in?"
+   },
+   {
+    "n": 4,
+    "q": "Which region is smallest?"
+   },
+   {
+    "n": 5,
+    "q": "What is the message of the chart?"
+   }
+  ]
+ },
+ {
+  "set": "data-revenue-regions/business",
+  "picture": "pics/set-13.png",
+  "audience": "business",
+  "questions": [
+   {
+    "n": 1,
+    "q": "How much more revenue does Germany bring than the Netherlands?"
+   },
+   {
+    "n": 2,
+    "q": "How many regions are shown and in what order?"
+   },
+   {
+    "n": 3,
+    "q": "Which regions are between 10 and 20 EUR million?"
+   },
+   {
+    "n": 4,
+    "q": "What is revenue for Switzerland?"
+   },
+   {
+    "n": 5,
+    "q": "Does Poland earn more than Switzerland?"
+   }
+  ]
+ }
+]

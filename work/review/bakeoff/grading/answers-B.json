@@ -1,0 +1,1175 @@
+{
+ "sets": [
+  "auth-discount-rules/engineer",
+  "code-request-path/newcomer",
+  "code-class-model/newcomer",
+  "code-class-model/engineer",
+  "code-compose-stack/engineer",
+  "code-compose-stack/ops",
+  "data-edit-distance/learner",
+  "data-revenue-regions/exec",
+  "data-revenue-regions/business"
+ ],
+ "answers": {
+  "W": [
+   {
+    "set": "auth-discount-rules/engineer",
+    "fiveSecond": "A five-step discount rule ladder, first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "1 promo, 2 first order, 3 gold and basket >= 100, 4 gold, 5 silver and basket >= 100; the first yes stops evaluation.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Basket >= 100 EUR in rules 3 and 5.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Gold and silver are shown; other values are not listed (a standard tier is implied but not named).",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "Rule 4 (Gold): 10%.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "No discount.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-request-path/newcomer",
+    "fiveSecond": "What Flask's wsgi_app runs for one web request, including error handling.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "wsgi_app(environ, start_response).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "full_dispatch_request(ctx). Before that it builds request_context and calls ctx.push(), which opens the session (_get_session) and runs match_request() for URL routing.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "handle_user_exception(ctx, e) for an exception in the view or preprocess; handle_exception(ctx, e) for an unhandled exception.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "finalize_request(rv) goes to make_response(rv) then process_response; it is reached from dispatch_request, from preprocess_request when before_request returned a value, or from handle_user_exception. The calling method is full_dispatch_request (all inside its box).",
+      "basis": "inferred: the box implies the caller"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell. The title says 'what runs for one request' and there is an info icon on ctx.push(), but no text says what was left out or why.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/newcomer",
+    "fiveSecond": "A class diagram of an owners, pets and vets model.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "They do not share a direct parent: Owner and Vet extend Person, Pet extends NamedEntity. Person and NamedEntity both extend BaseEntity, so BaseEntity is the common root.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "BaseEntity, holding id: Integer.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "address, city, telephone (String) and pets (List<Pet>).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Pet has visits (Set<Visit>, 0..*); Visit has date and description and extends BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Vet has specialties (Set<Specialty>), many-to-many ('specialties *..*').",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/engineer",
+    "fiveSecond": "A JPA-style entity class diagram for owners, pets, vets and visits.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Many pets to one type (label 'type *..1'), declared as field type: PetType on Pet.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "NamedEntity adds name; Pet, PetType and Specialty extend it.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "No, Visit extends BaseEntity directly.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No, none are shown.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "LocalDate; where it comes from (library) is not shown.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/engineer",
+    "fiveSecond": "Docker-compose startup order: which services wait for the config and discovery servers.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Eleven: api-gateway, customers-service, visits-service, vets-service, genai-service, admin-server, discovery-server, config-server, tracing-server (zipkin), prometheus-server, grafana-server.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "api-gateway on :8080 (highlighted green); other ports are shown too. That it is the entry point is not stated.",
+      "basis": "inferred: highlight and name"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no database appears in the picture.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes or data stores shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no database password is shown (only that genai-service takes OPENAI / AZURE keys from env, no values).",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/ops",
+    "fiveSecond": "Startup dependencies of a microservice stack in compose with ports.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Probably 8080 (api-gateway); the picture lists ports for all services without saying which are exposed.",
+      "basis": "inferred: highlighted gateway; title says 'published ports'"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no database in the picture.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: every service shows a port.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "No values. Only that genai-service reads OPENAI / AZURE keys from env.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-edit-distance/learner",
+    "fiveSecond": "The edit distance table for kitten to sitting, answer 3, with the cheapest path in green.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "3.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "0 in the first row, first column cell (green): turning the empty string into the empty string costs nothing. Row and column 0 count 1,2,3... (cost of inserting or deleting letters).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell reliably: the grid is visually misaligned with its row and column labels (labels shifted by one cell, last column offset), so which cell is 'i','i' is ambiguous. Footnote says the rule is min(left+1, up+1, diagonal+0 if equal else +1).",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "Substitute k with s, substitute e with i, insert g; the other letters match.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Rows: k i t t e n (kitten); columns: s i t t i n g (sitting).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/exec",
+    "fiveSecond": "Revenue by region in EUR million: Germany leads, long tail of small regions.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Germany, 41.2 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Germany, France, United Kingdom (dark bars; 41.2 + 33.8 + 31.5 = 106.5 of about 208, roughly half).",
+      "basis": "inferred: sum computed from the labels"
+     },
+     {
+      "n": 3,
+      "answer": "EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Czech Republic and Slovakia, 2.7.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Three markets (Germany, France, UK) dominate revenue; the rest is a long tail.",
+      "basis": "inferred: dark highlight on top three"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/business",
+    "fiveSecond": "A sorted bar chart of revenue by region.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "22.3 EUR million more (41.2 minus 18.9).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "14, sorted descending: Germany, France, United Kingdom, Netherlands, Spain, Italy, Nordics, Poland, Switzerland, Austria, Belgium and Luxembourg, Ireland, Portugal, Czech Republic and Slovakia.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "8.6 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Yes: Poland 9.8 versus Switzerland 8.6.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "X": [
+   {
+    "set": "auth-discount-rules/engineer",
+    "fiveSecond": "Decision flow for discounts: five rules checked in order, first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Rule 1 promo, 2 first order, 3 gold and basket of 100 or more, 4 gold, 5 silver and basket of 100 or more, then default no discount. The first yes stops evaluation.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "100 EUR or more, in rule 3 (gold) and rule 5 (silver).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "standard, silver, gold.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Rules 1, 2 and 3 do not match. Rule 4 (gold) matches: 10% off.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "No discount (default).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-request-path/newcomer",
+    "fiveSecond": "The numbered steps Flask takes to handle one web request, with the error path in red.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "wsgi_app(environ, start_response).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "full_dispatch_request(). First the context builds the request object (request_context) and ctx.push() opens the session and matches the URL to a route.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "handle_user_exception(), which runs your @errorhandler if there is one. Without a handler, handle_exception() logs it and makes an HTTP 500.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "finalize_request() turns the return value into a response via make_response (7a). process_response (7b) runs after_request functions and saves the session. The arrow into step 7 comes from dispatch_request, but full_dispatch_request is the one that 'runs the steps', so that is the implied caller.",
+      "basis": "inferred"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: it does not say whether every call is followed or what is omitted. It is titled as what Flask does for one request, and shows only selected methods.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/newcomer",
+    "fiveSecond": "Class diagram of the Petclinic domain: Owner, Pet, Vet, Visit and their relations.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Owner and Vet extend Person. Pet extends NamedEntity, not Person. All of them end up under BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "BaseEntity, which holds id : Integer.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "address, city, telephone (String) and pets : List<Pet>. It also inherits firstName and lastName from Person and id.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Pet has visits (0..*) to Visit. Visit also extends BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Vet has a specialties field (Set<Specialty>) and an association to Specialty marked '*..*'.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/engineer",
+    "fiveSecond": "Class diagram of the Petclinic domain: Owner, Pet, Vet, Visit and their relations.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Single. Pet has the field 'type : PetType', and the line is labelled 'type *..1'. It is declared in Pet.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "NamedEntity adds name : String. PetType, Pet and Specialty extend it.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "No. Its inheritance line goes to BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No, none are shown. Only domain classes appear.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "LocalDate. Where it comes from (which package) cannot tell.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/engineer",
+    "fiveSecond": "Docker-compose stack of petclinic microservices: start-order dependencies and published ports.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "11: config-server, discovery-server, api-gateway, customers-service, visits-service, vets-service, genai-service, admin-server, tracing-server (zipkin), prometheus-server, grafana-server.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "An entry point is not marked. api-gateway (port 8080) is a plausible guess. Every box shows a published port.",
+      "basis": "inferred"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no database appears.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes or storage are shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no database password is shown. Only genai-service's env var names (OPENAI_API_KEY and others) appear, with no values.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/ops",
+    "fiveSecond": "Docker-compose stack of petclinic microservices: start-order dependencies and published ports.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Every service publishes a port. Which one is for outside access is not stated. api-gateway 8080 is a guess from its name.",
+      "basis": "inferred"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no database is shown. The picture shows only start-order dependencies on config-server and discovery-server.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: all show published ports, with no network or reachability information.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes are shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "No secret or credential value is visible. Only the names OPENAI_API_KEY, AZURE_OPENAI_KEY and AZURE_OPENAI_ENDPOINT are listed as needed for genai-service.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-edit-distance/learner",
+    "fiveSecond": "A table showing how kitten becomes sitting in 3 edits, with the path highlighted.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "3.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "The top-left cell (empty vs empty) is 0: no edits are needed. The first row then counts 1, 2, 3 and so on (one insert per letter), and the first column counts the same for deletes.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Taking row i and the first i column: 1. It comes from the diagonal neighbour (k, s) = 1, and keeping i costs 0, as the path shows.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Replace k with s, keep i, keep t, keep t, replace e with i, keep n, insert g.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Rows (down): k, i, t, t, e, n. Columns (across): s, i, t, t, i, n, g. Each has an (empty) first label.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/exec",
+    "fiveSecond": "Bar chart: Germany, France and the UK bring in 51% of revenue.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Germany, 41.2 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Germany, France and the United Kingdom (dark bars; 41.2 + 33.8 + 31.5).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "EUR million (total 208.1).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Czech Republic and Slovakia, 2.7.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Revenue is concentrated: three markets bring in 51%.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/business",
+    "fiveSecond": "Bar chart: Germany, France and the UK bring in 51% of revenue.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "22.3 EUR million (41.2 minus 18.9).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "14 regions, largest to smallest: Germany, France, United Kingdom, Netherlands, Spain, Italy, Nordics, Poland, Switzerland, Austria, Belgium and Luxembourg, Ireland, Portugal, Czech Republic and Slovakia.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "8.6 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Yes: Poland 9.8 versus Switzerland 8.6.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "Y": [
+   {
+    "set": "auth-discount-rules/engineer",
+    "fiveSecond": "Table of five discount rules, evaluated top to bottom, first match wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Top to bottom, rules 1 to 5 then default; the first matching rule stops evaluation.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Basket >= 100 EUR, in rules 3 (gold, 15%) and 5 (silver, 5%).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Gold and silver are named; a third value is not shown ('none of the above' implies others, e.g. standard).",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "Rule 4 (Gold tier): 10%.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Default: no discount.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-request-path/newcomer",
+    "fiveSecond": "Call graph of the Flask request handling methods across app.py and a few other files.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Flask.wsgi_app (leftmost, nothing points into it).",
+      "basis": "inferred: leftmost node with no incoming arrows"
+     },
+     {
+      "n": 2,
+      "answer": "Flask.full_dispatch_request; the context step is Flask.request_context, which calls AppContext.from_environ.",
+      "basis": "inferred: from edges"
+     },
+     {
+      "n": 3,
+      "answer": "Flask.handle_exception (called from wsgi_app); handle_user_exception also appears, called from full_dispatch_request.",
+      "basis": "inferred: from names and edges"
+     },
+     {
+      "n": 4,
+      "answer": "Flask.finalize_request, which calls make_response and process_response; called by full_dispatch_request.",
+      "basis": "inferred: edges"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: the picture makes no completeness claim and gives no legend or note. Some labels are truncated with '...'.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/newcomer",
+    "fiveSecond": "Class hierarchy of a pet clinic app grouped into model, vet, owner and system packages.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Owner and Vet appear to extend Person; Pet extends NamedEntity.",
+      "basis": "inferred: arrow routing is hard to follow"
+     },
+     {
+      "n": 2,
+      "answer": "BaseEntity is at the top; the field it holds is cannot tell (no fields shown).",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no fields are listed.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "A line connects Visit to Pet, and one up to BaseEntity.",
+      "basis": "inferred"
+     },
+     {
+      "n": 5,
+      "answer": "An arrow links Vet and Specialty; kind of relation not labelled.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/engineer",
+    "fiveSecond": "Class hierarchy of a pet clinic app grouped into model, vet, owner and system packages.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "cannot tell: no multiplicity or declaring class shown; only a line between Pet and PetType.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 2,
+      "answer": "NamedEntity is a class under BaseEntity; used by PetType and Pet (possibly Specialty). That it adds a name is not shown.",
+      "basis": "inferred"
+     },
+     {
+      "n": 3,
+      "answer": "No; Visit appears to connect to BaseEntity directly.",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "Yes, they are shown (green repositories, controllers) alongside entities, plus system classes.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no field types shown.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/engineer",
+    "fiveSecond": "Services in a docker-compose file, with most pointing to a discovery server and a config server.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Eleven: admin-server, customers-service, visits-service, vets-service, genai-service, api-gateway, discovery-server, config-server, grafana-server, prometheus-server, tracing-server.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no ports are shown. api-gateway might be the entry point by name only.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no database appears in the picture.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no values shown.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/ops",
+    "fiveSecond": "Services in a docker-compose file, with most pointing to a discovery server and a config server.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "cannot tell: no ports shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no database shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: network exposure not shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "cannot tell: no volumes shown.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 5,
+      "answer": "No secret or credential is visible.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-edit-distance/learner",
+    "fiveSecond": "Step-by-step filling of an edit distance table for kitten and sitting, ending with a highlighted path.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "3 (cell (6,7) = 3 at step 43).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "First row 0 to 7 and first column 0 to 6 (boundary cells); why is not explained in the picture (inferred: cost of inserting or deleting that many letters).",
+      "basis": "inferred"
+     },
+     {
+      "n": 3,
+      "answer": "The cell is 1; it matches the diagonal neighbour (1,1)=1 (letters equal, no added cost).",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "Diagonal path of values 1,1,1,1 then 2, 2, 3 with a final step: inferred substitution k to s, matches i, t, t, substitution e to i, match n, insert g. Edit types are not labelled.",
+      "basis": "inferred"
+     },
+     {
+      "n": 5,
+      "answer": "Rows: k, i, t, t, e, n. Columns: s, i, t, t, i, n, g.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/exec",
+    "fiveSecond": "Bar chart of this year's revenue by European region, Germany highest.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Germany, 41.2 (EUR million).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Germany, France, UK (about 106.5 of about 208 total).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Czech+Slovak, 2.7.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Revenue is concentrated in three big markets, with a long tail of smaller regions.",
+      "basis": "inferred"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/business",
+    "fiveSecond": "Bar chart of this year's revenue by European region, Germany highest.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "22.3 EUR million (41.2 minus 18.9).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "14 regions, descending: Germany, France, UK, Netherlands, Spain, Italy, Nordics, Poland, Switzerland, Austria, Belg+Lux, Ireland, Portugal, Czech+Slovak.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "8.6 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Yes, Poland 9.8 vs Switzerland 8.6.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ],
+  "Z": [
+   {
+    "set": "auth-discount-rules/engineer",
+    "fiveSecond": "A top-to-bottom rule cascade for discounts where the first matching rule wins.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Rules 1 to 5 in order (promo, first order, gold >= 100, gold, silver >= 100), then default no discount. The first matching rule stops evaluation.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Basket >= 100 EUR, in rule 3 (gold, 15%) and rule 5 (silver, 5%).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "standard, silver, gold.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Rule 4 (tier = gold), 10%, because rule 3 fails below 100.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Default: no discount.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-request-path/newcomer",
+    "fiveSecond": "Call graph of Flask.wsgi_app showing the methods called when a request arrives, with exception handling in red.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Flask.wsgi_app.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "full_dispatch_request(ctx). The context step ctx.push() sets the context, opens the session and runs match_request().",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "handle_exception(ctx, e) for exceptions at wsgi_app level (dotted 'exception'); an exception in preprocess/dispatch goes to handle_user_exception(ctx, e), which calls handle_http_exception.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "finalize_request(ctx, rv), which calls make_response and process_response (after_request funcs, save_session). It is called by full_dispatch_request (and by handle_exception).",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "No. An 'Unresolved' box says dynamic calls to ensure_sync(view)(...), signals .send(), and user error handlers are left out (cannot be resolved statically; the stated reason is that they are dynamic calls).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/newcomer",
+    "fiveSecond": "A Petclinic class diagram: owners, vets, pets, visits, with inheritance and associations.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Owner and Vet both extend Person; Pet extends NamedEntity. Both Person and NamedEntity extend BaseEntity, so all trace back to BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "BaseEntity, holding Integer id.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "address, city, telephone (Strings) and List<Pet> pets (plus firstName, lastName inherited from Person).",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Through Pet: a Pet (1) has visits, 0..* Visit (field Set<Visit> visits). Visit also extends BaseEntity.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Vet has a specialties association (Set<Specialty>) to Specialty, multiplicity 0..* on both ends.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "code-class-model/engineer",
+    "fiveSecond": "A Petclinic domain class model with inheritance and association arrows.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Declared in Pet as field PetType type, so a single type; the arrow shows 0..* at the Pet end and no multiplicity at the PetType end, so the picture is ambiguous.",
+      "basis": "inferred: field type is a single PetType; multiplicity notation is unclear"
+     },
+     {
+      "n": 2,
+      "answer": "NamedEntity adds String name; Pet, PetType and Specialty extend it.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "No, Visit extends BaseEntity directly.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "No, the picture shows only domain classes; no controllers or repositories appear.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "LocalDate (a field of Pet). Where LocalDate comes from (package) cannot tell.",
+      "basis": "seen; origin cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/engineer",
+    "fiveSecond": "Docker-compose services of a petclinic microservices stack, all depending on the discovery and config servers, with published ports.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "11: tracing-server (zipkin), grafana-server, prometheus-server, api-gateway, customers-service, visits-service, vets-service, genai-service, admin-server, discovery-server, config-server.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "api-gateway, receiving the Client on :8080.",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: no database service is shown in the picture.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "Not shown: the note says no volumes or named networks are declared.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "cannot tell: no database or password appears.",
+      "basis": "cannot tell"
+     }
+    ]
+   },
+   {
+    "set": "code-compose-stack/ops",
+    "fiveSecond": "A compose stack of petclinic services with ports and depends_on arrows.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "8080 (api-gateway, the client entry). Every service lists a port, but only :8080 is shown as client-facing.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "cannot tell: no database appears. Note that nearly everything depends on discovery-server and config-server.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "cannot tell: all services show published ports, and only api-gateway has a client arrow.",
+      "basis": "cannot tell"
+     },
+     {
+      "n": 4,
+      "answer": "None: the note says no volumes are declared.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "No, no secret or credential is visible.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-edit-distance/learner",
+    "fiveSecond": "A dynamic-programming grid with a highlighted diagonal path ending at 3.",
+    "readable": "yes",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "3 (red bottom-right cell). Rows are k-i-t-t-e-n and columns s-i-t-t-i-n-g, so the words are inferred from the labels.",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "First row 0 to 7 and first column 0 to 6 count up by one: distance from the empty string (the - and # labels), inferred to be the cost of inserting or deleting all letters.",
+      "basis": "inferred: reason not stated"
+     },
+     {
+      "n": 3,
+      "answer": "1. It matches the diagonal neighbour (value 1) since i equals i, no extra cost (inferred from the highlighted path).",
+      "basis": "inferred"
+     },
+     {
+      "n": 4,
+      "answer": "k to s substitution, i, t, t matches, e to i substitution, n matches, then g inserted: 3 edits.",
+      "basis": "inferred: reading the path"
+     },
+     {
+      "n": 5,
+      "answer": "Rows: k, i, t, t, e, n (with - for empty). Columns: s, i, t, t, i, n, g (with # for empty).",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/exec",
+    "fiveSecond": "Bar chart of revenue by region in EUR million, led by Germany, France and the UK.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "Germany, 41.2 (EUR million).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "Germany, France and the United Kingdom (title: over half of EUR 208M).",
+      "basis": "seen"
+     },
+     {
+      "n": 3,
+      "answer": "EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "Czechia and Slovakia at 2.7 appears smallest, but the picture is cut off at the bottom, so more bars might be hidden.",
+      "basis": "inferred: last visible bar, bottom is clipped"
+     },
+     {
+      "n": 5,
+      "answer": "Three markets (Germany, France, UK) bring over half of the EUR 208M revenue.",
+      "basis": "seen"
+     }
+    ]
+   },
+   {
+    "set": "data-revenue-regions/business",
+    "fiveSecond": "Bar chart of revenue by European region, biggest first.",
+    "readable": "with effort",
+    "answers": [
+     {
+      "n": 1,
+      "answer": "22.3 EUR million more (41.2 minus 18.9).",
+      "basis": "seen"
+     },
+     {
+      "n": 2,
+      "answer": "At least 14 bars are visible, in descending order from Germany down to Czechia and Slovakia; the image is clipped at the bottom, and the Belgium and Luxembourg label is cut off on the left, so the real count cannot be confirmed.",
+      "basis": "seen; total count cannot tell"
+     },
+     {
+      "n": 3,
+      "answer": "Netherlands 18.9, Spain 15.1, Italy 14.7, Nordics 12.2.",
+      "basis": "seen"
+     },
+     {
+      "n": 4,
+      "answer": "8.6 EUR million.",
+      "basis": "seen"
+     },
+     {
+      "n": 5,
+      "answer": "Yes, Poland 9.8 versus Switzerland 8.6.",
+      "basis": "seen"
+     }
+    ]
+   }
+  ]
+ }
+}

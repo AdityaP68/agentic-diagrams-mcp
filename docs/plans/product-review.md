@@ -1,6 +1,6 @@
 # Product review after v1: does diagram-mcp solve the problem, how does it compare, and how do we make the pictures great
 
-Status: **Phase 2 done** (Phase 1 done 2026-11-08, report `docs/reviews/facts-phase-report.md`; Phase 2 done 2026-11-09, report `docs/reviews/truth-and-cost-phase-report.md`). Next: Phase 3, on the owner's go.
+Status: **Phase 3 done, waiting for the owner's go for Phase 4** (Phase 1 done 2026-11-08, report `docs/reviews/facts-phase-report.md`; Phase 2 done 2026-11-09, report `docs/reviews/truth-and-cost-phase-report.md`; Phase 3 done 2026-11-09, report `docs/reviews/market-phase-report.md`).
 
 ## 0. The questions this plan answers
 
@@ -504,3 +504,5 @@ Estimates come from Stage 1's measured cost (about 197k for 4 categories). Stop 
 **Owner answers (2026-11-08, before Phase 1):** 1: full Phase 1 approved (about 410k); later phases are approved one at a time. 7: all seven audiences kept; the 13 first-wave kinds as listed; the owner's work systems appear only as generic stand-ins (Spring-style services, a Camunda-style BPMN approval, a Solace-style event mesh) with no company names or details. Decisions 2 to 6 do not block Phase 1 and stay open (defaults: no reference tools or rival plugins installed in Phase 1, no sign-ins, P4 proposed at Phase 2).
 
 **Owner answers (2026-11-09, Phase 2):** go ahead without waiting. 2: install every reference and testing tool W4 to W7 need, outside the repo (`~/review-tools/`), and clone the extra corpus repositories at pinned commits into `~/trial-repos/review/`; document what was installed and how (`docs/reviews/review-tools.md`). Budget: the plan's Phase 2 estimate (about 560k) applies. Questions come as short notes while the work continues, not as stops.
+
+**Owner answers (2026-11-09, Phase 3):** go. 3: rivals in the bake-off must run **completely locally**, each at its best output (no Kroki.io, no hosted generator; tools that send code or diagram text off the machine are described in the matrix from their docs only, not run). Installs go to `~/review-tools/`, documented in `docs/reviews/review-tools.md`. 4: the owner signs in to Pinterest and Behance when asked; research without sign-in first. 5: raters explained again, answer pending (needed in Phase 4, not Phase 3). Change to the plan: the bake-off pictures are made in session by helper agents (as in the Phase 2 comprehension run) instead of owner-run trials, judged on the same 95 questions; Phase 3 estimate 280k instead of 220k for that reason.

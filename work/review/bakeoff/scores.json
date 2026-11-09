@@ -1,0 +1,280 @@
+{
+ "conditions": {
+  "ours-phase2": {
+   "questions": 95,
+   "full": 63,
+   "share": 0.663,
+   "points": 146,
+   "maxPoints": 190,
+   "setsPassing": 3,
+   "sets": 19,
+   "pass": [
+    "auth-order-lifecycle/external",
+    "auth-discount-rules/business",
+    "data-revenue-regions/business"
+   ],
+   "causes": {
+    "missing-in-picture": 23,
+    "unreadable": 7,
+    "wrong-in-picture": 2
+   },
+   "readable": {
+    "yes": 7,
+    "with effort": 6
+   }
+  },
+  "ours": {
+   "questions": 95,
+   "full": 61,
+   "share": 0.642,
+   "points": 144,
+   "maxPoints": 190,
+   "setsPassing": 4,
+   "sets": 19,
+   "pass": [
+    "auth-checkout-sequence/engineer",
+    "auth-order-lifecycle/external",
+    "auth-discount-rules/business",
+    "data-revenue-regions/business"
+   ],
+   "causes": {
+    "missing-in-picture": 22,
+    "judge-error": 1,
+    "unreadable": 8,
+    "wrong-in-picture": 3
+   },
+   "readable": {
+    "yes": 7,
+    "with effort": 6
+   }
+  },
+  "mermaid": {
+   "questions": 95,
+   "full": 82,
+   "share": 0.863,
+   "points": 174,
+   "maxPoints": 190,
+   "setsPassing": 9,
+   "sets": 19,
+   "pass": [
+    "auth-order-service/engineer",
+    "auth-checkout-sequence/engineer",
+    "auth-purchase-approval/business",
+    "auth-order-lifecycle/external",
+    "auth-discount-rules/business",
+    "auth-discount-rules/engineer",
+    "code-request-path/newcomer",
+    "code-class-model/newcomer",
+    "code-compose-stack/engineer"
+   ],
+   "causes": {
+    "key-ambiguous": 2,
+    "missing-in-picture": 6,
+    "unreadable": 5
+   },
+   "readable": {
+    "yes": 6,
+    "with effort": 7
+   }
+  },
+  "d2": {
+   "questions": 95,
+   "full": 78,
+   "share": 0.821,
+   "points": 170,
+   "maxPoints": 190,
+   "setsPassing": 8,
+   "sets": 19,
+   "pass": [
+    "auth-grocery-context/engineer",
+    "auth-order-service/engineer",
+    "auth-checkout-sequence/engineer",
+    "auth-purchase-approval/business",
+    "auth-purchase-approval/ops",
+    "auth-discount-rules/business",
+    "code-class-model/newcomer",
+    "data-revenue-regions/business"
+   ],
+   "causes": {
+    "missing-in-picture": 9,
+    "unreadable": 5,
+    "judge-error": 2,
+    "key-ambiguous": 1
+   },
+   "readable": {
+    "yes": 8,
+    "with effort": 5
+   }
+  },
+  "excalidraw": {
+   "questions": 95,
+   "full": 86,
+   "share": 0.905,
+   "points": 179,
+   "maxPoints": 190,
+   "setsPassing": 14,
+   "sets": 19,
+   "pass": [
+    "auth-grocery-context/exec",
+    "auth-grocery-context/engineer",
+    "auth-order-service/engineer",
+    "auth-checkout-sequence/engineer",
+    "auth-purchase-approval/business",
+    "auth-purchase-approval/ops",
+    "auth-event-mesh/engineer",
+    "auth-order-lifecycle/external",
+    "auth-discount-rules/business",
+    "auth-discount-rules/engineer",
+    "code-class-model/newcomer",
+    "data-edit-distance/learner",
+    "data-revenue-regions/exec",
+    "data-revenue-regions/business"
+   ],
+   "causes": {
+    "missing-in-picture": 6,
+    "unreadable": 1,
+    "judge-error": 1,
+    "key-ambiguous": 1
+   },
+   "readable": {
+    "yes": 12,
+    "with effort": 1
+   }
+  }
+ },
+ "perSet": {
+  "auth-grocery-context/exec": {
+   "ours-phase2": "4/5",
+   "ours": "4/5",
+   "mermaid": "3/5",
+   "d2": "4/5",
+   "excalidraw": "5/5"
+  },
+  "auth-grocery-context/engineer": {
+   "ours-phase2": "4/5",
+   "ours": "3/5",
+   "mermaid": "4/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-order-service/engineer": {
+   "ours-phase2": "3/5",
+   "ours": "3/5",
+   "mermaid": "5/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-checkout-sequence/engineer": {
+   "ours-phase2": "4/5",
+   "ours": "5/5",
+   "mermaid": "5/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-purchase-approval/business": {
+   "ours-phase2": "4/5",
+   "ours": "3/5",
+   "mermaid": "5/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-purchase-approval/ops": {
+   "ours-phase2": "4/5",
+   "ours": "4/5",
+   "mermaid": "4/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-event-mesh/engineer": {
+   "ours-phase2": "3/5",
+   "ours": "3/5",
+   "mermaid": "4/5",
+   "d2": "3/5",
+   "excalidraw": "5/5"
+  },
+  "auth-event-mesh/ops": {
+   "ours-phase2": "2/5",
+   "ours": "2/5",
+   "mermaid": "2/5",
+   "d2": "3/5",
+   "excalidraw": "4/5"
+  },
+  "auth-order-lifecycle/external": {
+   "ours-phase2": "5/5",
+   "ours": "5/5",
+   "mermaid": "5/5",
+   "d2": "4/5",
+   "excalidraw": "5/5"
+  },
+  "auth-discount-rules/business": {
+   "ours-phase2": "5/5",
+   "ours": "5/5",
+   "mermaid": "5/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "auth-discount-rules/engineer": {
+   "ours-phase2": "3/5",
+   "ours": "4/5",
+   "mermaid": "5/5",
+   "d2": "4/5",
+   "excalidraw": "5/5"
+  },
+  "code-request-path/newcomer": {
+   "ours-phase2": "3/5",
+   "ours": "2/5",
+   "mermaid": "5/5",
+   "d2": "3/5",
+   "excalidraw": "3/5"
+  },
+  "code-class-model/newcomer": {
+   "ours-phase2": "0/5",
+   "ours": "0/5",
+   "mermaid": "5/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  },
+  "code-class-model/engineer": {
+   "ours-phase2": "0/5",
+   "ours": "0/5",
+   "mermaid": "4/5",
+   "d2": "4/5",
+   "excalidraw": "4/5"
+  },
+  "code-compose-stack/engineer": {
+   "ours-phase2": "4/5",
+   "ours": "3/5",
+   "mermaid": "5/5",
+   "d2": "3/5",
+   "excalidraw": "3/5"
+  },
+  "code-compose-stack/ops": {
+   "ours-phase2": "3/5",
+   "ours": "2/5",
+   "mermaid": "4/5",
+   "d2": "2/5",
+   "excalidraw": "2/5"
+  },
+  "data-edit-distance/learner": {
+   "ours-phase2": "3/5",
+   "ours": "4/5",
+   "mermaid": "4/5",
+   "d2": "4/5",
+   "excalidraw": "5/5"
+  },
+  "data-revenue-regions/exec": {
+   "ours-phase2": "4/5",
+   "ours": "4/5",
+   "mermaid": "4/5",
+   "d2": "4/5",
+   "excalidraw": "5/5"
+  },
+  "data-revenue-regions/business": {
+   "ours-phase2": "5/5",
+   "ours": "5/5",
+   "mermaid": "4/5",
+   "d2": "5/5",
+   "excalidraw": "5/5"
+  }
+ }
+}

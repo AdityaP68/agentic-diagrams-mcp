@@ -1,0 +1,48 @@
+---
+title: Checkout, with payment decline and timeout paths
+config:
+  theme: base
+  themeVariables: {fontSize: 14px}
+---
+sequenceDiagram
+  autonumber
+  actor S as Shopper (browser)
+  participant W as Web shop
+  participant G as API gateway
+  participant O as Order service
+  participant B as Event broker
+  participant P as Payment service
+  participant X as Payment provider
+  S->>W: click Pay
+  W->>G: POST order
+  G->>O: POST order
+  O->>O: save order PENDING
+  O-)B: publish order.created (async)
+  O-->>G: 202 + order id
+  G-->>W: 202 + order id
+  B-)P: order.created (async)
+  loop retry up to 2 times (backoff 1 s, then 4 s) on timeout
+    P->>X: charge (timeout 10 s)
+  end
+  alt provider approves
+    X-->>P: approved
+    P-)B: publish payment.captured (async)
+    B-)O: payment.captured
+    O->>O: mark PAID
+    loop shopper polls
+      W->>G: GET order status
+    end
+    W-->>S: show confirmation
+  else provider declines
+    X-->>P: declined
+    P-)B: publish payment.failed (async)
+    B-)O: payment.failed
+    O->>O: mark PAYMENT_FAILED
+    W-->>S: "Payment declined, try another card"
+  else no answer in 10 s after retries
+    Note over P,X: provider silent: first try, retry after 1 s, retry after 4 s
+    P-)B: publish payment.failed (reason: timeout) (async)
+    B-)O: payment.failed
+    O->>O: mark PAYMENT_FAILED
+    W-->>S: "Payment declined, try another card"
+  end

@@ -1,0 +1,29 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+title: "FreshCart depends on four outside partners for every order. Delivery is the riskiest." {
+  near: top-center
+  shape: text
+  style.font-size: 28
+  style.bold: true
+}
+shoppers: Shoppers {shape: person; style.font-size: 22}
+pickers: Store pickers {shape: person; style.font-size: 22}
+support: Support agents {shape: person; style.font-size: 22}
+fc: FreshCart\nonline grocery platform {
+  style.fill: "#1d4ed8"; style.font-color: white; style.font-size: 28; style.bold: true
+  width: 300; height: 200
+}
+pay: Payment provider\ncards and refunds {style.fill: "#fde68a"; style.font-size: 20}
+del: Delivery partner\nRISKIEST DEPENDENCY {style.fill: "#fca5a5"; style.stroke: "#b91c1c"; style.stroke-width: 5; style.font-size: 22; style.bold: true}
+loy: Loyalty program\npoints {style.fill: "#fde68a"; style.font-size: 20}
+inv: Store inventory system\nstock levels {style.fill: "#fde68a"; style.font-size: 20}
+notif: Notification service\nemail and push {style.fill: "#e5e7eb"; style.font-size: 20}
+shoppers -> fc: place and track orders {style.font-size: 18}
+pickers -> fc: pick lists and substitutions {style.font-size: 18}
+support -> fc: handle orders {style.font-size: 18}
+fc -> pay: charge and refund {style.font-size: 18}
+fc -> del: book slot, hand over order {style.font-size: 18; style.stroke: "#b91c1c"; style.stroke-width: 4}
+del -> fc: delivery status {style.font-size: 18; style.stroke: "#b91c1c"; style.stroke-width: 4}
+fc -> loy: award points {style.font-size: 18}
+inv -> fc: stock every 5 min {style.font-size: 18}
+fc -> notif: order updates {style.font-size: 18}

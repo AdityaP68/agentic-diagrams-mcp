@@ -1,0 +1,3 @@
+flowchart LR
+  A[Order API] -->|REST| B[(Orders DB)]
+  A -.->|event| C{{Broker}}

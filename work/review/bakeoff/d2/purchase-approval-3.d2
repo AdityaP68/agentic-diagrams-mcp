@@ -1,0 +1,45 @@
+vars: { d2-config: { layout-engine: dagre; theme-id: 0 } }
+# layout: dagre
+direction: down
+classes: {
+  R: {style.fill: "#bfdbfe"}
+  M: {style.fill: "#bbf7d0"}
+  F: {style.fill: "#fde68a"}
+  S: {style.fill: "#e9d5ff"}
+}
+legend: |md
+  **Who does it:** blue = requester, green = line manager, yellow = finance, purple = procurement system. Red = can fail / escalate.
+| {near: top-center}
+start: "Requester submits request\n(amount, supplier, cost centre)" {class: R; shape: oval}
+chk: "System checks cost-centre budget" {class: S}
+bud: "Over budget?" {shape: diamond; class: S}
+rev: "Requester revises or cancels\n(rework loop)" {class: R}
+amt: "Amount 5,000 EUR or more?" {shape: diamond; class: M}
+lm: "Line manager approves or rejects\nSLA 2 days: reminder; 5 days: escalate to manager's manager" {class: M; style.stroke: "#b91c1c"}
+d1: "Approved?" {shape: diamond; class: M}
+fin: "Finance approves or rejects\nSLA 2 days: reminder; 5 days: escalate" {class: F; style.stroke: "#b91c1c"}
+d2: "Approved?" {shape: diamond; class: F}
+po: "Procurement system creates purchase order" {class: S}
+manual: "Manual queue\n(creation failed)" {shape: queue; style.fill: "#fee2e2"; style.stroke: "#b91c1c"}
+send: "Sends PO to supplier" {class: S}
+ok: "END: purchase order sent" {shape: oval; class: S; style.stroke-width: 4}
+rej: "Requester notified" {class: R}
+no: "END: request rejected" {shape: oval; class: R; style.stroke-width: 4}
+cancel: "END: cancelled" {shape: oval; class: R; style.stroke-width: 4}
+start -> chk -> bud
+bud -> rev: yes
+rev -> chk: revise {style.stroke-dash: 4}
+rev -> cancel: cancel
+bud -> lm: no
+lm -> d1
+d1 -> rej: no
+d1 -> amt: yes
+amt -> po: "no (under 5,000)"
+amt -> fin: yes
+fin -> d2
+d2 -> rej: no
+d2 -> po: yes
+po -> send: ok
+po -> manual: fails {style.stroke: "#b91c1c"; style.stroke-dash: 4}
+send -> ok
+rej -> no

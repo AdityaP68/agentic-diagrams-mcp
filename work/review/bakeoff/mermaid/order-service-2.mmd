@@ -1,0 +1,46 @@
+---
+title: "Order platform: container view (solid = sync, dashed = async event; circled numbers = place-order flow)"
+config:
+  theme: base
+  themeVariables: {fontSize: 14px}
+  layout: elk
+---
+flowchart TB
+  classDef svc fill:#e3f0ff,stroke:#1f5fa8
+  classDef db fill:#fff7d6,stroke:#b58105
+  classDef ext fill:#eee,stroke:#777,stroke-dasharray:5 4
+  classDef bus fill:#e8f7e4,stroke:#2e7d32,stroke-width:2px
+  subgraph pub["PUBLIC ZONE"]
+    web["Web shop<br/>[React SPA]<br/>storefront and checkout"]:::svc
+  end
+  subgraph ext["EXTERNAL"]
+    idp["Identity provider<br/>[OpenID Connect]"]:::ext
+    pp["Payment provider"]:::ext
+  end
+  subgraph dmz["DMZ"]
+    gw["API gateway<br/>routing, auth"]:::svc
+  end
+  subgraph internal["INTERNAL NETWORK"]
+    ord["Order service<br/>[Spring Boot]<br/>owns orders"]:::svc
+    pay["Payment service<br/>[Spring Boot]<br/>captures payment"]:::svc
+    inv["Inventory service<br/>[Spring Boot]<br/>reserves stock"]:::svc
+    wf["Workflow engine<br/>[BPMN]<br/>order approval process"]:::svc
+    bus{{"Event broker<br/>[topics, guaranteed]"}}:::bus
+    odb[("Order DB<br/>PostgreSQL")]:::db
+    idb[("Inventory DB<br/>PostgreSQL")]:::db
+    wh[("Reporting warehouse")]:::db
+  end
+  web -- "1 HTTPS: place order" --> gw
+  web -. "login (OIDC)" .-> idp
+  gw -- "2 REST" --> ord
+  ord -- "REST: start process" --> wf
+  ord -. "3 order.created" .-> bus
+  bus -. "4 order.created" .-> inv
+  inv -. "5 stock.reserved or stock.failed" .-> bus
+  bus -. "stock.reserved" .-> pay
+  pay -- "6 charge (sync)" --> pp
+  pay -. "7 payment.captured / payment.failed" .-> bus
+  bus -. "payment.* , stock.failed" .-> ord
+  ord --- odb
+  inv --- idb
+  odb -- "nightly batch" --> wh

@@ -1,0 +1,25 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: right
+title: "Order statuses you will see (double border = final)" {near: top-center; shape: text; style.font-size: 24}
+pending: Pending
+paid: Paid
+failed: Payment failed
+picking: Picking
+ready: Ready
+out: Out for delivery
+delivered: Delivered {style.stroke-width: 5; style.fill: "#dcfce7"}
+cancelled: Cancelled {style.stroke-width: 5; style.fill: "#fee2e2"}
+refunded: Refunded {style.stroke-width: 5; style.fill: "#e0e7ff"}
+start: "" {shape: circle; width: 20; style.fill: black}
+start -> pending
+pending -> paid: payment captured
+pending -> failed: payment declined or timed out
+failed -> pending: shopper retries with another card (within 30 min)
+failed -> cancelled: 30 min without retry (system)
+paid -> picking: store starts picking
+picking -> ready: all items picked or substituted
+ready -> out: driver collects
+out -> delivered: driver confirms
+paid -> cancelled: shopper cancels (triggers refund)
+picking -> cancelled: shopper cancels (triggers refund)
+cancelled -> refunded: refund completed (only if payment was captured)

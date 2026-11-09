@@ -1,0 +1,23 @@
+vars: { d2-config: { layout-engine: elk; theme-id: 0 } }
+direction: down
+title: "Discount rules: first match wins" {near: top-center; shape: text; style.font-size: 24}
+r1: "1. Valid promo code?" {shape: diamond}
+r2: "2. First order?" {shape: diamond}
+r3: "3. Gold and basket >= 100 EUR?" {shape: diamond}
+r4: "4. Gold?" {shape: diamond}
+r5: "5. Silver and basket >= 100 EUR?" {shape: diamond}
+o1: "Promo discount only" {style.fill: "#dcfce7"}
+o2: "10%" {style.fill: "#dcfce7"}
+o3: "15%" {style.fill: "#dcfce7"}
+o4: "10%" {style.fill: "#dcfce7"}
+o5: "5%" {style.fill: "#dcfce7"}
+o6: "No discount" {style.fill: "#e5e7eb"}
+r1 -> o1: yes; r1 -> r2: no
+r2 -> o2: yes; r2 -> r3: no
+r3 -> o3: yes; r3 -> r4: no
+r4 -> o4: yes; r4 -> r5: no
+r5 -> o5: yes; r5 -> o6: no
+q: |md
+  **Finance asks:** can a gold first-time customer get 15%?
+  **No:** rule 2 matches first, so they get 10%.
+| {near: bottom-right}

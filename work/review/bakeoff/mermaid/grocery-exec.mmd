@@ -1,0 +1,30 @@
+---
+title: "Every FreshCart order depends on four outside partners; delivery is the riskiest"
+config:
+  theme: base
+  themeVariables: {fontSize: 16px, primaryColor: "#e8f1fb", lineColor: "#555"}
+---
+flowchart LR
+  classDef person fill:#fff3d6,stroke:#b58105,stroke-width:2px,color:#222
+  classDef core fill:#1f5fa8,stroke:#123b6b,color:#fff,stroke-width:2px,font-size:20px
+  classDef ext fill:#eee,stroke:#777,stroke-dasharray:5 4,color:#222
+  classDef risk fill:#fde0dc,stroke:#c0392b,stroke-width:3px,stroke-dasharray:5 4,color:#222
+  shopper(["Shoppers<br/>web and mobile"]):::person
+  picker(["Store pickers<br/>in-store handheld"]):::person
+  support(["Support agents<br/>back office"]):::person
+  fc["FreshCart<br/>online grocery platform"]:::core
+  pay["Payment provider"]:::ext
+  del["Delivery partner<br/>RISKIEST"]:::risk
+  loy["Loyalty program"]:::ext
+  inv["Store inventory system"]:::ext
+  note["Notification service<br/>email and push"]:::ext
+  shopper -- "place and track orders" --> fc
+  picker -- "report substitutions" --> fc
+  fc -- "pick lists" --> picker
+  support -- "handle customer cases" --> fc
+  fc == "charge and refund" ==> pay
+  fc == "book slots, hand over orders" ==> del
+  del == "delivery status" ==> fc
+  fc -- "award points" --> loy
+  inv -. "stock levels every 5 min" .-> fc
+  fc -- "order updates" --> note

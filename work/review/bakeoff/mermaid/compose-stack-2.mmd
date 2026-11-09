@@ -1,0 +1,27 @@
+---
+title: "petclinic microservices docker-compose: dependencies and published ports"
+config:
+  theme: base
+  layout: elk
+---
+flowchart LR
+  classDef infra fill:#e8f7e4,stroke:#2e7d32
+  classDef svc fill:#e3f0ff,stroke:#1f5fa8
+  classDef obs fill:#f2e8ff,stroke:#6a3fb5
+  classDef entry fill:#fff3d6,stroke:#b58105,stroke-width:3px
+  user((Client)) -- ":8080" --> gw
+  gw["api-gateway<br/>:8080"]:::entry
+  cfg["config-server<br/>:8888"]:::infra
+  disc["discovery-server<br/>:8761"]:::infra
+  cust["customers-service<br/>:8081"]:::svc
+  vis["visits-service<br/>:8082"]:::svc
+  vet["vets-service<br/>:8083"]:::svc
+  gen["genai-service<br/>:8084"]:::svc
+  adm["admin-server<br/>:9090"]:::svc
+  zip["tracing-server (zipkin)<br/>:9411"]:::obs
+  gra["grafana-server<br/>:3030 to 3000"]:::obs
+  pro["prometheus-server<br/>:9091 to 9090"]:::obs
+  disc ==> cfg
+  cust & vis & vet & gen & gw & adm ==> cfg
+  cust & vis & vet & gen & gw & adm ==> disc
+  leg["Arrow = depends_on (condition service_healthy). tracing, grafana and prometheus have no depends_on. No volumes or named networks declared."]

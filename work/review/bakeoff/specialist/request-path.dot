@@ -1,0 +1,140 @@
+digraph G {
+concentrate=true;
+splines="ortho";
+rankdir="LR";
+subgraph legend{
+    rank = min;
+    label = "legend";
+    Legend [shape=none, margin=0, label = <
+        <table cellspacing="0" cellpadding="0" border="1"><tr><td>Code2flow Legend</td></tr><tr><td>
+        <table cellspacing="0">
+        <tr><td>Regular function</td><td width="50px" bgcolor='#cccccc'></td></tr>
+        <tr><td>Trunk function (nothing calls this)</td><td bgcolor='#966F33'></td></tr>
+        <tr><td>Leaf function (this calls nothing else)</td><td bgcolor='#6db33f'></td></tr>
+        <tr><td>Function call</td><td><font color='black'>&#8594;</font></td></tr>
+        </table></td></tr></table>
+        >];
+}node_b1039a2b [label="869: _find_error_handler()" name="app::App._find_error_handler" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_bb2ee42e [label="894: trap_http_exception()" name="app::App.trap_http_exception" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_bec44981 [label="1079: async_to_sync()" name="app::Flask.async_to_sync" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_bc6eb497 [label="966: dispatch_request()" name="app::Flask.dispatch_request" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_e484686d [label="1065: ensure_sync()" name="app::Flask.ensure_sync" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_b913fcf8 [label="1021: finalize_request()" name="app::Flask.finalize_request" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_69365db8 [label="992: full_dispatch_request()" name="app::Flask.full_dispatch_request" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_b95bbe0d [label="897: handle_exception()" name="app::Flask.handle_exception" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_2a29d0d5 [label="830: handle_http_exception()" name="app::Flask.handle_http_exception" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_5f91e6ab [label="865: handle_user_exception()" name="app::Flask.handle_user_exception" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_7d3963c2 [label="950: log_exception()" name="app::Flask.log_exception" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_48dad1b8 [label="1053: make_default_options_response()" name="app::Flask.make_default_options_response" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_f2aef4ef [label="1224: make_response()" name="app::Flask.make_response" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_b73e1c3b [label="1366: preprocess_request()" name="app::Flask.preprocess_request" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_a9ded258 [label="1394: process_response()" name="app::Flask.process_response" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_bfb2cc84 [label="560: raise_routing_exception()" name="app::Flask.raise_routing_exception" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_08c0cfa4 [label="1501: request_context()" name="app::Flask.request_context" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_48a1eb19 [label="1566: wsgi_app()" name="app::Flask.wsgi_app" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_b315638d [label="381: _get_session()" name="ctx::AppContext._get_session" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_72463ec6 [label="340: from_environ()" name="ctx::AppContext.from_environ" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_7246cb1e [label="405: match_request()" name="ctx::AppContext.match_request" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_ffd1ccf6 [label="416: push()" name="ctx::AppContext.push" shape="rect" style="rounded,filled" fillcolor="#cccccc" ];
+node_907f4d95 [label="665: _get_exc_class_and_code()" name="scaffold::Scaffold._get_exc_class_and_code" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_724bbbc8 [label="150: make_null_session()" name="sessions::SessionInterface.make_null_session" shape="rect" style="rounded,filled" fillcolor="#6db33f" ];
+node_b1039a2b -> node_907f4d95 [color="#009E73" penwidth="2"];
+node_bc6eb497 -> node_e484686d [color="#CC79A7" penwidth="2"];
+node_bc6eb497 -> node_48dad1b8 [color="#CC79A7" penwidth="2"];
+node_bc6eb497 -> node_bfb2cc84 [color="#CC79A7" penwidth="2"];
+node_e484686d -> node_bec44981 [color="#0072B2" penwidth="2"];
+node_b913fcf8 -> node_f2aef4ef [color="#000000" penwidth="2"];
+node_b913fcf8 -> node_a9ded258 [color="#000000" penwidth="2"];
+node_69365db8 -> node_bc6eb497 [color="#000000" penwidth="2"];
+node_69365db8 -> node_b913fcf8 [color="#000000" penwidth="2"];
+node_69365db8 -> node_5f91e6ab [color="#000000" penwidth="2"];
+node_69365db8 -> node_b73e1c3b [color="#000000" penwidth="2"];
+node_b95bbe0d -> node_b1039a2b [color="#0072B2" penwidth="2"];
+node_b95bbe0d -> node_e484686d [color="#0072B2" penwidth="2"];
+node_b95bbe0d -> node_b913fcf8 [color="#0072B2" penwidth="2"];
+node_b95bbe0d -> node_7d3963c2 [color="#0072B2" penwidth="2"];
+node_2a29d0d5 -> node_b1039a2b [color="#0072B2" penwidth="2"];
+node_2a29d0d5 -> node_e484686d [color="#0072B2" penwidth="2"];
+node_5f91e6ab -> node_b1039a2b [color="#009E73" penwidth="2"];
+node_5f91e6ab -> node_bb2ee42e [color="#009E73" penwidth="2"];
+node_5f91e6ab -> node_e484686d [color="#009E73" penwidth="2"];
+node_5f91e6ab -> node_2a29d0d5 [color="#009E73" penwidth="2"];
+node_b73e1c3b -> node_e484686d [color="#009E73" penwidth="2"];
+node_a9ded258 -> node_e484686d [color="#000000" penwidth="2"];
+node_a9ded258 -> node_e484686d [color="#000000" penwidth="2"];
+node_a9ded258 -> node_b315638d [color="#000000" penwidth="2"];
+node_a9ded258 -> node_b315638d [color="#000000" penwidth="2"];
+node_08c0cfa4 -> node_72463ec6 [color="#F0E442" penwidth="2"];
+node_48a1eb19 -> node_69365db8 [color="#E69F00" penwidth="2"];
+node_48a1eb19 -> node_b95bbe0d [color="#E69F00" penwidth="2"];
+node_48a1eb19 -> node_08c0cfa4 [color="#E69F00" penwidth="2"];
+node_48a1eb19 -> node_ffd1ccf6 [color="#E69F00" penwidth="2"];
+node_b315638d -> node_724bbbc8 [color="#0072B2" penwidth="2"];
+node_ffd1ccf6 -> node_b315638d [color="#D55E00" penwidth="2"];
+node_ffd1ccf6 -> node_7246cb1e [color="#D55E00" penwidth="2"];
+subgraph cluster_9625d7d3 {
+    label="File: app";
+    name="app";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_5c7fd7df {
+        node_bfb2cc84 node_2a29d0d5 node_5f91e6ab node_b95bbe0d node_7d3963c2 node_bc6eb497 node_69365db8 node_b913fcf8 node_48dad1b8 node_e484686d node_bec44981 node_f2aef4ef node_b73e1c3b node_a9ded258 node_08c0cfa4 node_48a1eb19;
+        label="Class: Flask";
+        name="Flask";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+subgraph cluster_38ec6d7e {
+    label="File: app";
+    name="app";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_822ed132 {
+        node_b1039a2b node_bb2ee42e;
+        label="Class: App";
+        name="App";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+subgraph cluster_f2a811c1 {
+    label="File: ctx";
+    name="ctx";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_0f3a42f6 {
+        node_72463ec6 node_b315638d node_7246cb1e node_ffd1ccf6;
+        label="Class: AppContext";
+        name="AppContext";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+subgraph cluster_e0c8bac0 {
+    label="File: scaffold";
+    name="scaffold";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_cf6ad286 {
+        node_907f4d95;
+        label="Class: Scaffold";
+        name="Scaffold";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+subgraph cluster_fd710c22 {
+    label="File: sessions";
+    name="sessions";
+    style="filled";
+    graph[style=dotted];
+    subgraph cluster_e3bb6864 {
+        node_724bbbc8;
+        label="Class: SessionInterface";
+        name="SessionInterface";
+        style="filled";
+        graph[style=dotted];
+    };
+};
+}
