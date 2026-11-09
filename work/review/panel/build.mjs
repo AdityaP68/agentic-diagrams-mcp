@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Human panel kit (product review, research only): blind ranking items, one HTML file + pics/, key kept apart.
 // Usage: node work/review/panel/build.mjs   (needs macOS `sips` to cap picture size at 8000 px)
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -66,6 +67,18 @@ const out = items.map((it) => {
 });
 writeFileSync(join(here, 'key-DO-NOT-SEND.json'), JSON.stringify(key, null, 1) + '\n');
 writeFileSync(join(here, 'items.json'), JSON.stringify(out, null, 1) + '\n');
-const html = readFileSync(join(here, 'template.html'), 'utf8').replace('/*ITEMS*/[]', JSON.stringify(out));
+// The page must work wherever it is opened (a viewer pane renders it as a data: snapshot, so relative pics/ links
+// break): embed each picture as a JPEG data URI capped at 4000 px. The full-size PNGs stay in pics/ for zooming.
+const embedded = out.map((it) => ({
+  ...it,
+  pics: it.pics.map((p) => {
+    const tmp = join(tmpdir(), `panel-${it.id}-${p.letter}.jpg`);
+    execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '-Z', '4000', join(here, p.file), '--out', tmp], { stdio: 'ignore' });
+    const uri = 'data:image/jpeg;base64,' + readFileSync(tmp).toString('base64');
+    unlinkSync(tmp);
+    return { letter: p.letter, file: uri };
+  }),
+}));
+const html = readFileSync(join(here, 'template.html'), 'utf8').replace('/*ITEMS*/[]', JSON.stringify(embedded));
 writeFileSync(join(here, 'index.html'), html);
 console.log('items:', out.length);
