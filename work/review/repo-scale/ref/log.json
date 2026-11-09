@@ -1,0 +1,57 @@
+[
+ {
+  "repo": "nest",
+  "tool": "dependency-cruiser 16.10.4",
+  "command": "cd ~/trial-repos/review/nest && depcruise packages --no-config -T dot > nest/depcruise.dot  (retry: depcruise packages --no-config -T dot -x '(\\.spec\\.ts$|/test/|/node_modules/)' --collapse 3 > nest/depcruise-collapsed.dot)",
+  "calls": 3,
+  "retry": "First depcruise attempt (my own extra --ts-config flag) crashed with a tool error and wrote nothing; the plain default run then worked (1183 nodes, 3132 edges, 800 KB dot) but render.mjs failed to screenshot (SVG 3.7 MB, PNG capture error). The one readability retry: exclude *.spec.ts, /test/ and node_modules, and collapse to folder depth 3 (README-suggested options). The full-size SVG is kept as nest/depcruise.dot.svg.",
+  "final_png": "nest/depcruise-collapsed.dot.png",
+  "final_size": "4032x18722",
+  "nodes_in_dot": 190,
+  "notes": "Collapsed dot has 590 edges. Includes external packages and node built-ins as nodes (tool default). Readable? No: a very tall strip 4032x18722 that is also a hairball in the lower half (external deps column with long crossing edges); the packages/ clusters at the top (common, core, microservices...) are legible at full size but the dependency edges between them are not traceable."
+ },
+ {
+  "repo": "fastapi",
+  "tool": "pydeps 3.0.9",
+  "command": "cd ~/trial-repos/review/fastapi && pydeps fastapi --noshow --show-dot --no-output > fastapi/pydeps.dot",
+  "calls": 1,
+  "retry": "none",
+  "final_png": "fastapi/pydeps.dot.png",
+  "final_size": "4733x4683",
+  "nodes_in_dot": 45,
+  "notes": "136 edges. dot taken from stdout (--show-dot). Readable? Labels are legible and the shapes are square, but with 136 edges looping across the page it is a hairball (long crossing curves, arrow ends hard to follow)."
+ },
+ {
+  "repo": "flask",
+  "tool": "pydeps 3.0.9",
+  "command": "cd ~/trial-repos/flask && pydeps src/flask --noshow --show-dot --no-output > flask/pydeps.dot",
+  "calls": 1,
+  "retry": "none",
+  "final_png": "flask/pydeps.dot.png",
+  "final_size": "4192x4051",
+  "nodes_in_dot": 33,
+  "notes": "119 edges. pydeps default also pulls in click, jinja2, markupsafe nodes. Readable? Labels legible, 33 nodes, but dense: a hairball with many bidirectional edges (flask.app, sansio.app, wrappers, globals)."
+ },
+ {
+  "repo": "spring-petclinic-microservices",
+  "tool": "script over pom.xml (stdlib xml.etree), plain Graphviz",
+  "command": "python -I poms.py ~/trial-repos/review/spring-petclinic-microservices > poms.dot (script kept as poms.py)",
+  "calls": 1,
+  "retry": "none",
+  "final_png": "spring-petclinic-microservices/poms.dot.png",
+  "final_size": "5859x309",
+  "nodes_in_dot": 9,
+  "notes": "No target/ or .class files in the repo, so jdeps not usable (not built, no network). Script reads the root pom <modules> and each module pom: 8 modules + the aggregator parent; 0 inter-module <dependency> edges exist, so the graph is the 8 modules each with a dashed edge to their declared parent spring-petclinic-microservices. Readable? Every label is readable, but it is a flat strip (5859x309) and carries almost no structure (no service-to-service dependencies)."
+ },
+ {
+  "repo": "pagila",
+  "tool": "sqlglot 30.30.0 FK script + Graphviz",
+  "command": "python -I fk.py ~/trial-repos/review/pagila/pagila-schema.sql > pagila/fk.dot (script kept as fk.py)",
+  "calls": 2,
+  "retry": "none (the second call is a fix to my own script: first version deduplicated edges, giving 36 edges and a missing 'film' table node)",
+  "final_png": "pagila/fk.dot.png",
+  "final_size": "2019x8053",
+  "nodes_in_dot": 71,
+  "notes": "71 nodes, 37 FK edges (CREATE TABLE plus ALTER TABLE ADD CONSTRAINT FOREIGN KEY). sqlglot could not parse CREATE TABLE film (virtual generated column), so 'film' is added as a node from the edge endpoints only. 55 payment partitions drawn as they are (one monthly partition node each, 2022-01 to 2026-07: only the first six, 2022_01-06, have FK edges in the SQL). Readable? Readable but a strip (2019x8053): about 50 isolated partition boxes in a column above a small readable core of ~15 tables."
+ }
+]

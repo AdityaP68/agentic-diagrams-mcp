@@ -1,0 +1,154 @@
+{
+ "packages": {
+  "common": 203,
+  "core": 204,
+  "microservices": 144,
+  "platform-express": 25,
+  "platform-fastify": 41,
+  "platform-node": 32,
+  "platform-socket.io": 4,
+  "platform-ws": 4,
+  "testing": 13,
+  "websockets": 46
+ },
+ "edges": {
+  "core->common": {
+   "static_imports": 210,
+   "dynamic_imports": 0,
+   "files": 124
+  },
+  "core->microservices": {
+   "static_imports": 0,
+   "dynamic_imports": 3,
+   "files": 2
+  },
+  "core->platform-express": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  },
+  "core->websockets": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  },
+  "microservices->common": {
+   "static_imports": 68,
+   "dynamic_imports": 0,
+   "files": 51
+  },
+  "microservices->core": {
+   "static_imports": 27,
+   "dynamic_imports": 0,
+   "files": 22
+  },
+  "microservices->websockets": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  },
+  "platform-express->common": {
+   "static_imports": 16,
+   "dynamic_imports": 0,
+   "files": 11
+  },
+  "platform-express->core": {
+   "static_imports": 3,
+   "dynamic_imports": 0,
+   "files": 2
+  },
+  "platform-fastify->common": {
+   "static_imports": 19,
+   "dynamic_imports": 0,
+   "files": 16
+  },
+  "platform-fastify->core": {
+   "static_imports": 4,
+   "dynamic_imports": 0,
+   "files": 2
+  },
+  "platform-node->common": {
+   "static_imports": 14,
+   "dynamic_imports": 0,
+   "files": 10
+  },
+  "platform-node->core": {
+   "static_imports": 3,
+   "dynamic_imports": 0,
+   "files": 2
+  },
+  "platform-socket.io->common": {
+   "static_imports": 2,
+   "dynamic_imports": 0,
+   "files": 1
+  },
+  "platform-socket.io->websockets": {
+   "static_imports": 2,
+   "dynamic_imports": 0,
+   "files": 1
+  },
+  "platform-ws->common": {
+   "static_imports": 2,
+   "dynamic_imports": 0,
+   "files": 1
+  },
+  "platform-ws->websockets": {
+   "static_imports": 3,
+   "dynamic_imports": 0,
+   "files": 1
+  },
+  "testing->common": {
+   "static_imports": 9,
+   "dynamic_imports": 0,
+   "files": 7
+  },
+  "testing->core": {
+   "static_imports": 11,
+   "dynamic_imports": 0,
+   "files": 6
+  },
+  "testing->microservices": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  },
+  "testing->platform-express": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  },
+  "websockets->common": {
+   "static_imports": 25,
+   "dynamic_imports": 0,
+   "files": 16
+  },
+  "websockets->core": {
+   "static_imports": 15,
+   "dynamic_imports": 0,
+   "files": 11
+  },
+  "websockets->platform-socket.io": {
+   "static_imports": 0,
+   "dynamic_imports": 1,
+   "files": 1
+  }
+ },
+ "static_cycles": [],
+ "all_cycles": [
+  [
+   "core",
+   "microservices",
+   "platform-express",
+   "platform-socket.io",
+   "websockets"
+  ]
+ ],
+ "distinct_dependents_all": {
+  "common": 9,
+  "microservices": 2,
+  "platform-express": 2,
+  "websockets": 4,
+  "core": 6,
+  "platform-socket.io": 1
+ }
+}

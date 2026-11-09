@@ -1,0 +1,279 @@
+{
+ "statements_parsed": 389,
+ "create_table_total": 71,
+ "partition_tables": 55,
+ "partition_parent": [
+  "payment"
+ ],
+ "logical_tables": [
+  "actor",
+  "address",
+  "category",
+  "city",
+  "country",
+  "customer",
+  "film",
+  "film_actor",
+  "film_category",
+  "film_embedding",
+  "inventory",
+  "language",
+  "payment",
+  "rental",
+  "staff",
+  "store"
+ ],
+ "logical_table_count": 16,
+ "views": {
+  "actor_info": {
+   "materialized": false,
+   "reads": [
+    "actor",
+    "category",
+    "film",
+    "film_actor",
+    "film_category"
+   ]
+  },
+  "customer_list": {
+   "materialized": false,
+   "reads": [
+    "address",
+    "city",
+    "country",
+    "customer"
+   ]
+  },
+  "film_list": {
+   "materialized": false,
+   "reads": [
+    "actor",
+    "category",
+    "film",
+    "film_actor",
+    "film_category"
+   ]
+  },
+  "nicer_but_slower_film_list": {
+   "materialized": false,
+   "reads": [
+    "actor",
+    "category",
+    "film",
+    "film_actor",
+    "film_category"
+   ]
+  },
+  "rental_by_category": {
+   "materialized": true,
+   "reads": [
+    "category",
+    "film",
+    "film_category",
+    "inventory",
+    "payment",
+    "rental"
+   ],
+   "parsed_by": "text fallback"
+  },
+  "sales_by_film_category": {
+   "materialized": false,
+   "reads": [
+    "category",
+    "film",
+    "film_category",
+    "inventory",
+    "payment",
+    "rental"
+   ]
+  },
+  "sales_by_store": {
+   "materialized": false,
+   "reads": [
+    "address",
+    "city",
+    "country",
+    "inventory",
+    "payment",
+    "rental",
+    "staff",
+    "store"
+   ]
+  },
+  "staff_list": {
+   "materialized": false,
+   "reads": [
+    "address",
+    "city",
+    "country",
+    "staff"
+   ]
+  }
+ },
+ "foreign_keys_raw": 37,
+ "fk_edges_partitions_folded": {
+  "address->city": 1,
+  "city->country": 1,
+  "customer->address": 1,
+  "customer->store": 1,
+  "film->language": 2,
+  "film_actor->actor": 1,
+  "film_actor->film": 1,
+  "film_category->category": 1,
+  "film_category->film": 1,
+  "film_embedding->film": 1,
+  "inventory->film": 1,
+  "inventory->store": 1,
+  "payment->customer": 6,
+  "payment->rental": 6,
+  "payment->staff": 6,
+  "rental->customer": 1,
+  "rental->inventory": 1,
+  "rental->staff": 1,
+  "staff->address": 1,
+  "staff->store": 1,
+  "store->address": 1
+ },
+ "distinct_referencing_tables": {
+  "film": 4,
+  "address": 3,
+  "store": 3,
+  "customer": 2,
+  "staff": 2,
+  "actor": 1,
+  "category": 1,
+  "city": 1,
+  "country": 1,
+  "inventory": 1,
+  "language": 1,
+  "rental": 1
+ },
+ "columns": {
+  "actor": [
+   "actor_id",
+   "first_name",
+   "last_name",
+   "last_update"
+  ],
+  "address": [
+   "address_id",
+   "address",
+   "address2",
+   "district",
+   "city_id",
+   "postal_code",
+   "phone",
+   "last_update"
+  ],
+  "category": [
+   "category_id",
+   "name",
+   "last_update"
+  ],
+  "city": [
+   "city_id",
+   "city",
+   "country_id",
+   "last_update"
+  ],
+  "country": [
+   "country_id",
+   "country",
+   "last_update"
+  ],
+  "customer": [
+   "customer_id",
+   "store_id",
+   "first_name",
+   "last_name",
+   "email",
+   "address_id",
+   "activebool",
+   "create_date",
+   "last_update",
+   "active",
+   "uuid"
+  ],
+  "film": [
+   "film_id",
+   "title",
+   "description",
+   "release_year",
+   "language_id",
+   "original_language_id",
+   "rental_duration",
+   "rental_rate",
+   "length",
+   "replacement_cost",
+   "rating",
+   "last_update",
+   "special_features",
+   "fulltext",
+   "length_hours"
+  ],
+  "film_actor": [
+   "actor_id",
+   "film_id",
+   "last_update"
+  ],
+  "film_category": [
+   "film_id",
+   "category_id",
+   "last_update"
+  ],
+  "film_embedding": [
+   "film_id",
+   "embedding",
+   "last_update"
+  ],
+  "inventory": [
+   "inventory_id",
+   "film_id",
+   "store_id",
+   "last_update"
+  ],
+  "language": [
+   "language_id",
+   "name",
+   "last_update"
+  ],
+  "payment": [
+   "payment_id",
+   "customer_id",
+   "staff_id",
+   "rental_id",
+   "amount",
+   "payment_date",
+   "uuid"
+  ],
+  "rental": [
+   "rental_id",
+   "rental_date",
+   "inventory_id",
+   "customer_id",
+   "return_date",
+   "staff_id",
+   "last_update",
+   "uuid"
+  ],
+  "staff": [
+   "staff_id",
+   "first_name",
+   "last_name",
+   "address_id",
+   "email",
+   "store_id",
+   "active",
+   "username",
+   "password",
+   "last_update",
+   "picture"
+  ],
+  "store": [
+   "store_id",
+   "manager_staff_id",
+   "address_id",
+   "last_update"
+  ]
+ }
+}

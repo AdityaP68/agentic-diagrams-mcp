@@ -1,0 +1,71 @@
+[
+ {
+  "repo": "nest",
+  "notation": "Graphviz dot",
+  "calls": 9,
+  "attempts": [
+   "Mermaid with nested subgraphs and cluster-to-cluster edges: nodes pulled into the wrong clusters, unreadable",
+   "Graphviz dot with clusters: readable"
+  ],
+  "final_png": "nest/nest.png",
+  "final_size": "4302x2334",
+  "stopped": "readable after 2 renders",
+  "gap": "none against the budget; edges between adapters/features and common are summarized by one labeled edge rather than drawn individually",
+  "notes": "Did not read inner imports of microservices or websockets; did not trace which core files load platform-express lazily beyond nest-factory.ts; platform-node wiring (nothing imports it) found by grep, not confirmed in docs; sample/ and integration/ shown as one box; no per-package edge counts."
+ },
+ {
+  "repo": "fastapi",
+  "notation": "Mermaid (flowchart)",
+  "calls": 5,
+  "attempts": [
+   "Mermaid, flat graph of 8 grouped boxes plus external libs: 3549x3552, readable on the first render"
+  ],
+  "final_png": "fastapi/fastapi.png",
+  "final_size": "3549x3552",
+  "stopped": "readable after 1 render",
+  "gap": "a few long edges to starlette cross the picture",
+  "notes": "Grouped many small modules into one 'Small modules' box; per-file import counts not computed; import edges read from per-file import list, summarized by hand; did not read function bodies."
+ },
+ {
+  "repo": "flask",
+  "notation": "Mermaid (flowchart)",
+  "calls": 7,
+  "attempts": [
+   "Mermaid with 5 clusters and ~45 edges: 10228x3072, tangled",
+   "Mermaid with 7 grouped boxes and ~18 edges: 4790x3078, readable though library edges converge on the bottom row"
+  ],
+  "final_png": "flask/flask.png",
+  "final_size": "4790x3078",
+  "stopped": "readable after 2 renders",
+  "gap": "edges into the 5 third-party libs look chained in one row (layout artifact)",
+  "notes": "Did not separate TYPE_CHECKING-only imports from runtime imports; modules grouped (ctx/globals/wrappers/sessions as one box, services as one box) so per-module dependencies are not drawn; examples/ and tests/ shown as one dashed note."
+ },
+ {
+  "repo": "spring-petclinic-microservices",
+  "notation": "Graphviz dot",
+  "calls": 11,
+  "attempts": [
+   "dot with every register/config edge drawn: cluttered",
+   "dot with one cluster-to-cluster edge for registration/config: readable, 2355x2069"
+  ],
+  "final_png": "spring-petclinic-microservices/petclinic.png",
+  "final_size": "2355x2069",
+  "stopped": "readable after 2 renders (plus a re-render to fix an unverified 'Angular' label to 'web UI')",
+  "gap": "none on layout",
+  "notes": "Runtime edges read from gateway routes, client URLs and genai AIDataProvider; did not open each service's classes (controllers/repositories) beyond directory listings; no Maven module-to-module deps (poms only inherit the parent); Resilience4j circuit breaker mentioned only on the gateway; ports from docker-compose."
+ },
+ {
+  "repo": "pagila",
+  "notation": "Graphviz dot",
+  "calls": 9,
+  "attempts": [
+   "dot ER by cluster with a repo-files cluster: files cluster scrambled",
+   "dot with files as one note: readable but wide, 6461x1464"
+  ],
+  "final_png": "pagila/pagila.png",
+  "final_size": "6461x1464",
+  "stopped": "readable after 2 renders",
+  "gap": "very wide aspect ratio; view names and function lists are text only",
+  "notes": "Columns not drawn (table-level ER only); payment FKs read from one partition (assumed same on all 55); view-to-table dependencies from grep of FROM/JOIN, not parsed SQL; the 2 JSONB tables and the 2 temporal tables are described in text, not drawn as boxes."
+ }
+]

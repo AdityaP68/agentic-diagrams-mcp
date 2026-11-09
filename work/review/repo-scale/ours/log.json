@@ -1,0 +1,76 @@
+[
+ {
+  "repo": "nest",
+  "calls": 2,
+  "attempts": [
+   "analyze_imports packages render LR: 1068 files, 4046 edges, 1022x3997 hairball strip, unreadable",
+   "transform_graph (filter test/spec/d.ts, hide externals, collapse depth 1) render LR no cycle highlight: 10 packages, 24 edges, readable"
+  ],
+  "final_png": "nest/nest-2-graph-af2a2bc93ff7.png",
+  "final_size": "957x670",
+  "stopped": "clean",
+  "gap": "Analyzer rendered the whole repo by default into an unreadable strip; the render=true path did not auto-collapse (only 'big graphs are collapsed' when above a cap). Needed to know to run transform_graph collapse. Only packages/ analysed (sample/, integration/, tools/ not in the picture). Collapsed edges carry no counts on the picture.",
+  "notes": "Mutual arrows core<->microservices/websockets/platform-express show cycles."
+ },
+ {
+  "repo": "fastapi",
+  "calls": 6,
+  "attempts": [
+   "analyze_imports on fastapi/fastapi package dir render LR: absolute 'fastapi.x' imports were not resolved as local (fastapi shows as an external with 25 importers), many isolated files, strip 1049x2105: misleading",
+   "analyze_imports on repo root externals:false (no render): 1219 files incl tests/docs_src",
+   "transform_graph include fastapi/** collapse depth 2: 7 nodes but all in cycles, red, root files lumped into 'fastapi': readable but uninformative",
+   "transform_graph file level fastapi/**, excludeTypeOnly, no cycle highlight: 2400x1239 hairball",
+   "same plus drop leaf hubs/__init__ and reduce: readable, 719x434 but reduce hides direct edges",
+   "same without reduce: 789x493 readable (final)"
+  ],
+  "final_png": "fastapi/fastapi-6-graph-3b36c3af1216.png",
+  "final_size": "789x493",
+  "stopped": "clean",
+  "gap": "Analyzing the package folder itself does not resolve its own absolute imports (had to analyze the repo root and filter). No way to ask for 'top-level modules as nodes, packages as groups, leaf utility hubs folded'; collapse lumps root-level files into one box. I hand-picked exclusions (__init__, types, exceptions, logger, _compat, telemetry, middleware, utils, models, base) so the final picture is a trimmed view of the core flow, not the full structure; middleware, security internals and _compat are missing.",
+  "notes": "Final shows applications -> routing/docs/exception_handlers -> params/encoders/datastructures."
+ },
+ {
+  "repo": "flask",
+  "calls": 3,
+  "attempts": [
+   "analyze_imports src/flask render LR: 24 files but every edge red dotted cycle (type-only back imports) plus typing.py/externals, tangled",
+   "analyze_imports on repo root externals:false (no render)",
+   "transform_graph include src/**, excludeTypeOnly, hideUnresolved, no cycle highlight, LR: 1917x911, 24 files, readable though dense"
+  ],
+  "final_png": "flask/flask-3-graph-da11cce8687b.png",
+  "final_size": "1917x911",
+  "stopped": "clean",
+  "gap": "File-level only; the picture is dense with orthogonal long edges (about 190 edges) and has no layering story (app, sansio, json, ctx/globals/helpers). Needed the typeOnly filter to remove the red wall of cycles; a default that dims type-only edges would help. No role labels (what each file is for).",
+  "notes": "Barely readable for a newcomer to the architecture, fine for 'does A import B'."
+ },
+ {
+  "repo": "spring-petclinic-microservices",
+  "calls": 4,
+  "attempts": [
+   "analyze_imports whole repo render LR: 2400x2199, nested folder boxes src/main/java/org/springframework/... six levels deep, no edges between services",
+   "transform_graph (exclude tests, hide externals, collapse depth 1): 8 service boxes and 0 edges (services call each other by HTTP and config, not imports)",
+   "analyze_infra repo root, render png: compose services with depends_on plus 2 GitHub workflow groups: 556x914",
+   "analyze_infra kinds compose only: 556x553 readable (final)"
+  ],
+  "final_png": "spring-petclinic-microservices/pet-infra2-graph-fd6a8aac225c.png",
+  "final_size": "556x553",
+  "stopped": "clean",
+  "gap": "The import analyzer cannot show service-to-service dependencies (REST calls through the gateway, config/discovery clients). The picture comes from docker-compose depends_on only: it shows config-server and discovery-server as the hubs, but misses the api-gateway routing to customers/vets/visits and the Vue frontend inside the gateway. No picture combines code structure and deployment.",
+  "notes": "Uses analyze_infra, not the import graph."
+ },
+ {
+  "repo": "pagila",
+  "calls": 4,
+  "attempts": [
+   "analyze_schema render:true -> input error (render is an enum none/svg/png/both, not boolean); counted as one wasted call",
+   "analyze_schema render png LR: 71 tables, 60 of them monthly payment partitions, 2394x3055 tall strip",
+   "transform_graph exclude 'public.payment_p*': glob did not match because ids are 'table:public.*' (still 2284x3062)",
+   "transform_graph exclude 'table:public.payment_p*': 16 tables, 37-FK graph reduced, 1810x445 readable (final)"
+  ],
+  "final_png": "pagila/pagila-4-graph-1e7e47afb3f9.png",
+  "final_size": "1810x445",
+  "stopped": "clean",
+  "gap": "No automatic folding of partition tables into their parent (the partitions carry the FKs, so after dropping them public.payment shows with no edges to rental/customer/staff, which hides that payment depends on them). Views, functions and triggers are not in the graph. ER boxes do not show columns by default; the picture shows only table names and FK column labels. Had to discover the 'table:' id prefix from the IR file.",
+  "notes": ""
+ }
+]

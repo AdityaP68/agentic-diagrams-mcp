@@ -1,0 +1,7 @@
+{
+ "nest": "nest/nest.png",
+ "fastapi": "fastapi/fastapi.png",
+ "flask": "flask/flask.png",
+ "spring-petclinic-microservices": "spring-petclinic-microservices/petclinic.png",
+ "pagila": "pagila/pagila.png"
+}

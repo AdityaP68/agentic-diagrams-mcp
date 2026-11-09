@@ -1,0 +1,467 @@
+{
+ "answers": {
+  "Y": [
+   {
+    "set": "set-01",
+    "n": 1,
+    "answer": "common",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 2,
+    "answer": "(a) yes; (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 3,
+    "answer": "Yes, several pairs: core and platform-express; core and microservices; core and websockets; websockets and platform-socket.io",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 4,
+    "answer": "common, core, microservices, platform-express, platform-fastify, platform-node, platform-socket.io, platform-ws, testing, websockets",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 5,
+    "answer": "6 (testing, platform-fastify, platform-node, platform-express, microservices, websockets)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 1,
+    "answer": "datastructures.py",
+    "readable": "hard"
+   },
+   {
+    "set": "set-02",
+    "n": 2,
+    "answer": "(a) yes; (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 3,
+    "answer": "None",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 4,
+    "answer": "security and openapi",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 5,
+    "answer": "Under 15 (14 drawn: 12 files plus 2 folders), though the picture may leave out unconnected parts",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 1,
+    "answer": "globals.py (best guess)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 2,
+    "answer": "(a) yes, probably: a line from the top-level app.py runs to the app.py inside the sansio folder; (b) no: no line from the json folder reaches app.py",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 3,
+    "answer": "None identified, but cannot rule it out: the picture is too tangled to follow every line",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-03",
+    "n": 4,
+    "answer": "json and sansio",
+    "readable": "clear"
+   },
+   {
+    "set": "set-03",
+    "n": 5,
+    "answer": "15 to 24 (about 18 single files plus 2 folders, 20 in all)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 1,
+    "answer": "config-server (7 arrows in; discovery-server gets 6)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 2,
+    "answer": "No arrow drawn for either (a) or (b). The picture only shows dependencies on discovery-server and config-server, so it cannot confirm real request traffic",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 3,
+    "answer": "None shown",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 4,
+    "answer": "admin-server, customers-service, visits-service, vets-service, genai-service, api-gateway, discovery-server, config-server, grafana-server, prometheus-server, tracing-server",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 5,
+    "answer": "cannot tell from the picture (none are drawn)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 1,
+    "answer": "film (4 arrows in: inventory, film_embedding, film_actor, film_category; store and address get 3 each)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 2,
+    "answer": "(a) yes; (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 3,
+    "answer": "None",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 4,
+    "answer": "film_actor (film to actor) and film_category (film to category)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 5,
+    "answer": "16 (payment, rental, staff, customer, inventory, store, film_embedding, film, film_actor, film_category, actor, category, address, city, country, language)",
+    "readable": "clear"
+   }
+  ],
+  "W": [
+   {
+    "set": "set-01",
+    "n": 1,
+    "answer": "common (@nestjs/common). Of the others, core is the next most imported.",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 2,
+    "answer": "(a) yes; (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 3,
+    "answer": "Yes, in the sense of load on demand: core and platform-express (platform-express imports core, core loads it on demand via a dashed arrow); likewise core and microservices (dashed 'loads on demand'). Not a hard static pair for both.",
+    "readable": "hard"
+   },
+   {
+    "set": "set-01",
+    "n": 4,
+    "answer": "common, core, platform-express, platform-fastify, platform-node, platform-ws, platform-socket.io, websockets, testing, microservices (10)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-01",
+    "n": 5,
+    "answer": "6: platform-express, platform-fastify, platform-node, websockets, testing, microservices (platform-ws and platform-socket.io point at websockets, not core)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 1,
+    "answer": "_compat/ (arrows from dependencies, param_functions and openapi, three of them). Outside the package, starlette is imported by more parts, but it is not part of fastapi.",
+    "readable": "hard"
+   },
+   {
+    "set": "set-02",
+    "n": 2,
+    "answer": "(a) yes; (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 3,
+    "answer": "none that I can see clearly (openapi/ points up to dependencies/ and nothing clearly goes back)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-02",
+    "n": 4,
+    "answer": "dependencies/, security/, openapi/, _compat/, plus middleware/ and telemetry/ (listed inside the 'Small modules' box)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-02",
+    "n": 5,
+    "answer": "15 to 24 (about 18: applications, routing, dependencies, security, openapi, _compat, param_functions, params, plus encoders, exceptions, responses, sse, datastructures, background, concurrency, middleware, telemetry, cli)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 1,
+    "answer": "cannot tell from the picture: several grouped boxes (services, per-request state, helpers.py, scaffold.py) each appear to get about two arrows, and tangled lines make a reliable count impossible",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-03",
+    "n": 2,
+    "answer": "(a) yes (app.py extends sansio/app.py); (b) no (json/ sits in the services box, no arrow from it to app)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 3,
+    "answer": "none visible",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 4,
+    "answer": "sansio/ and json/ (json/ shown inside the services box)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-03",
+    "n": 5,
+    "answer": "15 to 24 (about 17: __init__, cli, app, blueprints, sansio, templating, json, config, logging, signals, testing, views, ctx, globals, wrappers, sessions, helpers)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 1,
+    "answer": "customers-service among the business services (called by api-gateway and genai-service). The platform servers (config-server, discovery-server) are the targets of registration from every service, but that is start-up, not runtime calls.",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 2,
+    "answer": "(a) yes (/api/vet/**); (b) no",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 3,
+    "answer": "none",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 4,
+    "answer": "api-gateway, customers-service, visits-service, vets-service, genai-service, config-server, discovery-server, admin-server (8 modules); docker-only extras prometheus, grafana, zipkin",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 5,
+    "answer": "4: customers-service, vets-service, genai-service, visits-service",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 1,
+    "answer": "film (about 4 arrows: film_category, film_embedding, film_actor, inventory); address and store each get about 3",
+    "readable": "hard"
+   },
+   {
+    "set": "set-05",
+    "n": 2,
+    "answer": "(a) yes; (b) no (only film_actor points at actor and at film)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 3,
+    "answer": "none",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 4,
+    "answer": "film_actor (film to actor) and film_category (film to category)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 5,
+    "answer": "16 (payment, rental, inventory, customer, staff, store, address, city, country, film_category, category, film_embedding, film, film_actor, actor, language)",
+    "readable": "clear"
+   }
+  ],
+  "X": [
+   {
+    "set": "set-01",
+    "n": 1,
+    "answer": "cannot tell from the picture (weak hint only: the heaviest bundle of arrows lands on the @nestjs/common node, which would suggest common)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-01",
+    "n": 2,
+    "answer": "cannot tell from the picture for both (a) and (b)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-01",
+    "n": 3,
+    "answer": "cannot tell from the picture: no pair of packages can be traced as importing each other",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-01",
+    "n": 4,
+    "answer": "common, platform-express, testing, core, microservices, platform-socket.io, platform-ws, websockets, platform-node, platform-fastify (10 boxes)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-01",
+    "n": 5,
+    "answer": "cannot tell from the picture (too tangled to count)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-02",
+    "n": 1,
+    "answer": "cannot tell from the picture (arrow directions are not labelled and the web of lines is too tangled; routing, utils and openapi.utils look busy but that is not a count)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-02",
+    "n": 2,
+    "answer": "cannot tell from the picture for both (a) and (b)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-02",
+    "n": 3,
+    "answer": "Yes: routing and utils (a double-headed arrow between fastapi.routing and fastapi.utils). Possibly others, not traceable.",
+    "readable": "hard"
+   },
+   {
+    "set": "set-02",
+    "n": 4,
+    "answer": "security, telemetry, openapi, _compat, dependencies, middleware (each has child modules named fastapi.<folder>.<x> in the picture, e.g. security.base, telemetry._api, openapi.models, _compat.v2, dependencies.utils, middleware.asyncexitstack)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-02",
+    "n": 5,
+    "answer": "25 to 35 (about 25 distinct top-level names counted: datastructures, openapi, params, _compat, param_functions, types, exceptions, cli, __main__, logger, security, concurrency, telemetry, background, dependencies, encoders, routing, sse, responses, utils, websockets, exception_handlers, middleware, applications, requests; at the low edge of the band)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 1,
+    "answer": "cannot tell from the picture (arrows too tangled; direction not labelled)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-03",
+    "n": 2,
+    "answer": "cannot tell from the picture for both (a) and (b)",
+    "readable": "unreadable"
+   },
+   {
+    "set": "set-03",
+    "n": 3,
+    "answer": "Yes, at least one pair is drawn with arrowheads at both ends: flask.app and flask.testing (others also: sansio.app/templating, wrappers/debughelpers). The picture does not distinguish import-time from deferred imports, so the 'at import time' part cannot be confirmed.",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 4,
+    "answer": "sansio (holds sansio.app, sansio.scaffold, sansio.blueprints) and json (holds json.provider, json.tag)",
+    "readable": "hard"
+   },
+   {
+    "set": "set-03",
+    "n": 5,
+    "answer": "15 to 24 (about 19: typing, sansio, signals, app, cli, __main__, testing, templating, json, config, blueprints, debughelpers, wrappers, sessions, globals, helpers, views, logging, ctx; click, jinja2 and markupsafe are outside nodes)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 1,
+    "answer": "cannot tell from the picture (the picture shows only that each module points to the parent spring-petclinic-microservices; no service-to-service links)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 2,
+    "answer": "cannot tell from the picture for both (a) and (b)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 3,
+    "answer": "none shown (no service-to-service edges at all, so no loops can be seen)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 4,
+    "answer": "admin-server, api-gateway, config-server, customers-service, discovery-server, genai-service, vets-service, visits-service (all prefixed spring-petclinic-), plus the parent spring-petclinic-microservices",
+    "readable": "clear"
+   },
+   {
+    "set": "set-04",
+    "n": 5,
+    "answer": "cannot tell from the picture (no request edges from api-gateway are drawn)",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 1,
+    "answer": "customer or staff, about tied (each receives arrows from rental and from the six payment_p2022_01 to _06 tables); exact tie-break cannot be read in the tangle. Next is address with 3 (store, customer, staff).",
+    "readable": "hard"
+   },
+   {
+    "set": "set-05",
+    "n": 2,
+    "answer": "(a) yes: rental has an arrow to inventory. (b) no: film has arrows only to language; actor is reached via film_actor, not from film directly.",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 3,
+    "answer": "none: all arrows flow in one direction, left to right, with no cycles visible",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 4,
+    "answer": "film_actor (film to actor) and film_category (film to category); film_embedding links only to film",
+    "readable": "clear"
+   },
+   {
+    "set": "set-05",
+    "n": 5,
+    "answer": "16 (15 named tables: actor, film_actor, film_embedding, film, language, film_category, category, inventory, store, rental, customer, staff, address, city, country; plus payment counted as one with its monthly partitions payment_p2022_01 to payment_p2026_07)",
+    "readable": "clear"
+   }
+  ]
+ },
+ "set_to_repo": {
+  "set-01": "nest",
+  "set-02": "fastapi",
+  "set-03": "flask",
+  "set-04": "spring-petclinic-microservices",
+  "set-05": "pagila"
+ }
+}

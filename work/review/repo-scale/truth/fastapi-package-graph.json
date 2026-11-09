@@ -1,0 +1,622 @@
+{
+ "package": "fastapi",
+ "parts": {
+  "__main__": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.__main__"
+   ]
+  },
+  "__root__": {
+   "modules": 1,
+   "module_names": [
+    "fastapi"
+   ]
+  },
+  "_compat": {
+   "modules": 3,
+   "module_names": [
+    "fastapi._compat",
+    "fastapi._compat.shared",
+    "fastapi._compat.v2"
+   ]
+  },
+  "applications": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.applications"
+   ]
+  },
+  "background": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.background"
+   ]
+  },
+  "cli": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.cli"
+   ]
+  },
+  "concurrency": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.concurrency"
+   ]
+  },
+  "datastructures": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.datastructures"
+   ]
+  },
+  "dependencies": {
+   "modules": 3,
+   "module_names": [
+    "fastapi.dependencies",
+    "fastapi.dependencies.models",
+    "fastapi.dependencies.utils"
+   ]
+  },
+  "encoders": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.encoders"
+   ]
+  },
+  "exception_handlers": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.exception_handlers"
+   ]
+  },
+  "exceptions": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.exceptions"
+   ]
+  },
+  "logger": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.logger"
+   ]
+  },
+  "middleware": {
+   "modules": 7,
+   "module_names": [
+    "fastapi.middleware",
+    "fastapi.middleware.asyncexitstack",
+    "fastapi.middleware.cors",
+    "fastapi.middleware.gzip",
+    "fastapi.middleware.httpsredirect",
+    "fastapi.middleware.trustedhost",
+    "fastapi.middleware.wsgi"
+   ]
+  },
+  "openapi": {
+   "modules": 5,
+   "module_names": [
+    "fastapi.openapi",
+    "fastapi.openapi.constants",
+    "fastapi.openapi.docs",
+    "fastapi.openapi.models",
+    "fastapi.openapi.utils"
+   ]
+  },
+  "param_functions": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.param_functions"
+   ]
+  },
+  "params": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.params"
+   ]
+  },
+  "requests": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.requests"
+   ]
+  },
+  "responses": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.responses"
+   ]
+  },
+  "routing": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.routing"
+   ]
+  },
+  "security": {
+   "modules": 7,
+   "module_names": [
+    "fastapi.security",
+    "fastapi.security.api_key",
+    "fastapi.security.base",
+    "fastapi.security.http",
+    "fastapi.security.oauth2",
+    "fastapi.security.open_id_connect_url",
+    "fastapi.security.utils"
+   ]
+  },
+  "sse": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.sse"
+   ]
+  },
+  "staticfiles": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.staticfiles"
+   ]
+  },
+  "telemetry": {
+   "modules": 4,
+   "module_names": [
+    "fastapi.telemetry",
+    "fastapi.telemetry._api",
+    "fastapi.telemetry._asgi",
+    "fastapi.telemetry._runtime"
+   ]
+  },
+  "templating": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.templating"
+   ]
+  },
+  "testclient": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.testclient"
+   ]
+  },
+  "types": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.types"
+   ]
+  },
+  "utils": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.utils"
+   ]
+  },
+  "websockets": {
+   "modules": 1,
+   "module_names": [
+    "fastapi.websockets"
+   ]
+  }
+ },
+ "edges": {
+  "__main__->cli": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->applications": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->background": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->exceptions": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "__root__->param_functions": {
+   "imports": 9,
+   "importer_modules": 1
+  },
+  "__root__->requests": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->responses": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->routing": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->websockets": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "_compat->openapi": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "_compat->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "_compat->types": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "applications->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->exception_handlers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->middleware": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->openapi": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "applications->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->routing": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->telemetry": {
+   "imports": 3,
+   "importer_modules": 1
+  },
+  "applications->types": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "applications->utils": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "background->telemetry": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "datastructures->_compat": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->_compat": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "dependencies->background": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->concurrency": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->logger": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "dependencies->security": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "dependencies->types": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "dependencies->utils": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "encoders->_compat": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "encoders->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "encoders->types": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "exception_handlers->encoders": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "exception_handlers->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "exception_handlers->utils": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "exception_handlers->websockets": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->_compat": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "openapi->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->dependencies": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "openapi->encoders": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "openapi->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->logger": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->responses": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->routing": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->sse": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->types": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "openapi->utils": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "param_functions->_compat": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "param_functions->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "param_functions->openapi": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "param_functions->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "params->_compat": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "params->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "params->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "params->openapi": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "responses->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "responses->sse": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->_compat": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->dependencies": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "routing->encoders": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->params": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->sse": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->telemetry": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->types": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "routing->utils": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "security->exceptions": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "security->openapi": {
+   "imports": 7,
+   "importer_modules": 5
+  },
+  "security->param_functions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "telemetry->exceptions": {
+   "imports": 2,
+   "importer_modules": 2
+  },
+  "telemetry->logger": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "utils->_compat": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "utils->datastructures": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "utils->exceptions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "utils->routing": {
+   "imports": 1,
+   "importer_modules": 1
+  }
+ },
+ "cycles": [
+  [
+   "_compat",
+   "datastructures",
+   "dependencies",
+   "encoders",
+   "openapi",
+   "param_functions",
+   "params",
+   "routing",
+   "security",
+   "utils"
+  ]
+ ],
+ "distinct_importers": {
+  "_compat": 8,
+  "applications": 1,
+  "background": 2,
+  "cli": 1,
+  "concurrency": 1,
+  "datastructures": 7,
+  "dependencies": 2,
+  "encoders": 3,
+  "exception_handlers": 1,
+  "exceptions": 12,
+  "logger": 3,
+  "middleware": 1,
+  "openapi": 5,
+  "param_functions": 2,
+  "params": 6,
+  "requests": 1,
+  "responses": 2,
+  "routing": 4,
+  "security": 1,
+  "sse": 3,
+  "telemetry": 3,
+  "types": 6,
+  "utils": 5,
+  "websockets": 2
+ },
+ "external_imports_by_top_package": {
+  "annotated_doc": 14,
+  "annotationlib": 1,
+  "anyio": 3,
+  "asyncio": 1,
+  "atexit": 1,
+  "base64": 1,
+  "binascii": 1,
+  "collections": 18,
+  "contextlib": 6,
+  "contextvars": 1,
+  "copy": 4,
+  "dataclasses": 9,
+  "datetime": 1,
+  "decimal": 1,
+  "email": 1,
+  "email_validator": 1,
+  "enum": 7,
+  "errno": 1,
+  "fastapi_cli": 1,
+  "functools": 4,
+  "http": 1,
+  "importlib": 1,
+  "inspect": 4,
+  "ipaddress": 1,
+  "json": 2,
+  "logging": 1,
+  "math": 1,
+  "multipart": 1,
+  "opentelemetry": 3,
+  "os": 4,
+  "pathlib": 1,
+  "pydantic": 13,
+  "pydantic_core": 3,
+  "pydantic_extra_types": 1,
+  "python_multipart": 1,
+  "re": 5,
+  "starlette": 33,
+  "stat": 1,
+  "sys": 2,
+  "threading": 2,
+  "time": 2,
+  "types": 4,
+  "typing": 27,
+  "typing_extensions": 8,
+  "typing_inspection": 1,
+  "urllib": 2,
+  "uuid": 1,
+  "warnings": 7
+ }
+}

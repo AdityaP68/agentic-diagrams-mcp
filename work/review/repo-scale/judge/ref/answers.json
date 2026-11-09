@@ -1,0 +1,177 @@
+[
+ {
+  "set": "set-01",
+  "n": 1,
+  "answer": "cannot tell from the picture (weak hint only: the heaviest bundle of arrows lands on the @nestjs/common node, which would suggest common)",
+  "basis": "File-level graph; cross-package lines are hundreds of overlapping curves that cannot be traced to a source package",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-01",
+  "n": 2,
+  "answer": "cannot tell from the picture for both (a) and (b)",
+  "basis": "Lines leaving the platform-express and common boxes run as long thick bundles down the page and cannot be followed to a target package",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-01",
+  "n": 3,
+  "answer": "cannot tell from the picture: no pair of packages can be traced as importing each other",
+  "basis": "Edges between packages are tangled and mostly unlabelled by package; only file-level edges inside a box are readable",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-01",
+  "n": 4,
+  "answer": "common, platform-express, testing, core, microservices, platform-socket.io, platform-ws, websockets, platform-node, platform-fastify (10 boxes)",
+  "basis": "Titled grouping boxes inside the outer 'packages' box, read after zooming",
+  "readable": "hard"
+ },
+ {
+  "set": "set-01",
+  "n": 5,
+  "answer": "cannot tell from the picture (too tangled to count)",
+  "basis": "Cross-package edges into core cannot be separated from the rest of the bundle",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-02",
+  "n": 1,
+  "answer": "cannot tell from the picture (arrow directions are not labelled and the web of lines is too tangled; routing, utils and openapi.utils look busy but that is not a count)",
+  "basis": "No legend for arrow direction; many crossing curves",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-02",
+  "n": 2,
+  "answer": "cannot tell from the picture for both (a) and (b)",
+  "basis": "Could not trace any single line between applications and routing; arrow direction meaning not stated",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-02",
+  "n": 3,
+  "answer": "Yes: routing and utils (a double-headed arrow between fastapi.routing and fastapi.utils). Possibly others, not traceable.",
+  "basis": "Zoomed: arrowheads at both ends of the line between fastapi.routing and fastapi.utils",
+  "readable": "hard"
+ },
+ {
+  "set": "set-02",
+  "n": 4,
+  "answer": "security, telemetry, openapi, _compat, dependencies, middleware (each has child modules named fastapi.<folder>.<x> in the picture, e.g. security.base, telemetry._api, openapi.models, _compat.v2, dependencies.utils, middleware.asyncexitstack)",
+  "basis": "Dotted node names show nesting; no legend marks folders explicitly, so this is inferred from names",
+  "readable": "hard"
+ },
+ {
+  "set": "set-02",
+  "n": 5,
+  "answer": "25 to 35 (about 25 distinct top-level names counted: datastructures, openapi, params, _compat, param_functions, types, exceptions, cli, __main__, logger, security, concurrency, telemetry, background, dependencies, encoders, routing, sse, responses, utils, websockets, exception_handlers, middleware, applications, requests; at the low edge of the band)",
+  "basis": "Counted node names with one dot level below the root node 'fastapi'",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 1,
+  "answer": "cannot tell from the picture (arrows too tangled; direction not labelled)",
+  "basis": "Dense web with many double-headed arrows; no legend for direction",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-03",
+  "n": 2,
+  "answer": "cannot tell from the picture for both (a) and (b)",
+  "basis": "Could not trace a single line between app and sansio nodes or json nodes and app; arrow direction meaning not stated",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-03",
+  "n": 3,
+  "answer": "Yes, at least one pair is drawn with arrowheads at both ends: flask.app and flask.testing (others also: sansio.app/templating, wrappers/debughelpers). The picture does not distinguish import-time from deferred imports, so the 'at import time' part cannot be confirmed.",
+  "basis": "Double-headed arrows between those boxes; no line style for import-time vs other",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 4,
+  "answer": "sansio (holds sansio.app, sansio.scaffold, sansio.blueprints) and json (holds json.provider, json.tag)",
+  "basis": "Dotted node names show children; folders not explicitly marked, inferred from names",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 5,
+  "answer": "15 to 24 (about 19: typing, sansio, signals, app, cli, __main__, testing, templating, json, config, blueprints, debughelpers, wrappers, sessions, globals, helpers, views, logging, ctx; click, jinja2 and markupsafe are outside nodes)",
+  "basis": "Counted flask.<name> nodes one level below the root",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 1,
+  "answer": "cannot tell from the picture (the picture shows only that each module points to the parent spring-petclinic-microservices; no service-to-service links)",
+  "basis": "Single fan-in to the parent box; no calls between services drawn",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 2,
+  "answer": "cannot tell from the picture for both (a) and (b)",
+  "basis": "No edges between services are drawn",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 3,
+  "answer": "none shown (no service-to-service edges at all, so no loops can be seen)",
+  "basis": "Only dashed arrows from each module to the parent",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 4,
+  "answer": "admin-server, api-gateway, config-server, customers-service, discovery-server, genai-service, vets-service, visits-service (all prefixed spring-petclinic-), plus the parent spring-petclinic-microservices",
+  "basis": "Eight top-row boxes with names, one parent box below",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 5,
+  "answer": "cannot tell from the picture (no request edges from api-gateway are drawn)",
+  "basis": "Only an edge to the parent box",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 1,
+  "answer": "customer or staff, about tied (each receives arrows from rental and from the six payment_p2022_01 to _06 tables); exact tie-break cannot be read in the tangle. Next is address with 3 (store, customer, staff).",
+  "basis": "Arrow heads counted at customer and staff after zooming; arrows seem to point from the referencing table to the referenced table",
+  "readable": "hard"
+ },
+ {
+  "set": "set-05",
+  "n": 2,
+  "answer": "(a) yes: rental has an arrow to inventory. (b) no: film has arrows only to language; actor is reached via film_actor, not from film directly.",
+  "basis": "Zoomed bottom-right region; arrows read as table to referenced table",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 3,
+  "answer": "none: all arrows flow in one direction, left to right, with no cycles visible",
+  "basis": "Layout of the connected tables",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 4,
+  "answer": "film_actor (film to actor) and film_category (film to category); film_embedding links only to film",
+  "basis": "film_actor has arrows to actor and film; film_category to category and film",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 5,
+  "answer": "16 (15 named tables: actor, film_actor, film_embedding, film, language, film_category, category, inventory, store, rental, customer, staff, address, city, country; plus payment counted as one with its monthly partitions payment_p2022_01 to payment_p2026_07)",
+  "basis": "Counted boxes in the bottom cluster; the long column is the monthly payment tables",
+  "readable": "clear"
+ }
+]

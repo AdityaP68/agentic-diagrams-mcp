@@ -1,0 +1,177 @@
+[
+ {
+  "set": "set-01",
+  "n": 1,
+  "answer": "common",
+  "basis": "Arrowheads from all 9 other packages converge on the common box; no arrows leave it.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-01",
+  "n": 2,
+  "answer": "(a) yes; (b) no",
+  "basis": "platform-express has an arrow into core (core and platform-express have arrows both ways); common has only incoming arrows.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-01",
+  "n": 3,
+  "answer": "Yes, several pairs: core and platform-express; core and microservices; core and websockets; websockets and platform-socket.io",
+  "basis": "Zoomed in: each of these pairs has two arrows with heads at both ends.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-01",
+  "n": 4,
+  "answer": "common, core, microservices, platform-express, platform-fastify, platform-node, platform-socket.io, platform-ws, testing, websockets",
+  "basis": "The ten boxes in the picture.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-01",
+  "n": 5,
+  "answer": "6 (testing, platform-fastify, platform-node, platform-express, microservices, websockets)",
+  "basis": "Counted arrowheads landing on the core box after zooming.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-02",
+  "n": 1,
+  "answer": "datastructures.py",
+  "basis": "Four arrows land on it (param_functions, applications, params, routing); encoders and params get 3 each.",
+  "readable": "hard"
+ },
+ {
+  "set": "set-02",
+  "n": 2,
+  "answer": "(a) yes; (b) no",
+  "basis": "Arrow from applications.py to routing.py, none back.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-02",
+  "n": 3,
+  "answer": "None",
+  "basis": "All arrows point one way left to right; no pair has arrowheads at both ends.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-02",
+  "n": 4,
+  "answer": "security and openapi",
+  "basis": "The two labelled boxes grouping oauth2.py and docs.py. The picture shows only one file inside each.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-02",
+  "n": 5,
+  "answer": "Under 15 (14 drawn: 12 files plus 2 folders), though the picture may leave out unconnected parts",
+  "basis": "Counted the boxes inside the fastapi frame.",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 1,
+  "answer": "globals.py (best guess)",
+  "basis": "Largest bundle of arrowheads (about 16 lines) lands on globals.py, ahead of helpers.py (about 12); lines too dense to count exactly.",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 2,
+  "answer": "(a) yes, probably: a line from the top-level app.py runs to the app.py inside the sansio folder; (b) no: no line from the json folder reaches app.py",
+  "basis": "Traced a line from the app.py bundle at bottom left up to the sansio app.py; json lines only go to globals/provider. Many lines overlap, so (a) is not certain.",
+  "readable": "hard"
+ },
+ {
+  "set": "set-03",
+  "n": 3,
+  "answer": "None identified, but cannot rule it out: the picture is too tangled to follow every line",
+  "basis": "Most lines look one-directional, but overlapping bundles hide arrowhead ends.",
+  "readable": "unreadable"
+ },
+ {
+  "set": "set-03",
+  "n": 4,
+  "answer": "json and sansio",
+  "basis": "Two labelled boxes inside the flask frame, holding 3 files each.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-03",
+  "n": 5,
+  "answer": "15 to 24 (about 18 single files plus 2 folders, 20 in all)",
+  "basis": "Counted boxes directly inside flask, with json and sansio each as one.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 1,
+  "answer": "config-server (7 arrows in; discovery-server gets 6)",
+  "basis": "All six services and discovery-server have arrows into config-server; the six services also point to discovery-server.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 2,
+  "answer": "No arrow drawn for either (a) or (b). The picture only shows dependencies on discovery-server and config-server, so it cannot confirm real request traffic",
+  "basis": "No arrow between api-gateway and vets-service or between customers-service and visits-service.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 3,
+  "answer": "None shown",
+  "basis": "Every arrow points toward discovery-server or config-server, none come back.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 4,
+  "answer": "admin-server, customers-service, visits-service, vets-service, genai-service, api-gateway, discovery-server, config-server, grafana-server, prometheus-server, tracing-server",
+  "basis": "The eleven boxes inside the docker-compose.yml frame.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-04",
+  "n": 5,
+  "answer": "cannot tell from the picture (none are drawn)",
+  "basis": "api-gateway has arrows only to discovery-server and config-server; no request arrows to other services.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 1,
+  "answer": "film (4 arrows in: inventory, film_embedding, film_actor, film_category; store and address get 3 each)",
+  "basis": "Counted the labelled arrows landing on public.film.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 2,
+  "answer": "(a) yes; (b) no",
+  "basis": "Arrow labelled inventory_id from rental to inventory; film has arrows only to language and none to actor.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 3,
+  "answer": "None",
+  "basis": "Arrows all run one way (rental to the left, address to city to country to the right).",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 4,
+  "answer": "film_actor (film to actor) and film_category (film to category)",
+  "basis": "Each has arrows to film and to actor or category respectively.",
+  "readable": "clear"
+ },
+ {
+  "set": "set-05",
+  "n": 5,
+  "answer": "16 (payment, rental, staff, customer, inventory, store, film_embedding, film, film_actor, film_category, actor, category, address, city, country, language)",
+  "basis": "Counted boxes; payment appears with no lines.",
+  "readable": "clear"
+ }
+]

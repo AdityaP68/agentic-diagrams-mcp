@@ -1,0 +1,618 @@
+{
+ "package": "flask",
+ "parts": {
+  "__main__": [
+   "flask.__main__"
+  ],
+  "app": [
+   "flask.app"
+  ],
+  "blueprints": [
+   "flask.blueprints"
+  ],
+  "cli": [
+   "flask.cli"
+  ],
+  "config": [
+   "flask.config"
+  ],
+  "ctx": [
+   "flask.ctx"
+  ],
+  "debughelpers": [
+   "flask.debughelpers"
+  ],
+  "globals": [
+   "flask.globals"
+  ],
+  "helpers": [
+   "flask.helpers"
+  ],
+  "json": [
+   "flask.json",
+   "flask.json.provider",
+   "flask.json.tag"
+  ],
+  "logging": [
+   "flask.logging"
+  ],
+  "sansio": [
+   "flask.sansio.app",
+   "flask.sansio.blueprints",
+   "flask.sansio.scaffold"
+  ],
+  "sessions": [
+   "flask.sessions"
+  ],
+  "signals": [
+   "flask.signals"
+  ],
+  "templating": [
+   "flask.templating"
+  ],
+  "testing": [
+   "flask.testing"
+  ],
+  "typing": [
+   "flask.typing"
+  ],
+  "views": [
+   "flask.views"
+  ],
+  "wrappers": [
+   "flask.wrappers"
+  ]
+ },
+ "edges": {
+  "__init__->app": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->blueprints": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->config": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->ctx": {
+   "runtime": 4,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->globals": {
+   "runtime": 4,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->helpers": {
+   "runtime": 10,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->json": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->signals": {
+   "runtime": 10,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->templating": {
+   "runtime": 4,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__init__->wrappers": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "__main__->cli": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->cli": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->ctx": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->debughelpers": {
+   "runtime": 0,
+   "typecheck": 0,
+   "lazy": 1,
+   "importer_modules": 1
+  },
+  "app->globals": {
+   "runtime": 5,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->helpers": {
+   "runtime": 5,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->sansio": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->sessions": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->signals": {
+   "runtime": 5,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->templating": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->testing": {
+   "runtime": 0,
+   "typecheck": 2,
+   "lazy": 3,
+   "importer_modules": 1
+  },
+  "app->typing": {
+   "runtime": 1,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "app->wrappers": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "blueprints->cli": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "blueprints->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "blueprints->helpers": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "blueprints->sansio": {
+   "runtime": 3,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "blueprints->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "cli->app": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "cli->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "cli->helpers": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "config->sansio": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->app": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->helpers": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->sessions": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->signals": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->typing": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "ctx->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "debughelpers->blueprints": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "debughelpers->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "debughelpers->sansio": {
+   "runtime": 1,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "debughelpers->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "globals->app": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "globals->ctx": {
+   "runtime": 0,
+   "typecheck": 2,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "globals->sessions": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "globals->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "helpers->globals": {
+   "runtime": 5,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "helpers->signals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "helpers->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "json->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "json->sansio": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "json->wrappers": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "logging->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "logging->sansio": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->config": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->ctx": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->helpers": {
+   "runtime": 3,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 2
+  },
+  "sansio->json": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->logging": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->templating": {
+   "runtime": 3,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 2
+  },
+  "sansio->testing": {
+   "runtime": 0,
+   "typecheck": 2,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sansio->typing": {
+   "runtime": 3,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 3
+  },
+  "sessions->app": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sessions->json": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "sessions->wrappers": {
+   "runtime": 0,
+   "typecheck": 2,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "templating->ctx": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "templating->debughelpers": {
+   "runtime": 0,
+   "typecheck": 0,
+   "lazy": 1,
+   "importer_modules": 1
+  },
+  "templating->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "templating->helpers": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "templating->sansio": {
+   "runtime": 0,
+   "typecheck": 2,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "templating->signals": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "testing->app": {
+   "runtime": 0,
+   "typecheck": 1,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "testing->cli": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "testing->sessions": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "views->globals": {
+   "runtime": 2,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "views->typing": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "wrappers->debughelpers": {
+   "runtime": 0,
+   "typecheck": 0,
+   "lazy": 1,
+   "importer_modules": 1
+  },
+  "wrappers->globals": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "wrappers->helpers": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  },
+  "wrappers->json": {
+   "runtime": 1,
+   "typecheck": 0,
+   "lazy": 0,
+   "importer_modules": 1
+  }
+ },
+ "cycles_runtime_only": [],
+ "cycles_runtime_plus_lazy": [
+  [
+   "blueprints",
+   "debughelpers",
+   "sansio",
+   "templating"
+  ]
+ ],
+ "cycles_all": [
+  [
+   "app",
+   "blueprints",
+   "cli",
+   "config",
+   "ctx",
+   "debughelpers",
+   "globals",
+   "helpers",
+   "json",
+   "logging",
+   "sansio",
+   "sessions",
+   "templating",
+   "testing",
+   "wrappers"
+  ]
+ ],
+ "distinct_importers_runtime": {
+  "app": 1,
+  "blueprints": 2,
+  "cli": 4,
+  "config": 2,
+  "ctx": 4,
+  "globals": 12,
+  "helpers": 8,
+  "json": 4,
+  "logging": 1,
+  "sansio": 3,
+  "sessions": 2,
+  "signals": 5,
+  "templating": 3,
+  "typing": 4,
+  "wrappers": 2
+ },
+ "distinct_importers_all": {
+  "app": 6,
+  "blueprints": 2,
+  "cli": 4,
+  "config": 2,
+  "ctx": 5,
+  "debughelpers": 3,
+  "globals": 12,
+  "helpers": 8,
+  "json": 4,
+  "logging": 1,
+  "sansio": 7,
+  "sessions": 4,
+  "signals": 5,
+  "templating": 3,
+  "testing": 2,
+  "typing": 4,
+  "wrappers": 9
+ }
+}

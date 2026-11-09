@@ -1,0 +1,7 @@
+{
+ "nest": "nest/nest-2-graph-af2a2bc93ff7.png",
+ "fastapi": "fastapi/fastapi-6-graph-3b36c3af1216.png",
+ "flask": "flask/flask-3-graph-da11cce8687b.png",
+ "spring-petclinic-microservices": "spring-petclinic-microservices/pet-infra2-graph-fd6a8aac225c.png",
+ "pagila": "pagila/pagila-4-graph-1e7e47afb3f9.png"
+}

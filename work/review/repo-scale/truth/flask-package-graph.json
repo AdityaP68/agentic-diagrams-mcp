@@ -1,0 +1,467 @@
+{
+ "package": "flask",
+ "parts": {
+  "__main__": {
+   "modules": 1,
+   "module_names": [
+    "flask.__main__"
+   ]
+  },
+  "__root__": {
+   "modules": 1,
+   "module_names": [
+    "flask"
+   ]
+  },
+  "app": {
+   "modules": 1,
+   "module_names": [
+    "flask.app"
+   ]
+  },
+  "blueprints": {
+   "modules": 1,
+   "module_names": [
+    "flask.blueprints"
+   ]
+  },
+  "cli": {
+   "modules": 1,
+   "module_names": [
+    "flask.cli"
+   ]
+  },
+  "config": {
+   "modules": 1,
+   "module_names": [
+    "flask.config"
+   ]
+  },
+  "ctx": {
+   "modules": 1,
+   "module_names": [
+    "flask.ctx"
+   ]
+  },
+  "debughelpers": {
+   "modules": 1,
+   "module_names": [
+    "flask.debughelpers"
+   ]
+  },
+  "globals": {
+   "modules": 1,
+   "module_names": [
+    "flask.globals"
+   ]
+  },
+  "helpers": {
+   "modules": 1,
+   "module_names": [
+    "flask.helpers"
+   ]
+  },
+  "json": {
+   "modules": 3,
+   "module_names": [
+    "flask.json",
+    "flask.json.provider",
+    "flask.json.tag"
+   ]
+  },
+  "logging": {
+   "modules": 1,
+   "module_names": [
+    "flask.logging"
+   ]
+  },
+  "sessions": {
+   "modules": 1,
+   "module_names": [
+    "flask.sessions"
+   ]
+  },
+  "signals": {
+   "modules": 1,
+   "module_names": [
+    "flask.signals"
+   ]
+  },
+  "templating": {
+   "modules": 1,
+   "module_names": [
+    "flask.templating"
+   ]
+  },
+  "testing": {
+   "modules": 1,
+   "module_names": [
+    "flask.testing"
+   ]
+  },
+  "typing": {
+   "modules": 1,
+   "module_names": [
+    "flask.typing"
+   ]
+  },
+  "views": {
+   "modules": 1,
+   "module_names": [
+    "flask.views"
+   ]
+  },
+  "wrappers": {
+   "modules": 1,
+   "module_names": [
+    "flask.wrappers"
+   ]
+  }
+ },
+ "edges": {
+  "__main__->cli": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->blueprints": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->config": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "__root__->ctx": {
+   "imports": 4,
+   "importer_modules": 1
+  },
+  "__root__->globals": {
+   "imports": 4,
+   "importer_modules": 1
+  },
+  "__root__->helpers": {
+   "imports": 10,
+   "importer_modules": 1
+  },
+  "__root__->json": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "__root__->signals": {
+   "imports": 10,
+   "importer_modules": 1
+  },
+  "__root__->templating": {
+   "imports": 4,
+   "importer_modules": 1
+  },
+  "__root__->wrappers": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "app->cli": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "app->ctx": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "app->debughelpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "app->globals": {
+   "imports": 5,
+   "importer_modules": 1
+  },
+  "app->helpers": {
+   "imports": 5,
+   "importer_modules": 1
+  },
+  "app->sessions": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "app->signals": {
+   "imports": 5,
+   "importer_modules": 1
+  },
+  "app->templating": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "app->testing": {
+   "imports": 5,
+   "importer_modules": 1
+  },
+  "app->typing": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "app->wrappers": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "blueprints->cli": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "blueprints->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "blueprints->helpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "blueprints->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "cli->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "cli->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "cli->helpers": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "ctx->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "ctx->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "ctx->helpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "ctx->sessions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "ctx->signals": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "ctx->typing": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "ctx->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "debughelpers->blueprints": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "debughelpers->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "debughelpers->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "globals->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "globals->ctx": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "globals->sessions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "globals->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "helpers->globals": {
+   "imports": 5,
+   "importer_modules": 1
+  },
+  "helpers->signals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "helpers->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "json->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "json->wrappers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "logging->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "sessions->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "sessions->json": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "sessions->wrappers": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "templating->ctx": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "templating->debughelpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "templating->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "templating->helpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "templating->signals": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "testing->app": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "testing->cli": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "testing->sessions": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "views->globals": {
+   "imports": 2,
+   "importer_modules": 1
+  },
+  "views->typing": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "wrappers->debughelpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "wrappers->globals": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "wrappers->helpers": {
+   "imports": 1,
+   "importer_modules": 1
+  },
+  "wrappers->json": {
+   "imports": 1,
+   "importer_modules": 1
+  }
+ },
+ "cycles": [
+  [
+   "app",
+   "blueprints",
+   "cli",
+   "ctx",
+   "debughelpers",
+   "globals",
+   "helpers",
+   "json",
+   "sessions",
+   "templating",
+   "testing",
+   "wrappers"
+  ]
+ ],
+ "distinct_importers": {
+  "app": 6,
+  "blueprints": 2,
+  "cli": 4,
+  "config": 1,
+  "ctx": 4,
+  "debughelpers": 3,
+  "globals": 12,
+  "helpers": 7,
+  "json": 3,
+  "sessions": 4,
+  "signals": 5,
+  "templating": 2,
+  "testing": 1,
+  "typing": 3,
+  "wrappers": 9
+ },
+ "external_imports_by_top_package": {
+  "__future__": 19,
+  "_typeshed": 5,
+  "asgiref": 1,
+  "ast": 1,
+  "base64": 1,
+  "blinker": 1,
+  "click": 3,
+  "code": 1,
+  "collections": 4,
+  "contextlib": 1,
+  "contextvars": 2,
+  "copy": 1,
+  "cryptography": 1,
+  "dataclasses": 1,
+  "datetime": 6,
+  "decimal": 1,
+  "dotenv": 1,
+  "errno": 1,
+  "functools": 4,
+  "hashlib": 1,
+  "importlib": 3,
+  "inspect": 2,
+  "itertools": 1,
+  "itsdangerous": 1,
+  "jinja2": 2,
+  "json": 3,
+  "logging": 1,
+  "markupsafe": 1,
+  "operator": 1,
+  "os": 5,
+  "platform": 1,
+  "re": 1,
+  "readline": 1,
+  "rlcompleter": 1,
+  "ssl": 1,
+  "sys": 4,
+  "traceback": 1,
+  "types": 6,
+  "typing": 18,
+  "typing_extensions": 3,
+  "urllib": 2,
+  "uuid": 2,
+  "warnings": 3,
+  "weakref": 2,
+  "werkzeug": 14
+ }
+}

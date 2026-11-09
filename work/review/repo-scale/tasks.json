@@ -1,0 +1,30 @@
+{
+ "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other.",
+ "repos": {
+  "nest": {
+   "path": "/Users/adityaprakash/trial-repos/review/nest",
+   "commit": "afc6bd533ab430a4149594702fdb417175825840",
+   "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other. Repository: /Users/adityaprakash/trial-repos/review/nest"
+  },
+  "fastapi": {
+   "path": "/Users/adityaprakash/trial-repos/review/fastapi",
+   "commit": "ba47d6d71b3e806900c8471f2f661781b8c43ec4",
+   "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other. Repository: /Users/adityaprakash/trial-repos/review/fastapi"
+  },
+  "flask": {
+   "path": "/Users/adityaprakash/trial-repos/flask",
+   "commit": "d086db856be187255b8ec61ef409357393020f32",
+   "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other. Repository: /Users/adityaprakash/trial-repos/flask"
+  },
+  "spring-petclinic-microservices": {
+   "path": "/Users/adityaprakash/trial-repos/review/spring-petclinic-microservices",
+   "commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+   "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other. Repository: /Users/adityaprakash/trial-repos/review/spring-petclinic-microservices"
+  },
+  "pagila": {
+   "path": "/Users/adityaprakash/trial-repos/review/pagila",
+   "commit": "6ea53f812254c91a602f61c0ef62beca3fa676b1",
+   "task": "Draw the structure of this repository for a developer new to it: what the main parts are and how they depend on each other. Repository: /Users/adityaprakash/trial-repos/review/pagila"
+  }
+ }
+}

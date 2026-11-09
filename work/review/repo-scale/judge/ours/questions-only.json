@@ -1,0 +1,137 @@
+[
+ {
+  "set": "set-01",
+  "picture": "pics/set-01.png",
+  "audience": "developer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which package is imported by the most other packages in packages/?"
+   },
+   {
+    "n": 2,
+    "q": "Answer yes or no for each: (a) does the platform-express package import from the core package directly? (b) does the common package import from the core package directly?"
+   },
+   {
+    "n": 3,
+    "q": "Do any two packages import each other (each depends on the other)? Name the pair, or say none."
+   },
+   {
+    "n": 4,
+    "q": "List the main packages this repository is made of (the folders under packages/)."
+   },
+   {
+    "n": 5,
+    "q": "How many of the other packages import from the core package directly?"
+   }
+  ]
+ },
+ {
+  "set": "set-02",
+  "picture": "pics/set-02.png",
+  "audience": "developer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which part of the main fastapi package is imported by the most other parts?"
+   },
+   {
+    "n": 2,
+    "q": "Answer yes or no for each: (a) does the applications part import the routing part? (b) does the routing part import the applications part?"
+   },
+   {
+    "n": 3,
+    "q": "Do any two parts import each other (each depends on the other)? Name a pair, or say none."
+   },
+   {
+    "n": 4,
+    "q": "Which parts of the main fastapi package are folders (sub-packages with several files) rather than single files?"
+   },
+   {
+    "n": 5,
+    "q": "Roughly how many parts (single modules plus folders) sit directly inside the main fastapi package? Pick a band: under 15, 15 to 24, 25 to 35, over 35."
+   }
+  ]
+ },
+ {
+  "set": "set-03",
+  "picture": "pics/set-03.png",
+  "audience": "developer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which part of the flask package is imported by the most other parts?"
+   },
+   {
+    "n": 2,
+    "q": "Answer yes or no for each: (a) does the app part import the sansio part? (b) does the json part import the app part?"
+   },
+   {
+    "n": 3,
+    "q": "Do any two parts import each other at import time (each depends on the other)? Name a pair, or say none."
+   },
+   {
+    "n": 4,
+    "q": "Which parts of the flask package are folders (sub-packages with several files) rather than single files?"
+   },
+   {
+    "n": 5,
+    "q": "Roughly how many parts (single modules plus folders) sit directly inside the flask package? Pick a band: under 10, 10 to 14, 15 to 24, over 24."
+   }
+  ]
+ },
+ {
+  "set": "set-04",
+  "picture": "pics/set-04.png",
+  "audience": "developer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which service do the most other services depend on?"
+   },
+   {
+    "n": 2,
+    "q": "Answer yes or no for each: (a) does api-gateway send requests to vets-service? (b) does customers-service send requests to visits-service?"
+   },
+   {
+    "n": 3,
+    "q": "Do any services call each other in a loop (A calls B and B calls back to A, directly or through others)? Name the services, or say none."
+   },
+   {
+    "n": 4,
+    "q": "Name the services (the separately runnable parts) that make up this repository."
+   },
+   {
+    "n": 5,
+    "q": "How many other services does api-gateway send business requests to (not counting the config and discovery servers)?"
+   }
+  ]
+ },
+ {
+  "set": "set-05",
+  "picture": "pics/set-05.png",
+  "audience": "developer",
+  "questions": [
+   {
+    "n": 1,
+    "q": "Which table is referenced by foreign keys from the most other tables?"
+   },
+   {
+    "n": 2,
+    "q": "Answer yes or no for each: (a) does the rental table have a foreign key to inventory? (b) does the film table have a foreign key directly to actor?"
+   },
+   {
+    "n": 3,
+    "q": "Do any tables reference each other in a loop through foreign keys? Name the tables, or say none."
+   },
+   {
+    "n": 4,
+    "q": "Which tables are the link (join) tables that connect films to actors and films to categories?"
+   },
+   {
+    "n": 5,
+    "q": "How many tables does the schema have, counting the monthly payment tables as one table (payment)?"
+   }
+  ]
+ }
+]

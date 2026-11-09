@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture panel</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--line:#d0d0d0;--acc:#1c6ed5}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#aaa;--line:#444;--acc:#6aa8ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin:0 0 4px}
+section{border-top:1px solid var(--line);padding:20px 0}
+.pics{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;max-height:70vh;object-fit:contain;background:#fff;cursor:zoom-in}
+figcaption{display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:600}
+select,input[type=text],textarea{font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+textarea{width:100%;box-sizing:border-box}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.mut{color:var(--mut)}.err{color:#c92a2a}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;overflow:auto;cursor:zoom-out;z-index:9}
+#big img{max-width:none}
+</style></head><body><main>
+<h1>Picture panel</h1>
+<p class="mut">About 10 minutes. Seven short rankings. Click a picture to open it full size (scroll to look closely). Pictures are anonymous and in random order. Rank by what you see; there are no right answers.</p>
+<p><label>Your name or initials: <input type="text" id="who" size="14"></label></p>
+<div id="items"></div>
+<section><h2>Anything else</h2><textarea id="more" rows="3" placeholder="What would make these pictures much better?"></textarea></section>
+<p><button id="save">Download my answers</button> <span id="msg" class="err"></span></p>
+<p class="mut">Send the downloaded file back to whoever asked you. Nothing leaves your computer until you do.</p>
+<div id="big"><img alt=""></div>
+<script>
+const ITEMS=/*ITEMS*/[];
+const root=document.getElementById('items');
+ITEMS.forEach((it)=>{
+  const sec=document.createElement('section');
+  sec.innerHTML=`<h2>${it.title}</h2><p class="mut">${it.ask}</p><div class="pics"></div><p><label>Why? One line: <input type="text" data-why="${it.id}" size="60"></label></p>`;
+  const g=sec.querySelector('.pics');
+  it.pics.forEach((p)=>{
+    const f=document.createElement('figure');
+    f.innerHTML=`<img src="${p.file}" alt="Picture ${p.letter}"><figcaption>Picture ${p.letter} <select data-item="${it.id}" data-pic="${p.letter}"><option value="">rank…</option>${it.pics.map((_,i)=>`<option>${i+1}</option>`).join('')}</select></figcaption>`;
+    g.appendChild(f);
+  });
+  root.appendChild(sec);
+});
+const big=document.getElementById('big');
+document.addEventListener('click',(e)=>{
+  if(e.target.matches('figure img')){big.firstElementChild.src=e.target.src;big.style.display='block'}
+  else if(big.contains(e.target)){big.style.display='none'}
+});
+document.getElementById('save').onclick=()=>{
+  const msg=document.getElementById('msg');msg.textContent='';
+  const ans={rater:document.getElementById('who').value.trim(),when:new Date().toISOString(),items:{},more:document.getElementById('more').value};
+  for(const it of ITEMS){
+    const r={};const used=new Set();
+    for(const s of document.querySelectorAll(`select[data-item="${it.id}"]`)){
+      if(!s.value){msg.textContent=`Rank every picture in: ${it.title}`;return}
+      if(used.has(s.value)){msg.textContent=`Two pictures share rank ${s.value} in: ${it.title}`;return}
+      used.add(s.value);r[s.dataset.pic]=Number(s.value);
+    }
+    ans.items[it.id]={ranks:r,why:document.querySelector(`input[data-why="${it.id}"]`).value};
+  }
+  if(!ans.rater){msg.textContent='Add your name or initials';return}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(ans,null,1)],{type:'application/json'}));
+  a.download=`panel-${ans.rater.replace(/[^\w-]/g,'_')}.json`;a.click();
+};
+</script></main></body></html>

@@ -1,0 +1,7 @@
+{
+ "nest": "nest/depcruise-collapsed.dot.png",
+ "fastapi": "fastapi/pydeps.dot.png",
+ "flask": "flask/pydeps.dot.png",
+ "spring-petclinic-microservices": "spring-petclinic-microservices/poms.dot.png",
+ "pagila": "pagila/fk.dot.png"
+}

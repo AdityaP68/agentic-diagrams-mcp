@@ -1,0 +1,209 @@
+{
+ "modules": {
+  "admin-server": {
+   "main_java_files": 1,
+   "types": 1,
+   "packages": [
+    "org.springframework.samples.petclinic.admin"
+   ]
+  },
+  "api-gateway": {
+   "main_java_files": 10,
+   "types": 12,
+   "packages": [
+    "org.springframework.samples.petclinic.api",
+    "org.springframework.samples.petclinic.api.application",
+    "org.springframework.samples.petclinic.api.boundary.web",
+    "org.springframework.samples.petclinic.api.dto"
+   ]
+  },
+  "config-server": {
+   "main_java_files": 1,
+   "types": 1,
+   "packages": [
+    "org.springframework.samples.petclinic.config"
+   ]
+  },
+  "customers-service": {
+   "main_java_files": 15,
+   "types": 15,
+   "packages": [
+    "org.springframework.samples.petclinic.customers",
+    "org.springframework.samples.petclinic.customers.config",
+    "org.springframework.samples.petclinic.customers.model",
+    "org.springframework.samples.petclinic.customers.web",
+    "org.springframework.samples.petclinic.customers.web.mapper"
+   ]
+  },
+  "discovery-server": {
+   "main_java_files": 1,
+   "types": 1,
+   "packages": [
+    "org.springframework.samples.petclinic.discovery"
+   ]
+  },
+  "genai-service": {
+   "main_java_files": 13,
+   "types": 14,
+   "packages": [
+    "org.springframework.samples.petclinic.genai",
+    "org.springframework.samples.petclinic.genai.dto"
+   ]
+  },
+  "vets-service": {
+   "main_java_files": 7,
+   "types": 8,
+   "packages": [
+    "org.springframework.samples.petclinic.vets",
+    "org.springframework.samples.petclinic.vets.model",
+    "org.springframework.samples.petclinic.vets.system",
+    "org.springframework.samples.petclinic.vets.web"
+   ]
+  },
+  "visits-service": {
+   "main_java_files": 5,
+   "types": 7,
+   "packages": [
+    "org.springframework.samples.petclinic.visits",
+    "org.springframework.samples.petclinic.visits.config",
+    "org.springframework.samples.petclinic.visits.model",
+    "org.springframework.samples.petclinic.visits.web"
+   ]
+  }
+ },
+ "cross_module_java_imports": {},
+ "service_references_in_code_and_config": {
+  "admin-server->config-server": [
+   "yaml:spring-petclinic-admin-server/src/main/resources/application.yml"
+  ],
+  "api-gateway->config-server": [
+   "yaml:spring-petclinic-api-gateway/src/main/resources/application.yml"
+  ],
+  "api-gateway->customers-service": [
+   "java:spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+   "yaml:spring-petclinic-api-gateway/src/main/resources/application.yml"
+  ],
+  "api-gateway->genai-service": [
+   "yaml:spring-petclinic-api-gateway/src/main/resources/application.yml"
+  ],
+  "api-gateway->vets-service": [
+   "yaml:spring-petclinic-api-gateway/src/main/resources/application.yml"
+  ],
+  "api-gateway->visits-service": [
+   "java:spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+   "yaml:spring-petclinic-api-gateway/src/main/resources/application.yml"
+  ],
+  "customers-service->config-server": [
+   "yaml:spring-petclinic-customers-service/src/main/resources/application.yml"
+  ],
+  "discovery-server->config-server": [
+   "yaml:spring-petclinic-discovery-server/src/main/resources/application.yml"
+  ],
+  "genai-service->config-server": [
+   "yaml:spring-petclinic-genai-service/src/main/resources/application.yml"
+  ],
+  "genai-service->vets-service": [
+   "java:spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/VectorStoreController.java"
+  ],
+  "vets-service->config-server": [
+   "yaml:spring-petclinic-vets-service/src/main/resources/application.yml"
+  ],
+  "visits-service->config-server": [
+   "yaml:spring-petclinic-visits-service/src/main/resources/application.yml"
+  ]
+ },
+ "compose_depends_on": [
+  "admin-server->config-server",
+  "admin-server->discovery-server",
+  "api-gateway->config-server",
+  "api-gateway->discovery-server",
+  "customers-service->config-server",
+  "customers-service->discovery-server",
+  "discovery-server->config-server",
+  "genai-service->config-server",
+  "genai-service->discovery-server",
+  "vets-service->config-server",
+  "vets-service->discovery-server",
+  "visits-service->config-server",
+  "visits-service->discovery-server"
+ ],
+ "pom_roles": {
+  "admin-server": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": false,
+   "admin_server": true
+  },
+  "api-gateway": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": true,
+   "admin_server": false
+  },
+  "config-server": {
+   "config_client": false,
+   "eureka_client": false,
+   "eureka_server": false,
+   "config_server": true,
+   "gateway": false,
+   "admin_server": false
+  },
+  "customers-service": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": false,
+   "admin_server": false
+  },
+  "discovery-server": {
+   "config_client": true,
+   "eureka_client": false,
+   "eureka_server": true,
+   "config_server": false,
+   "gateway": false,
+   "admin_server": false
+  },
+  "genai-service": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": true,
+   "admin_server": false
+  },
+  "vets-service": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": false,
+   "admin_server": false
+  },
+  "visits-service": {
+   "config_client": true,
+   "eureka_client": true,
+   "eureka_server": false,
+   "config_server": false,
+   "gateway": false,
+   "admin_server": false
+  }
+ },
+ "compose_services": [
+  "admin-server",
+  "api-gateway",
+  "config-server",
+  "customers-service",
+  "discovery-server",
+  "genai-service",
+  "grafana-server",
+  "prometheus-server",
+  "tracing-server",
+  "vets-service",
+  "visits-service"
+ ]
+}

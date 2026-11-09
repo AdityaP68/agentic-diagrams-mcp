@@ -1,0 +1,527 @@
+[
+ {
+  "label": "W",
+  "set": "set-01",
+  "n": 1,
+  "grade": "full",
+  "reason": "common, core next"
+ },
+ {
+  "label": "W",
+  "set": "set-01",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "W",
+  "set": "set-01",
+  "n": 3,
+  "grade": "full",
+  "reason": "names core<->platform-express and core<->microservices and marks them as lazy / load on demand (accept_alt)"
+ },
+ {
+  "label": "W",
+  "set": "set-01",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 10 named"
+ },
+ {
+  "label": "W",
+  "set": "set-01",
+  "n": 5,
+  "grade": "full",
+  "reason": "6 with the right six"
+ },
+ {
+  "label": "W",
+  "set": "set-02",
+  "n": 1,
+  "grade": "wrong",
+  "reason": "_compat; key is exceptions"
+ },
+ {
+  "label": "W",
+  "set": "set-02",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "W",
+  "set": "set-02",
+  "n": 3,
+  "grade": "wrong",
+  "reason": "none seen clearly; key says none is wrong"
+ },
+ {
+  "label": "W",
+  "set": "set-02",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 6 named"
+ },
+ {
+  "label": "W",
+  "set": "set-02",
+  "n": 5,
+  "grade": "wrong",
+  "reason": "15 to 24; key 25 to 35"
+ },
+ {
+  "label": "W",
+  "set": "set-03",
+  "n": 1,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "W",
+  "set": "set-03",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "W",
+  "set": "set-03",
+  "n": 3,
+  "grade": "full",
+  "reason": "none visible; none is correct"
+ },
+ {
+  "label": "W",
+  "set": "set-03",
+  "n": 4,
+  "grade": "full",
+  "reason": "sansio and json"
+ },
+ {
+  "label": "W",
+  "set": "set-03",
+  "n": 5,
+  "grade": "full",
+  "reason": "15 to 24"
+ },
+ {
+  "label": "W",
+  "set": "set-04",
+  "n": 1,
+  "grade": "wrong",
+  "reason": "customers-service; key is config-server"
+ },
+ {
+  "label": "W",
+  "set": "set-04",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "W",
+  "set": "set-04",
+  "n": 3,
+  "grade": "full",
+  "reason": "none"
+ },
+ {
+  "label": "W",
+  "set": "set-04",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 8 named as modules; extras flagged separately as docker-only"
+ },
+ {
+  "label": "W",
+  "set": "set-04",
+  "n": 5,
+  "grade": "full",
+  "reason": "4 with the right four"
+ },
+ {
+  "label": "W",
+  "set": "set-05",
+  "n": 1,
+  "grade": "full",
+  "reason": "film"
+ },
+ {
+  "label": "W",
+  "set": "set-05",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "W",
+  "set": "set-05",
+  "n": 3,
+  "grade": "full",
+  "reason": "none"
+ },
+ {
+  "label": "W",
+  "set": "set-05",
+  "n": 4,
+  "grade": "full",
+  "reason": "film_actor and film_category"
+ },
+ {
+  "label": "W",
+  "set": "set-05",
+  "n": 5,
+  "grade": "full",
+  "reason": "16"
+ },
+ {
+  "label": "X",
+  "set": "set-01",
+  "n": 1,
+  "grade": "cannot",
+  "reason": "said cannot tell (weak hint only)"
+ },
+ {
+  "label": "X",
+  "set": "set-01",
+  "n": 2,
+  "grade": "cannot",
+  "reason": "cannot tell for both"
+ },
+ {
+  "label": "X",
+  "set": "set-01",
+  "n": 3,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-01",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 10 named"
+ },
+ {
+  "label": "X",
+  "set": "set-01",
+  "n": 5,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-02",
+  "n": 1,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-02",
+  "n": 2,
+  "grade": "cannot",
+  "reason": "cannot tell for both"
+ },
+ {
+  "label": "X",
+  "set": "set-02",
+  "n": 3,
+  "grade": "full",
+  "reason": "routing<->utils is in accept_alt"
+ },
+ {
+  "label": "X",
+  "set": "set-02",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 6 named"
+ },
+ {
+  "label": "X",
+  "set": "set-02",
+  "n": 5,
+  "grade": "full",
+  "reason": "25 to 35"
+ },
+ {
+  "label": "X",
+  "set": "set-03",
+  "n": 1,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-03",
+  "n": 2,
+  "grade": "cannot",
+  "reason": "cannot tell for both"
+ },
+ {
+  "label": "X",
+  "set": "set-03",
+  "n": 3,
+  "grade": "full",
+  "reason": "names app<->testing drawn with both arrows, on the key's type-hint list (accept_alt)"
+ },
+ {
+  "label": "X",
+  "set": "set-03",
+  "n": 4,
+  "grade": "full",
+  "reason": "sansio and json"
+ },
+ {
+  "label": "X",
+  "set": "set-03",
+  "n": 5,
+  "grade": "full",
+  "reason": "15 to 24"
+ },
+ {
+  "label": "X",
+  "set": "set-04",
+  "n": 1,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-04",
+  "n": 2,
+  "grade": "cannot",
+  "reason": "cannot tell for both"
+ },
+ {
+  "label": "X",
+  "set": "set-04",
+  "n": 3,
+  "grade": "full",
+  "reason": "none (but only because no edges were drawn)"
+ },
+ {
+  "label": "X",
+  "set": "set-04",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 8 named; parent pom mentioned separately with 'plus'"
+ },
+ {
+  "label": "X",
+  "set": "set-04",
+  "n": 5,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "X",
+  "set": "set-05",
+  "n": 1,
+  "grade": "wrong",
+  "reason": "customer or staff; key is film"
+ },
+ {
+  "label": "X",
+  "set": "set-05",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "X",
+  "set": "set-05",
+  "n": 3,
+  "grade": "full",
+  "reason": "none"
+ },
+ {
+  "label": "X",
+  "set": "set-05",
+  "n": 4,
+  "grade": "full",
+  "reason": "film_actor and film_category"
+ },
+ {
+  "label": "X",
+  "set": "set-05",
+  "n": 5,
+  "grade": "full",
+  "reason": "16"
+ },
+ {
+  "label": "Y",
+  "set": "set-01",
+  "n": 1,
+  "grade": "full",
+  "reason": "common"
+ },
+ {
+  "label": "Y",
+  "set": "set-01",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "Y",
+  "set": "set-01",
+  "n": 3,
+  "grade": "wrong",
+  "reason": "names core/platform-express, core/microservices etc. as plain two-way pairs with no lazy mark"
+ },
+ {
+  "label": "Y",
+  "set": "set-01",
+  "n": 4,
+  "grade": "full",
+  "reason": "all 10 named"
+ },
+ {
+  "label": "Y",
+  "set": "set-01",
+  "n": 5,
+  "grade": "full",
+  "reason": "6 with the right six"
+ },
+ {
+  "label": "Y",
+  "set": "set-02",
+  "n": 1,
+  "grade": "wrong",
+  "reason": "datastructures; key is exceptions"
+ },
+ {
+  "label": "Y",
+  "set": "set-02",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "Y",
+  "set": "set-02",
+  "n": 3,
+  "grade": "wrong",
+  "reason": "None; key says none is wrong"
+ },
+ {
+  "label": "Y",
+  "set": "set-02",
+  "n": 4,
+  "grade": "wrong",
+  "reason": "only 2 of 6 named (security, openapi); not most items, so not partial"
+ },
+ {
+  "label": "Y",
+  "set": "set-02",
+  "n": 5,
+  "grade": "wrong",
+  "reason": "under 15; key 25 to 35"
+ },
+ {
+  "label": "Y",
+  "set": "set-03",
+  "n": 1,
+  "grade": "full",
+  "reason": "globals.py (hedged as best guess)"
+ },
+ {
+  "label": "Y",
+  "set": "set-03",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (hedged 'probably') (b) no"
+ },
+ {
+  "label": "Y",
+  "set": "set-03",
+  "n": 3,
+  "grade": "full",
+  "reason": "None identified (hedged); none is correct"
+ },
+ {
+  "label": "Y",
+  "set": "set-03",
+  "n": 4,
+  "grade": "full",
+  "reason": "json and sansio"
+ },
+ {
+  "label": "Y",
+  "set": "set-03",
+  "n": 5,
+  "grade": "full",
+  "reason": "15 to 24"
+ },
+ {
+  "label": "Y",
+  "set": "set-04",
+  "n": 1,
+  "grade": "full",
+  "reason": "config-server (7 in)"
+ },
+ {
+  "label": "Y",
+  "set": "set-04",
+  "n": 2,
+  "grade": "cannot",
+  "reason": "no arrows drawn, cannot confirm"
+ },
+ {
+  "label": "Y",
+  "set": "set-04",
+  "n": 3,
+  "grade": "full",
+  "reason": "none"
+ },
+ {
+  "label": "Y",
+  "set": "set-04",
+  "n": 4,
+  "grade": "partial",
+  "reason": "all 8 named but adds grafana, prometheus, tracing as services (invented per key)"
+ },
+ {
+  "label": "Y",
+  "set": "set-04",
+  "n": 5,
+  "grade": "cannot",
+  "reason": "cannot tell"
+ },
+ {
+  "label": "Y",
+  "set": "set-05",
+  "n": 1,
+  "grade": "full",
+  "reason": "film"
+ },
+ {
+  "label": "Y",
+  "set": "set-05",
+  "n": 2,
+  "grade": "full",
+  "reason": "(a) yes (b) no"
+ },
+ {
+  "label": "Y",
+  "set": "set-05",
+  "n": 3,
+  "grade": "full",
+  "reason": "none"
+ },
+ {
+  "label": "Y",
+  "set": "set-05",
+  "n": 4,
+  "grade": "full",
+  "reason": "film_actor and film_category"
+ },
+ {
+  "label": "Y",
+  "set": "set-05",
+  "n": 5,
+  "grade": "full",
+  "reason": "16"
+ }
+]
