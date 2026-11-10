@@ -116,6 +116,15 @@ export function sharedGroupPrefix(labels: readonly string[]): string {
   return cut < 0 ? '' : labels[0]!.slice(0, cut + 1);
 }
 
+/** How many labels of the model were cut with an ellipsis (nodes, edges, groups and the shared caption). */
+export function countTruncated(m: Pick<Model, 'nodes' | 'edges' | 'groups' | 'caption'>): number {
+  let n = m.caption?.truncated ? 1 : 0;
+  for (const x of m.nodes) if (x.label.truncated) n++;
+  for (const x of m.edges) if (x.label?.truncated) n++;
+  for (const x of m.groups) if (x.label.truncated) n++;
+  return n;
+}
+
 export function buildModel(g: Graph, o: RenderOptions): Model {
   const theme = THEMES[o.theme];
   const line = theme.line;

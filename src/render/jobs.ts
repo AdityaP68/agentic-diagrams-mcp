@@ -19,7 +19,7 @@ import {
   fontBytes,
   monoFontBytes,
 } from './font.ts';
-import { buildModel, type RenderOptions } from './model.ts';
+import { buildModel, countTruncated, type RenderOptions } from './model.ts';
 import { components, mayPack, packColumns, tooElongated } from './pack.ts';
 
 export interface PngVariant {
@@ -38,6 +38,8 @@ export interface SvgResult {
   svg: string;
   /** DOT text (graphviz) or the ELK input graph as JSON (elk), saved next to the render. */
   source: string;
+  /** Labels cut with an ellipsis to fit their boxes (graph renders). */
+  truncatedLabels?: number;
   /** Renderer-specific numbers (filesystem renders). */
   stats?: { drawn: number; width: number; height: number };
 }
@@ -73,14 +75,15 @@ export function normalizeSvg(svg: string): string {
 
 async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
+  const truncatedLabels = countTruncated(m);
   const viz = await (vizPromise ??= instance());
-  const first = renderDot(viz, toDot(m, opts.rankdir));
+  const first = { ...renderDot(viz, toDot(m, opts.rankdir)), truncatedLabels };
   const size = /<svg width="([\d.]+)pt" height="([\d.]+)pt"/.exec(first.svg);
   if (!mayPack(m, 'graphviz') || !size || !tooElongated(Number(size[1]), Number(size[2])))
     return first;
   const count = components(m).length;
   if (count < 2) return first;
-  return renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count)));
+  return { ...renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count))), truncatedLabels };
 }
 
 function renderDot(viz: Viz, dot: string): SvgResult {
@@ -97,7 +100,8 @@ function renderDot(viz: Viz, dot: string): SvgResult {
 }
 
 async function elk(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
-  return layoutElk(buildModel(graph, opts), opts.rankdir);
+  const m = buildModel(graph, opts);
+  return { ...(await layoutElk(m, opts.rankdir)), truncatedLabels: countTruncated(m) };
 }
 
 function initResvg(): Promise<void> {

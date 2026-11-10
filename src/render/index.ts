@@ -44,6 +44,8 @@ export interface RenderResult {
     edges: number;
     groups: number;
     unresolved: number;
+    /** Labels cut with an ellipsis to fit their boxes (their full text is in the saved source). */
+    truncatedLabels: number;
     pngWidth?: number;
     pngHeight?: number;
     durationMs: number;
@@ -257,7 +259,7 @@ export async function renderGraph(
   // one slot for the whole render: layout, PNG and publication (the PNG step must not queue behind newcomers)
   const fin = await withRenderSlot(budgetEnd, async () => {
     const svgRes = await runInWorker({ kind: engine, graph: g, opts }, req.timeoutMs, budgetEnd);
-    return finishRender(
+    const finished = await finishRender(
       {
         svg: svgRes.svg,
         sourceText: svgRes.source,
@@ -269,6 +271,7 @@ export async function renderGraph(
       },
       sandbox,
     );
+    return { ...finished, truncatedLabels: svgRes.truncatedLabels ?? 0 };
   });
 
   return {
@@ -280,6 +283,7 @@ export async function renderGraph(
       groups: g.groups.length,
       unresolved:
         g.nodes.filter((n) => n.unresolved).length + g.edges.filter((e) => e.unresolved).length,
+      truncatedLabels: fin.truncatedLabels,
       ...(fin.pngWidth ? { pngWidth: fin.pngWidth, pngHeight: fin.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },

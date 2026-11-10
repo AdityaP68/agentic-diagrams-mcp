@@ -143,6 +143,13 @@ export function register(ctx: ToolContext): void {
         engine: r.engine,
         files: r.files,
         stats: r.stats,
+        ...(r.stats.truncatedLabels > 0
+          ? {
+              warnings: [
+                `${r.stats.truncatedLabels} label(s) were shortened with an ellipsis to fit their boxes; the full text is in the Graph IR you gave`,
+              ],
+            }
+          : {}),
         ...(r.preview ? { preview: { width: r.preview.width, height: r.preview.height } } : {}),
       };
       const result = ok(structured);

@@ -5,6 +5,8 @@ export interface LabelBox {
   lines: string[];
   width: number;
   height: number;
+  /** True when text was cut (an ellipsis was written): lines beyond the cap, or an overlong word. */
+  truncated?: boolean;
 }
 
 export interface LabelOpts {
@@ -19,7 +21,7 @@ export interface LabelOpts {
 const ELLIPSIS = '…';
 
 function fitWord(word: string, fontSize: number, maxWidth: number, mono: boolean): string {
-  // break an overlong single token by characters
+  // break an overlong single token by characters (the caller sees the cut as a trailing ellipsis)
   if (measureText(word, fontSize, mono) <= maxWidth) return word;
   let out = '';
   for (const ch of word) {
@@ -54,8 +56,10 @@ export function layoutLabel(raw: string, o: LabelOpts): LabelBox {
   const lines: string[] = [];
   let cur = '';
   let truncated = false;
+  let wordCut = false; // an overlong word was shortened (reported, but does not stop the line loop)
   for (const w of words) {
     const word = fitWord(w, o.fontSize, o.maxWidth, mono);
+    if (word !== w) wordCut = true;
     const tryLine = cur ? `${cur} ${word}` : word;
     if (measureText(tryLine, o.fontSize, mono) <= o.maxWidth) {
       cur = tryLine;
@@ -81,5 +85,10 @@ export function layoutLabel(raw: string, o: LabelOpts): LabelBox {
   }
   if (lines.length === 0) lines.push('');
   const width = Math.max(...lines.map((l) => measureText(l, o.fontSize, mono)));
-  return { lines, width, height: lines.length * lineHeight };
+  return {
+    lines,
+    width,
+    height: lines.length * lineHeight,
+    ...(truncated || wordCut ? { truncated: true } : {}),
+  };
 }
