@@ -1,0 +1,426 @@
+{
+  "id": "packed",
+  "components": [
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "RIGHT",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g0",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(97,40)"
+          },
+          "labels": [
+            {
+              "text": "Public zone",
+              "width": 68.16796875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n0",
+              "width": 238,
+              "height": 50
+            }
+          ]
+        },
+        {
+          "id": "g1",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(56,40)"
+          },
+          "labels": [
+            {
+              "text": "DMZ",
+              "width": 27.814453125,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n1",
+              "width": 193,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(128,40)"
+          },
+          "labels": [
+            {
+              "text": "Internal network",
+              "width": 99.005859375,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n2",
+              "width": 240,
+              "height": 50
+            },
+            {
+              "id": "n3",
+              "width": 224,
+              "height": 50
+            },
+            {
+              "id": "n4",
+              "width": 240,
+              "height": 50
+            },
+            {
+              "id": "n5",
+              "width": 228,
+              "height": 50
+            },
+            {
+              "id": "n6",
+              "width": 223,
+              "height": 50
+            },
+            {
+              "id": "n7",
+              "width": 174,
+              "height": 33
+            },
+            {
+              "id": "n8",
+              "width": 199,
+              "height": 33
+            },
+            {
+              "id": "n9",
+              "width": 164,
+              "height": 33
+            }
+          ]
+        },
+        {
+          "id": "g3",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(78,40)"
+          },
+          "labels": [
+            {
+              "text": "External",
+              "width": 49.998046875,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n10",
+              "width": 191,
+              "height": 50
+            },
+            {
+              "id": "n11",
+              "width": 141,
+              "height": 33
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "sources": [
+            "n0"
+          ],
+          "targets": [
+            "n1"
+          ],
+          "labels": [
+            {
+              "text": "(1) HTTPS: place order",
+              "width": 131,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e1",
+          "sources": [
+            "n0"
+          ],
+          "targets": [
+            "n10"
+          ],
+          "labels": [
+            {
+              "text": "login (OIDC)",
+              "width": 73,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "sources": [
+            "n1"
+          ],
+          "targets": [
+            "n2"
+          ],
+          "labels": [
+            {
+              "text": "(2) REST",
+              "width": 54,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e3",
+          "sources": [
+            "n2"
+          ],
+          "targets": [
+            "n3"
+          ],
+          "labels": [
+            {
+              "text": "REST: start process",
+              "width": 114,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "sources": [
+            "n2"
+          ],
+          "targets": [
+            "n4"
+          ],
+          "labels": [
+            {
+              "text": "(3) event: order.created",
+              "width": 139,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e5",
+          "sources": [
+            "n4"
+          ],
+          "targets": [
+            "n5"
+          ],
+          "labels": [
+            {
+              "text": "(4) event: order.created",
+              "width": 139,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e6",
+          "sources": [
+            "n5"
+          ],
+          "targets": [
+            "n4"
+          ],
+          "labels": [
+            {
+              "text": "(5) event: stock.reserved / stock.failed",
+              "width": 153,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "e7",
+          "sources": [
+            "n4"
+          ],
+          "targets": [
+            "n6"
+          ],
+          "labels": [
+            {
+              "text": "event: stock.reserved",
+              "width": 126,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e8",
+          "sources": [
+            "n6"
+          ],
+          "targets": [
+            "n11"
+          ],
+          "labels": [
+            {
+              "text": "(6) charge (sync)",
+              "width": 101,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e9",
+          "sources": [
+            "n6"
+          ],
+          "targets": [
+            "n4"
+          ],
+          "labels": [
+            {
+              "text": "(7) event: payment.captured / payment.failed",
+              "width": 166,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "e10",
+          "sources": [
+            "n4"
+          ],
+          "targets": [
+            "n2"
+          ],
+          "labels": [
+            {
+              "text": "event: payment.*, stock.failed",
+              "width": 107,
+              "height": 30
+            }
+          ]
+        },
+        {
+          "id": "e11",
+          "sources": [
+            "n2"
+          ],
+          "targets": [
+            "n7"
+          ],
+          "labels": [
+            {
+              "text": "owns",
+              "width": 35,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e12",
+          "sources": [
+            "n5"
+          ],
+          "targets": [
+            "n8"
+          ],
+          "labels": [
+            {
+              "text": "owns",
+              "width": 35,
+              "height": 16
+            }
+          ]
+        },
+        {
+          "id": "e13",
+          "sources": [
+            "n7"
+          ],
+          "targets": [
+            "n9"
+          ],
+          "labels": [
+            {
+              "text": "nightly batch",
+              "width": 79,
+              "height": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root",
+      "layoutOptions": {
+        "elk.algorithm": "layered",
+        "elk.direction": "RIGHT",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.json.edgeCoords": "ROOT",
+        "elk.randomSeed": "1",
+        "elk.spacing.nodeNode": "28",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "48",
+        "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+        "elk.edgeRouting": "ORTHOGONAL",
+        "elk.layered.thoroughness": "7"
+      },
+      "children": [
+        {
+          "id": "g4",
+          "layoutOptions": {
+            "elk.padding": "[top=26,left=14,bottom=14,right=14]",
+            "elk.nodeSize.constraints": "MINIMUM_SIZE",
+            "elk.nodeSize.minimum": "(279,40)"
+          },
+          "labels": [
+            {
+              "text": "Order platform: container view - how to…",
+              "width": 250.072265625,
+              "height": 17
+            }
+          ],
+          "children": [
+            {
+              "id": "n12",
+              "width": 211,
+              "height": 50
+            },
+            {
+              "id": "n13",
+              "width": 192,
+              "height": 50
+            },
+            {
+              "id": "n14",
+              "width": 228,
+              "height": 50
+            }
+          ]
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

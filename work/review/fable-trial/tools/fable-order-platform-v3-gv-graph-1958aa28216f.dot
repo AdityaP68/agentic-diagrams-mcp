@@ -1,0 +1,48 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.3, nodesep=0.4, ranksep=0.6, newrank=true, fontname="DejaVu Sans", fontsize=12, fontcolor="#475569"];
+  node [shape=box, style="rounded,filled", fixedsize=true, fontname="DejaVu Sans", fontsize=13, fontcolor="#0f172a", color="#334155", penwidth=1.2];
+  edge [color="#475569", arrowsize=0.8, fontname="DejaVu Sans", fontsize=11, fontcolor="#475569"];
+  subgraph "cluster_0" {
+    label="Public zone"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n0 [label="Web shop [React SPA]", width=2.3611, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="web"];
+  }
+  subgraph "cluster_1" {
+    label="DMZ"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n1 [label="API gateway (routing, auth)", width=2.8333, height=0.4583, fillcolor="#fce7f3", color="#334155", tooltip="gw"];
+  }
+  subgraph "cluster_2" {
+    label="Internal network"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n2 [label="Order service [Spring Boot]", width=2.8194, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="ord"];
+    n3 [label="Workflow engine [BPMN]", width=2.5694, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="wf"];
+    n4 [label="Event broker [topics,\nguaranteed]", width=2.2222, height=0.6944, fillcolor="#ffedd5", color="#334155", tooltip="bus"];
+    n5 [label="Inventory service [Spring Boot]", width=3.1667, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="inv"];
+    n6 [label="Payment service [Spring Boot]", width=3.0972, height=0.4583, fillcolor="#e0f2fe", color="#334155", tooltip="pay"];
+    n7 [label="Order DB [PostgreSQL]", width=2.4167, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="odb"];
+    n8 [label="Inventory DB [PostgreSQL]", width=2.7639, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="idb"];
+    n9 [label="Reporting warehouse", width=2.2778, height=0.4583, fillcolor="#dcfce7", color="#334155", tooltip="wh"];
+  }
+  subgraph "cluster_3" {
+    label="External"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n10 [label="Identity provider [OIDC]", width=2.5000, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="idp"];
+    n11 [label="Payment provider", width=1.9583, height=0.4583, fillcolor="#fef3c7", color="#334155", tooltip="pp"];
+  }
+  subgraph "cluster_4" {
+    label="Title and legend"; labeljust=l; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; margin=14;
+    n12 [label="Order platform: container view", width=3.1250, height=0.4583, fillcolor="#ede9fe", color="#334155", tooltip="lg1"];
+    n13 [label="(1)-(7) = place-order flow;\n\"event:\" = async via broker;\nother arrows = sync", width=2.9028, height=0.9306, fillcolor="#ede9fe", color="#334155", tooltip="lg2"];
+  }
+  n0 -> n1 [label="(1) HTTPS: place order"];
+  n0 -> n10 [label="login (OIDC)"];
+  n1 -> n2 [label="(2) REST"];
+  n2 -> n3 [label="REST: start process"];
+  n2 -> n4 [label="(3) event: order.created"];
+  n4 -> n5 [label="(4) event: order.created"];
+  n5 -> n4 [label="(5) event: stock.reserved /\nfailed"];
+  n4 -> n6 [label="event: stock.reserved"];
+  n6 -> n11 [label="(6) charge (sync)"];
+  n6 -> n4 [label="(7) event: payment.captured\n/ failed"];
+  n4 -> n2 [label="event: payment.*,\nstock.failed"];
+  n2 -> n7 [label="owns"];
+  n5 -> n8 [label="owns"];
+  n7 -> n9 [label="nightly batch"];
+}

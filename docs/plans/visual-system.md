@@ -114,3 +114,7 @@ Seen side by side (same content, different looks):
 - **Order platform, rival pictures: Mermaid** liked better than D2 and better than ours today, but "even Mermaid's can be made much better". Mermaid's look is not the target; it is the best of the three non-board ones.
 
 Open: which look decides the default for process and decision kinds (not asked yet). Raters and the AI-only decision are still open.
+
+## Owner's pick on Fable's redesign (2026-11-10)
+
+On Fable's two redesigns of the order platform (`work/review/fable-trial/redesign/order-platform-{board,studio}.png`, report `docs/reviews/fable-picture-trial.md`) the owner likes both: they are the same layout in two colour themes. Plan implication: one layout, board and studio as two themes of it (not two separate looks); the default for authored kinds stays open.
