@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="defs" targetNamespace="http://example.test/purchase">
+ <process id="purchase" name="Purchase approval" isExecutable="false">
+  <laneSet id="ls">
+   <lane id="lane1" name="Requester"><flowNodeRef>start</flowNodeRef><flowNodeRef>submit</flowNodeRef><flowNodeRef>revise</flowNodeRef><flowNodeRef>endCancel</flowNodeRef><flowNodeRef>notified</flowNodeRef><flowNodeRef>endRej</flowNodeRef></lane>
+   <lane id="lane2" name="Procurement system"><flowNodeRef>budget</flowNodeRef><flowNodeRef>amount</flowNodeRef><flowNodeRef>po</flowNodeRef><flowNodeRef>send</flowNodeRef><flowNodeRef>endSent</flowNodeRef></lane>
+   <lane id="lane3" name="Line manager"><flowNodeRef>lm</flowNodeRef><flowNodeRef>timer2</flowNodeRef><flowNodeRef>timer5</flowNodeRef><flowNodeRef>esc</flowNodeRef></lane>
+   <lane id="lane4" name="Finance"><flowNodeRef>fin</flowNodeRef></lane>
+  </laneSet>
+  <startEvent id="start" name="Purchase needed"/>
+  <userTask id="submit" name="Submit purchase request"/>
+  <exclusiveGateway id="revise" name="Revise or cancel?"/>
+  <endEvent id="endCancel" name="Request cancelled"/>
+  <task id="notified" name="Receive rejection notice"/>
+  <endEvent id="endRej" name="Request rejected"/>
+  <exclusiveGateway id="budget" name="Within cost-centre budget?"/>
+  <exclusiveGateway id="amount" name="Amount 5,000 EUR or more?"/>
+  <serviceTask id="po" name="Create purchase order"/>
+  <sendTask id="send" name="Send order to supplier"/>
+  <endEvent id="endSent" name="Purchase order sent"/>
+  <userTask id="lm" name="Decide on request"/>
+  <userTask id="esc" name="Manager's manager decides"/>
+  <userTask id="fin" name="Decide on request"/>
+  <boundaryEvent id="timer2" name="2 working days: send reminder" attachedToRef="lm" cancelActivity="false"><timerEventDefinition/></boundaryEvent>
+  <boundaryEvent id="timer5" name="5 days: escalate" attachedToRef="lm" cancelActivity="true"><timerEventDefinition/></boundaryEvent>
+  <sequenceFlow id="f1" sourceRef="start" targetRef="submit"/>
+  <sequenceFlow id="f2" sourceRef="submit" targetRef="budget"/>
+  <sequenceFlow id="f3" sourceRef="budget" targetRef="revise" name="over budget"/>
+  <sequenceFlow id="f4" sourceRef="revise" targetRef="submit" name="revise (rework)"/>
+  <sequenceFlow id="f5" sourceRef="revise" targetRef="endCancel" name="cancel"/>
+  <sequenceFlow id="f6" sourceRef="budget" targetRef="lm" name="within budget"/>
+  <sequenceFlow id="f7" sourceRef="timer5" targetRef="esc" name="escalate"/>
+  <sequenceFlow id="f8" sourceRef="lm" targetRef="amount" name="approved"/>
+  <sequenceFlow id="f9" sourceRef="esc" targetRef="amount" name="approved"/>
+  <sequenceFlow id="f10" sourceRef="lm" targetRef="notified" name="rejected"/>
+  <sequenceFlow id="f11" sourceRef="esc" targetRef="notified" name="rejected"/>
+  <sequenceFlow id="f12" sourceRef="amount" targetRef="po" name="under 5,000"/>
+  <sequenceFlow id="f13" sourceRef="amount" targetRef="fin" name="5,000 or more"/>
+  <sequenceFlow id="f14" sourceRef="fin" targetRef="po" name="approved"/>
+  <sequenceFlow id="f15" sourceRef="fin" targetRef="notified" name="rejected"/>
+  <sequenceFlow id="f16" sourceRef="po" targetRef="send"/>
+  <sequenceFlow id="f17" sourceRef="send" targetRef="endSent"/>
+  <sequenceFlow id="f18" sourceRef="notified" targetRef="endRej"/>
+ </process>
+</definitions>
