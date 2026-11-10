@@ -15,6 +15,7 @@ import type { FileParse, ParseItem } from '../parse/types.ts';
 import type { Sandbox } from '../sandbox.ts';
 import { buildImportGraph, MAX_ID_PATH, type SourceInput, type Summary } from './build.ts';
 import { discover } from './discover.ts';
+import { pythonPackagePrefix } from './python-root.ts';
 import { cmp } from './paths.ts';
 
 export interface ImportsInput {
@@ -152,9 +153,12 @@ export async function analyzeImports(
 
   // ---- resolve and build the IR --------------------------------------------------------------------
   const allFiles = discovery.files.map((f) => f.rel);
+  const pkgRoot = pythonPackagePrefix(sandbox, rootAbs);
+  if (pkgRoot.capped) truncated.add('pythonPackageDepth');
   const built = buildImportGraph(sources, discovery, allFiles, {
     includeExternals: input.externals,
     deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.92)),
+    pyPrefix: pkgRoot.prefix,
   });
   for (const t of built.summary.truncated) truncated.add(t);
   if (built.summary.importsTruncatedFiles > 0) truncated.add('importsPerFile');

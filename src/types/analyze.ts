@@ -82,7 +82,7 @@ export async function analyzeTypes(
     loaded.sources,
     loaded.discovery,
     loaded.discovery.files.map((f) => f.rel),
-    { deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)) },
+    { deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)), pyPrefix: loaded.pyPrefix },
   );
   const built = buildTypeGraph(idx, {
     memberLimit: input.memberLimit,

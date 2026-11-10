@@ -7,6 +7,7 @@ import { DiagramError } from '../errors.ts';
 import { MAX_ID_PATH } from '../imports/build.ts';
 import { discover, type Discovery } from '../imports/discover.ts';
 import { cmp } from '../imports/paths.ts';
+import { pythonPackagePrefix } from '../imports/python-root.ts';
 import { grammarOf, type Grammar } from '../parse/langs.ts';
 import { ParsePool, type PoolStats } from '../parse/pool.ts';
 import type { FileParse, ParseItem } from '../parse/types.ts';
@@ -21,6 +22,8 @@ export interface SymbolSource {
 
 export interface LoadedSources {
   rootAbs: string;
+  /** Package names from the Python import root down to the analyzed folder (see `pythonPackagePrefix`). */
+  pyPrefix: string[];
   discovery: Discovery;
   sources: SymbolSource[];
   truncated: Set<string>;
@@ -224,5 +227,15 @@ export async function loadSources(
     } else if (!s.skip) s.skip = 'notParsed';
   });
   sources.sort((a, b) => cmp(a.rel, b.rel));
-  return { rootAbs, discovery, sources, truncated, skipped, poolStats };
+  const pkgRoot = pythonPackagePrefix(sandbox, rootAbs);
+  if (pkgRoot.capped) truncated.add('pythonPackageDepth');
+  return {
+    rootAbs,
+    pyPrefix: pkgRoot.prefix,
+    discovery,
+    sources,
+    truncated,
+    skipped,
+    poolStats,
+  };
 }

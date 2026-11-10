@@ -31,6 +31,8 @@ export interface BuildOptions {
   includeExternals: boolean;
   /** Wall-clock deadline for resolution; files not resolved by then are marked and `resolveTimeout` is reported. */
   deadlineAt?: number;
+  /** Package names from the Python import root down to the analyzed folder (empty when it is not in a package). */
+  pyPrefix?: readonly string[];
 }
 
 export interface UnresolvedStat {
@@ -96,7 +98,7 @@ export function buildImportGraph(
   // resolvers (only for languages present)
   const js = new JsResolver(fs, allFiles);
   const pyRels = files.filter((f) => familyOf(f.grammar) === 'python').map((f) => f.rel);
-  const py = new PyResolver(fs, pyRels);
+  const py = new PyResolver(fs, pyRels, opts.pyPrefix ?? []);
   const javaUnits = files.flatMap((f) =>
     familyOf(f.grammar) === 'java' && f.parse ? [{ rel: f.rel, parse: f.parse }] : [],
   );

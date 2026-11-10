@@ -34,41 +34,70 @@ const STDLIB = new Set(
 type Found = { rel: string; pkgDir?: string } | { ns: string };
 
 export class PyResolver {
+  /** Import roots: '' (when the folder is not inside a package) and the parent of every top-most package. */
   private readonly roots: string[];
+  /** Folders of plain scripts: siblings resolve as modules and packages, but a bare folder never captures a name. */
+  private readonly scriptRoots: string[];
+  private readonly scriptSet: Set<string>;
   private readonly pyDirs: Set<string>;
   private readonly topLevel = new Map<string, boolean>();
   private readonly absolute = new Map<string, { found: Found; root: string } | undefined>();
 
+  /**
+   * @param prefix package names from the import root down to the analyzed folder (see `pythonPackagePrefix`);
+   *   when not empty the analyzed folder is a package, `import <prefix>.x` resolves inside it, and the folder's
+   *   own children are not top-level names.
+   */
   constructor(
     private readonly fs: FsView,
     pyFiles: string[],
+    private readonly prefix: readonly string[] = [],
   ) {
-    const roots = new Set<string>(['']);
+    const roots = new Set<string>(prefix.length === 0 ? [''] : []);
+    const scripts = new Set<string>();
     for (const f of pyFiles) {
-      let d = dirOf(f);
+      const own = dirOf(f);
+      let d = own;
       while (d !== '' && fs.hasFile(`${d}/__init__.py`)) d = dirOf(d);
-      roots.add(d);
+      if (d === '') {
+        if (prefix.length === 0) roots.add('');
+      } else if (d === own) scripts.add(d);
+      else roots.add(d);
     }
     // shallow roots first, then by path: deterministic and matches how a repo root normally precedes src/
-    this.roots = [...roots].sort((a, b) => a.length - b.length || cmp(a, b));
+    const order = (a: string, b: string) => a.length - b.length || cmp(a, b);
+    this.roots = [...roots].sort(order);
+    this.scriptRoots = [...scripts].filter((d) => !roots.has(d)).sort(order);
+    this.scriptSet = new Set(this.scriptRoots);
     this.pyDirs = dirsWithFiles(pyFiles);
   }
 
   /** Module `segments` below directory `base`: package, module file, or namespace directory. */
-  private lookup(base: string, segments: string[]): Found | undefined {
+  private lookup(base: string, segments: string[], allowNs = true): Found | undefined {
     const path = joinRel(base, segments.join('/'));
     if (path === null || path === '') return undefined;
     if (this.fs.hasFile(`${path}/__init__.py`)) return { rel: `${path}/__init__.py`, pkgDir: path };
     if (this.fs.hasFile(`${path}.py`)) return { rel: `${path}.py` };
-    if (this.pyDirs.has(path)) return { ns: path };
+    if (allowNs && this.pyDirs.has(path)) return { ns: path };
     return undefined;
+  }
+
+  /** The part of an absolute import below the analyzed package, or undefined when it is not inside it. */
+  private belowPrefix(segments: string[]): string[] | undefined {
+    const p = this.prefix;
+    if (p.length === 0 || segments.length < p.length) return undefined;
+    for (let i = 0; i < p.length; i++) if (segments[i] !== p[i]) return undefined;
+    return segments.slice(p.length);
   }
 
   /** Is `segments[0]` a top-level project module/package in some source root? */
   private hasTopLevel(first: string): boolean {
     let r = this.topLevel.get(first);
     if (r === undefined) {
-      r = this.roots.some((root) => this.lookup(root, [first]) !== undefined);
+      r =
+        (this.prefix.length > 0 && first === this.prefix[0]) ||
+        this.roots.some((root) => this.lookup(root, [first], false) !== undefined) ||
+        this.scriptRoots.some((root) => this.lookup(root, [first], false) !== undefined);
       this.topLevel.set(first, r);
     }
     return r;
@@ -78,21 +107,60 @@ export class PyResolver {
     const key = segments.join('.');
     if (this.absolute.has(key)) return this.absolute.get(key);
     let hit: { found: Found; root: string } | undefined;
-    for (const root of this.roots) {
-      const found = this.lookup(root, segments);
-      if (!found) continue;
-      // a stdlib name only resolves to a real module in the repo root or a conventional src root: a stray
-      // `scripts/logging.py` or a top-level `email/` directory must not shadow the standard library
-      if (
-        STDLIB.has(segments[0]!) &&
-        !('rel' in found && (root === '' || root === 'src' || root.endsWith('/src')))
-      )
-        continue;
-      hit = { found, root };
-      break;
+    const rest = this.belowPrefix(segments);
+    if (rest !== undefined) {
+      // inside the analyzed package: its own __init__.py (when present in the file set) or a module below it
+      const found: Found | undefined =
+        rest.length === 0
+          ? this.fs.hasFile('__init__.py')
+            ? { rel: '__init__.py', pkgDir: '' }
+            : { ns: '' }
+          : this.lookup('', rest);
+      if (found) hit = { found, root: '' };
+    }
+    if (!hit) {
+      const sources = [
+        ...this.roots.map((root) => ({ root, ns: true })),
+        ...this.scriptRoots.map((root) => ({ root, ns: false })),
+      ];
+      for (const { root, ns } of sources) {
+        const found = this.lookup(root, segments, ns);
+        if (!found) continue;
+        // a stdlib name only resolves to a real module in the repo root or a conventional src root: a stray
+        // `scripts/logging.py` or a top-level `email/` directory must not shadow the standard library
+        if (
+          STDLIB.has(segments[0]!) &&
+          !('rel' in found && (root === '' || root === 'src' || root.endsWith('/src')))
+        )
+          continue;
+        hit = { found, root };
+        break;
+      }
     }
     if (this.absolute.size < 100_000) this.absolute.set(key, hit);
     return hit;
+  }
+
+  /**
+   * A plain script's own folder is on its import path: a folder without `__init__.py` next to it counts only when
+   * the import reaches a module inside it (`import sub.mod`, `from sub import mod`), never as a bare name.
+   */
+  private ownFolder(fromRel: string, segments: string[], names: string[]): Found | undefined {
+    const own = dirOf(fromRel);
+    if (!this.scriptSet.has(own)) return undefined;
+    const found = this.lookup(own, segments);
+    if (!found || 'rel' in found) return found;
+    if (segments.length > 1) return undefined;
+    return names.some((n) => this.submodule(found.ns, n) !== undefined) ? found : undefined;
+  }
+
+  /** `from a import b` inside the analyzed package `a.b`: `b` is the analyzed package itself. */
+  private analyzedPackage(segments: string[], names: string[]): Found | undefined {
+    const p = this.prefix;
+    if (p.length !== segments.length + 1 || names.length === 0) return undefined;
+    for (let i = 0; i < segments.length; i++) if (segments[i] !== p[i]) return undefined;
+    if (!names.every((n) => n === p[p.length - 1])) return undefined;
+    return this.fs.hasFile('__init__.py') ? { rel: '__init__.py', pkgDir: '' } : { ns: '' };
   }
 
   private submodule(pkgDir: string, name: string): Found | undefined {
@@ -102,7 +170,8 @@ export class PyResolver {
 
   private externalOrMissing(spec: string): Resolution {
     const first = spec.split('.')[0]!;
-    if (first !== '' && !STDLIB.has(first) && this.hasTopLevel(first))
+    const inside = this.prefix.length === 0 || this.belowPrefix(spec.split('.')) !== undefined;
+    if (first !== '' && !STDLIB.has(first) && inside && this.hasTopLevel(first))
       return { kind: 'unresolved', code: 'python-module-not-found', key: spec };
     return { kind: 'external', name: first, ...(STDLIB.has(first) ? { stdlib: true } : {}) };
   }
@@ -152,7 +221,14 @@ export class PyResolver {
     if (segments.some((s) => s === ''))
       return [{ kind: 'unresolved', code: 'empty-specifier', key: spec }];
     const hit = this.findAbsolute(segments);
-    if (!hit) return [this.externalOrMissing(spec)];
+    if (!hit) {
+      const own = this.ownFolder(fromRel, segments, imp.kind === 'static' ? names : []);
+      if (own)
+        return this.withNames(own, imp.kind === 'static' ? names : [], imp.wildcard === true);
+      const up = this.analyzedPackage(segments, imp.kind === 'static' ? names : []);
+      if (up) return this.withNames(up, [], false);
+      return [this.externalOrMissing(spec)];
+    }
     return this.withNames(hit.found, imp.kind === 'static' ? names : [], imp.wildcard === true);
   }
 

@@ -110,7 +110,7 @@ export class SymbolIndex {
     sources: SymbolSource[],
     fs: FsView,
     allFiles: string[],
-    opts: { deadlineAt: number },
+    opts: { deadlineAt: number; pyPrefix?: readonly string[] },
   ) {
     this.deadlineAt = opts.deadlineAt;
     const usable = sources.filter((s) => s.parse?.symbols).sort((a, b) => cmp(a.rel, b.rel));
@@ -159,6 +159,7 @@ export class SymbolIndex {
     this.py = new PyResolver(
       fs,
       this.files.filter((f) => f.family === 'python').map((f) => f.rel),
+      opts.pyPrefix ?? [],
     );
   }
 

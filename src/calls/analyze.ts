@@ -77,6 +77,7 @@ export async function analyzeCalls(
   const allFiles = loaded.discovery.files.map((f) => f.rel);
   const idx = new SymbolIndex(loaded.sources, loaded.discovery, allFiles, {
     deadlineAt: t0 + Math.floor(T * (input.render ? 0.7 : 0.9)),
+    pyPrefix: loaded.pyPrefix,
   });
   const built = buildCallGraph(idx, {
     mode: input.mode,

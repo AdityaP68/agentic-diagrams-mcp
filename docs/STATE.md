@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-5 done, verdict `docs/reviews/product-verdict.md` (2.60 of 5; both pillar claims failed); **Phase 6 build** in the order of `docs/plans/phase6-design-review.md` (first: text-only truth pass, then milestones 1-6); owner-decision defaults are in force and listed in the verdict.
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-5 done, verdict `docs/reviews/product-verdict.md` (2.60 of 5; both pillar claims failed); **Phase 6 build** in the order of `docs/plans/phase6-design-review.md` (first: text-only truth pass, then milestones 1-6); owner-decision defaults are in force and listed in the verdict. Done so far: claims-truth-pass, limits-narrow-only, git-text-opt-in, cut-report, secret-name-files-only, loss-is-unresolved, python-package-root; next: draw-block.
 
 ## Where we left off (2026-11-02)
 
