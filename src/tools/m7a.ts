@@ -185,7 +185,7 @@ export function register(ctx: ToolContext): void {
     {
       title: 'Analyze git history',
       description:
-        'Read a git repository inside the read roots and emit a commit/branch graph (commits with short hash and subject, branches, tags, HEAD) plus per-author and per-path churn tables, saved as git-<hash>.json; optionally render it. Runs a hardened git subprocess over a private shadow gitdir: the repository config, hooks, attributes and aliases are never read or executed. Author emails are never output.',
+        'Read a git repository inside the read roots and emit a commit/branch graph (commits with short hash, branches, tags, HEAD) plus per-author and per-path churn tables, saved as git-<hash>.json; optionally render it. Runs a hardened git subprocess over a private shadow gitdir: the repository config, hooks, attributes and aliases are never read or executed. Author emails are never output.',
       inputSchema: {
         path: pathField,
         maxCommits: z.number().int().min(1).max(5000).default(500),
@@ -194,7 +194,12 @@ export function register(ctx: ToolContext): void {
           .enum(['name', 'hash', 'none'])
           .default('name')
           .describe('Author rows in the summary: names, stable pseudonyms, or omitted'),
-        subjects: z.boolean().default(true).describe('Include commit subjects in node labels'),
+        subjects: z
+          .boolean()
+          .default(false)
+          .describe(
+            'Include commit subjects in node labels (off by default: subjects are text written by commit authors)',
+          ),
         ...renderShape,
       },
       annotations,

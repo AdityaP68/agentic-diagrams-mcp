@@ -157,7 +157,7 @@ describe.skipIf(!GIT)('analyze_git', () => {
   ];
 
   it('commit nodes, ref nodes, HEAD, parent/points-to edges and counts match the hand-derived graph', async () => {
-    const r = await analyze();
+    const r = await analyze({ subjects: true });
     const f = common(r);
     const sc = r.structuredContent;
     expectNodes(f.ir, [...commitSpecs(), ...REF_NODES()]);
@@ -176,7 +176,7 @@ describe.skipIf(!GIT)('analyze_git', () => {
   });
 
   it('commit dates are the author time in ISO-8601 UTC', async () => {
-    const f = common(await analyze());
+    const f = common(await analyze({ subjects: true }));
     for (const k of Object.keys(DATES)) {
       const node = f.ir.nodes.find((x: any) => x.id === C(k));
       expect(node.attrs.date, k).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/);
@@ -185,7 +185,7 @@ describe.skipIf(!GIT)('analyze_git', () => {
   });
 
   it('subjects: first line, whitespace collapsed, hidden characters escaped, at most 60 code points', async () => {
-    const f = common(await analyze());
+    const f = common(await analyze({ subjects: true }));
     const label = (k: string) => f.ir.nodes.find((x: any) => x.id === C(k)).label as string;
     // c5: tab+double space collapse to one space; BEL and U+202E become \u{hex}
     expect(label('c5')).toMatch(
@@ -631,10 +631,10 @@ describe.skipIf(!GIT)('analyze_git', () => {
 
     it('is deterministic: 3 calls and a fresh process with another output dir give identical IR bytes and name', async () => {
       const runs = [] as ReturnType<typeof readIr>[];
-      for (let i = 0; i < 3; i++) runs.push(readIr(await analyze()));
+      for (let i = 0; i < 3; i++) runs.push(readIr(await analyze({ subjects: true })));
       const out2 = fx.newOut();
       const c2 = await connect({ outDir: out2, roots: fx.base });
-      const fresh = readIr(await call(c2, 'analyze_git', { path: fx.root }));
+      const fresh = readIr(await call(c2, 'analyze_git', { path: fx.root, subjects: true }));
       for (const x of [...runs.slice(1), fresh]) {
         expect(x.buf.equals(runs[0]!.buf)).toBe(true);
         expect(basename(x.path)).toBe(basename(runs[0]!.path));
