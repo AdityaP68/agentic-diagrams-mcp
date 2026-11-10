@@ -32,9 +32,11 @@ const LOOKALIKES = /[․‥∕∖⧸⧵．／＼。]/;
 const CONTROL = /[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/;
 const ENCODED = /%(2e|2f|5c|00)/i;
 
+// Name rules judge FILES. A directory is judged by SECRET_DIRS, SECRET_PATHS and the dot-prefixed rules below only:
+// a plain directory named `env` (axios `lib/env`) is source code, not a secret; its files are judged on their own names.
+const FILE_ONLY_NAME = /(^|\.)env$/i; // .env, prod.env
 const SECRET_NAME = [
-  /(^|\.)env$/i, // .env, prod.env
-  /^\.env/i, // .env.local, .envrc
+  /^\.env/i, // .env.local, .envrc, and a `.env` directory (virtualenv style)
   /\.(pem|key|p12|pfx|jks|keystore|asc|gpg|kdbx|tfstate|tfvars)(\..*)?$/i,
   /^id_(rsa|dsa|ecdsa|ed25519)/i, // id_rsa, id_rsa.bak, id_ed25519_sk
   /^\.(npmrc|yarnrc(\.yml)?|pypirc|netrc|pgpass|git-credentials|htpasswd|bash_history|zsh_history)/i,
@@ -53,12 +55,15 @@ const OUT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
 const denied = (message: string, hint?: string) =>
   new DiagramError('PATH_DENIED', message, { hint });
 
-export function isSecretPath(p: string): boolean {
+/** `isDir`: the last component is a directory (the file-only name rule does not apply to it). */
+export function isSecretPath(p: string, isDir = false): boolean {
   const parts = p.split(sep).filter(Boolean);
   const lower = parts.map((x) => x.toLowerCase());
+  const name = basename(p);
   return (
     lower.some((part) => SECRET_DIRS.has(part)) ||
-    SECRET_NAME.some((re) => re.test(basename(p))) ||
+    (!isDir && FILE_ONLY_NAME.test(name)) ||
+    SECRET_NAME.some((re) => re.test(name)) ||
     SECRET_PATHS.some((re) => re.test(parts.join('/')))
   );
 }
@@ -225,7 +230,8 @@ export class Sandbox {
     const root = this.cfg.readRoots.find((r) => inside(r, abs));
     const hint = 'see the configured readRoots';
     if (!root) throw denied('path is outside the allowed read roots', hint);
-    if (this.isSecret(root, abs)) throw denied('secret files are never read');
+    // lenient first (a directory named `env` is fine); the strict file judgement follows once the kind is known
+    if (this.isSecret(root, abs, true)) throw denied('secret files are never read');
 
     let real: string;
     try {
@@ -233,6 +239,8 @@ export class Sandbox {
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code;
       if (code === 'ENOENT' || code === 'ENOTDIR') {
+        // a missing secret name stays PATH_DENIED (no existence oracle)
+        if (this.isSecret(root, abs)) throw denied('secret files are never read');
         // a missing path under an escaping symlink must not reveal existence outside the roots
         let probe: string;
         try {
@@ -250,7 +258,15 @@ export class Sandbox {
     }
     const realRoot = this.cfg.readRoots.find((r) => inside(r, real));
     if (!realRoot) throw denied('path resolves (via symlink) outside the allowed read roots', hint);
-    if (this.isSecret(realRoot, real)) throw denied('secret files are never read');
+    let realIsDir = false;
+    try {
+      realIsDir = statSync(real).isDirectory();
+    } catch {
+      /* judged as a file */
+    }
+    if (this.isSecret(realRoot, real, realIsDir)) throw denied('secret files are never read');
+    // a link NAMED like a secret file stays denied when it leads to a file (as listings already hide it)
+    if (!realIsDir && this.isSecret(root, abs)) throw denied('secret files are never read');
     return real;
   }
 
@@ -268,6 +284,9 @@ export class Sandbox {
     try {
       const st = fstatSync(fd);
       if (!st.isFile()) throw denied('not a regular file');
+      // the kind was judged in resolveReadPath; a directory swapped for a file since then is judged as a file now
+      const realRoot = this.cfg.readRoots.find((r) => inside(r, real));
+      if (!realRoot || this.isSecret(realRoot, real)) throw denied('secret files are never read');
       if (st.size > max)
         throw new DiagramError('LIMIT_EXCEEDED', 'file too large', {
           expected: `<= ${max} bytes`,
@@ -313,10 +332,10 @@ export class Sandbox {
   }
 
   /** Secret judged below the read root AND below the configured anchor, so narrowing a root cannot hide a segment. */
-  private isSecret(root: string, abs: string): boolean {
-    if (isSecretPath(relative(root, abs))) return true;
+  private isSecret(root: string, abs: string, isDir = false): boolean {
+    if (isSecretPath(relative(root, abs), isDir)) return true;
     const a = this.cfg.secretAnchor;
-    return a !== undefined && inside(a, abs) && isSecretPath(relative(a, abs));
+    return a !== undefined && inside(a, abs) && isSecretPath(relative(a, abs), isDir);
   }
 
   /** True when an already-resolved path (from resolveReadPath) is a directory. */
@@ -331,7 +350,7 @@ export class Sandbox {
     return readdirSync(real, { withFileTypes: true })
       .filter(
         (e) =>
-          !this.isSecret(root, join(real, e.name)) &&
+          !this.isSecret(root, join(real, e.name), e.isDirectory()) &&
           !LOOKALIKES.test(e.name) &&
           !CONTROL.test(e.name),
       )
@@ -363,7 +382,7 @@ export class Sandbox {
         break;
       }
       // judged by the path below the read root, so e.g. ".config/gh" is secret even when ".config" is the root's child
-      if (this.isSecret(root, join(real, e.name))) {
+      if (this.isSecret(root, join(real, e.name), e.isDirectory())) {
         hiddenSecret++;
         continue;
       }
