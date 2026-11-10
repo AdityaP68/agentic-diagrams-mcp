@@ -46,7 +46,7 @@ An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables 
 | Time limit     | `DIAGRAM_MCP_TIMEOUT_MS` | see `src/config.ts`         |
 | Config file    | `DIAGRAM_MCP_CONFIG`     | `diagram-mcp.config.json`   |
 
-A config file found in the working directory cannot widen the readable roots or the output folder. It can still change limits (node caps, time limit) until `limits-narrow-only` ships (`docs/reviews/trust.md`, TR1).
+A config file found in the working directory can only narrow things: it cannot widen the readable roots or the output folder, and it can lower limits (node caps, time limit, down to a floor) but never raise them; a warning is printed when it lowers them. A file named with `DIAGRAM_MCP_CONFIG` is yours and may raise limits.
 
 ## Develop
 

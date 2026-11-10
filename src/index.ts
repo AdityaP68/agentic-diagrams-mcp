@@ -13,6 +13,7 @@ async function main() {
     process.stderr.write(`[diagram-mcp] configuration error: ${msg}\n`);
     process.exit(2);
   }
+  for (const w of config.warnings ?? []) process.stderr.write(`[diagram-mcp] warning: ${w}\n`);
   await createServer(config).connect(new StdioServerTransport());
   process.stderr.write('[diagram-mcp] ready (stdio)\n');
 }

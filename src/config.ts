@@ -23,6 +23,15 @@ const LimitsSchema = z
     timeoutMs: 30_000,
   });
 
+/** A config file found in the working directory may lower limits only down to these floors (1 node or 1 ms would turn every call into a cut or a timeout). */
+const UNTRUSTED_FLOORS = {
+  maxNodes: 50,
+  maxEdges: 50,
+  maxFiles: 100,
+  maxFileBytes: 10_000,
+  timeoutMs: 1_000,
+} as const;
+
 const FileConfigSchema = z.strictObject({
   readRoots: z.array(z.string().min(1)).min(1).max(32).optional(),
   outDir: z.string().min(1).optional(),
@@ -46,6 +55,8 @@ export interface Config {
    * directory too, so narrowing a root into `.ssh` does not remove the `.ssh` segment from the check.
    */
   secretAnchor?: string;
+  /** Lines the server prints once at start (for example: limits were lowered by a config file found in the working directory). */
+  warnings?: string[];
 }
 
 export interface LoadOptions {
@@ -174,6 +185,30 @@ export function loadConfig(opts: LoadOptions = {}): Config {
   }
 
   const limits = LimitsSchema.parse(file.limits ?? {});
+  const warnings: string[] = [];
+  if (!fileIsTrusted) {
+    // A config file found in the working directory is part of the analyzed repo: it may lower limits, never raise them.
+    const defaults = LimitsSchema.parse({});
+    let lowered = false;
+    for (const k of Object.keys(defaults) as (keyof typeof defaults)[]) {
+      if (limits[k] < UNTRUSTED_FLOORS[k])
+        throw new DiagramError(
+          'INVALID_INPUT',
+          `limits.${k} is below the floor for a config file found in the working directory`,
+          {
+            path: `limits.${k}`,
+            expected: `>= ${UNTRUSTED_FLOORS[k]}`,
+            hint: 'name the file with DIAGRAM_MCP_CONFIG to set lower values',
+          },
+        );
+      if (limits[k] > defaults[k]) limits[k] = defaults[k];
+      else if (limits[k] < defaults[k]) lowered = true;
+    }
+    if (lowered)
+      warnings.push(
+        'limits lowered by a config file in the working directory (it can lower limits but never raise them)',
+      );
+  }
   if (env.DIAGRAM_MCP_TIMEOUT_MS) {
     const raw = env.DIAGRAM_MCP_TIMEOUT_MS;
     const t = /^\d{1,9}$/.test(raw) ? Number(raw) : NaN;
@@ -197,5 +232,6 @@ export function loadConfig(opts: LoadOptions = {}): Config {
     style: style.data,
     limits,
     secretAnchor: containment,
+    warnings,
   };
 }

@@ -55,12 +55,12 @@ describe('config', () => {
     mkdirSync(join(d, 'src'));
     writeFileSync(
       join(d, 'diagram-mcp.config.json'),
-      JSON.stringify({ readRoots: ['src'], outDir: 'out', limits: { maxNodes: 10 } }),
+      JSON.stringify({ readRoots: ['src'], outDir: 'out', limits: { maxNodes: 100 } }),
     );
     const c = loadConfig({ cwd: d, env: {} });
     expect(c.readRoots).toEqual([join(d, 'src')]);
     expect(c.outDir).toBe(join(d, 'out'));
-    expect(c.limits.maxNodes).toBe(10);
+    expect(c.limits.maxNodes).toBe(100);
     expect(c.limits.timeoutMs).toBe(30000);
   });
 
