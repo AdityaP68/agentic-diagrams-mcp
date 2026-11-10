@@ -16,11 +16,28 @@ const launcher = join(repo, 'bin/diagram-mcp.mjs');
 /** A marker that must never appear in any output: it sits in comments, string literals, defaults and values. */
 const CANARY = 'ZZCANARY';
 const ZWJ = String.fromCodePoint(0x200d);
+/** C0, DEL, line separators, zero-width and bidi characters (compared by code point; see docs/rules.md). */
+const hasHostileChar = (s: string): boolean =>
+  [...s].some((ch) => {
+    const c = ch.codePointAt(0)!;
+    return (
+      c <= 0x1f ||
+      c === 0x7f ||
+      c === 0x2028 ||
+      c === 0x2029 ||
+      (c >= 0x200b && c <= 0x200f) ||
+      (c >= 0x202a && c <= 0x202e) ||
+      (c >= 0x2066 && c <= 0x2069) ||
+      c === 0xfeff
+    );
+  });
 
 interface Analyzer {
   tool: string;
   files: Record<string, string>;
   args?: Record<string, unknown>;
+  /** Reason codes the hostile fixture must produce: loss is unresolved, never silent (docs/reviews/analyzer-truth.md). */
+  reasons?: string[];
 }
 
 const ANALYZERS: Analyzer[] = [
@@ -53,14 +70,18 @@ const ANALYZERS: Analyzer[] = [
   {
     tool: 'analyze_schema',
     files: {
-      'schema.sql': `-- ${CANARY}_c1\nCREATE TABLE users (id INT PRIMARY KEY, name TEXT DEFAULT '${CANARY}_d1'); /* ${CANARY}_c2 */\nCREATE TABLE posts (id INT, user_id INT REFERENCES users(id), body TEXT CHECK (body <> '${CANARY}_k1'));\n`,
+      'schema.sql': `-- ${CANARY}_c1\nCREATE TABLE users (id INT PRIMARY KEY, name TEXT DEFAULT '${CANARY}_d1'); /* ${CANARY}_c2 */\nCREATE TABLE posts (id INT, user_id INT REFERENCES users(id), body TEXT CHECK (body <> '${CANARY}_k1'));\nCREATE TABLE docs (id INT, 123 456 DEFAULT '${CANARY}_d2' /* ${CANARY}_c3 */);\n`,
     },
+    reasons: ['column-not-parsed'],
   },
   {
     tool: 'analyze_infra',
     files: {
       'docker-compose.yml': `# ${CANARY}_c1\nservices:\n  web:\n    image: nginx\n    environment:\n      TOKEN: ${CANARY}_e1\n    command: echo ${CANARY}_cmd\n    depends_on: [db]\n  db:\n    image: postgres\n`,
+      'chart/Chart.yaml': `apiVersion: v2\nname: chart\nversion: 0.1.0\n`,
+      'chart/templates/dep.yaml': `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: {{ .Values.${CANARY}_n | default "${CANARY}_d3" }}\nspec:\n  replicas: 1\n`,
     },
+    reasons: ['templated-name'],
   },
   {
     tool: 'analyze_openapi',
@@ -132,6 +153,22 @@ describe.each(ANALYZERS)('$tool keeps the analyzer invariants', (a) => {
     expect(JSON.stringify(r1.content)).not.toContain(CANARY);
     // extra output files (Mermaid) too
     if (sc.mermaid?.path) expect(readFileSync(sc.mermaid.path, 'utf8')).not.toContain(CANARY);
+    // everything lost is unresolved with a fixed reason code (never source text), and warnings are plain text
+    const lost = [...graph.nodes, ...graph.edges].filter((x) => x.unresolved === true);
+    for (const x of lost) expect(String(x.reason)).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+    for (const r of a.reasons ?? [])
+      expect(
+        lost.some((x) => x.reason === r),
+        `hostile fixture yields an unresolved item with reason ${r}`,
+      ).toBe(true);
+    for (const w of Array.isArray(sc.warnings) ? sc.warnings : []) {
+      expect(
+        hasHostileChar(String(w)),
+        'warning has no control, bidi or zero-width character',
+      ).toBe(false);
+      expect(String(w)).not.toContain(fx.base);
+      expect(String(w)).not.toMatch(/(?:^|[\s'"(])(?:\/|[A-Za-z]:\\)[^\s]*\//);
+    }
     // absolute paths never appear in the IR
     expect(raw).not.toContain(fx.base);
     // deterministic: same input, same IR bytes

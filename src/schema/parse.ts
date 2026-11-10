@@ -45,6 +45,8 @@ export interface TableDef {
   inherits: { ref: Ref; kind: 'inherits' | 'partition-of' }[];
   ctas: boolean;
   like: boolean;
+  /** Column or constraint definitions read but not understood (reported as an unresolved item). */
+  unparsed: number;
 }
 export type AlterOp =
   | { op: 'fk'; table: Ref; fk: FkDef; file: string }
@@ -162,6 +164,18 @@ const NUMERIC = new Set([
   'dec',
 ]);
 const INTERVAL_WORDS = new Set(['year', 'month', 'day', 'hour', 'minute', 'second', 'to']);
+/** Words that follow a column type, never an index column list. */
+const KEY_COLUMN_MODIFIERS = [
+  'not',
+  'null',
+  'default',
+  'primary',
+  'references',
+  'unique',
+  'check',
+  'collate',
+  'generated',
+];
 const COLUMN_STOP = new Set([
   'constraint',
   'not',
@@ -350,6 +364,7 @@ function emptyTable(parts: string[], line: number, file: string): TableDef {
     inherits: [],
     ctas: false,
     like: false,
+    unparsed: 0,
   };
 }
 
@@ -483,18 +498,33 @@ function parseItem(toks: Tok[], a: number, b: number, t: TableDef): boolean {
     return true;
   }
   if (w(f, 'check', 'exclude', 'period')) return true;
-  if (w(f, 'key', 'index', 'fulltext', 'spatial') && (isIdent(toks[p + 1]) || isP(toks[p + 1], '('))) {
-    // MySQL: KEY name (cols) | FULLTEXT KEY name (cols) | INDEX (cols)
-    const g = findGroup(p + 1);
-    if (!g) return false;
-    let nmTok = toks[p + 1];
-    if (w(nmTok, 'key', 'index')) nmTok = toks[p + 2];
-    t.indexes.push({
-      name: isIdent(nmTok) && !isP(nmTok, '(') ? nmTok!.v : undefined,
-      cols: identList(toks, g[0], g[1]),
-      unique: false,
-    });
-    return true;
+  if (w(f, 'key', 'index', 'fulltext', 'spatial')) {
+    // MySQL: {INDEX|KEY} [name] [USING type] (cols) [...], FULLTEXT|SPATIAL [INDEX|KEY] [name] (cols).
+    // A column may also be called key, index, fulltext or spatial: the index shape must match completely
+    // and must not look like a column (type precision, column modifiers), else it falls through to a column.
+    let q = p + 1;
+    if (w(f, 'fulltext', 'spatial') && w(toks[q], 'key', 'index')) q++;
+    let nmTok: Tok | undefined;
+    if (isIdent(toks[q]) && !w(toks[q], 'using')) nmTok = toks[q++];
+    if (w(toks[q], 'using') && isIdent(toks[q + 1])) q += 2;
+    if (isP(toks[q], '(')) {
+      const s2: S = { toks, p: q };
+      const g = group(s2);
+      if (g && g[1] < b) {
+        let numeric = true;
+        for (let i = g[0]; i < g[1]; i++) if (toks[i]!.t !== 'n' && !isP(toks[i], ',')) numeric = false;
+        // `key varchar(64) NOT NULL`, `fulltext numeric(10,2)`: a type with precision, not an index
+        const modifier = w(toks[g[1] + 1], ...KEY_COLUMN_MODIFIERS);
+        if (!(g[0] < g[1] && numeric) && !modifier) {
+          t.indexes.push({
+            name: nmTok ? nmTok.v : undefined,
+            cols: identList(toks, g[0], g[1]),
+            unique: false,
+          });
+          return true;
+        }
+      }
+    }
   }
   if (w(f, 'like')) {
     t.like = true;
@@ -674,6 +704,7 @@ function createTable(s: S, file: string, out: Parsed, report: Report): void {
     }
     let bad = 0;
     for (const [a, b] of splitComma(toks, g[0], g[1])) if (!parseItem(toks, a, b, t)) bad++;
+    t.unparsed = bad;
     if (bad) report.parseError(file, 'SQL_BAD_COLUMN_DEFINITION', startLine);
   } else if (w(toks[s.p], 'as')) t.ctas = true;
   else if (w(toks[s.p], 'like')) t.like = true;

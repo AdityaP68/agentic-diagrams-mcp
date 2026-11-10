@@ -510,7 +510,7 @@ describe('analyze_schema ground truth', () => {
         INSERT: 1,
         COMMENT: 1,
       });
-      expect(sc.unresolved).toEqual({ nodes: 1, edges: 1, byReason: { 'undefined-table': 2 } });
+      expect(sc.unresolved).toEqual({ nodes: 1, edges: 1, byReason: { 'undefined-table': 1 } });
       expect(sc.parseErrors).toEqual({ count: 0, items: [] });
       expect(sc.truncated).toEqual([]);
       expect(sc.files.analyzed).toBe(1);
@@ -840,7 +840,7 @@ describe('analyze_schema ground truth', () => {
     expect(sc.unresolved).toEqual({
       nodes: 2,
       edges: 2,
-      byReason: { 'ambiguous-table': 2, 'undefined-table': 2 },
+      byReason: { 'ambiguous-table': 1, 'undefined-table': 1 },
     });
     expect(sc.foreignKeys).toEqual({ total: 6, resolved: 4, unresolved: 2 });
     expect(sc.schemas).toEqual(['other', 's1', 's2', 's3', 's9'].filter((s) => s !== 's3'));

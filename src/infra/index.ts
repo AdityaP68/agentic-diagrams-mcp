@@ -4,7 +4,7 @@ import { posix } from 'node:path';
 import { finishResult, IrBuilder, Report } from '../m7a/ir.ts';
 import type { AnalysisResult, AnalyzeContext, InputFile } from '../m7a/ir.ts';
 import { parseYaml } from '../m7a/safe-yaml.ts';
-import { cmp, get, isObj, mkId } from '../m7a/text.ts';
+import { cmp, get, isObj, keys, mkId } from '../m7a/text.ts';
 import { analyzeCompose, type ComposeDoc } from './compose.ts';
 import { analyzeGithub, analyzeGitlab, type CiFile } from './ci.ts';
 import { analyzeHelm, type ChartInput } from './helm.ts';
@@ -55,6 +55,8 @@ export function analyzeInfra(
   const parsedYaml = new Map<string, unknown>();
   const consumed = new Set<string>();
   const k8sGroups = new Set<string>();
+  /** YAML files shaped like a GitHub workflow (`on` and `jobs`) that sit outside a .github/workflows path. */
+  let strayWorkflows = 0;
 
   // first pass: charts and parsing of plain YAML (parsed once, reused for GitLab includes)
   for (const f of sorted) {
@@ -115,6 +117,14 @@ export function analyzeInfra(
         classified.add(p);
         count('compose');
       }
+    } else if (
+      wanted.has('ci') &&
+      isObj(r.docs[0]?.value) &&
+      get(r.docs[0]!.value, 'on') !== undefined &&
+      isObj(get(r.docs[0]!.value, 'jobs')) &&
+      !r.docs.some((d) => isK8sDoc(d.value))
+    ) {
+      strayWorkflows++;
     } else if (r.docs.some((d) => isK8sDoc(d.value))) {
       if (!wanted.has('k8s')) continue;
       classified.add(p);
@@ -166,6 +176,18 @@ export function analyzeInfra(
       for (const t of [...c.templates, ...c.helpers]) classified.delete(t.path);
   const unclassified = sorted.filter((f) => !classified.has(f.path)).length;
 
+  // CI losses are never silent: fixed text only, no paths and no file content
+  const warnings: string[] = [];
+  const emptyWorkflows = github.filter((w) => keys(get(w.doc, 'jobs')).length === 0).length;
+  if (strayWorkflows > 0)
+    warnings.push(
+      `${strayWorkflows} YAML file(s) look like GitHub Actions workflows but were not analyzed: workflows are only recognised under a .github/workflows folder below the analyzed path (analyze the repository root).`,
+    );
+  if (emptyWorkflows > 0)
+    warnings.push(
+      `${emptyWorkflows} GitHub Actions workflow file(s) define no jobs, so they produced no job nodes.`,
+    );
+
   return finishResult(
     b,
     report,
@@ -179,6 +201,7 @@ export function analyzeInfra(
       k8sResources: resources.length,
       helm,
       ciJobs: gh.jobs + gl.jobs,
+      ...(warnings.length ? { warnings } : {}),
       terraform: tf,
     },
     { composeServices: compose.services, k8sResources: resources.length },

@@ -379,15 +379,19 @@ export function expectCommonInvariants(
   const byReason: Record<string, number> = {};
   let un = 0;
   let ue = 0;
+  // an unresolved edge to an unresolved node with the same reason is the same loss: counted once, at the node
+  const unresolvedNodeReason = new Map<string, string>();
   for (const n of ir.nodes)
     if (n.unresolved) {
       un++;
+      unresolvedNodeReason.set(n.id, n.reason);
       byReason[n.reason] = (byReason[n.reason] ?? 0) + 1;
     }
   for (const e of ir.edges)
     if (e.unresolved) {
       ue++;
-      byReason[e.reason] = (byReason[e.reason] ?? 0) + 1;
+      if (unresolvedNodeReason.get(e.target) !== e.reason)
+        byReason[e.reason] = (byReason[e.reason] ?? 0) + 1;
     }
   expect(sc.unresolved.nodes).toBe(un);
   expect(sc.unresolved.edges).toBe(ue);

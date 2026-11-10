@@ -46,7 +46,8 @@ A type name written as `Foo`, `ns.Foo` or `a.b.Foo` resolves like in `analyze_ca
 
 `{ root, summary, files, graphFile, mermaid?, graph?, truncated, render?, durationMs }`.
 
-- `summary`: `nodes`, `edges`, `types` (analyzed type nodes), `files`, `byKind` (by `declaredKind`), `byLanguage`, `edgesByKind`, `members: { fields, methods, dropped }`, `unresolved: { nodes, edges, byReason }`, `externals`.
+- `summary`: `nodes`, `edges`, `types` (analyzed type nodes), `files`, `byKind` (by `declaredKind`), `byLanguage`, `edgesByKind`, `members: { fields, methods, dropped }`, `unresolved: { nodes, edges, byReason }` (`byReason` counts edges), `externals`, `parseErrors` (`{ count, byStatus, files }`: files that did not parse cleanly, by status, and up to 20 relative paths).
+- `warnings` (top level, only when non-empty): fixed-text lines, for example that some files had syntax errors; no file text, no absolute paths.
 - `files`: as in `analyze_calls`. `graphFile`: `[<name>-]types-<12 hex>.json`.
 - `mermaid` (when requested): `{ path, bytes, validate: { ok }, warnings, truncated }`; the file is `[<name>-]types-<hash>.mmd`, the `class-diagram` export of the saved IR (direction TB), so Mermaid's own limits (50 members per class) apply.
 - `truncated` values: the walker's, `timeout`, `parseTimeout`, `resolveTimeout`, `nodes`, `edges`, `members` (some type had members beyond the limit), `perFileCaps`, `declarationCap` (as in `analyze_calls`), `fileWalkLimit`, `renderTimeout`.

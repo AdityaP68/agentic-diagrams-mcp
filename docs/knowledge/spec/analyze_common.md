@@ -23,7 +23,7 @@ Applies to `analyze_schema`, `analyze_infra`, `analyze_bpmn`, `analyze_openapi`,
 { analyzer, root,                         // root: basename of the analyzed path
   files: { analyzed, byKind?, skipped: { ignored, secret, symlink, special, hostileName, binary, tooLarge, unreadable, unclassified } },
   counts: { nodes, edges, groups },
-  unresolved: { nodes, edges, byReason: { <reason>: <entities (nodes plus edges) with that reason> } },
+  unresolved: { nodes, edges, byReason: { <reason>: <count> } },   // each unresolved node counts once; an unresolved edge counts only when its target is not an unresolved node with the same reason (so one missing item is never counted twice). analyze_types counts edges, analyze_calls counts call sites (see their specs)
   unsupported: { <construct>: <count> },
   parseErrors: { count, items: [{ file, line?, code }] },   // items: at most 20; code only, never source text
   truncated: string[],

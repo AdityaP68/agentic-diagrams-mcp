@@ -43,6 +43,49 @@ export interface TypesBuildResult {
   truncated: string[];
 }
 
+/** One scope per language: Python's TypeError and TypeScript's TypeError are different external nodes. */
+const PLATFORM_SCOPE: Record<string, string> = {
+  java: 'jdk',
+  python: 'python-builtins',
+  js: 'js-globals',
+};
+/** The builtin exception and warning classes of Python (a fixed list: a name ending in Error is not enough). */
+const PY_BUILTIN_EXCEPTIONS = new Set(
+  (
+    'BaseException,Exception,ArithmeticError,AssertionError,AttributeError,EOFError,FloatingPointError,ImportError,' +
+    'IndexError,KeyError,KeyboardInterrupt,LookupError,MemoryError,NameError,NotImplementedError,OSError,' +
+    'OverflowError,RecursionError,ReferenceError,RuntimeError,StopIteration,SyntaxError,SystemError,SystemExit,' +
+    'TypeError,UnboundLocalError,UnicodeError,ValueError,ZeroDivisionError,IOError,Warning,DeprecationWarning,' +
+    'UserWarning,RuntimeWarning,FutureWarning,ResourceWarning,FileNotFoundError,PermissionError,TimeoutError'
+  ).split(','),
+);
+/** Base types of the standard libraries that are written without an import (beyond the call analyzer's builtin names). */
+const PLATFORM_BASES: Record<string, Set<string>> = {
+  java: new Set(
+    'Comparable,Serializable,Cloneable,Iterable,AutoCloseable,Closeable,CharSequence,Comparator,Collection,AbstractList,AbstractMap,AbstractSet,AbstractCollection,InputStream,OutputStream,Reader,Writer,Exception,Error,Void'.split(
+      ',',
+    ),
+  ),
+  python: new Set(
+    'ABC,Protocol,Generic,NamedTuple,TypedDict,IntEnum,StrEnum,Flag,IntFlag'.split(','),
+  ),
+  js: new Set(
+    'Partial,Required,Readonly,Record,Pick,Omit,Exclude,Extract,NonNullable,ReturnType,Parameters,InstanceType,Awaited,ReadonlyArray,ReadonlyMap,ReadonlySet,ArrayLike,PromiseLike,Iterable,IterableIterator,AsyncIterable,AsyncIterableIterator,Generator,AsyncGenerator,Disposable,AsyncDisposable'.split(
+      ',',
+    ),
+  ),
+};
+function isPlatformBase(f: FileInfo, ref: string): boolean {
+  if (PLATFORM_BASES[f.family]?.has(ref) === true) return true;
+  // the call analyzer's Python rule also accepts any name ending in Error: too loose for a base class
+  if (f.family === 'python')
+    return (
+      PY_BUILTIN_EXCEPTIONS.has(ref) ||
+      (isBuiltinName(f, ref) && !/(?:Error|Exception|Warning)$/.test(ref))
+    );
+  return isBuiltinName(f, ref);
+}
+
 const VIS: Record<string, string> = { public: '+', private: '-', protected: '#', package: '~' };
 
 function nodeKind(t: SymType): string {
@@ -221,10 +264,17 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
         reason: 'external-package',
       };
     if (ent?.k === 'amb') return { id: sink('unresolved', ref, 'ambiguous'), reason: 'ambiguous' };
-    // java.lang types are never imported: they are part of the platform, not an unresolved name
-    if (f.family === 'java' && !ent && !ref.includes('.') && isBuiltinName(f, ref))
+    // platform and library types are never declared in the analyzed files: external, not an unresolved name
+    // (a name that is imported, or that a star import could supply, is not a platform name: its import did not resolve)
+    if (
+      !ent &&
+      !ref.includes('.') &&
+      !f.bindingByLocal.has(ref) &&
+      (f.family === 'java' || f.wildcards.length === 0) &&
+      isPlatformBase(f, ref)
+    )
       return {
-        id: sink('external', ref, 'external-package', 'jdk'),
+        id: sink('external', ref, 'external-package', PLATFORM_SCOPE[f.family]),
         reason: 'external-package',
       };
     return { id: sink('unresolved', ref, 'not-found'), reason: 'not-found' };

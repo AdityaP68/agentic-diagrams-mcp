@@ -10,6 +10,7 @@ import { exportMermaid } from '../mermaid/index.ts';
 import type { Sandbox } from '../sandbox.ts';
 import { SymbolIndex } from '../symbols/index.ts';
 import { loadSources } from '../symbols/load.ts';
+import { parseErrorsOf, parseWarnings, type ParseErrors } from '../symbols/parse-errors.ts';
 import { renderSymbolGraph, type SymbolRenderOptions } from '../symbols/render.ts';
 import { buildTypeGraph, type TypesSummary } from './build.ts';
 
@@ -32,7 +33,7 @@ export interface TypesInput {
 
 export interface TypesResult {
   root: string;
-  summary: TypesSummary;
+  summary: TypesSummary & { parseErrors: ParseErrors };
   files: {
     discovered: number;
     sources: number;
@@ -49,6 +50,8 @@ export interface TypesResult {
     truncated: string[];
   };
   graph?: Graph;
+  /** Fixed-text notes about the run (grammar errors); absent when there is nothing to say. */
+  warnings?: string[];
   truncated: string[];
   render?: RenderOutcome;
   durationMs: number;
@@ -145,9 +148,11 @@ export async function analyzeTypes(
     }
   }
 
+  const parseErrors = parseErrorsOf(loaded.sources);
+  const warnings = parseWarnings(parseErrors);
   return {
     root: loaded.discovery.rootName,
-    summary: built.summary,
+    summary: { ...built.summary, parseErrors },
     files: {
       discovered: loaded.discovery.counts.files,
       sources: loaded.sources.length,
@@ -158,6 +163,7 @@ export async function analyzeTypes(
     graphFile: saved,
     ...(mermaid ? { mermaid } : {}),
     ...(graph.nodes.length + graph.edges.length <= INLINE_LIMIT && input.inline ? { graph } : {}),
+    ...(warnings.length > 0 ? { warnings } : {}),
     truncated: [...truncated].sort(cmp),
     ...(render ? { render } : {}),
     durationMs: Date.now() - t0,

@@ -202,7 +202,10 @@ export class IrBuilder {
     for (const e of this.edges)
       if (e.unresolved) {
         edges++;
-        bump(e.reason);
+        // an edge to an unresolved node with the same reason is the same missing item: count it once
+        const t = this.nodes.get(e.target);
+        if (!(t?.unresolved && (t.reason ?? 'unresolved') === (e.reason ?? 'unresolved')))
+          bump(e.reason);
       }
     return {
       nodes,

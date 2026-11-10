@@ -67,7 +67,7 @@ import {
 //               Ghost -> unresolved Nope (missing-ref), Remote -> unresolved https://example.com/owner.yaml#/Owner
 //               (remote-ref, credentials removed), Other -> unresolved ./owner.yaml#/X (remote-ref)
 // Placeholders (5): remoteRefs 3, missingRefs 2.
-// Unresolved: nodes 5, edges 5; byReason remote-ref 6, missing-ref 4.
+// Unresolved: nodes 5, edges 5; byReason remote-ref 3, missing-ref 2 (each placeholder counts once, not node plus edge).
 // callbacks/webhooks are not followed: unsupported {callbacks: 1, webhooks: 1}.
 // =====================================================================================================
 const API = `openapi: 3.0.3
@@ -712,7 +712,7 @@ describe('analyze_openapi ground truth', () => {
       expect(sc.unresolved).toEqual({
         nodes: 5,
         edges: 5,
-        byReason: { 'remote-ref': 6, 'missing-ref': 4 },
+        byReason: { 'remote-ref': 3, 'missing-ref': 2 },
       });
       expect(sc.parseErrors).toEqual({ count: 0, items: [] });
       expect(sc.truncated).toEqual([]);

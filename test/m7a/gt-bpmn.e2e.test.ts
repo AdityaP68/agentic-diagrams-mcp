@@ -52,7 +52,7 @@ const NS = 'http://www.omg.org/spec/BPMN/20100524/MODEL';
 //   parallelGateway 1, manualTask 1, scriptTask 1.
 // Sequence flows (19): Sales 10 + 2 inside the sub-process, Ship 7. Message flows (5), attached edges (2).
 // Unresolved: Ghost_Target (SF_Bad), NoSuch (MF_5), Gone_Task (Boundary_Bad) placeholders and edges, plus
-//   the unresolved participant Pool_Missing: nodes 4, edges 3, byReason undefined-element 6, undefined-process 1.
+//   the unresolved participant Pool_Missing: nodes 4, edges 3, byReason undefined-element 3, undefined-process 1 (a missing element counts once: its node, not also the edge to it).
 // Entities: "&amp;" -> "&", "&#10;" -> newline (collapsed to a space in node labels), "&amp;lt;" -> "&lt;"
 //   (single pass), "&#x41;&#66;" -> "AB".
 // Never captured: the comment, documentation, the text annotation text, the script, the condition expression.
@@ -439,7 +439,7 @@ describe('analyze_bpmn ground truth', () => {
       expect(sc.unresolved).toEqual({
         nodes: 4,
         edges: 3,
-        byReason: { 'undefined-element': 6, 'undefined-process': 1 },
+        byReason: { 'undefined-element': 3, 'undefined-process': 1 },
       });
       expect(sc.parseErrors).toEqual({ count: 0, items: [] });
       expect(sc.truncated).toEqual([]);

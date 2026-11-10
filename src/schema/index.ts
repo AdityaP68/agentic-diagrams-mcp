@@ -177,12 +177,11 @@ export function analyzeSchema(
 
   // nodes
   const idOf = (t: TableDef) => mkId('table', keyOf(t.schema, t.name));
+  const groupOf = (t: TableDef): string | undefined =>
+    t.schema === '' ? undefined : mkId('group', 'schema', norm(t.schema));
   for (const t of order) {
-    let group: string | undefined;
-    if (t.schema !== '') {
-      group = mkId('group', 'schema', norm(t.schema));
-      b.group(group, { label: t.schema });
-    }
+    const group = groupOf(t);
+    if (group) b.group(group, { label: t.schema });
     const attrs: Record<string, string | number | boolean | undefined> = {
       schema: t.schema === '' ? undefined : t.schema,
       columns: t.cols.length,
@@ -270,6 +269,20 @@ export function analyzeSchema(
       unresolved,
       reason,
     });
+  }
+
+  // definitions that were read but not understood: one unresolved node per table, tied to it by an edge
+  for (const t of order) {
+    if (t.unparsed === 0) continue;
+    const id = mkId('unparsed', keyOf(t.schema, t.name));
+    b.unresolvedNode(id, {
+      label: 'unparsed column definitions',
+      kind: 'unparsed',
+      group: groupOf(t),
+      reason: 'column-not-parsed',
+      attrs: { definitions: t.unparsed },
+    });
+    b.edge(idOf(t), id, { kind: 'unparsed', unresolved: true, reason: 'column-not-parsed' });
   }
 
   // dependency order: levels over defined tables (parents first), cycles via iterative Tarjan

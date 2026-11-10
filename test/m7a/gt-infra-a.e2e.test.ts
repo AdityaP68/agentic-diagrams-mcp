@@ -1202,8 +1202,17 @@ describe('analyze_infra: Helm', () => {
         attrs: { version: '1.0.0', repository: 'https://charts.example.com/stable' },
       }),
       u('unresolved:helm:.:dep:gd', 'missing-dependency', 'chart'),
-      n(RS('Deployment', tok), 'deployment', ELLIPSIS, GH, { attrs: { templated: true } }),
-      n(RS('Service', tok), 'service', ELLIPSIS, GH, { attrs: { templated: true } }),
+      // a templated name cannot be known without rendering the chart: unresolved, never silently resolved
+      u(RS('Deployment', tok), 'templated-name', 'deployment', {
+        label: ELLIPSIS,
+        group: GH,
+        attrs: { templated: true },
+      }),
+      u(RS('Service', tok), 'templated-name', 'service', {
+        label: ELLIPSIS,
+        group: GH,
+        attrs: { templated: true },
+      }),
       n(RS('Ingress', 'demo-ing'), 'ingress', 'demo-ing', GH),
       n(RS('ConfigMap', 'demo-config'), 'configmap', 'demo-config', GH, { attrs: { dataKeys: 4 } }),
       n(RS('ConfigMap', 'extra'), 'configmap', 'extra', GH),
@@ -1240,6 +1249,7 @@ describe('analyze_infra: Helm', () => {
       'missing-dependency': 1,
       'template-not-parsable': 2,
       'template-no-resources': 1,
+      'templated-name': 2,
     });
     expect(sc.files.analyzed).toBe(14);
     expect(sc.files.byKind).toEqual({ helm: 14 });

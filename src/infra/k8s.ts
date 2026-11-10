@@ -185,6 +185,8 @@ export function buildK8s(b: IrBuilder, report: Report, resources: Resource[]): v
       kind: r.kind.toLowerCase(),
       group: r.scope.group,
       attrs,
+      // a name that only exists at render time cannot be matched to anything: say so instead of guessing
+      ...(hasToken(r.name) ? { unresolved: true, reason: 'templated-name' } : {}),
     });
   }
 

@@ -263,9 +263,12 @@ export function unresolvedOf(ir: any) {
   const byReason: Record<string, number> = {};
   let nn = 0;
   let ne = 0;
+  // an unresolved edge to an unresolved node with the same reason is the same loss: counted once, at the node
+  const nodeReason = new Map<string, string>();
   for (const nd of ir.nodes)
     if (nd.unresolved) {
       nn++;
+      nodeReason.set(nd.id, nd.reason);
       nodes[nd.reason] = (nodes[nd.reason] ?? 0) + 1;
       byReason[nd.reason] = (byReason[nd.reason] ?? 0) + 1;
     }
@@ -273,7 +276,7 @@ export function unresolvedOf(ir: any) {
     if (e.unresolved) {
       ne++;
       edges[e.reason] = (edges[e.reason] ?? 0) + 1;
-      byReason[e.reason] = (byReason[e.reason] ?? 0) + 1;
+      if (nodeReason.get(e.target) !== e.reason) byReason[e.reason] = (byReason[e.reason] ?? 0) + 1;
     }
   return { nodeCount: nn, edgeCount: ne, nodes, edges, byReason };
 }
