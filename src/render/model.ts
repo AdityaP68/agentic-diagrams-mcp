@@ -1,5 +1,9 @@
 // Shared render model: options and measured node/edge/group boxes used by every engine. Pure; worker-safe.
+import { inDrawMode } from '../ir/draw-mode.ts';
 import type { Graph } from '../ir/schema.ts';
+import { buildLegend, capLegend, type LegendEntry } from './draw/legend.ts';
+import { layoutDraw } from './draw/text.ts';
+import { BADGE_FONT, BADGE_MAX_WIDTH } from './draw/tokens.ts';
 import { layoutLabel, type LabelBox } from './labels.ts';
 import {
   FONT_SIZE,
@@ -36,6 +40,16 @@ export interface MNode {
   /** attrs.highlight is set: highlight color, thicker line and a second outline (never color alone). */
   highlight: boolean;
   group?: string;
+  // draw mode only (the `draw` block): text under the name, a corner badge, emphasis and the colours it implies
+  kind?: string;
+  subtitle?: LabelBox;
+  description?: LabelBox;
+  badge?: LabelBox;
+  emphasis?: 'highlight' | 'muted';
+  /** Outline colour when highlighted (an unresolved node keeps its own). */
+  hlStroke?: string;
+  /** Name colour when it differs from the theme's text (muted nodes). */
+  textFill?: string;
 }
 export interface MEdge {
   index: number;
@@ -45,12 +59,25 @@ export interface MEdge {
   unresolved: boolean;
   /** attrs.highlight is set: highlight color and a thick dotted stroke. */
   highlight: boolean;
+  // draw mode only
+  kind?: string;
+  style?: 'solid' | 'dashed' | 'dotted' | 'thick';
+  step?: number;
+  emphasis?: 'highlight' | 'muted';
 }
 export interface MGroup {
   id: string;
   index: number;
   label: LabelBox;
   parent?: string;
+}
+/** What the frame step draws around the picture (draw mode only). Texts are raw; the frame cleans and wraps them. */
+export interface MDraw {
+  title?: string;
+  takeaway?: string;
+  /** Notes in input order; `target` is the raw label of what the note is about. */
+  notes: { text: string; target?: string }[];
+  legend: LegendEntry[];
 }
 export interface Model {
   theme: Theme;
@@ -65,6 +92,8 @@ export interface Model {
   groups: MGroup[];
   /** The path prefix shared by every group label, cut from the boxes and written once at the top. */
   caption?: LabelBox;
+  /** The `draw` block, resolved; absent when the graph is not in draw mode. */
+  draw?: MDraw;
 }
 
 /** Above this many nodes+edges both engines switch to a cheaper layout profile (fewer sweeps, simpler routing). */
@@ -122,6 +151,11 @@ export function countTruncated(m: Pick<Model, 'nodes' | 'edges' | 'groups' | 'ca
   for (const x of m.nodes) if (x.label.truncated) n++;
   for (const x of m.edges) if (x.label?.truncated) n++;
   for (const x of m.groups) if (x.label.truncated) n++;
+  for (const x of m.nodes) {
+    if (x.subtitle?.truncated) n++;
+    if (x.description?.truncated) n++;
+    if (x.badge?.truncated) n++;
+  }
   return n;
 }
 
@@ -130,6 +164,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
   const line = theme.line;
   const fontSize = line ? LINE_FONT_SIZE : FONT_SIZE;
   const edgeFontSize = line ? LINE_EDGE_FONT_SIZE : EDGE_FONT_SIZE;
+  const hasDraw = inDrawMode(g);
   const idx = new Map<string, number>();
   const kinds = [...new Set(g.nodes.flatMap((n) => (n.kind ? [n.kind] : [])))].sort();
   const nodes: MNode[] = g.nodes.map((n, i) => {
@@ -141,7 +176,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       mono: line,
     });
     const unresolved = n.unresolved === true;
-    return {
+    const base: MNode = {
       id: n.id,
       index: i,
       label,
@@ -154,17 +189,30 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       highlight: isHighlighted(n.attrs),
       group: n.group,
     };
+    return hasDraw ? drawNode(base, n, theme, line, fontSize, o.theme) : base;
   });
-  const edges: MEdge[] = g.edges.map((e, i) => ({
-    index: i,
-    source: idx.get(e.source)!,
-    target: idx.get(e.target)!,
-    label: e.label
-      ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono: line })
-      : undefined,
-    unresolved: e.unresolved === true,
-    highlight: isHighlighted(e.attrs),
-  }));
+  const edges: MEdge[] = g.edges.map((e, i) => {
+    const base: MEdge = {
+      index: i,
+      source: idx.get(e.source)!,
+      target: idx.get(e.target)!,
+      label: e.label
+        ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono: line })
+        : undefined,
+      unresolved: e.unresolved === true,
+      highlight: isHighlighted(e.attrs),
+    };
+    if (!hasDraw) return base;
+    const emphasis = drawnEmphasis(e.draw?.emphasis, base.unresolved, base.highlight);
+    return {
+      ...base,
+      highlight: emphasis === 'highlight',
+      ...(e.kind ? { kind: e.kind } : {}),
+      ...(e.draw?.style ? { style: e.draw.style } : {}),
+      ...(e.draw?.step !== undefined ? { step: e.draw.step } : {}),
+      ...(emphasis ? { emphasis } : {}),
+    };
+  });
   const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));
   const groups: MGroup[] = g.groups.map((gr, i) => ({
     id: gr.id,
@@ -176,7 +224,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     }),
     parent: gr.parent,
   }));
-  return {
+  const model: Model = {
     theme,
     highlight: HIGHLIGHT[o.theme],
     fontSize,
@@ -188,5 +236,98 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
     ...(prefix
       ? { caption: layoutLabel(prefix, { fontSize: GROUP_FONT_SIZE, maxWidth: 720, maxLines: 1 }) }
       : {}),
+  };
+  if (hasDraw) model.draw = drawOf(g, model, kinds);
+  return model;
+}
+
+/**
+ * The emphasis an item is drawn with: `draw.emphasis` wins over `attrs.highlight`; `muted` is ignored on an
+ * unresolved item (never hide what is unresolved).
+ */
+function drawnEmphasis(
+  given: 'highlight' | 'muted' | undefined,
+  unresolved: boolean,
+  attrsHighlight: boolean,
+): 'highlight' | 'muted' | undefined {
+  if (given === 'muted') return unresolved ? undefined : 'muted';
+  if (given === 'highlight') return 'highlight';
+  return attrsHighlight ? 'highlight' : undefined;
+}
+
+/** A node in draw mode: emphasis colours, and the extra text lines and corner badge (all through `layoutDraw`). */
+function drawNode(
+  base: MNode,
+  n: Graph['nodes'][number],
+  theme: Theme,
+  line: boolean,
+  fontSize: number,
+  themeName: ThemeName,
+): MNode {
+  const emphasis = drawnEmphasis(n.draw?.emphasis, base.unresolved, base.highlight);
+  const out: MNode = {
+    ...base,
+    highlight: emphasis === 'highlight',
+    ...(n.kind ? { kind: n.kind } : {}),
+    ...(emphasis ? { emphasis } : {}),
+  };
+  if (emphasis === 'highlight')
+    out.hlStroke = base.unresolved ? theme.unresolvedStroke : HIGHLIGHT[themeName];
+  if (emphasis === 'muted') {
+    out.fill = theme.bg;
+    out.stroke = theme.clusterStroke;
+    out.textFill = theme.mutedText;
+  }
+  const d = n.draw;
+  if (!d) return out;
+  const opts = { fontSize, maxWidth: NODE_MAX_TEXT_WIDTH, mono: line };
+  if (d.subtitle !== undefined) out.subtitle = layoutDraw(d.subtitle, { ...opts, maxLines: 1 });
+  if (d.description !== undefined)
+    out.description = layoutDraw(d.description, { ...opts, maxLines: 2 });
+  if (d.badge !== undefined)
+    out.badge = layoutDraw(d.badge, {
+      fontSize: BADGE_FONT,
+      maxWidth: BADGE_MAX_WIDTH,
+      maxLines: 1,
+      mono: line,
+    });
+  const extra = (out.subtitle?.height ?? 0) + (out.description?.height ?? 0);
+  if (extra > 0) {
+    const w = Math.max(out.label.width, out.subtitle?.width ?? 0, out.description?.width ?? 0);
+    out.width = snap(Math.max(MIN_NODE_W, w + 2 * (NODE_PAD_X + (line ? 6 : 0))), line);
+    out.height = snap(
+      Math.max(line ? 36 : MIN_NODE_H, out.label.height + extra + 2 * NODE_PAD_Y),
+      line,
+    );
+  }
+  return out;
+}
+
+/** The frame content: raw texts, the note targets' labels, and the legend (what is drawn). */
+function drawOf(g: Graph, m: Model, kinds: string[]): MDraw {
+  const d = g.draw;
+  const nodeLabel = new Map<string, string>();
+  for (const n of g.nodes) nodeLabel.set(n.id, n.label ?? n.id);
+  const groupLabel = new Map<string, string>();
+  for (const x of g.groups) groupLabel.set(x.id, x.label ?? x.id);
+  const edgeById = new Map<string, Graph['edges'][number]>();
+  for (const e of g.edges) if (e.id !== undefined && !edgeById.has(e.id)) edgeById.set(e.id, e);
+  const arrow = String.fromCodePoint(0x2192);
+  const target = (note: { on?: string; edge?: string }): string | undefined => {
+    if (note.on !== undefined) return nodeLabel.get(note.on) ?? groupLabel.get(note.on);
+    if (note.edge === undefined) return undefined;
+    const e = edgeById.get(note.edge);
+    if (!e) return undefined;
+    return `${nodeLabel.get(e.source) ?? e.source} ${arrow} ${nodeLabel.get(e.target) ?? e.target}`;
+  };
+  const legend = capLegend(buildLegend(m, d?.legend === 'none', kinds));
+  return {
+    ...(d?.title !== undefined ? { title: d.title } : {}),
+    ...(d?.takeaway !== undefined ? { takeaway: d.takeaway } : {}),
+    notes: (d?.notes ?? []).map((x) => {
+      const t = target(x);
+      return { text: x.text, ...(t !== undefined ? { target: t } : {}) };
+    }),
+    legend,
   };
 }

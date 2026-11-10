@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { DiagramError, invalidInput } from '../errors.ts';
 import { noteFixup } from '../request-context.ts';
 import { applyEdgeAliases } from './aliases.ts';
+import { assertDrawBudget } from './draw-budget.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import type { Sandbox } from '../sandbox.ts';
 import { assertWithin } from '../sandbox.ts';
@@ -21,6 +22,7 @@ export function parseGraphHard(source: unknown, aliases = false): Graph {
   const raw = source as { nodes?: unknown; edges?: unknown } | null;
   if (Array.isArray(raw?.nodes)) assertWithin('node count', raw.nodes.length, MAX_NODES);
   if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, MAX_EDGES);
+  assertDrawBudget(source);
   // the alias is for what an agent writes inline; a saved file was written by our own tools
   const read = aliases ? applyEdgeAliases(source) : { value: source, fixups: [] };
   for (const code of read.fixups) noteFixup(code);

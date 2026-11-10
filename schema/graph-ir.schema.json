@@ -65,6 +65,34 @@
           "reason": {
             "type": "string",
             "maxLength": 500
+          },
+          "draw": {
+            "type": "object",
+            "properties": {
+              "subtitle": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "badge": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8
+              },
+              "emphasis": {
+                "type": "string",
+                "enum": [
+                  "highlight",
+                  "muted"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -132,6 +160,33 @@
           "reason": {
             "type": "string",
             "maxLength": 500
+          },
+          "draw": {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted",
+                  "thick"
+                ]
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "emphasis": {
+                "type": "string",
+                "enum": [
+                  "highlight",
+                  "muted"
+                ]
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -230,6 +285,57 @@
         "notes": {
           "type": "string",
           "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "draw": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "takeaway": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "legend": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "none"
+          ]
+        },
+        "notes": {
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "on": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "edge": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false

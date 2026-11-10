@@ -42,7 +42,14 @@ export function cleanLabel(text: string): string {
       (c >= 0x200b && c <= 0x200f) || // zero-width, LRM/RLM
       (c >= 0x2028 && c <= 0x202e) || // separators, bidi embeddings and overrides
       (c >= 0x2066 && c <= 0x2069) || // bidi isolates
-      c === 0xfeff;
+      c === 0xfeff ||
+      c === 0x061c || // Arabic letter mark (a bidi control)
+      (c >= 0x2060 && c <= 0x206f) || // word joiner, invisible operators, deprecated format controls
+      (c >= 0x80 && c <= 0x9f) || // C1 controls
+      c === 0xfffe ||
+      c === 0xffff || // not XML characters: the whole SVG would be refused
+      (c >= 0xfff9 && c <= 0xfffb) || // interlinear annotation marks (invisible)
+      (c >= 0xe0000 && c <= 0xe007f); // tag characters (invisible)
     out += hidden ? ' ' : ch;
   }
   return out.replace(/ {2,}/g, ' ').trim();

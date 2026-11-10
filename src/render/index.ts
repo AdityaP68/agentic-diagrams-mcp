@@ -1,4 +1,5 @@
 // Orchestrates a graph render: engine choice, worker jobs, content-hash file names, writes via the Sandbox.
+import { inDrawMode } from '../ir/draw-mode.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -75,7 +76,7 @@ const within = (g: Graph, engine: 'graphviz' | 'elk') =>
 export function chooseEngine(g: Graph, choice: EngineChoice): 'graphviz' | 'elk' {
   if (choice !== 'auto') return choice;
   // the line style draws pills, dotted groups and rounded orthogonal edges only through ELK: prefer it within its caps
-  const wantsElk = g.groups.length > 0 || getRenderStyle() === 'line';
+  const wantsElk = g.groups.length > 0 || getRenderStyle() === 'line' || inDrawMode(g);
   return wantsElk && g.edges.length > 0 && within(g, 'elk') ? 'elk' : 'graphviz';
 }
 
@@ -150,7 +151,12 @@ const highlightOf = (attrs: Record<string, unknown> | undefined): unknown[] =>
 
 /** Hash of exactly what influences the drawing (not attrs, meta, provenance or reasons) plus the engine fingerprint. */
 export function contentHash(g: Graph, engine: string, req: RenderRequest): string {
-  const drawn = [
+  // draw fields are appended only when present (fixed field order), so graphs without `draw` keep their names
+  const noteEdges = new Set(
+    (g.draw?.notes ?? []).flatMap((x) => (x.edge === undefined ? [] : [x.edge])),
+  );
+  const drawMode = inDrawMode(g);
+  const drawn: unknown[] = [
     g.directed,
     g.nodes.map((n) => [
       n.id,
@@ -159,6 +165,17 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       n.group ?? null,
       n.unresolved === true,
       ...highlightOf(n.attrs),
+      ...(n.draw
+        ? [
+            [
+              'd',
+              n.draw.subtitle ?? null,
+              n.draw.description ?? null,
+              n.draw.badge ?? null,
+              n.draw.emphasis ?? null,
+            ],
+          ]
+        : []),
     ]),
     g.edges.map((e) => [
       e.source,
@@ -166,9 +183,22 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       e.label ?? null,
       e.unresolved === true,
       ...highlightOf(e.attrs),
+      ...(drawMode ? [['k', e.kind ?? null]] : []), // the legend prints edge kinds
+      ...(e.draw
+        ? [['d', e.draw.style ?? null, e.draw.step ?? null, e.draw.emphasis ?? null]]
+        : []),
+      ...(e.id !== undefined && noteEdges.has(e.id) ? [['i', e.id]] : []),
     ]),
     g.groups.map((x) => [x.id, x.label ?? null, x.parent ?? null]),
   ];
+  if (g.draw)
+    drawn.push([
+      'd',
+      g.draw.title ?? null,
+      g.draw.takeaway ?? null,
+      g.draw.legend ?? 'auto',
+      (g.draw.notes ?? []).map((x) => [x.text, x.on ?? null, x.edge ?? null]),
+    ]);
   return createHash('sha256')
     .update(JSON.stringify([engineFingerprint(), drawn, engine, req.theme, req.rankdir]))
     .digest('hex')

@@ -1,5 +1,6 @@
 // Graph IR: the only contract between analyzers and renderers. Source of truth for the exported JSON Schema.
 import { z } from 'zod';
+import { EdgeDrawSchema, GraphDrawSchema, NodeDrawSchema, checkDraw } from './draw.ts';
 
 export const IR_VERSION = 1;
 export const MAX_NODES = 50_000;
@@ -55,6 +56,8 @@ export const NodeSchema = z.strictObject({
   /** True when the entity could not be resolved statically; never silently dropped. */
   unresolved: z.boolean().optional(),
   reason: z.string().max(500).optional(),
+  /** Presentation only (spec: docs/knowledge/spec/draw.md). */
+  draw: NodeDrawSchema.optional(),
 });
 
 export const EdgeSchema = z.strictObject({
@@ -66,6 +69,7 @@ export const EdgeSchema = z.strictObject({
   attrs: Attrs,
   unresolved: z.boolean().optional(),
   reason: z.string().max(500).optional(),
+  draw: EdgeDrawSchema.optional(),
 });
 
 export const GroupSchema = z.strictObject({
@@ -89,6 +93,7 @@ const GraphBase = z.strictObject({
   groups: z.array(GroupSchema).max(MAX_GROUPS).default([]),
   meta: Attrs,
   provenance: ProvenanceSchema.optional(),
+  draw: GraphDrawSchema.optional(),
 });
 
 /**
@@ -169,6 +174,7 @@ export const GraphSchema = GraphBase.superRefine((g, ctx) => {
       edgeIds.add(e.id);
     }
   });
+  checkDraw(g, nodeIds, add);
 });
 
 export type Graph = z.infer<typeof GraphSchema>;

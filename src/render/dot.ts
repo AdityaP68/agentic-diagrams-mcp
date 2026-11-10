@@ -1,5 +1,7 @@
 // Deterministic IR -> Graphviz DOT. Ids are never emitted as DOT identifiers (n0, n1, ... instead), and every
 // string goes through quote(), so labels cannot inject DOT syntax. Pure; worker-safe.
+import { GV_DASH_CLASS } from './draw/gv-dash.ts';
+import { STEP_FONT, edgeLook } from './draw/tokens.ts';
 import { FONT_FAMILY, MONO_FONT_FAMILY } from './font.ts';
 import { cleanLabel } from './labels.ts';
 import { GROUP_FONT_SIZE, HIGHLIGHT_WIDTH, isLarge, type Model, type Rankdir } from './model.ts';
@@ -57,13 +59,17 @@ export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
   const nodeStmt = (i: number, indent: string) => {
     const n = m.nodes[i]!;
     const attrs = [
-      `label=${labelOf(n.label.lines)}`,
+      `label=${labelOf([...n.label.lines, ...(n.subtitle?.lines ?? []), ...(n.description?.lines ?? [])])}`,
       `width=${px(n.width)}`,
       `height=${px(n.height)}`,
       `fillcolor=${quote(n.fill)}`,
-      `color=${quote(n.highlight ? m.highlight : n.stroke)}`,
+      `color=${quote(n.highlight ? (n.hlStroke ?? m.highlight) : n.stroke)}`,
       `tooltip=${tip(n.id)}`,
     ];
+    if (n.textFill) attrs.push(`fontcolor=${quote(n.textFill)}`);
+    // the badge is an external label next to the box
+    if (n.badge && n.badge.lines.length)
+      attrs.push(`xlabel=${quote(n.badge.lines[0]!)}`, `forcelabels=true`);
     if (n.unresolved) attrs.push(line ? 'style="rounded,dashed"' : 'style="rounded,filled,dashed"');
     if (n.highlight) attrs.push(`penwidth=${HIGHLIGHT_WIDTH}`, ...(line ? [] : ['peripheries=2']));
     return `${indent}n${i} [${attrs.join(', ')}];`;
@@ -86,7 +92,23 @@ export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
   for (const e of m.edges) {
     const attrs: string[] = [];
     if (e.label) attrs.push(`label=${labelOf(e.label.lines)}`);
-    if (e.highlight)
+    if (m.draw) {
+      const look = edgeLook(m, e);
+      // Graphviz has one dash: dashed edges are marked here and rewritten to the draw pattern afterwards
+      const resolvedDashed = !e.unresolved && look.dash === 'dashed';
+      const classes = [...look.classes, ...(resolvedDashed ? [GV_DASH_CLASS] : [])];
+      if (classes.length) attrs.push(`class=${quote(classes.join(' '))}`);
+      if (look.color !== t.edge) attrs.push(`color=${quote(look.color)}`);
+      if (look.dash === 'dashed' || look.dash === 'unresolved') attrs.push('style=dashed');
+      else if (look.dash === 'dotted') attrs.push('style=dotted');
+      if (look.heavy) attrs.push(`penwidth=${look.width}`);
+      if (e.step !== undefined)
+        attrs.push(
+          `taillabel=${quote(String(e.step))}`,
+          `labelfontcolor=${quote(m.highlight)}`,
+          `labelfontsize=${STEP_FONT + 1}`,
+        );
+    } else if (e.highlight)
       attrs.push(
         `style=${e.unresolved ? 'dashed' : 'dotted'}`,
         `color=${quote(m.highlight)}`,

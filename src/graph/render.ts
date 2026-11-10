@@ -15,7 +15,8 @@ import type { Rankdir } from '../render/model.ts';
 import type { ThemeName } from '../render/theme.ts';
 import type { Sandbox } from '../sandbox.ts';
 import { stronglyConnected } from './scc.ts';
-import { collapse, filter } from './transform.ts';
+import { inDrawMode } from '../ir/draw-mode.ts';
+import { collapse, filter, settleDraw } from './transform.ts';
 import { buildView } from './view.ts';
 
 export interface RenderOptions {
@@ -37,6 +38,8 @@ export interface RenderOutcome {
   /** Why nothing was rendered. */
   reason?: string;
   collapsedToDepth?: number;
+  /** Draw items (and notes) lost to the filter or collapse done for this render; only for a graph in draw mode. */
+  droppedDraw?: number;
   cycles: number;
   highlighted: { nodes: number; edges: number };
   shown: { nodes: number; edges: number };
@@ -98,14 +101,21 @@ export async function renderGraphWithCycles(
   sandbox: Sandbox,
 ): Promise<RenderOutcome> {
   let g = source;
-  if (o.hideExternals) g = filter(g, { hideExternals: true }).graph;
+  // draw items lost to the steps below are counted, never dropped silently
+  let droppedDraw = 0;
+  const settle = (next: Graph): Graph => {
+    const s = settleDraw(g, next);
+    droppedDraw += s.extra.droppedDraw ?? 0;
+    return s.graph;
+  };
+  if (o.hideExternals) g = settle(filter(g, { hideExternals: true }).graph);
   let collapsedToDepth: number | undefined;
   if (o.collapseDepth !== undefined) {
-    g = collapse(g, { by: 'path', depth: o.collapseDepth }).graph;
+    g = settle(collapse(g, { by: 'path', depth: o.collapseDepth }).graph);
     collapsedToDepth = o.collapseDepth;
   } else if (!fits(g)) {
     for (let d = maxFolderDepth(g) - 1; d >= 1; d--) {
-      const c = collapse(g, { by: 'path', depth: d }).graph;
+      const c = settle(collapse(g, { by: 'path', depth: d }).graph);
       if (fits(c)) {
         g = c;
         collapsedToDepth = d;
@@ -120,6 +130,7 @@ export async function renderGraphWithCycles(
     highlighted: { nodes: hl.nodes, edges: hl.edges },
     shown,
     ...(collapsedToDepth !== undefined ? { collapsedToDepth } : {}),
+    ...(inDrawMode(source) ? { droppedDraw } : {}),
   };
   if (!fits(hl.graph))
     return {

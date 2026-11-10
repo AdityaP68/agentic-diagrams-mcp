@@ -3,6 +3,7 @@
 // (source, target) in code-unit order), linear apart from the bitset reduction.
 import { DiagramError } from '../errors.ts';
 import type { Graph, GraphEdge, GraphNode } from '../ir/schema.ts';
+import { inDrawMode } from '../ir/draw-mode.ts';
 import { compileGlobs } from './glob.ts';
 import { stronglyConnected } from './scc.ts';
 import { buildView, cmpId, edgePasses } from './view.ts';
@@ -41,6 +42,41 @@ function stats(op: string, a: Graph, b: Graph, extra: Record<string, unknown> = 
     edgesAfter: b.edges.length,
     ...extra,
   };
+}
+
+/**
+ * Draw items that did not survive an operation. Only for an input in draw mode (the result then carries
+ * `droppedDraw`; other inputs keep their stats as they were). Notes whose target is gone are removed, and a notes
+ * list that becomes empty is removed; the rest of the graph `draw` stays as it is.
+ */
+export function settleDraw(
+  before: Graph,
+  after: Graph,
+): { graph: Graph; extra: { droppedDraw?: number } } {
+  if (!inDrawMode(before)) return { graph: after, extra: {} };
+  let dropped = 0;
+  for (const n of before.nodes) if (n.draw) dropped++;
+  for (const n of after.nodes) if (n.draw) dropped--;
+  for (const e of before.edges) if (e.draw) dropped++;
+  for (const e of after.edges) if (e.draw) dropped--;
+  let graph = after;
+  const notes = before.draw?.notes;
+  if (before.draw && notes) {
+    const targets = new Set<string>();
+    for (const n of after.nodes) targets.add(n.id);
+    for (const x of after.groups) targets.add(x.id);
+    const edgeIds = new Set<string>();
+    for (const e of after.edges) if (e.id !== undefined) edgeIds.add(e.id);
+    const kept = notes.filter(
+      (x) =>
+        (x.on === undefined || targets.has(x.on)) && (x.edge === undefined || edgeIds.has(x.edge)),
+    );
+    dropped += notes.length - kept.length;
+    const { notes: _notes, ...rest } = before.draw;
+    void _notes;
+    graph = { ...after, draw: kept.length ? { ...rest, notes: kept } : rest };
+  }
+  return { graph, extra: { droppedDraw: dropped } };
 }
 
 const sortNodes = (ns: GraphNode[]): GraphNode[] => ns.sort((a, b) => cmpId(a.id, b.id));
@@ -209,18 +245,20 @@ export function collapse(g: Graph, o: CollapseOptions): OpResult {
     };
   });
 
-  const graph: Graph = {
+  const built: Graph = {
     ...g,
     nodes: sortNodes(out),
     edges: sortEdges(edges),
     groups: [],
     meta: { ...g.meta, collapsedBy: o.by, collapseDepth: o.depth },
   };
+  const { graph, extra } = settleDraw(g, built);
   return {
     graph,
     stats: stats('collapse', g, graph, {
       folders: folders.size,
       internalEdges: [...folders.values()].reduce((a, f) => a + f.internal, 0),
+      ...extra,
     }),
   };
 }
@@ -286,14 +324,15 @@ export function filter(g: Graph, o: FilterOptions, check: () => void = () => und
     const keep = new Set(nodes.map((n) => n.id));
     edges = edges.filter((e) => keep.has(e.source) && keep.has(e.target));
   }
-  const graph: Graph = {
+  const built: Graph = {
     ...g,
     nodes: sortNodes([...nodes]),
     edges: sortEdges([...edges]),
     groups: [],
   };
-  graph.groups = prunedGroups(g, graph.nodes);
-  return { graph, stats: stats('filter', g, graph) };
+  built.groups = prunedGroups(g, built.nodes);
+  const { graph, extra } = settleDraw(g, built);
+  return { graph, stats: stats('filter', g, graph, extra) };
 }
 
 // ---- focus --------------------------------------------------------------------------------------
@@ -336,17 +375,23 @@ export function focus(g: Graph, o: FocusOptions): OpResult {
   const keep = new Set(q.map((i) => v.ids[i]!));
   const nodes = sortNodes(g.nodes.filter((n) => keep.has(n.id)));
   const edges = sortEdges(g.edges.filter((e) => keep.has(e.source) && keep.has(e.target)));
-  const graph: Graph = {
+  const built: Graph = {
     ...g,
     nodes,
     edges,
     groups: [],
     meta: { ...g.meta, focus: o.node, focusHops: o.hops },
   };
-  graph.groups = prunedGroups(g, nodes);
+  built.groups = prunedGroups(g, nodes);
+  const { graph, extra } = settleDraw(g, built);
   return {
     graph,
-    stats: stats('focus', g, graph, { centre: o.node, hops: o.hops, direction: o.direction }),
+    stats: stats('focus', g, graph, {
+      centre: o.node,
+      hops: o.hops,
+      direction: o.direction,
+      ...extra,
+    }),
   };
 }
 
@@ -449,13 +494,15 @@ export function reduce(g: Graph, o: ReduceOptions, check: () => void): OpResult 
     }
     return true;
   });
-  const graph: Graph = { ...g, edges: sortEdges([...edges]), nodes: sortNodes([...g.nodes]) };
+  const built: Graph = { ...g, edges: sortEdges([...edges]), nodes: sortNodes([...g.nodes]) };
+  const { graph, extra } = settleDraw(g, built);
   return {
     graph,
     stats: stats('reduce', g, graph, {
       removedEdges: removed,
       components: C,
       cyclicComponents: comps.cyclic.filter(Boolean).length,
+      ...extra,
     }),
   };
 }

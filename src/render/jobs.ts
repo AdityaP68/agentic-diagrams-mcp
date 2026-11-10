@@ -19,6 +19,8 @@ import {
   fontBytes,
   monoFontBytes,
 } from './font.ts';
+import { frameSvg } from './draw/frame.ts';
+import { fixGraphvizDash } from './draw/gv-dash.ts';
 import { buildModel, countTruncated, type RenderOptions } from './model.ts';
 import { components, mayPack, packColumns, tooElongated } from './pack.ts';
 
@@ -73,17 +75,32 @@ export function normalizeSvg(svg: string): string {
   );
 }
 
+/** Draw mode: fix the dashes Graphviz cannot set, then wrap the picture in the frame. Otherwise the result as it is. */
+function finishDraw(
+  m: ReturnType<typeof buildModel>,
+  r: SvgResult,
+  truncatedLabels: number,
+): SvgResult {
+  if (!m.draw) return { ...r, truncatedLabels };
+  const framed = frameSvg(fixGraphvizDash(r.svg, m), m);
+  return { ...r, svg: framed.svg, truncatedLabels: truncatedLabels + framed.cuts };
+}
+
 async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
   const truncatedLabels = countTruncated(m);
   const viz = await (vizPromise ??= instance());
-  const first = { ...renderDot(viz, toDot(m, opts.rankdir)), truncatedLabels };
+  const first = renderDot(viz, toDot(m, opts.rankdir));
   const size = /<svg width="([\d.]+)pt" height="([\d.]+)pt"/.exec(first.svg);
   if (!mayPack(m, 'graphviz') || !size || !tooElongated(Number(size[1]), Number(size[2])))
-    return first;
+    return finishDraw(m, first, truncatedLabels);
   const count = components(m).length;
-  if (count < 2) return first;
-  return { ...renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count))), truncatedLabels };
+  if (count < 2) return finishDraw(m, first, truncatedLabels);
+  return finishDraw(
+    m,
+    renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count))),
+    truncatedLabels,
+  );
 }
 
 function renderDot(viz: Viz, dot: string): SvgResult {
@@ -101,7 +118,10 @@ function renderDot(viz: Viz, dot: string): SvgResult {
 
 async function elk(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
-  return { ...(await layoutElk(m, opts.rankdir)), truncatedLabels: countTruncated(m) };
+  const r = await layoutElk(m, opts.rankdir);
+  if (!m.draw) return { ...r, truncatedLabels: countTruncated(m) };
+  const framed = frameSvg(r.svg, m);
+  return { ...r, svg: framed.svg, truncatedLabels: countTruncated(m) + framed.cuts };
 }
 
 function initResvg(): Promise<void> {

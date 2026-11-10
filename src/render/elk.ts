@@ -4,6 +4,16 @@ import { MONO_FONT_STACK, SYSTEM_FONT_STACK } from './font.ts';
 import { cleanLabel } from './labels.ts';
 import { GROUP_FONT_SIZE, HIGHLIGHT_WIDTH, isLarge, type Model, type Rankdir } from './model.ts';
 import { components, mayPack, shelfPack, tooElongated } from './pack.ts';
+import {
+  DASH_ELK,
+  BADGE_FONT,
+  BADGE_HEIGHT,
+  BADGE_PAD_X,
+  STEP_FONT,
+  STEP_RADIUS,
+  edgeLook,
+  type MarkerId,
+} from './draw/tokens.ts';
 import { esc, n } from './svg.ts';
 import { FONT_SIZE, NODE_PAD_Y, toneDefs } from './theme.ts';
 
@@ -238,6 +248,23 @@ function roundedPath(pts: { x: number; y: number }[], radius: number): string {
   return `${d} L${n(last.x)} ${n(last.y)}`;
 }
 
+/** The point halfway along a polyline (by length). */
+function midpoint(pts: { x: number; y: number }[]): { x: number; y: number } {
+  let total = 0;
+  for (let i = 1; i < pts.length; i++)
+    total += Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y);
+  let left = total / 2;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]!;
+    const b = pts[i]!;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len >= left && len > 0)
+      return { x: a.x + ((b.x - a.x) * left) / len, y: a.y + ((b.y - a.y) * left) / len };
+    left -= len;
+  }
+  return pts[pts.length - 1]!;
+}
+
 function drawSvg(m: Model, root: ElkNode): string {
   const t = m.theme;
   const line = t.line;
@@ -266,22 +293,49 @@ function drawSvg(m: Model, root: ElkNode): string {
         walk(c, x, y);
       } else {
         const nd = m.nodes[Number(c.id.slice(1))]!;
-        const top = y + (h - nd.label.lines.length * lineH) / 2;
-        const text = nd.label.lines
+        // draw mode: subtitle and description lines under the name (smaller, muted), the block centred as a whole
+        const extras: { ln: string; size: number }[] = [
+          ...(nd.subtitle?.lines ?? []),
+          ...(nd.description?.lines ?? []),
+        ].map((ln) => ({ ln, size: m.fontSize - 2 }));
+        const rows = [...nd.label.lines.map((ln) => ({ ln, size: m.fontSize })), ...extras];
+        const top = y + (h - rows.length * lineH) / 2;
+        const text = rows
           .map(
-            (ln, li) =>
-              `<text x="${n(x + w / 2)}" y="${n(top + li * lineH + m.fontSize)}" text-anchor="middle" font-size="${m.fontSize}"${nodeFont} fill="${t.text}">${esc(ln)}</text>`,
+            (r, li) =>
+              `<text x="${n(x + w / 2)}" y="${n(top + li * lineH + r.size)}" text-anchor="middle" font-size="${r.size}"${nodeFont} fill="${li < nd.label.lines.length ? (nd.textFill ?? t.text) : t.mutedText}">${esc(r.ln)}</text>`,
           )
           .join('');
         const dash = nd.unresolved ? ' stroke-dasharray="5 3"' : '';
         const rx = line ? Math.min(h / 2, 18) : NODE_PAD_Y;
-        const box = nd.highlight
+        const hl = nd.hlStroke ?? m.highlight;
+        // an unresolved node that is highlighted keeps its own outline; the amber one is the second outline
+        const second = `<rect x="${n(x + 4)}" y="${n(y + 4)}" width="${n(Math.max(0, w - 8))}" height="${n(Math.max(0, h - 8))}" rx="${Math.max(0, NODE_PAD_Y - 3)}" fill="none" stroke="${m.highlight}" stroke-width="1"/>`;
+        const boxPlain = nd.highlight
           ? line
-            ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${m.highlight}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>`
-            : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${m.highlight}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
-              `<rect x="${n(x + 4)}" y="${n(y + 4)}" width="${n(Math.max(0, w - 8))}" height="${n(Math.max(0, h - 8))}" rx="${Math.max(0, NODE_PAD_Y - 3)}" fill="none" stroke="${m.highlight}" stroke-width="1"/>`
+            ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${hl}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
+              (nd.hlStroke !== undefined && nd.unresolved ? second : '')
+            : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${hl}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
+              second
           : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="${line ? 1 : 1.2}"${dash}/>`;
-        nodes.push(`<g class="node"><title>${esc(cleanLabel(nd.id))}</title>${box}${text}</g>`);
+        let badge = '';
+        const hasBadge = nd.badge !== undefined && nd.badge.lines.length > 0;
+        // with a badge the main rect lists stroke-width first, so no `width` follows its size (a reader that
+        // takes the last `width=` of the tag would otherwise see the stroke's)
+        const box = hasBadge
+          ? boxPlain.replace(/^(<rect\b)([^>]*?)( stroke-width="[^"]*")([^>]*>)/, '$1$3$2$4')
+          : boxPlain;
+        if (nd.badge && nd.badge.lines.length) {
+          const bw = Math.ceil(nd.badge.width) + 2 * BADGE_PAD_X;
+          const bx = x + w + 6 - bw;
+          const by = y - 8;
+          badge =
+            `<g class="draw_badge"><rect x="${n(bx)}" y="${n(by)}" width="${n(bw)}" height="${BADGE_HEIGHT}" rx="${BADGE_HEIGHT / 2}" fill="${t.bg}" stroke="${t.nodeStroke}" stroke-width="1"/>` +
+            `<text x="${n(bx + bw / 2)}" y="${n(by + BADGE_HEIGHT / 2 + BADGE_FONT * 0.35)}" text-anchor="middle" font-size="${BADGE_FONT}"${nodeFont} fill="${t.text}">${esc(nd.badge.lines[0]!)}</text></g>`;
+        }
+        nodes.push(
+          `<g class="node"><title>${esc(cleanLabel(nd.id))}</title>${box}${text}${badge}</g>`,
+        );
       }
     }
   };
@@ -289,6 +343,7 @@ function drawSvg(m: Model, root: ElkNode): string {
 
   const edgeLineH = Math.round(m.edgeFontSize * 1.3);
   const edges: string[] = [];
+  const used = new Set<MarkerId>();
   for (const e of root.edges ?? []) {
     const me = m.edges[Number(e.id.slice(1))]!;
     const s = e.sections?.[0];
@@ -297,12 +352,26 @@ function drawSvg(m: Model, root: ElkNode): string {
     const d = line
       ? roundedPath(pts, 6)
       : pts.map((p, i) => `${i ? 'L' : 'M'}${n(p.x)} ${n(p.y)}`).join(' ');
-    const color = me.highlight ? m.highlight : me.unresolved ? t.unresolvedStroke : t.edge;
-    const style = me.highlight
-      ? ` stroke-width="${HIGHLIGHT_WIDTH}" stroke-dasharray="${me.unresolved ? '5 3' : '2 4'}" stroke-linecap="round"`
-      : ` stroke-width="${line ? 1 : 1.2}"${me.unresolved ? ' stroke-dasharray="5 3"' : ''}`;
-    const markerId = me.highlight ? 'h' : me.unresolved ? 'u' : 'e';
-    let g = `<g class="edge"><path d="${d}" fill="none" stroke="${color}"${style}${m.directed ? ` marker-end="url(#arrow-${markerId})"` : ''}/>`;
+    let color: string;
+    let style: string;
+    let markerId: MarkerId;
+    let cls = 'edge';
+    if (m.draw) {
+      const look = edgeLook(m, me);
+      color = look.color;
+      const dash = look.dash === 'none' ? '' : ` stroke-dasharray="${DASH_ELK[look.dash]}"`;
+      style = ` stroke-width="${n(look.width)}"${dash}${look.linecap === 'round' ? ' stroke-linecap="round"' : ''}`;
+      markerId = look.marker;
+      if (look.classes.length) cls = `edge ${look.classes.join(' ')}`;
+    } else {
+      color = me.highlight ? m.highlight : me.unresolved ? t.unresolvedStroke : t.edge;
+      style = me.highlight
+        ? ` stroke-width="${HIGHLIGHT_WIDTH}" stroke-dasharray="${me.unresolved ? '5 3' : '2 4'}" stroke-linecap="round"`
+        : ` stroke-width="${line ? 1 : 1.2}"${me.unresolved ? ' stroke-dasharray="5 3"' : ''}`;
+      markerId = me.highlight ? 'h' : me.unresolved ? 'u' : 'e';
+    }
+    used.add(markerId);
+    let g = `<g class="${cls}"><path d="${d}" fill="none" stroke="${color}"${style}${m.directed ? ` marker-end="url(#arrow-${markerId})"` : ''}/>`;
     const lab = e.labels?.[0];
     if (lab && me.label) {
       const lx = lab.x ?? 0;
@@ -311,6 +380,15 @@ function drawSvg(m: Model, root: ElkNode): string {
       me.label.lines.forEach((ln, li) => {
         g += `<text x="${n(lx + lab.width / 2)}" y="${n(ly + (li + 1) * edgeLineH - 3)}" text-anchor="middle" font-size="${m.edgeFontSize}"${nodeFont} fill="${t.mutedText}">${esc(ln)}</text>`;
       });
+    }
+    if (me.step !== undefined) {
+      const at =
+        lab && me.label
+          ? { x: (lab.x ?? 0) - STEP_RADIUS - 2, y: (lab.y ?? 0) + lab.height / 2 }
+          : midpoint(pts);
+      g +=
+        `<g class="draw_step"><circle cx="${n(at.x)}" cy="${n(at.y)}" r="${STEP_RADIUS}" fill="${m.highlight}"/>` +
+        `<text x="${n(at.x)}" y="${n(at.y + STEP_FONT * 0.35)}" text-anchor="middle" font-size="${STEP_FONT}"${nodeFont} fill="${t.bg}">${me.step}</text></g>`;
     }
     edges.push(g + '</g>');
   }
@@ -325,7 +403,9 @@ function drawSvg(m: Model, root: ElkNode): string {
       ? `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${color}" stroke-width="1.4"/></marker>`
       : `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker>`;
   const defs = m.directed
-    ? `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${m.edges.some((e) => e.highlight) ? marker('h', m.highlight) : ''}`
+    ? m.draw
+      ? `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${used.has('h') ? marker('h', m.highlight) : ''}${used.has('m') ? marker('m', t.clusterStroke) : ''}`
+      : `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${m.edges.some((e) => e.highlight) ? marker('h', m.highlight) : ''}`
     : '';
   const body = `${groups.join('')}${edges.join('')}${nodes.join('')}`;
   return (

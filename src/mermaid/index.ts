@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import type { z } from 'zod';
 import type { Config } from '../config.ts';
 import { DiagramError, invalidInput } from '../errors.ts';
+import { inDrawMode } from '../ir/draw-mode.ts';
 import { assertWithin } from '../sandbox.ts';
 import { parseGraph } from '../tools/context.ts';
 import {
@@ -150,6 +151,8 @@ export function exportMermaid(req: ExportRequest): ExportResult {
   let gen: Gen;
   if (GRAPH_TYPES.has(type)) {
     const g = parseGraph(req.spec, config);
+    if (inDrawMode(g))
+      w.note('draw block ignored (export_mermaid does not draw titles, legends or line styles)');
     switch (type) {
       case 'flowchart':
         family = 'flowchart';
