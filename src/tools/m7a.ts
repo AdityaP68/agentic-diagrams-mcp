@@ -128,7 +128,7 @@ export function register(ctx: ToolContext): void {
   pipelineTool(
     'analyze_infra',
     'Analyze docker-compose, Kubernetes, Helm, Terraform and CI files',
-    'Read infrastructure files (docker-compose, Kubernetes manifests, Helm charts with neutralized Go templates, Terraform HCL, GitHub Actions and GitLab CI) read-only and emit one Graph IR (services, workloads, jobs, resources and their dependencies) saved as infra-<hash>.json; optionally render it. Only names are captured: Secret data, env values and credentials never appear. Anything that cannot be resolved (remote charts, modules, workflows, includes, missing references) is an unresolved node/edge with a reason.',
+    'Read infrastructure files (docker-compose, Kubernetes manifests, Helm charts with neutralized Go templates, Terraform HCL, GitHub Actions and GitLab CI) read-only and emit one Graph IR (services, workloads, jobs, resources and their dependencies) saved as infra-<hash>.json; optionally render it. Only names are captured: Secret data, env values and credentials never appear. Remote charts, modules, workflows, includes and missing references are reported as unresolved nodes or edges with a reason; some losses are still silent (see docs/reviews/analyzer-truth.md).',
     {
       kinds: z
         .array(z.enum(['compose', 'k8s', 'helm', 'terraform', 'ci']))

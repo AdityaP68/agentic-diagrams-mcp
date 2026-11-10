@@ -122,7 +122,7 @@ Estimated saving is roughly 2x, mostly from avoided re-exploration, avoided rewo
 **M5:** every structure in the catalog renders from JSON; property tests pass (valid BST, heap and AVL invariants hold in the drawn result); traces produce correct frame counts.
 **M6:** each custom diagram has schema, renderer, golden test and a skill syntax note; text never overflows its box in any golden.
 **M7:** each analyzer matches hand-verified ground truth on its fixture; unsupported constructs are reported as "unresolved", never silently dropped.
-**M8:** Mermaid source export valid for all listed types (parse-checked); Chromium path works with Playwright's browser and makes no non-local request.
+**M8:** Mermaid source export valid for all listed types (checked by our own structural check of a pinned Mermaid subset, not by Mermaid); Chromium path works with Playwright's browser and makes no non-local request.
 **M9:** skill triggers correctly on the eval prompts; plugin installs from a local path; slash commands work.
 **M10:** all exit criteria in section 9 met; evidence pack generated.
 

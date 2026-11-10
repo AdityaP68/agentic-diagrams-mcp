@@ -1,6 +1,6 @@
 # diagram-mcp
 
-A fully local [MCP](https://modelcontextprotocol.io) server and Claude Code plugin that draws diagrams. It is built for diagrams derived from code (folder trees, import and call graphs, class and ER diagrams, infrastructure, git history) and also draws charts, data structures, algorithm traces and common business diagrams.
+A fully local [MCP](https://modelcontextprotocol.io) server and Claude Code plugin that draws diagrams. It reads code inside a sandbox and draws what it finds (folder trees, import and call graphs, class and ER names, infrastructure, git history), and draws charts, data structures, algorithm traces and grid diagrams itself. It is strongest where the server builds the picture; for architecture, process and class pictures an agent writing Mermaid, D2 or Excalidraw by hand is currently easier to read, and the roadmap is about closing that gap (`docs/reviews/product-verdict.md`).
 
 - **Offline.** The server makes no network calls at runtime; a guard blocks them and tests prove it.
 - **Read-only analysis.** Analyzers only read files under allowed roots and write results to one output directory.
@@ -46,7 +46,7 @@ An optional `diagram-mcp.config.json` and `DIAGRAM_MCP_*` environment variables 
 | Time limit     | `DIAGRAM_MCP_TIMEOUT_MS` | see `src/config.ts`         |
 | Config file    | `DIAGRAM_MCP_CONFIG`     | `diagram-mcp.config.json`   |
 
-A config file found in the working directory can only narrow access, never widen it.
+A config file found in the working directory cannot widen the readable roots or the output folder. It can still change limits (node caps, time limit) until `limits-narrow-only` ships (`docs/reviews/trust.md`, TR1).
 
 ## Develop
 
