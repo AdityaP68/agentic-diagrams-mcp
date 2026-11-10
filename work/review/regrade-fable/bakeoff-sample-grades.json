@@ -1,0 +1,768 @@
+{
+ "grader": "fable (blind)",
+ "scale": "correct=1, partly=0.5, wrong=0, cannot-tell=0",
+ "sample": "30 of 95 questions, 1-2 per set over all 19 sets, all 4 labelled conditions each (120 grades)",
+ "grades": [
+  {
+   "condition": "W",
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-grocery-context/exec",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-grocery-context/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-grocery-context/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-grocery-context/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-order-service/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "grade": "partly",
+   "reason": "counts 8 steps (key: 7) and leaves out the workflow start; order otherwise right"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-order-service/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-checkout-sequence/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-purchase-approval/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-purchase-approval/business",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-purchase-approval/ops",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "grade": "correct",
+   "note": "no mention of backoff; accepted"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-event-mesh/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-event-mesh/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "grade": "partly",
+   "reason": "names dead-letter paths and consumer-down impacts (2 of 3), hedged as unclear; no queue backlog"
+  },
+  {
+   "condition": "X",
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell; lists queues and DLQs only as candidates"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell; lists DLQ, retries, backlog only as candidates"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-event-mesh/ops",
+   "n": 3,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell; lists queues and DLQs only as candidates"
+  },
+  {
+   "condition": "W",
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-order-lifecycle/external",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "grade": "partly",
+   "reason": "gives Delivered and Refunded, excludes Cancelled as final"
+  },
+  {
+   "condition": "X",
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-order-lifecycle/external",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-discount-rules/business",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-discount-rules/engineer",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "grade": "partly",
+   "reason": "gold and silver only; standard not named"
+  },
+  {
+   "condition": "X",
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "grade": "partly",
+   "reason": "gold and silver; standard only as a guess"
+  },
+  {
+   "condition": "Z",
+   "set": "auth-discount-rules/engineer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "grade": "partly",
+   "reason": "full_dispatch_request right; context step given as request_context/from_environ, not ctx.push()"
+  },
+  {
+   "condition": "Z",
+   "set": "code-request-path/newcomer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "grade": "cannot-tell",
+   "reason": "says no fields are listed"
+  },
+  {
+   "condition": "Z",
+   "set": "code-class-model/newcomer",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "grade": "partly",
+   "reason": "sees a link but no multiplicity or kind"
+  },
+  {
+   "condition": "Z",
+   "set": "code-class-model/newcomer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "grade": "wrong",
+   "reason": "controllers and repositories are in the main picture alongside entities; key wants them left out or apart"
+  },
+  {
+   "condition": "Z",
+   "set": "code-class-model/engineer",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "code-compose-stack/engineer",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "grade": "correct",
+   "note": "hedged but commits to api-gateway :8080"
+  },
+  {
+   "condition": "X",
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "grade": "partly",
+   "reason": "right service and port but offered only as a guess, says entry point not marked"
+  },
+  {
+   "condition": "Y",
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "no ports shown"
+  },
+  {
+   "condition": "Z",
+   "set": "code-compose-stack/engineer",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "grade": "correct",
+   "note": "hedged 'probably 8080'"
+  },
+  {
+   "condition": "X",
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "grade": "correct",
+   "note": "says every service publishes a port, which matches the compose key"
+  },
+  {
+   "condition": "Y",
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "no ports shown"
+  },
+  {
+   "condition": "Z",
+   "set": "code-compose-stack/ops",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "data-edit-distance/learner",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "data-edit-distance/learner",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "data-revenue-regions/exec",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "data-revenue-regions/business",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Z",
+   "set": "data-revenue-regions/business",
+   "n": 1,
+   "grade": "correct"
+  }
+ ],
+ "scores": {
+  "W": {
+   "points": 28.5,
+   "of": 30,
+   "pct": 95
+  },
+  "X": {
+   "points": 28.5,
+   "of": 30,
+   "pct": 95
+  },
+  "Y": {
+   "points": 23.0,
+   "of": 30,
+   "pct": 77
+  },
+  "Z": {
+   "points": 29,
+   "of": 30,
+   "pct": 97
+  }
+ }
+}

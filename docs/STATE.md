@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-4 done (latest report `docs/reviews/design-phase-report.md`) plus a repository-scale round (`docs/reviews/repo-scale-round.md`: ours 68%, hand 80%, ref 52%, the code-pillar claim failed); **waiting for the owner's go for Phase 5**; parity plan `docs/plans/match-the-rivals.md`, build plans `docs/plans/authored-diagrams.md` and `docs/plans/visual-system.md`. Review page on branch `claude/peaceful-edison-3428c2` (own worktree).
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`): Phases 1-5 done, verdict `docs/reviews/product-verdict.md` (2.60 of 5; both pillar claims failed); **Phase 6 build** in the order of `docs/plans/phase6-design-review.md` (first: text-only truth pass, then milestones 1-6); owner-decision defaults are in force and listed in the verdict.
 
 ## Where we left off (2026-11-02)
 

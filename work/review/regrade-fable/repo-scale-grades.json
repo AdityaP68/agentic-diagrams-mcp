@@ -1,0 +1,503 @@
+{
+ "grader": "fable (blind, graded before reading earlier grades or label maps)",
+ "scale": "correct=1, partly=0.5, wrong=0, cannot-tell=0",
+ "grades": [
+  {
+   "condition": "Y",
+   "set": "set-01",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-01",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-01",
+   "n": 3,
+   "grade": "wrong",
+   "reason": "names the lazy pairs as plain two-way imports with no lazy/optional mark; key says that does not count"
+  },
+  {
+   "condition": "Y",
+   "set": "set-01",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-01",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-02",
+   "n": 1,
+   "grade": "wrong",
+   "reason": "datastructures is tied second (7); key is exceptions (11)"
+  },
+  {
+   "condition": "Y",
+   "set": "set-02",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-02",
+   "n": 3,
+   "grade": "wrong",
+   "reason": "says none; key has openapi<->params and openapi<->_compat"
+  },
+  {
+   "condition": "Y",
+   "set": "set-02",
+   "n": 4,
+   "grade": "partly",
+   "reason": "2 of 6 folders (needs 5)"
+  },
+  {
+   "condition": "Y",
+   "set": "set-02",
+   "n": 5,
+   "grade": "wrong",
+   "reason": "under 15; key band is 25 to 35"
+  },
+  {
+   "condition": "Y",
+   "set": "set-03",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-03",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-03",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-03",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-03",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-04",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-04",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "says no arrows drawn for either and cannot confirm; (a) yes not given"
+  },
+  {
+   "condition": "Y",
+   "set": "set-04",
+   "n": 3,
+   "grade": "correct",
+   "note": "vacuous: picture has only config/discovery edges"
+  },
+  {
+   "condition": "Y",
+   "set": "set-04",
+   "n": 4,
+   "grade": "partly",
+   "reason": "all 8 named but grafana, prometheus and tracing servers listed as services without distinction (not in key)"
+  },
+  {
+   "condition": "Y",
+   "set": "set-04",
+   "n": 5,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "Y",
+   "set": "set-05",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-05",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-05",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-05",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "Y",
+   "set": "set-05",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-01",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-01",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-01",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-01",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-01",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-02",
+   "n": 1,
+   "grade": "wrong",
+   "reason": "_compat is second (7); key is exceptions (11)"
+  },
+  {
+   "condition": "W",
+   "set": "set-02",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-02",
+   "n": 3,
+   "grade": "wrong",
+   "reason": "says none; key has openapi<->params and openapi<->_compat"
+  },
+  {
+   "condition": "W",
+   "set": "set-02",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-02",
+   "n": 5,
+   "grade": "wrong",
+   "reason": "15 to 24; key band is 25 to 35"
+  },
+  {
+   "condition": "W",
+   "set": "set-03",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell; key is globals"
+  },
+  {
+   "condition": "W",
+   "set": "set-03",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-03",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-03",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-03",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-04",
+   "n": 1,
+   "grade": "partly",
+   "reason": "headline answer customers-service is not the key; does note every service registers with config/discovery but dismisses it and does not pick config-server"
+  },
+  {
+   "condition": "W",
+   "set": "set-04",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-04",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-04",
+   "n": 4,
+   "grade": "correct",
+   "note": "extras labelled docker-only, not counted as invented"
+  },
+  {
+   "condition": "W",
+   "set": "set-04",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-05",
+   "n": 1,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-05",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-05",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-05",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "W",
+   "set": "set-05",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-01",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell; common only as a weak hint"
+  },
+  {
+   "condition": "X",
+   "set": "set-01",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell for both"
+  },
+  {
+   "condition": "X",
+   "set": "set-01",
+   "n": 3,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-01",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-01",
+   "n": 5,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-02",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-02",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell for both"
+  },
+  {
+   "condition": "X",
+   "set": "set-02",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-02",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-02",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-03",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-03",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell for both"
+  },
+  {
+   "condition": "X",
+   "set": "set-03",
+   "n": 3,
+   "grade": "correct",
+   "note": "correct only through the key's accept_alt (app<->testing is a type-hint pair drawn two-way); answer admits it cannot confirm import time"
+  },
+  {
+   "condition": "X",
+   "set": "set-03",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-03",
+   "n": 5,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-04",
+   "n": 1,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-04",
+   "n": 2,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell for both"
+  },
+  {
+   "condition": "X",
+   "set": "set-04",
+   "n": 3,
+   "grade": "correct",
+   "note": "vacuous: picture has no service edges at all"
+  },
+  {
+   "condition": "X",
+   "set": "set-04",
+   "n": 4,
+   "grade": "correct",
+   "note": "parent pom listed but labelled as the parent, not counted as invented service"
+  },
+  {
+   "condition": "X",
+   "set": "set-04",
+   "n": 5,
+   "grade": "cannot-tell",
+   "reason": "says cannot tell"
+  },
+  {
+   "condition": "X",
+   "set": "set-05",
+   "n": 1,
+   "grade": "wrong",
+   "reason": "customer or staff (counts partitions separately); key is film"
+  },
+  {
+   "condition": "X",
+   "set": "set-05",
+   "n": 2,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-05",
+   "n": 3,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-05",
+   "n": 4,
+   "grade": "correct"
+  },
+  {
+   "condition": "X",
+   "set": "set-05",
+   "n": 5,
+   "grade": "correct"
+  }
+ ],
+ "scores": {
+  "Y": {
+   "points": 18.0,
+   "of": 25,
+   "pct": 72
+  },
+  "W": {
+   "points": 20.5,
+   "of": 25,
+   "pct": 82
+  },
+  "X": {
+   "points": 13,
+   "of": 25,
+   "pct": 52
+  }
+ }
+}
