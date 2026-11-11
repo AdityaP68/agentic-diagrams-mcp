@@ -8,8 +8,9 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { describe, expect, it } from 'vitest';
 import { repo } from '../helpers/styles.ts';
 
-// `npm run tools:cost` on tag draw-block (the code before this change): 18 tools, 8,835 tokens.
-const TOKENS_BEFORE = 8835;
+// `npm run tools:cost` on tag readable-code-graphs (the code before the style registry: it added the `detail` input
+// to three tools, 8,835 on draw-block): 18 tools, 8,971 tokens.
+const TOKENS_BEFORE = 8971;
 const TOOLS_BEFORE = 18;
 const TOKEN_CAP = 9400;
 
