@@ -137,6 +137,8 @@ export async function analyzeTypes(
         graph,
         {
           ...input.render,
+          tool: 'types',
+          rootName: loaded.discovery.rootName,
           highlightCycles: false,
           ...(input.name ? { name: input.name } : {}),
           timeoutMs: remaining,

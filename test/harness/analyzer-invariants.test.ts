@@ -124,10 +124,14 @@ async function run(a: Analyzer) {
   const client = new Client({ name: 'inv', version: '0.0.0' });
   await client.connect(transport);
   clients.push(client);
-  const call = async () =>
-    (await client.callTool({ name: a.tool, arguments: { path: fx.root, ...a.args } }, undefined, {
-      timeout: 120_000,
-    })) as any;
+  const call = async (extra: Record<string, unknown> = {}) =>
+    (await client.callTool(
+      { name: a.tool, arguments: { path: fx.root, ...a.args, ...extra } },
+      undefined,
+      {
+        timeout: 120_000,
+      },
+    )) as any;
   return { fx, call };
 }
 
@@ -168,6 +172,21 @@ describe.each(ANALYZERS)('$tool keeps the analyzer invariants', (a) => {
       ).toBe(false);
       expect(String(w)).not.toContain(fx.base);
       expect(String(w)).not.toMatch(/(?:^|[\s'"(])(?:\/|[A-Za-z]:\\)[^\s]*\//);
+    }
+    // the readable render (the default of the three code analyzers) carries a title, takeaway and notes: no file text there
+    if (['analyze_imports', 'analyze_calls', 'analyze_types'].includes(a.tool)) {
+      const rr = await call({ render: true, format: 'svg', preview: false });
+      expect(rr.isError, JSON.stringify(rr.structuredContent?.error)).toBeFalsy();
+      expect(rr.structuredContent.render.status).toBe('rendered');
+      const svgFile = rr.structuredContent.render.files.find((f: any) => f.kind === 'svg');
+      const svgText = readFileSync(svgFile.path, 'utf8');
+      expect(svgText).not.toContain(CANARY);
+      expect(JSON.stringify(rr.structuredContent)).not.toContain(CANARY);
+      expect(svgText).not.toContain(fx.base);
+      for (const source of rr.structuredContent.render.files.filter(
+        (f: any) => f.kind === 'source',
+      ))
+        expect(readFileSync(source.path, 'utf8')).not.toContain(CANARY);
     }
     // absolute paths never appear in the IR
     expect(raw).not.toContain(fx.base);

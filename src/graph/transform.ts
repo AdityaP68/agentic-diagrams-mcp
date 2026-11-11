@@ -24,7 +24,7 @@ export interface OpResult {
 }
 
 const RESERVED = ['ext:', 'unresolved:'];
-const isPreserved = (n: GraphNode): boolean =>
+export const isPreserved = (n: GraphNode): boolean =>
   n.unresolved === true ||
   n.kind === 'package' ||
   n.kind === 'unresolved' ||
@@ -32,6 +32,16 @@ const isPreserved = (n: GraphNode): boolean =>
 
 const num = (v: Scalar | undefined): number =>
   typeof v === 'number' && Number.isFinite(v) ? v : 0;
+
+/** Weight of an edge: its `attrs.count` when that is a positive safe integer, else 1. */
+export const edgeWeight = (e: { attrs: Record<string, Scalar> }): number => {
+  const c = e.attrs.count;
+  return typeof c === 'number' && Number.isSafeInteger(c) && c > 0 ? c : 1;
+};
+
+/** Sum of two weights, never past the largest safe integer (a label and a count stay exact, or are at the limit). */
+export const addWeights = (a: number, b: number): number =>
+  a >= Number.MAX_SAFE_INTEGER - b ? Number.MAX_SAFE_INTEGER : a + b;
 
 function stats(op: string, a: Graph, b: Graph, extra: Record<string, unknown> = {}): OpStats {
   return {
@@ -181,13 +191,16 @@ export function collapse(g: Graph, o: CollapseOptions): OpResult {
     reason?: string;
   }
   const edgeAcc = new Map<string, Acc & { source: string; target: string }>();
+  // self-loops on nodes that stay as they are (no folder to hold them): counted, never dropped
+  let keptSelfLoops = 0;
   for (const e of g.edges) {
     const s = map.get(e.source)!;
     const t = map.get(e.target)!;
-    const weight = num(e.attrs.count) || 1;
+    const weight = edgeWeight(e);
     if (s === t) {
       const f = folders.get(s);
-      if (f) f.internal += weight;
+      if (f) f.internal = addWeights(f.internal, weight);
+      else keptSelfLoops = addWeights(keptSelfLoops, weight);
       continue;
     }
     const key = `${s}\u0000${t}`;
@@ -206,7 +219,7 @@ export function collapse(g: Graph, o: CollapseOptions): OpResult {
       };
       edgeAcc.set(key, a);
     }
-    a.count += weight;
+    a.count = addWeights(a.count, weight);
     a.total++;
     a.kinds.add(e.kind ?? '');
     if (e.unresolved) {
@@ -257,7 +270,8 @@ export function collapse(g: Graph, o: CollapseOptions): OpResult {
     graph,
     stats: stats('collapse', g, graph, {
       folders: folders.size,
-      internalEdges: [...folders.values()].reduce((a, f) => a + f.internal, 0),
+      internalEdges: [...folders.values()].reduce((a, f) => addWeights(a, f.internal), 0),
+      ...(keptSelfLoops > 0 ? { keptSelfLoops } : {}),
       ...extra,
     }),
   };

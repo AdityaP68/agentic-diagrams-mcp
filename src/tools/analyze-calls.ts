@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { analyzeCalls } from '../calls/analyze.ts';
 import { ok } from '../errors.ts';
 import { safe, type ToolContext } from './context.ts';
-import { addRenderPreview, renderSummary } from './m4-shared.ts';
+import { addRenderPreview, detailShape, renderSummary } from './m4-shared.ts';
 
 const renderShape = {
   render: z
@@ -95,6 +95,7 @@ export function register(ctx: ToolContext): void {
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
           .optional(),
         ...renderShape,
+        ...detailShape,
       },
       annotations: {
         readOnlyHint: false,
@@ -125,6 +126,7 @@ export function register(ctx: ToolContext): void {
         renderExternals: boolean;
         renderUnresolved: boolean;
         preview: boolean;
+        detail: 'readable' | 'full';
       }) => {
         const r = await analyzeCalls(
           {
@@ -150,6 +152,7 @@ export function register(ctx: ToolContext): void {
                     hideExternals: !args.renderExternals,
                     hideUnresolved: !args.renderUnresolved,
                     preview: args.preview,
+                    detail: args.detail,
                   },
                 }
               : {}),

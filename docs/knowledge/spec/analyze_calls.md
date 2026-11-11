@@ -76,3 +76,5 @@ Known limits (these are `dynamic-receiver` or `not-found`, never silently resolv
 ## Errors
 
 `PATH_DENIED` (outside roots, secret path), `NOT_FOUND`, `INVALID_INPUT` (not a directory, missing/unknown/ambiguous entry), `TIMEOUT`, `INTERNAL`. Size limits are never errors: truncation is reported. Determinism: the same tree gives byte-identical IR and file names.
+
+- Readable renders: `detail: "readable"` (default) collapses past 60 nodes with counts on the lines and adds a title, takeaway, legend and notes; `detail: "full"` draws as before. Contract: `docs/knowledge/spec/readable-code-graphs.md`.

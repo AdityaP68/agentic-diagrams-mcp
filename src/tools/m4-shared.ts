@@ -3,6 +3,16 @@ import { z } from 'zod';
 import type { ToolResult } from '../errors.ts';
 import type { RenderOutcome, RenderOptions } from '../graph/render.ts';
 
+/** The describe text of `detail`, one for the three code analyzers. */
+export const detailShape = {
+  detail: z
+    .enum(['readable', 'full'])
+    .default('readable')
+    .describe(
+      'readable: past 60 nodes collapse with counts, plus title and legend; full: as drawn before',
+    ),
+};
+
 export const renderShape = {
   render: z.boolean().default(false).describe('Also draw it; big graphs are collapsed by folder'),
   engine: z.enum(['auto', 'graphviz', 'elk']).default('auto'),
@@ -31,6 +41,7 @@ export interface RenderArgs {
   renderExternals: boolean;
   collapseDepth?: number;
   preview: boolean;
+  detail?: 'readable' | 'full';
 }
 
 export function renderOptions(
@@ -46,6 +57,7 @@ export function renderOptions(
     hideExternals: !a.renderExternals,
     ...(a.collapseDepth !== undefined ? { collapseDepth: a.collapseDepth } : {}),
     preview: a.preview,
+    ...(a.detail !== undefined ? { detail: a.detail } : {}),
   };
 }
 
@@ -59,6 +71,7 @@ export function renderSummary(r: RenderOutcome): Record<string, unknown> {
     cycles: r.cycles,
     highlighted: r.highlighted,
     shown: r.shown,
+    ...(r.readable ? { readable: r.readable } : {}),
     ...(x
       ? {
           engine: x.engine,

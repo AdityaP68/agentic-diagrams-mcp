@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ok } from '../errors.ts';
 import { analyzeTypes } from '../types/analyze.ts';
 import { safe, type ToolContext } from './context.ts';
-import { addRenderPreview, renderSummary } from './m4-shared.ts';
+import { addRenderPreview, detailShape, renderSummary } from './m4-shared.ts';
 
 export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
@@ -88,6 +88,7 @@ export function register(ctx: ToolContext): void {
         renderExternals: z.boolean().default(false).describe('Draw external base nodes'),
         renderUnresolved: z.boolean().default(false).describe('Draw unresolved nodes'),
         preview: z.boolean().default(true),
+        ...detailShape,
       },
       annotations: {
         readOnlyHint: false,
@@ -119,6 +120,7 @@ export function register(ctx: ToolContext): void {
         renderExternals: boolean;
         renderUnresolved: boolean;
         preview: boolean;
+        detail: 'readable' | 'full';
       }) => {
         const r = await analyzeTypes(
           {
@@ -146,6 +148,7 @@ export function register(ctx: ToolContext): void {
                     hideExternals: !args.renderExternals,
                     hideUnresolved: !args.renderUnresolved,
                     preview: args.preview,
+                    detail: args.detail,
                   },
                 }
               : {}),
