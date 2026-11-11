@@ -6,10 +6,6 @@ import { layoutDraw } from './draw/text.ts';
 import { BADGE_FONT, BADGE_MAX_WIDTH } from './draw/tokens.ts';
 import { layoutLabel, type LabelBox } from './labels.ts';
 import {
-  FONT_SIZE,
-  LINE_EDGE_FONT_SIZE,
-  LINE_FONT_SIZE,
-  MIN_NODE_H,
   MIN_NODE_W,
   NODE_MAX_LINES,
   NODE_MAX_TEXT_WIDTH,
@@ -103,24 +99,21 @@ export const isLarge = (m: Pick<Model, 'nodes' | 'edges'>) =>
 
 /** Highlight colors per theme (contrast >= 3:1 on the background); highlighted items also change line style. */
 export const HIGHLIGHT: Record<ThemeName, string> = {
-  light: '#c62828',
-  dark: '#ff7b7b',
-  'line-light': '#227702',
-  'line-dark': '#83d670',
+  light: THEMES.light.tokens.colour.highlight,
+  dark: THEMES.dark.tokens.colour.highlight,
+  'line-light': THEMES['line-light'].tokens.colour.highlight,
+  'line-dark': THEMES['line-dark'].tokens.colour.highlight,
 };
-export const HIGHLIGHT_WIDTH = 2.4;
 
 /** `attrs.highlight` on a node or edge: true (or any non-empty string) marks it. */
 const isHighlighted = (attrs: Record<string, unknown>): boolean =>
   attrs.highlight === true || (typeof attrs.highlight === 'string' && attrs.highlight !== '');
 
-export const EDGE_FONT_SIZE = 11;
 export const GROUP_FONT_SIZE = 12;
 
-/** Round a size up (to the 4 px grid in the line style, to whole pixels otherwise). */
-const GRID = 4;
-const snap = (v: number, line: boolean): number =>
-  line ? Math.ceil(v / GRID) * GRID : Math.ceil(v);
+/** Round a size up (to the style's grid, `layout.grid`, or to whole pixels when it has none). */
+const snap = (v: number, grid: number): number =>
+  grid > 0 ? Math.ceil(v / grid) * grid : Math.ceil(v);
 
 /**
  * The longest path prefix ending in `/` that every label starts with and is longer than; '' when there is none or
@@ -161,9 +154,10 @@ export function countTruncated(m: Pick<Model, 'nodes' | 'edges' | 'groups' | 'ca
 
 export function buildModel(g: Graph, o: RenderOptions): Model {
   const theme = THEMES[o.theme];
-  const line = theme.line;
-  const fontSize = line ? LINE_FONT_SIZE : FONT_SIZE;
-  const edgeFontSize = line ? LINE_EDGE_FONT_SIZE : EDGE_FONT_SIZE;
+  const k = theme.tokens;
+  const fontSize = k.type.node.size;
+  const edgeFontSize = k.type.edgeLabel.size;
+  const mono = k.type.node.family === 'mono';
   const hasDraw = inDrawMode(g);
   const idx = new Map<string, number>();
   const kinds = [...new Set(g.nodes.flatMap((n) => (n.kind ? [n.kind] : [])))].sort();
@@ -173,23 +167,26 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       fontSize,
       maxWidth: NODE_MAX_TEXT_WIDTH,
       maxLines: NODE_MAX_LINES,
-      mono: line,
+      mono,
     });
     const unresolved = n.unresolved === true;
     const base: MNode = {
       id: n.id,
       index: i,
       label,
-      // the line style snaps sizes to a 4 px grid (aligned rows and columns); pills need room at the rounded ends
-      width: snap(Math.max(MIN_NODE_W, label.width + 2 * (NODE_PAD_X + (line ? 6 : 0))), line),
-      height: snap(Math.max(line ? 36 : MIN_NODE_H, label.height + 2 * NODE_PAD_Y), line),
+      // a style with a grid snaps sizes to it (aligned rows and columns); pills need room at the rounded ends
+      width: snap(
+        Math.max(MIN_NODE_W, label.width + 2 * (NODE_PAD_X + k.layout.pillPad)),
+        k.layout.grid,
+      ),
+      height: snap(Math.max(k.layout.minNodeHeight, label.height + 2 * NODE_PAD_Y), k.layout.grid),
       fill: unresolved ? theme.unresolvedFill : fillFor(theme, n.kind, kinds),
       stroke: unresolved ? theme.unresolvedStroke : theme.nodeStroke,
       unresolved,
       highlight: isHighlighted(n.attrs),
       group: n.group,
     };
-    return hasDraw ? drawNode(base, n, theme, line, fontSize, o.theme) : base;
+    return hasDraw ? drawNode(base, n, theme, fontSize, o.theme) : base;
   });
   const edges: MEdge[] = g.edges.map((e, i) => {
     const base: MEdge = {
@@ -197,7 +194,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       source: idx.get(e.source)!,
       target: idx.get(e.target)!,
       label: e.label
-        ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono: line })
+        ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono })
         : undefined,
       unresolved: e.unresolved === true,
       highlight: isHighlighted(e.attrs),
@@ -260,7 +257,6 @@ function drawNode(
   base: MNode,
   n: Graph['nodes'][number],
   theme: Theme,
-  line: boolean,
   fontSize: number,
   themeName: ThemeName,
 ): MNode {
@@ -280,7 +276,9 @@ function drawNode(
   }
   const d = n.draw;
   if (!d) return out;
-  const opts = { fontSize, maxWidth: NODE_MAX_TEXT_WIDTH, mono: line };
+  const k = theme.tokens;
+  const mono = k.type.node.family === 'mono';
+  const opts = { fontSize, maxWidth: NODE_MAX_TEXT_WIDTH, mono };
   if (d.subtitle !== undefined) out.subtitle = layoutDraw(d.subtitle, { ...opts, maxLines: 1 });
   if (d.description !== undefined)
     out.description = layoutDraw(d.description, { ...opts, maxLines: 2 });
@@ -289,15 +287,15 @@ function drawNode(
       fontSize: BADGE_FONT,
       maxWidth: BADGE_MAX_WIDTH,
       maxLines: 1,
-      mono: line,
+      mono,
     });
   const extra = (out.subtitle?.height ?? 0) + (out.description?.height ?? 0);
   if (extra > 0) {
     const w = Math.max(out.label.width, out.subtitle?.width ?? 0, out.description?.width ?? 0);
-    out.width = snap(Math.max(MIN_NODE_W, w + 2 * (NODE_PAD_X + (line ? 6 : 0))), line);
+    out.width = snap(Math.max(MIN_NODE_W, w + 2 * (NODE_PAD_X + k.layout.pillPad)), k.layout.grid);
     out.height = snap(
-      Math.max(line ? 36 : MIN_NODE_H, out.label.height + extra + 2 * NODE_PAD_Y),
-      line,
+      Math.max(k.layout.minNodeHeight, out.label.height + extra + 2 * NODE_PAD_Y),
+      k.layout.grid,
     );
   }
   return out;

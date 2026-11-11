@@ -8,6 +8,7 @@ import {
   annotation,
   branchFill,
   frame,
+  tileStroke,
   tipText,
   valueOf,
   type FsRenderOpts,
@@ -102,7 +103,7 @@ export function renderTreemap(root: FsNode, o: FsRenderOpts): FsRenderResult {
     const title = `<title>${esc(tipText(path, node, o.metric))}</title>`;
     drawn++;
     if (!isBox) {
-      body += `<g class="tile">${title}<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}" fill="${fill}" stroke="${t.line ? t.nodeStroke : t.bg}" stroke-width="1"${node.collapsed ? ' stroke-dasharray="3 2"' : ''}/>`;
+      body += `<g class="tile">${title}<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}" fill="${fill}" stroke="${tileStroke(t)}" stroke-width="1"${node.collapsed ? ' stroke-dasharray="3 2"' : ''}/>`;
       if (r.h >= 16) label(node.name, r.w - 6, r.x + 3, r.y + 12, t.text);
       if (o.annotate && r.h >= 30 && r.w >= 70)
         label(annotation(node, o.metric), r.w - 6, r.x + 3, r.y + 25, t.mutedText);

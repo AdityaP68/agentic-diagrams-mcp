@@ -321,7 +321,7 @@ export class Canvas {
     if (o.id !== undefined) this.boxes.push({ id: o.id, group: o.group ?? 'boxes', rect: r });
     this.parts.push(
       wrapTitle(
-        `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}"${o.rx ? ` rx="${n(this.t.line && o.rx >= 6 && r.h <= 40 ? r.h / 2 : o.rx)}"` : ''}${attrs(o)}/>`,
+        `<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}"${o.rx ? ` rx="${n(this.t.tokens.shape.node === 'pill' && o.rx >= 6 && r.h <= 40 ? r.h / 2 : o.rx)}"` : ''}${attrs(o)}/>`,
         o.title,
       ),
     );

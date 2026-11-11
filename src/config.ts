@@ -3,9 +3,13 @@ import { lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { delimiter, dirname, resolve } from 'node:path';
 import { z } from 'zod';
 import { DiagramError, invalidInput } from './errors.ts';
+import { DEFAULT_STYLE_ID, styleIds } from './render/styles/registry.ts';
 import { inside, realPrefix } from './sandbox.ts';
 
 const MAX_CONFIG_BYTES = 64 * 1024;
+
+/** The accepted `style` values: exactly the ids of the style registry. */
+const StyleId = z.enum(styleIds() as [string, ...string[]]);
 
 const LimitsSchema = z
   .object({
@@ -36,7 +40,7 @@ const FileConfigSchema = z.strictObject({
   readRoots: z.array(z.string().min(1)).min(1).max(32).optional(),
   outDir: z.string().min(1).optional(),
   outLayout: z.enum(['daily', 'flat']).optional(),
-  style: z.enum(['classic', 'line']).optional(),
+  style: StyleId.optional(),
   limits: LimitsSchema.optional(),
 });
 
@@ -47,8 +51,8 @@ export interface Config {
   outDir: string;
   /** `daily`: files go to a folder per date inside outDir, with an index.jsonl; `flat`: the v1 layout, no record. */
   outLayout?: 'daily' | 'flat';
-  /** `classic` (default) or `line`: the monochrome line-art style (pill nodes, dotted groups, one accent). */
-  style?: 'classic' | 'line';
+  /** A style id of the registry (`classic` by default; `line` is the monochrome line-art style). */
+  style?: string;
   limits: z.infer<typeof LimitsSchema>;
   /**
    * Set when the roots came from a config file found in the working directory: secret paths are judged from this
@@ -221,8 +225,8 @@ export function loadConfig(opts: LoadOptions = {}): Config {
   const layout = z.enum(['daily', 'flat']).safeParse(rawLayout);
   if (!layout.success) throw invalidInput(layout.error, rawLayout, 'DIAGRAM_MCP_OUT_LAYOUT');
 
-  const rawStyle = env.DIAGRAM_MCP_STYLE || file.style || 'classic';
-  const style = z.enum(['classic', 'line']).safeParse(rawStyle);
+  const rawStyle = env.DIAGRAM_MCP_STYLE || file.style || DEFAULT_STYLE_ID;
+  const style = StyleId.safeParse(rawStyle);
   if (!style.success) throw invalidInput(style.error, rawStyle, 'DIAGRAM_MCP_STYLE');
 
   return {

@@ -9,7 +9,7 @@ import { esc, n } from '../svg.ts';
 import { toneDefs } from '../theme.ts';
 import type { LegendEntry } from './legend.ts';
 import { cutCodePoints, layoutDraw } from './text.ts';
-import { DASH_ELK, EMPHASIS_BUMP, THICK_WIDTH, baseWidth } from './tokens.ts';
+import { EMPHASIS_BUMP, THICK_WIDTH, baseWidth, dashElk } from './tokens.ts';
 
 const MARGIN = 16;
 const MIN_WIDTH = 400;
@@ -74,9 +74,9 @@ function sample(e: LegendEntry, m: Model, x: number, cy: number): string {
     const width = s.thick
       ? THICK_WIDTH
       : s.stroke === 'highlight'
-        ? baseWidth(t.line) + EMPHASIS_BUMP
-        : baseWidth(t.line);
-    const dash = DASH_ELK[s.dash];
+        ? baseWidth(t) + EMPHASIS_BUMP
+        : baseWidth(t);
+    const dash = dashElk(t, s.dash);
     return `<line x1="${x}" y1="${n(cy)}" x2="${x + SAMPLE_W}" y2="${n(cy)}" stroke="${stroke}" stroke-width="${n(width)}"${dash ? ` stroke-dasharray="${dash}"` : ''}${s.dash === 'dotted' ? ' stroke-linecap="round"' : ''}/>`;
   }
   if (s.t === 'swatch')

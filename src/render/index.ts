@@ -12,7 +12,8 @@ import type { PngVariant } from './jobs.ts';
 import type { Rankdir } from './model.ts';
 import { runInWorker, withRenderSlot } from './pool.ts';
 import { getRenderStyle } from './style.ts';
-import type { ThemeName } from './theme.ts';
+import { DEFAULT_STYLE_ID, getStyle, isBuiltIn, specHash } from './styles/registry.ts';
+import { THEMES, styledTheme, type ThemeName } from './theme.ts';
 
 /** Bump when output bytes change on purpose (invalidates content-hash names). */
 export const RENDER_VERSION = 1;
@@ -75,8 +76,10 @@ const within = (g: Graph, engine: 'graphviz' | 'elk') =>
 /** Auto: ELK for small grouped graphs with edges (good compound layout), Graphviz otherwise. */
 export function chooseEngine(g: Graph, choice: EngineChoice): 'graphviz' | 'elk' {
   if (choice !== 'auto') return choice;
-  // the line style draws pills, dotted groups and rounded orthogonal edges only through ELK: prefer it within its caps
-  const wantsElk = g.groups.length > 0 || getRenderStyle() === 'line' || inDrawMode(g);
+  // a style that draws pills, dotted groups and rounded orthogonal edges does it only through ELK: it prefers ELK
+  // (`layout.preferElk`) within the caps
+  const preferElk = THEMES[styledTheme('light', getRenderStyle())].tokens.layout.preferElk;
+  const wantsElk = g.groups.length > 0 || preferElk || inDrawMode(g);
   return wantsElk && g.edges.length > 0 && within(g, 'elk') ? 'elk' : 'graphviz';
 }
 
@@ -140,9 +143,18 @@ export function engineFingerprint(): string {
     )
     .digest('hex');
   // the style changes every drawn byte: a style switch must never reuse a file name of the other style
-  if (getRenderStyle() !== 'line') return fingerprint;
+  const style = getRenderStyle();
+  if (style === DEFAULT_STYLE_ID) return fingerprint;
+  const spec = getStyle(style);
+  if (!spec) throw new Error(`unknown style: ${JSON.stringify(style.slice(0, 40))}`);
+  // a built-in is pinned by a spec hash test (an edit forces a RENDER_VERSION bump); any other style carries its hash
+  const own = isBuiltIn(style) ? '' : `-${specHash(spec).slice(0, 12)}`;
+  const mono = [spec.variants.light, spec.variants.dark].some((v) =>
+    Object.values(v.type).some((f) => f.family === 'mono'),
+  );
+  if (!mono) return `${fingerprint}-${style}${own}`;
   monoHash ??= createHash('sha256').update(monoFontBytes()).digest('hex').slice(0, 12);
-  return `${fingerprint}-line-${monoHash}`;
+  return `${fingerprint}-${style}${own}-${monoHash}`;
 }
 
 /** `attrs.highlight` changes the drawing; appended only when present so existing names stay stable. */

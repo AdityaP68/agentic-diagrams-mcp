@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   Canvas,
   SMALL,
+  THEMES,
   addIssue,
   label,
   list,
@@ -62,13 +63,12 @@ export const HeatmapSchema = z
   });
 export type Heatmap = z.infer<typeof HeatmapSchema>;
 
-const RAMP = {
-  light: ['#eef4fb', '#08306b'],
-  dark: ['#12263f', '#9ad1ff'],
-  // the line style: one hue, the accent, from the page color to full strength
-  'line-light': ['#ffffff', '#227702'],
-  'line-dark': ['#000000', '#83d670'],
-} as const;
+export const RAMP: Record<ThemeName, readonly [string, string]> = {
+  light: THEMES.light.tokens.ramp,
+  dark: THEMES.dark.tokens.ramp,
+  'line-light': THEMES['line-light'].tokens.ramp,
+  'line-dark': THEMES['line-dark'].tokens.ramp,
+};
 export function renderHeatmap(spec: Heatmap, theme: ThemeName): DiagramSvg {
   const c = new Canvas(theme);
   const t = c.t;

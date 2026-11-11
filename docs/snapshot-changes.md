@@ -16,3 +16,6 @@
 - 2026-11-01T21:59:22.733Z ELK breaks cycles by model order: an edge back to an earlier node is reversed, so layers keep input order (feedback arrows no longer flip the stack)
 - 2026-11-01T22:17:21Z new layer-stack diagram kind: first goldens layer-stack.light.svg and layer-stack.dark.svg (scoped run of test/layer-stack only)
 - 2026-11-01T22:30:41Z ELK model-order cycle breaking now only for graphs without groups (with groups it turned forward edges into feedback edges); line-style ELK goldens return to their original layout, m4.highlight keeps its cycle layout (scoped run)
+- 2026-11-11T01:42:23.326Z style registry baseline
+- 2026-11-11T01:55:56.980Z style registry spec hashes
+- 2026-11-11T06:28:26.109Z style registry spec hashes: pins keyed by RENDER_VERSION (format change of the new file; first entry version 1)

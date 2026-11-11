@@ -55,6 +55,13 @@ export function annotation(n: FsNode, metric: Metric): string {
 }
 
 /** Fill for a top-level branch index; branch 0 of the palette is the neutral fill, so skip it. */
+/**
+ * Tile and arc outline: styles whose groups are dotted (tone patterns, no tinted fills) separate tiles with the ink
+ * outline; the others with a page-coloured gap.
+ */
+export const tileStroke = (theme: Theme): string =>
+  theme.tokens.shape.group === 'dotted' ? theme.nodeStroke : theme.bg;
+
 export function branchFill(theme: Theme, i: number): string {
   return theme.kindFills[1 + (i % (theme.kindFills.length - 1))]!;
 }

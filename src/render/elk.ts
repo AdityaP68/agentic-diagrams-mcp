@@ -2,10 +2,10 @@
 import ELKModule from 'elkjs/lib/elk.bundled.js';
 import { MONO_FONT_STACK, SYSTEM_FONT_STACK } from './font.ts';
 import { cleanLabel } from './labels.ts';
-import { GROUP_FONT_SIZE, HIGHLIGHT_WIDTH, isLarge, type Model, type Rankdir } from './model.ts';
+import { GROUP_FONT_SIZE, isLarge, type Model, type Rankdir } from './model.ts';
 import { components, mayPack, shelfPack, tooElongated } from './pack.ts';
 import {
-  DASH_ELK,
+  dashElk,
   BADGE_FONT,
   BADGE_HEIGHT,
   BADGE_PAD_X,
@@ -49,8 +49,6 @@ interface ElkEdge {
 
 const DIRECTION: Record<Rankdir, string> = { TB: 'DOWN', LR: 'RIGHT', BT: 'UP', RL: 'LEFT' };
 const LINE_H = Math.round(FONT_SIZE * 1.3);
-const GROUP_PAD = 14;
-const GROUP_HEAD = 26;
 const MARGIN = 16;
 
 /** ELK applies a compound node's minimum size in layout space, i.e. transposed for vertical directions. */
@@ -60,10 +58,9 @@ function minSize(w: number, h: number, rankdir: Rankdir): string {
 
 /** The ELK input graph (also saved next to the render as the engine source). */
 export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
-  const line = m.theme.line;
-  // the line style keeps to a 4 px grid: group padding 16, title band 28, gaps in multiples of 8
-  const pad = line ? 16 : GROUP_PAD;
-  const head = line ? 28 : GROUP_HEAD;
+  const k = m.theme.tokens;
+  const pad = k.layout.groupPad;
+  const head = k.layout.groupHead;
   const kids = new Map<string | undefined, ElkNode[]>();
   const push = (parent: string | undefined, node: ElkNode) => {
     const list = kids.get(parent);
@@ -98,7 +95,7 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
       'elk.json.edgeCoords': 'ROOT',
       'elk.randomSeed': '1',
-      'elk.spacing.nodeNode': line ? '24' : '28',
+      'elk.spacing.nodeNode': String(k.layout.nodeGap),
       'elk.layered.spacing.nodeNodeBetweenLayers': '48',
       'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
       // flat graphs: an edge back to an earlier node (a feedback arrow) is the one that is reversed, so layers keep
@@ -267,9 +264,12 @@ function midpoint(pts: { x: number; y: number }[]): { x: number; y: number } {
 
 function drawSvg(m: Model, root: ElkNode): string {
   const t = m.theme;
-  const line = t.line;
+  const k = t.tokens;
+  const outline = k.shape.node === 'pill';
+  const dotted = k.shape.group === 'dotted';
+  const head = k.layout.groupHead;
   const lineH = Math.round(m.fontSize * 1.3);
-  const nodeFont = line ? ` font-family="${MONO_FONT_STACK}"` : '';
+  const nodeFont = k.type.node.family === 'mono' ? ` font-family="${MONO_FONT_STACK}"` : '';
   const abs = new Map<string, { x: number; y: number; w: number; h: number }>();
   const groups: string[] = [];
   const nodes: string[] = [];
@@ -283,12 +283,12 @@ function drawSvg(m: Model, root: ElkNode): string {
       abs.set(c.id, { x, y, w, h });
       if (c.id.startsWith('g')) {
         const gr = m.groups[Number(c.id.slice(1))]!;
-        const box = line
-          ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2" fill="url(#tone-dots)" stroke="${t.clusterStroke}" stroke-width="1"/>`
-          : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="8" fill="${t.clusterFill}" stroke="${t.clusterStroke}"/>`;
-        const title = line
-          ? `<rect x="${n(x + 6)}" y="${n(y + 4)}" width="${n(gr.label.width + 8)}" height="18" fill="${t.bg}"/><text x="${n(x + 10)}" y="${n(y + 28 - 10)}" font-size="${GROUP_FONT_SIZE}" font-weight="700" fill="${t.text}">${esc(gr.label.lines[0] ?? '')}</text>`
-          : `<text x="${n(x + 10)}" y="${n(y + GROUP_HEAD - 9)}" font-size="${GROUP_FONT_SIZE}" fill="${t.mutedText}">${esc(gr.label.lines[0] ?? '')}</text>`;
+        const box = dotted
+          ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${k.radius.zone}" fill="${t.clusterFill}" stroke="${t.clusterStroke}" stroke-width="${k.stroke.zone}"/>`
+          : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${k.radius.zone}" fill="${t.clusterFill}" stroke="${t.clusterStroke}"/>`;
+        const title = dotted
+          ? `<rect x="${n(x + 6)}" y="${n(y + 4)}" width="${n(gr.label.width + 8)}" height="18" fill="${t.bg}"/><text x="${n(x + 10)}" y="${n(y + head - 10)}" font-size="${GROUP_FONT_SIZE}" font-weight="700" fill="${t.text}">${esc(gr.label.lines[0] ?? '')}</text>`
+          : `<text x="${n(x + 10)}" y="${n(y + head - 9)}" font-size="${GROUP_FONT_SIZE}" fill="${t.mutedText}">${esc(gr.label.lines[0] ?? '')}</text>`;
         groups.push(`<g class="group"><title>${esc(cleanLabel(gr.id))}</title>${box}${title}</g>`);
         walk(c, x, y);
       } else {
@@ -306,18 +306,18 @@ function drawSvg(m: Model, root: ElkNode): string {
               `<text x="${n(x + w / 2)}" y="${n(top + li * lineH + r.size)}" text-anchor="middle" font-size="${r.size}"${nodeFont} fill="${li < nd.label.lines.length ? (nd.textFill ?? t.text) : t.mutedText}">${esc(r.ln)}</text>`,
           )
           .join('');
-        const dash = nd.unresolved ? ' stroke-dasharray="5 3"' : '';
-        const rx = line ? Math.min(h / 2, 18) : NODE_PAD_Y;
+        const dash = nd.unresolved ? ` stroke-dasharray="${k.stroke.unresolvedDash}"` : '';
+        const rx = outline ? Math.min(h / 2, k.radius.node) : k.radius.node;
         const hl = nd.hlStroke ?? m.highlight;
         // an unresolved node that is highlighted keeps its own outline; the amber one is the second outline
         const second = `<rect x="${n(x + 4)}" y="${n(y + 4)}" width="${n(Math.max(0, w - 8))}" height="${n(Math.max(0, h - 8))}" rx="${Math.max(0, NODE_PAD_Y - 3)}" fill="none" stroke="${m.highlight}" stroke-width="1"/>`;
         const boxPlain = nd.highlight
-          ? line
-            ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${hl}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
+          ? outline
+            ? `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${hl}" stroke-width="${k.stroke.highlight}"${dash}/>` +
               (nd.hlStroke !== undefined && nd.unresolved ? second : '')
-            : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${NODE_PAD_Y}" fill="${nd.fill}" stroke="${hl}" stroke-width="${HIGHLIGHT_WIDTH}"${dash}/>` +
+            : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${k.radius.node}" fill="${nd.fill}" stroke="${hl}" stroke-width="${k.stroke.highlight}"${dash}/>` +
               second
-          : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="${line ? 1 : 1.2}"${dash}/>`;
+          : `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(rx)}" fill="${nd.fill}" stroke="${nd.stroke}" stroke-width="${k.stroke.node}"${dash}/>`;
         let badge = '';
         const hasBadge = nd.badge !== undefined && nd.badge.lines.length > 0;
         // with a badge the main rect lists stroke-width first, so no `width` follows its size (a reader that
@@ -349,9 +349,10 @@ function drawSvg(m: Model, root: ElkNode): string {
     const s = e.sections?.[0];
     if (!s) continue;
     const pts = [s.startPoint, ...(s.bendPoints ?? []), s.endPoint];
-    const d = line
-      ? roundedPath(pts, 6)
-      : pts.map((p, i) => `${i ? 'L' : 'M'}${n(p.x)} ${n(p.y)}`).join(' ');
+    const d =
+      k.shape.edgeCorner === 'round'
+        ? roundedPath(pts, k.radius.edgeCorner)
+        : pts.map((p, i) => `${i ? 'L' : 'M'}${n(p.x)} ${n(p.y)}`).join(' ');
     let color: string;
     let style: string;
     let markerId: MarkerId;
@@ -359,15 +360,15 @@ function drawSvg(m: Model, root: ElkNode): string {
     if (m.draw) {
       const look = edgeLook(m, me);
       color = look.color;
-      const dash = look.dash === 'none' ? '' : ` stroke-dasharray="${DASH_ELK[look.dash]}"`;
+      const dash = look.dash === 'none' ? '' : ` stroke-dasharray="${dashElk(t, look.dash)}"`;
       style = ` stroke-width="${n(look.width)}"${dash}${look.linecap === 'round' ? ' stroke-linecap="round"' : ''}`;
       markerId = look.marker;
       if (look.classes.length) cls = `edge ${look.classes.join(' ')}`;
     } else {
       color = me.highlight ? m.highlight : me.unresolved ? t.unresolvedStroke : t.edge;
       style = me.highlight
-        ? ` stroke-width="${HIGHLIGHT_WIDTH}" stroke-dasharray="${me.unresolved ? '5 3' : '2 4'}" stroke-linecap="round"`
-        : ` stroke-width="${line ? 1 : 1.2}"${me.unresolved ? ' stroke-dasharray="5 3"' : ''}`;
+        ? ` stroke-width="${k.stroke.highlight}" stroke-dasharray="${me.unresolved ? k.stroke.unresolvedDash : '2 4'}" stroke-linecap="round"`
+        : ` stroke-width="${k.stroke.edge}"${me.unresolved ? ` stroke-dasharray="${k.stroke.unresolvedDash}"` : ''}`;
       markerId = me.highlight ? 'h' : me.unresolved ? 'u' : 'e';
     }
     used.add(markerId);
@@ -376,7 +377,7 @@ function drawSvg(m: Model, root: ElkNode): string {
     if (lab && me.label) {
       const lx = lab.x ?? 0;
       const ly = lab.y ?? 0;
-      g += `<rect x="${n(lx)}" y="${n(ly)}" width="${n(lab.width)}" height="${n(lab.height)}" fill="${t.bg}" opacity="${line ? 1 : 0.9}"/>`;
+      g += `<rect x="${n(lx)}" y="${n(ly)}" width="${n(lab.width)}" height="${n(lab.height)}" fill="${t.bg}" opacity="${k.halo.opacity}"/>`;
       me.label.lines.forEach((ln, li) => {
         g += `<text x="${n(lx + lab.width / 2)}" y="${n(ly + (li + 1) * edgeLineH - 3)}" text-anchor="middle" font-size="${m.edgeFontSize}"${nodeFont} fill="${t.mutedText}">${esc(ln)}</text>`;
       });
@@ -399,7 +400,7 @@ function drawSvg(m: Model, root: ElkNode): string {
   const w = Math.ceil(Math.max((root.width ?? 0) + 2 * MARGIN, cap ? cap.width + 2 * MARGIN : 0));
   const h = Math.ceil((root.height ?? 0) + 2 * MARGIN + capH);
   const marker = (id: string, color: string) =>
-    line
+    outline
       ? `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="${color}" stroke-width="1.4"/></marker>`
       : `<marker id="arrow-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${color}"/></marker>`;
   const defs = m.directed

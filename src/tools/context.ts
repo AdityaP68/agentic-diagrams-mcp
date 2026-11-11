@@ -7,6 +7,7 @@ import { assertDrawBudget } from '../graph/draw-budget.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import { noteFixup, withRequestSignal } from '../request-context.ts';
 import { setRenderStyle } from '../render/style.ts';
+import { DEFAULT_STYLE_ID } from '../render/styles/registry.ts';
 import { withRecording } from './recording.ts';
 import { Sandbox, assertWithin } from '../sandbox.ts';
 
@@ -80,7 +81,7 @@ export function addPreview(result: ToolResult, png: Uint8Array | undefined): Too
 }
 
 export function createContext(server: McpServer, config: Config): ToolContext {
-  setRenderStyle(config.style ?? 'classic');
+  setRenderStyle(config.style ?? DEFAULT_STYLE_ID);
   const sandbox = new Sandbox({
     ...config,
     maxFileBytes: config.limits.maxFileBytes,

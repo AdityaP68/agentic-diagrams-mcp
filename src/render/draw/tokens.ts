@@ -1,6 +1,7 @@
 // Draw block tokens and the one table that decides how an edge looks (spec: docs/knowledge/spec/draw.md,
 // "Precedence"). Pure; worker-safe (no enums, no parameter properties).
 import type { MEdge, Model } from '../model.ts';
+import type { Theme } from '../theme.ts';
 
 export type EdgeStyle = 'solid' | 'dashed' | 'dotted' | 'thick';
 export type Emphasis = 'highlight' | 'muted';
@@ -19,11 +20,15 @@ export const DASH_GV: Record<DashKind, string> = {
   dotted: '1,5',
   unresolved: '5,2',
 };
+/** The ELK dash of a kind: the unresolved pattern is the style's (`stroke.unresolvedDash`), the others are fixed. */
+export const dashElk = (t: Theme, d: DashKind): string =>
+  d === 'unresolved' ? t.tokens.stroke.unresolvedDash : DASH_ELK[d];
 export const GV_NATIVE_DASH = '5,2';
 
 export const THICK_WIDTH = 2.6;
 export const EMPHASIS_BUMP = 1.2;
-export const baseWidth = (line: boolean): number => (line ? 1 : 1.2);
+/** The ordinary edge width of a theme (the `stroke.edge` token). */
+export const baseWidth = (t: Theme): number => t.tokens.stroke.edge;
 
 export const STEP_RADIUS = 9;
 export const STEP_FONT = 11;
@@ -49,7 +54,7 @@ export interface EdgeLook {
 /** The look of an edge in draw mode. `unresolved` ignores style and muted, and keeps its colour. */
 export function edgeLook(m: Pick<Model, 'theme' | 'highlight'>, e: MEdge): EdgeLook {
   const t = m.theme;
-  const base = e.style === 'thick' ? THICK_WIDTH : baseWidth(t.line);
+  const base = e.style === 'thick' ? THICK_WIDTH : baseWidth(t);
   const classes: string[] = [];
   if (e.style) classes.push(`draw_style_${e.style}`);
   if (e.emphasis) classes.push(`draw_emph_${e.emphasis}`);
@@ -57,7 +62,7 @@ export function edgeLook(m: Pick<Model, 'theme' | 'highlight'>, e: MEdge): EdgeL
     e.style === 'dashed' ? 'dashed' : e.style === 'dotted' ? 'dotted' : 'none';
   const hl = e.emphasis === 'highlight';
   if (e.unresolved) {
-    const width = baseWidth(t.line);
+    const width = baseWidth(t);
     return {
       color: t.unresolvedStroke,
       width: hl ? width + EMPHASIS_BUMP : width,

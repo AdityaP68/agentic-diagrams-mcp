@@ -8,7 +8,7 @@ export { safeText };
 import { SYSTEM_FONT_STACK, measureText } from '../font.ts';
 import { layoutLabel } from '../labels.ts';
 import { esc, n } from '../svg.ts';
-import { THEMES, toneDefs, type Theme, type ThemeName } from '../theme.ts';
+import { THEMES, paint, toneDefs, type Theme, type ThemeName } from '../theme.ts';
 
 export const FONT = 13;
 export const SMALL = 11;
@@ -55,74 +55,28 @@ export interface Pal {
   bar: string;
 }
 
-const EXTRA: Record<ThemeName, Omit<Pal, 't'>> = {
-  light: {
-    hl: '#fde68a',
-    hlStroke: '#b45309',
-    dep: '#dbeafe',
-    path: '#bbf7d0',
-    sorted: '#dcfce7',
-    pivot: '#fbcfe8',
-    range: '#e0f2fe',
-    redFill: '#fecaca',
-    redStroke: '#b91c1c',
-    blackFill: '#1e293b',
-    blackText: '#f8fafc',
-    muted: '#f1f5f9',
-    head: '#e2e8f0',
-    bar: '#94a3b8',
-  },
-  dark: {
-    hl: '#78350f',
-    hlStroke: '#fbbf24',
-    dep: '#1e3a8a',
-    path: '#14532d',
-    sorted: '#14532d',
-    pivot: '#831843',
-    range: '#0c4a6e',
-    redFill: '#7f1d1d',
-    redStroke: '#fca5a5',
-    blackFill: '#020617',
-    blackText: '#f8fafc',
-    muted: '#1e293b',
-    head: '#334155',
-    bar: '#64748b',
-  },
-  // the line style: no tinted fills; emphasis is a strong outline (the accent) and inverted black nodes
-  'line-light': {
-    hl: 'url(#tone-accent-hatch)',
-    hlStroke: '#227702',
-    dep: 'url(#tone-cross)',
-    path: 'url(#tone-accent-dots)',
-    sorted: 'url(#tone-hatch)',
-    pivot: 'url(#tone-dense)',
-    range: 'url(#tone-dots)',
-    redFill: '#ffffff',
-    redStroke: '#c62828',
-    blackFill: '#000000',
-    blackText: '#ffffff',
-    muted: '#ffffff',
-    head: 'url(#tone-dots)',
-    bar: '#000000',
-  },
-  'line-dark': {
-    hl: 'url(#tone-accent-hatch)',
-    hlStroke: '#83d670',
-    dep: 'url(#tone-cross)',
-    path: 'url(#tone-accent-dots)',
-    sorted: 'url(#tone-hatch)',
-    pivot: 'url(#tone-dense)',
-    range: 'url(#tone-dots)',
-    redFill: '#000000',
-    redStroke: '#ff7b7b',
-    blackFill: '#ffffff',
-    blackText: '#000000',
-    muted: '#000000',
-    head: 'url(#tone-dots)',
-    bar: '#ffffff',
-  },
-};
-export const pal = (theme: ThemeName): Pal => ({ t: THEMES[theme], ...EXTRA[theme] });
+/** The data-structure colours of a theme: the `kit` tokens of its style variant (a tone token becomes its pattern). */
+export function pal(theme: ThemeName): Pal {
+  const t = THEMES[theme];
+  const k = t.tokens.kit;
+  return {
+    t,
+    hl: paint(k.hl),
+    hlStroke: paint(k.hlStroke),
+    dep: paint(k.dep),
+    path: paint(k.path),
+    sorted: paint(k.sorted),
+    pivot: paint(k.pivot),
+    range: paint(k.range),
+    redFill: paint(k.redFill),
+    redStroke: paint(k.redStroke),
+    blackFill: paint(k.blackFill),
+    blackText: paint(k.blackText),
+    muted: paint(k.mutedFill),
+    head: paint(k.head),
+    bar: paint(k.bar),
+  };
+}
 
 export interface Frag {
   w: number;
