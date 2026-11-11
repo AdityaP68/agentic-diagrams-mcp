@@ -24,6 +24,7 @@ export const CLASSIC: StyleSpec = {
         halo: '#ffffff',
       },
       fills: {
+        tone: { good: '#bbf7d0', warn: '#fde68a', bad: '#fecaca' },
         kind: ['#ffffff', '#e0f2fe', '#dcfce7', '#fef3c7', '#fce7f3', '#ede9fe', '#ffedd5'],
       },
       kit: {
@@ -108,9 +109,10 @@ export const CLASSIC: StyleSpec = {
       },
       shape: {
         node: 'rect',
-        group: 'solid',
-        edgeCorner: 'sharp',
       },
+      node: { fill: 'solid' },
+      group: { title: 'inline' },
+      tile: { stroke: 'page' },
       radius: {
         node: 8,
         zone: 8,
@@ -151,6 +153,7 @@ export const CLASSIC: StyleSpec = {
         halo: '#0f172a',
       },
       fills: {
+        tone: { good: '#166534', warn: '#92400e', bad: '#991b1b' },
         kind: ['#1e293b', '#0c4a6e', '#14532d', '#713f12', '#831843', '#4c1d95', '#7c2d12'],
       },
       kit: {
@@ -182,7 +185,7 @@ export const CLASSIC: StyleSpec = {
         ],
         repeat: 'shade',
       },
-      ramp: ['#12263f', '#9ad1ff'],
+      ramp: ['#12263f', '#c0e4ff'],
       tones: {},
       type: {
         node: {
@@ -235,9 +238,10 @@ export const CLASSIC: StyleSpec = {
       },
       shape: {
         node: 'rect',
-        group: 'solid',
-        edgeCorner: 'sharp',
       },
+      node: { fill: 'solid' },
+      group: { title: 'inline' },
+      tile: { stroke: 'page' },
       radius: {
         node: 8,
         zone: 8,

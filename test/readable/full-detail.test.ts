@@ -39,9 +39,9 @@ describe('detail "full" is the picture from before the feature (spec test 2)', (
     const p = pictureOf(r);
     expectGolden('m4.imports.ts-repo.graph.svg', p.svg);
     expect(p.names).toEqual([
-      'imports-hl30f9c0b3-graph-97aa951e338c.dot',
-      'imports-hl30f9c0b3-graph-97aa951e338c.png',
-      'imports-hl30f9c0b3-graph-97aa951e338c.svg',
+      'imports-hl30f9c0b3-graph-658ca7d130ce.dot',
+      'imports-hl30f9c0b3-graph-658ca7d130ce.png',
+      'imports-hl30f9c0b3-graph-658ca7d130ce.svg',
     ]);
     expect(p.render.readable).toBeUndefined();
     expect(Object.keys(p.render)).not.toContain('readable');
@@ -73,9 +73,9 @@ describe('detail "full" is the picture from before the feature (spec test 2)', (
     );
     expectGolden('m7b.calls.ts.graph.svg', p.svg);
     expect(p.names).toEqual([
-      'graph-hlf907308f-graph-95546a63af05.dot',
-      'graph-hlf907308f-graph-95546a63af05.png',
-      'graph-hlf907308f-graph-95546a63af05.svg',
+      'graph-hlf907308f-graph-5bb9317bc54d.dot',
+      'graph-hlf907308f-graph-5bb9317bc54d.png',
+      'graph-hlf907308f-graph-5bb9317bc54d.svg',
     ]);
     expect(p.render.readable).toBeUndefined();
     expect(Object.keys(p.render).sort()).toEqual([
@@ -102,9 +102,9 @@ describe('detail "full" is the picture from before the feature (spec test 2)', (
       }),
     );
     expect(p.names).toEqual([
-      'graph-a7c558d9b34d.dot',
-      'graph-a7c558d9b34d.png',
-      'graph-a7c558d9b34d.svg',
+      'graph-8bf5f83b60b3.dot',
+      'graph-8bf5f83b60b3.png',
+      'graph-8bf5f83b60b3.svg',
     ]);
     expect(sha(p.svg)).toBe('cb24f2bb2549c1ffdd403333cc4e2244698963f5ba299a9e8601adfe7df03e33');
     expect(p.render.readable).toBeUndefined();

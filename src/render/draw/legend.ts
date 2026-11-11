@@ -1,7 +1,19 @@
 // The generated legend: what is drawn, read from the model (spec: docs/knowledge/spec/draw.md, "Frame").
 // Fixed order; an entry exists only when its condition holds. Pure; worker-safe.
+import type { EndName, ToneName } from '../../ir/draw.ts';
+import { END_NAMES, ROLE_NAMES, TONE_NAMES } from '../../ir/draw.ts';
 import type { Model } from '../model.ts';
-import { fillFor } from '../theme.ts';
+import { paint, stableKindFill } from '../theme.ts';
+import { END_WORDS } from './ends.ts';
+import {
+  roleFill,
+  roleSlot,
+  rolesOfSlot,
+  toneFill,
+  toneLetter,
+  toneText,
+  toneWords,
+} from './marks.ts';
 import type { DashKind, EdgeStyle } from './tokens.ts';
 
 export const LEGEND_CAP = 12;
@@ -15,10 +27,14 @@ export type LegendSample =
     }
   | { t: 'swatch'; fill: string }
   | { t: 'step' }
+  /** A swatch of a tone with its mark letter and the colour of that letter. */
+  | { t: 'tone'; fill: string; mark: string; text: string }
+  /** A line with an end drawn at its right end. */
+  | { t: 'end'; end: EndName }
   | { t: 'none' };
 
 export interface LegendEntry {
-  /** `unresolved`, `style:<s>`, `emphasis:highlight`, `emphasis:muted`, `step`, `kind:<i>`, `more`. */
+  /** `unresolved`, `style:<s>`, `emphasis:highlight`, `emphasis:muted`, `step`, `tone:<Tone>`, `role:<Role>`, `end:<End>`, `kind:<i>`, `more`. */
   key: string;
   sample: LegendSample;
   /** Raw text; cleaned and wrapped when drawn. */
@@ -37,7 +53,6 @@ const DASH_OF: Record<EdgeStyle, DashKind> = {
 export function buildLegend(
   m: Pick<Model, 'theme' | 'nodes' | 'edges'>,
   none: boolean,
-  allKinds: string[],
 ): LegendEntry[] {
   const out: LegendEntry[] = [];
   const unresolved = m.nodes.some((n) => n.unresolved) || m.edges.some((e) => e.unresolved);
@@ -92,10 +107,63 @@ export function buildLegend(
   if (m.edges.some((e) => e.step !== undefined))
     out.push({ key: 'step', sample: { t: 'step' }, label: 'step order' });
 
+  // shape mode (spec shapes-and-ends "Legend"): tones, roles and ends, in this order, before the kinds
+  const tk = m.theme.tokens;
+  const tones = new Set<ToneName>();
+  for (const n of m.nodes) if (n.tone !== undefined) tones.add(n.tone);
+  for (const tone of TONE_NAMES) {
+    const letter = toneLetter(tone);
+    if (!tones.has(tone) || letter === undefined) continue;
+    out.push({
+      key: `tone:${tone}`,
+      sample: {
+        t: 'tone',
+        fill: paint(toneFill(tk, tone)),
+        mark: letter,
+        text: toneText(tk, tone),
+      },
+      label: toneWords(tone),
+    });
+  }
+  // a role is named when a resolved, non-muted, untoned node shows its fill; roles of one slot share one entry
+  const shown = new Set<number>();
+  const roles = new Set<string>();
+  for (const n of m.nodes)
+    if (n.role !== undefined && n.tone === undefined && !n.unresolved && n.emphasis !== 'muted') {
+      roles.add(n.role);
+      shown.add(roleSlot(n.role));
+    }
+  const roleEntries = [...shown]
+    .map((slot) => rolesOfSlot(slot).filter((r) => roles.has(r)))
+    .sort((a, b) => ROLE_NAMES.indexOf(a[0]!) - ROLE_NAMES.indexOf(b[0]!));
+  for (const group of roleEntries)
+    out.push({
+      key: `role:${group[0]}`,
+      sample: { t: 'swatch', fill: paint(roleFill(tk, group[0]!)) },
+      label: group.join(', '),
+    });
+  const endsUsed = new Set<EndName>();
+  for (const e of m.edges) {
+    if (e.head !== undefined) endsUsed.add(e.head);
+    if (e.tail !== undefined) endsUsed.add(e.tail);
+  }
+  for (const end of END_NAMES) {
+    const words = END_WORDS.get(end);
+    if (endsUsed.has(end) && words !== undefined)
+      out.push({ key: `end:${end}`, sample: { t: 'end', end }, label: words });
+  }
+
+  // kind entries count only the nodes whose fill shows their kind (no tone, no role)
   const kinds = [
     ...new Set(
       m.nodes.flatMap((n) =>
-        n.kind !== undefined && !n.unresolved && n.emphasis !== 'muted' ? [n.kind] : [],
+        n.kind !== undefined &&
+        !n.unresolved &&
+        n.emphasis !== 'muted' &&
+        n.tone === undefined &&
+        n.role === undefined
+          ? [n.kind]
+          : [],
       ),
     ),
   ].sort(byUnit);
@@ -103,7 +171,7 @@ export function buildLegend(
     kinds.forEach((k, i) =>
       out.push({
         key: `kind:${i}`,
-        sample: { t: 'swatch', fill: fillFor(m.theme, k, allKinds) },
+        sample: { t: 'swatch', fill: stableKindFill(m.theme, k) },
         label: k,
       }),
     );

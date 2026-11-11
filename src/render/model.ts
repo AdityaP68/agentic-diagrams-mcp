@@ -1,7 +1,10 @@
 // Shared render model: options and measured node/edge/group boxes used by every engine. Pure; worker-safe.
-import { inDrawMode } from '../ir/draw-mode.ts';
+import type { EndName, RoleName, ShapeName, ToneName } from '../ir/draw.ts';
+import { inDrawMode, inShapeMode } from '../ir/draw-mode.ts';
 import type { Graph } from '../ir/schema.ts';
 import { buildLegend, capLegend, type LegendEntry } from './draw/legend.ts';
+import { effectiveShape, roleFill, toneFill, toneText } from './draw/marks.ts';
+import { shapeBox } from './draw/shapes.ts';
 import { layoutDraw } from './draw/text.ts';
 import { BADGE_FONT, BADGE_MAX_WIDTH } from './draw/tokens.ts';
 import { layoutLabel, type LabelBox } from './labels.ts';
@@ -13,6 +16,8 @@ import {
   NODE_PAD_Y,
   THEMES,
   fillFor,
+  paint,
+  stableKindFill,
   type Theme,
   type ThemeName,
 } from './theme.ts';
@@ -42,6 +47,11 @@ export interface MNode {
   description?: LabelBox;
   badge?: LabelBox;
   emphasis?: 'highlight' | 'muted';
+  /** Shape mode only (`draw.role`, `draw.tone`): what the legend names and the fill shows. */
+  role?: RoleName;
+  tone?: ToneName;
+  /** Shape mode only: the effective shape the box was sized for and the painter draws. */
+  shape?: ShapeName;
   /** Outline colour when highlighted (an unresolved node keeps its own). */
   hlStroke?: string;
   /** Name colour when it differs from the theme's text (muted nodes). */
@@ -60,6 +70,9 @@ export interface MEdge {
   style?: 'solid' | 'dashed' | 'dotted' | 'thick';
   step?: number;
   emphasis?: 'highlight' | 'muted';
+  /** Shape mode only (`draw.head`, `draw.tail`). */
+  head?: EndName;
+  tail?: EndName;
 }
 export interface MGroup {
   id: string;
@@ -90,6 +103,8 @@ export interface Model {
   caption?: LabelBox;
   /** The `draw` block, resolved; absent when the graph is not in draw mode. */
   draw?: MDraw;
+  /** True when any node or edge `draw` has shape, role, tone, head or tail (the new geometry is painted). */
+  shapeMode?: true;
 }
 
 /** Above this many nodes+edges both engines switch to a cheaper layout profile (fewer sweeps, simpler routing). */
@@ -159,6 +174,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
   const edgeFontSize = k.type.edgeLabel.size;
   const mono = k.type.node.family === 'mono';
   const hasDraw = inDrawMode(g);
+  const shapeMode = hasDraw && inShapeMode(g);
   const idx = new Map<string, number>();
   const kinds = [...new Set(g.nodes.flatMap((n) => (n.kind ? [n.kind] : [])))].sort();
   const nodes: MNode[] = g.nodes.map((n, i) => {
@@ -186,7 +202,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       highlight: isHighlighted(n.attrs),
       group: n.group,
     };
-    return hasDraw ? drawNode(base, n, theme, fontSize, o.theme) : base;
+    return hasDraw ? drawNode(base, n, theme, fontSize, o.theme, shapeMode) : base;
   });
   const edges: MEdge[] = g.edges.map((e, i) => {
     const base: MEdge = {
@@ -208,6 +224,8 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ...(e.draw?.style ? { style: e.draw.style } : {}),
       ...(e.draw?.step !== undefined ? { step: e.draw.step } : {}),
       ...(emphasis ? { emphasis } : {}),
+      ...(e.draw?.head !== undefined ? { head: e.draw.head } : {}),
+      ...(e.draw?.tail !== undefined ? { tail: e.draw.tail } : {}),
     };
   });
   const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));
@@ -234,7 +252,8 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ? { caption: layoutLabel(prefix, { fontSize: GROUP_FONT_SIZE, maxWidth: 720, maxLines: 1 }) }
       : {}),
   };
-  if (hasDraw) model.draw = drawOf(g, model, kinds);
+  if (hasDraw) model.draw = drawOf(g, model);
+  if (shapeMode) model.shapeMode = true;
   return model;
 }
 
@@ -259,6 +278,7 @@ function drawNode(
   theme: Theme,
   fontSize: number,
   themeName: ThemeName,
+  shapeMode: boolean,
 ): MNode {
   const emphasis = drawnEmphasis(n.draw?.emphasis, base.unresolved, base.highlight);
   const out: MNode = {
@@ -267,6 +287,21 @@ function drawNode(
     ...(n.kind ? { kind: n.kind } : {}),
     ...(emphasis ? { emphasis } : {}),
   };
+  // draw mode: a kind has one fill in every picture (stable); a role or a tone overrides it (spec "Fills")
+  if (!base.unresolved) {
+    const d0 = n.draw;
+    out.fill =
+      d0?.tone !== undefined
+        ? paint(toneFill(theme.tokens, d0.tone))
+        : d0?.role !== undefined
+          ? paint(roleFill(theme.tokens, d0.role))
+          : stableKindFill(theme, n.kind);
+    if (d0?.tone?.startsWith('level-')) out.textFill = toneText(theme.tokens, d0.tone);
+  }
+  if (shapeMode) {
+    if (n.draw?.role !== undefined) out.role = n.draw.role;
+    if (n.draw?.tone !== undefined) out.tone = n.draw.tone;
+  }
   if (emphasis === 'highlight')
     out.hlStroke = base.unresolved ? theme.unresolvedStroke : HIGHLIGHT[themeName];
   if (emphasis === 'muted') {
@@ -275,8 +310,9 @@ function drawNode(
     out.textFill = theme.mutedText;
   }
   const d = n.draw;
-  if (!d) return out;
   const k = theme.tokens;
+  if (shapeMode) out.shape = effectiveShape(d, k);
+  if (!d) return shapeMode ? shapeSized(out, k) : out;
   const mono = k.type.node.family === 'mono';
   const opts = { fontSize, maxWidth: NODE_MAX_TEXT_WIDTH, mono };
   if (d.subtitle !== undefined) out.subtitle = layoutDraw(d.subtitle, { ...opts, maxLines: 1 });
@@ -290,6 +326,7 @@ function drawNode(
       mono,
     });
   const extra = (out.subtitle?.height ?? 0) + (out.description?.height ?? 0);
+  if (shapeMode) return shapeSized(out, k);
   if (extra > 0) {
     const w = Math.max(out.label.width, out.subtitle?.width ?? 0, out.description?.width ?? 0);
     out.width = snap(Math.max(MIN_NODE_W, w + 2 * (NODE_PAD_X + k.layout.pillPad)), k.layout.grid);
@@ -301,8 +338,24 @@ function drawNode(
   return out;
 }
 
+/** The text block of a node (name, subtitle, description): its widest line and its height. */
+export function textBlock(out: MNode): { w: number; h: number } {
+  return {
+    w: Math.max(out.label.width, out.subtitle?.width ?? 0, out.description?.width ?? 0),
+    h: out.label.height + (out.subtitle?.height ?? 0) + (out.description?.height ?? 0),
+  };
+}
+
+/** Shape mode: the box of the effective shape for the text block (name, subtitle, description). */
+function shapeSized(out: MNode, k: Theme['tokens']): MNode {
+  const box = shapeBox(out.shape!, textBlock(out), k);
+  out.width = box.w;
+  out.height = box.h;
+  return out;
+}
+
 /** The frame content: raw texts, the note targets' labels, and the legend (what is drawn). */
-function drawOf(g: Graph, m: Model, kinds: string[]): MDraw {
+function drawOf(g: Graph, m: Model): MDraw {
   const d = g.draw;
   const nodeLabel = new Map<string, string>();
   for (const n of g.nodes) nodeLabel.set(n.id, n.label ?? n.id);
@@ -318,7 +371,7 @@ function drawOf(g: Graph, m: Model, kinds: string[]): MDraw {
     if (!e) return undefined;
     return `${nodeLabel.get(e.source) ?? e.source} ${arrow} ${nodeLabel.get(e.target) ?? e.target}`;
   };
-  const legend = capLegend(buildLegend(m, d?.legend === 'none', kinds));
+  const legend = capLegend(buildLegend(m, d?.legend === 'none'));
   return {
     ...(d?.title !== undefined ? { title: d.title } : {}),
     ...(d?.takeaway !== undefined ? { takeaway: d.takeaway } : {}),

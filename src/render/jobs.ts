@@ -1,5 +1,5 @@
 // Render jobs. They run inside a worker thread (see pool.ts) so a hard timeout can terminate them.
-// Pure and worker-safe: no fs writes, no DiagramError import (this file runs under Node type stripping in tests).
+// Pure and worker-safe: no fs writes (this file runs under Node type stripping in tests, so DiagramError is written erasable).
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { instance, type Viz } from '@viz-js/viz';
@@ -21,8 +21,11 @@ import {
 } from './font.ts';
 import { frameSvg } from './draw/frame.ts';
 import { fixGraphvizDash } from './draw/gv-dash.ts';
-import { buildModel, countTruncated, type RenderOptions } from './model.ts';
+import { buildModel, countTruncated, type Model, type RenderOptions } from './model.ts';
 import { components, mayPack, packColumns, tooElongated } from './pack.ts';
+import { layoutDot, readLayout } from './paint/gv-layout.ts';
+import { drawSvg } from './paint/paint.ts';
+import { DiagramError } from '../errors.ts';
 
 export interface PngVariant {
   maxWidth: number;
@@ -90,6 +93,7 @@ async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
   const truncatedLabels = countTruncated(m);
   const viz = await (vizPromise ??= instance());
+  if (m.shapeMode) return graphvizShaped(viz, m, opts, truncatedLabels);
   const first = renderDot(viz, toDot(m, opts.rankdir));
   const size = /<svg width="([\d.]+)pt" height="([\d.]+)pt"/.exec(first.svg);
   if (!mayPack(m, 'graphviz') || !size || !tooElongated(Number(size[1]), Number(size[2])))
@@ -101,6 +105,28 @@ async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
     renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count))),
     truncatedLabels,
   );
+}
+
+/** Shape mode: Graphviz lays out (json0), the shared painter draws; the saved source is the layout DOT. */
+function graphvizShaped(
+  viz: Viz,
+  m: Model,
+  opts: RenderOptions,
+  truncatedLabels: number,
+): SvgResult {
+  const run = (columns: number) => {
+    const dot = layoutDot(m, opts.rankdir, columns);
+    const r = viz.render(dot, { format: 'json0', engine: 'dot' });
+    if (r.status !== 'success') throw new DiagramError('INTERNAL', 'graphviz layout failed');
+    return { dot, laid: readLayout(m, r.output) };
+  };
+  let got = run(0);
+  if (mayPack(m, 'graphviz') && tooElongated(got.laid.width, got.laid.height)) {
+    const count = components(m).length;
+    if (count >= 2) got = run(packColumns(m, count));
+  }
+  const framed = frameSvg(drawSvg(m, got.laid), m);
+  return { svg: framed.svg, source: got.dot, truncatedLabels: truncatedLabels + framed.cuts };
 }
 
 function renderDot(viz: Viz, dot: string): SvgResult {

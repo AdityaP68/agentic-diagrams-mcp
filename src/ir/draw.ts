@@ -8,6 +8,63 @@ export const MAX_DRAW_TEXT_BYTES = 200_000;
 const Text = (max: number) => z.string().min(1).max(max);
 const Emphasis = z.enum(['highlight', 'muted']);
 
+// The vocabularies of docs/knowledge/spec/shapes-and-ends.md: enums only, no text. A later value is an additive change.
+export const SHAPE_NAMES = [
+  'box',
+  'rounded',
+  'pill',
+  'circle',
+  'circle-thick',
+  'bullseye',
+  'diamond',
+  'hexagon',
+  'cylinder',
+  'queue',
+  'document',
+  'note',
+  'person',
+] as const;
+export const END_NAMES = [
+  'none',
+  'arrow',
+  'open',
+  'triangle-hollow',
+  'diamond',
+  'diamond-filled',
+  'circle',
+  'crow-one',
+  'crow-zero-one',
+  'crow-one-many',
+  'crow-zero-many',
+] as const;
+export const ROLE_NAMES = [
+  'person',
+  'frontend',
+  'edge',
+  'service',
+  'workflow',
+  'messaging',
+  'store',
+  'external',
+  'system',
+  'neutral',
+] as const;
+export const TONE_NAMES = [
+  'good',
+  'warn',
+  'bad',
+  'neutral',
+  'level-0',
+  'level-1',
+  'level-2',
+  'level-3',
+  'level-4',
+] as const;
+export type ShapeName = (typeof SHAPE_NAMES)[number];
+export type EndName = (typeof END_NAMES)[number];
+export type RoleName = (typeof ROLE_NAMES)[number];
+export type ToneName = (typeof TONE_NAMES)[number];
+
 /** Same rule as node ids: no C0, DEL, U+2028/9 (a note target is an id). */
 const NoteId = z
   .string()
@@ -40,12 +97,17 @@ export const NodeDrawSchema = z.strictObject({
   description: Text(160).optional(),
   badge: Text(8).optional(),
   emphasis: Emphasis.optional(),
+  shape: z.enum(SHAPE_NAMES).optional(),
+  role: z.enum(ROLE_NAMES).optional(),
+  tone: z.enum(TONE_NAMES).optional(),
 });
 
 export const EdgeDrawSchema = z.strictObject({
   style: z.enum(['solid', 'dashed', 'dotted', 'thick']).optional(),
   step: z.number().int().min(1).max(99).optional(),
   emphasis: Emphasis.optional(),
+  head: z.enum(END_NAMES).optional(),
+  tail: z.enum(END_NAMES).optional(),
 });
 
 export type GraphDraw = z.infer<typeof GraphDrawSchema>;
@@ -131,4 +193,4 @@ export function checkDraw(
   });
 }
 
-export { inDrawMode } from './draw-mode.ts';
+export { inDrawMode, inShapeMode } from './draw-mode.ts';

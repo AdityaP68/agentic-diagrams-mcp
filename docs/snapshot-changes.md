@@ -21,3 +21,5 @@
 - 2026-11-11T06:28:26.109Z style registry spec hashes: pins keyed by RENDER_VERSION (format change of the new file; first entry version 1)
 - 2026-11-10T21:01:22.816Z readable code graphs: default analyzer renders
 - 2026-11-11T01:17:59.146Z readable code graphs: facts-first title
+- 2026-11-11T11:27:56.897Z shapes and ends: draw-mode kind fills are stable (five readable goldens, draw parity entries); classic dark heatmap ramp end lightened for tone level text contrast (heatmap parity entries, charts heatmap dark golden); RENDER_VERSION 2 spec hash pins; first shape-sheet and ends-sheet goldens (ELK in both styles and variants, Graphviz read-back in classic light)
+- 2026-11-11T12:13:11.595Z shapes-and-ends review: fixed fill slots for every analyzer kind (calls method and constructor, types enum and abstract, infra, bpmn, git, schema, openapi) so no analyzer's kinds share a slot; readable goldens and draw parity entries re-blessed

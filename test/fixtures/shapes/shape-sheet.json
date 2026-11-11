@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "shape-box",
+      "label": "box",
+      "kind": "shape",
+      "draw": {
+        "shape": "box"
+      }
+    },
+    {
+      "id": "shape-rounded",
+      "label": "rounded",
+      "kind": "shape",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "shape-pill",
+      "label": "pill",
+      "kind": "shape",
+      "draw": {
+        "shape": "pill"
+      }
+    },
+    {
+      "id": "shape-circle",
+      "label": "circle",
+      "kind": "shape",
+      "draw": {
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "shape-circle-thick",
+      "label": "circle-thick",
+      "kind": "shape",
+      "draw": {
+        "shape": "circle-thick"
+      }
+    },
+    {
+      "id": "shape-bullseye",
+      "label": "bullseye",
+      "kind": "shape",
+      "draw": {
+        "shape": "bullseye"
+      }
+    },
+    {
+      "id": "shape-diamond",
+      "label": "diamond",
+      "kind": "shape",
+      "draw": {
+        "shape": "diamond"
+      }
+    },
+    {
+      "id": "shape-hexagon",
+      "label": "hexagon",
+      "kind": "shape",
+      "draw": {
+        "shape": "hexagon"
+      }
+    },
+    {
+      "id": "shape-cylinder",
+      "label": "cylinder",
+      "kind": "shape",
+      "draw": {
+        "shape": "cylinder"
+      }
+    },
+    {
+      "id": "shape-queue",
+      "label": "queue",
+      "kind": "shape",
+      "draw": {
+        "shape": "queue"
+      }
+    },
+    {
+      "id": "shape-document",
+      "label": "document",
+      "kind": "shape",
+      "draw": {
+        "shape": "document"
+      }
+    },
+    {
+      "id": "shape-note",
+      "label": "note",
+      "kind": "shape",
+      "draw": {
+        "shape": "note"
+      }
+    },
+    {
+      "id": "shape-person",
+      "label": "person",
+      "kind": "shape",
+      "draw": {
+        "shape": "person"
+      }
+    },
+    {
+      "id": "tone-good",
+      "label": "tone good",
+      "kind": "tone",
+      "draw": {
+        "tone": "good"
+      }
+    },
+    {
+      "id": "tone-warn",
+      "label": "tone warn",
+      "kind": "tone",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "tone-bad",
+      "label": "tone bad",
+      "kind": "tone",
+      "draw": {
+        "tone": "bad"
+      }
+    },
+    {
+      "id": "tone-level-0",
+      "label": "tone level-0",
+      "kind": "tone",
+      "draw": {
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "tone-level-1",
+      "label": "tone level-1",
+      "kind": "tone",
+      "draw": {
+        "tone": "level-1"
+      }
+    },
+    {
+      "id": "tone-level-2",
+      "label": "tone level-2",
+      "kind": "tone",
+      "draw": {
+        "tone": "level-2"
+      }
+    },
+    {
+      "id": "tone-level-3",
+      "label": "tone level-3",
+      "kind": "tone",
+      "draw": {
+        "tone": "level-3"
+      }
+    },
+    {
+      "id": "tone-level-4",
+      "label": "tone level-4",
+      "kind": "tone",
+      "draw": {
+        "tone": "level-4"
+      }
+    },
+    {
+      "id": "role-person",
+      "label": "role person",
+      "kind": "role",
+      "draw": {
+        "role": "person"
+      }
+    },
+    {
+      "id": "role-frontend",
+      "label": "role frontend",
+      "kind": "role",
+      "draw": {
+        "role": "frontend"
+      }
+    },
+    {
+      "id": "role-edge",
+      "label": "role edge",
+      "kind": "role",
+      "draw": {
+        "role": "edge"
+      }
+    },
+    {
+      "id": "role-service",
+      "label": "role service",
+      "kind": "role",
+      "draw": {
+        "role": "service"
+      }
+    },
+    {
+      "id": "role-workflow",
+      "label": "role workflow",
+      "kind": "role",
+      "draw": {
+        "role": "workflow"
+      }
+    },
+    {
+      "id": "role-messaging",
+      "label": "role messaging",
+      "kind": "role",
+      "draw": {
+        "role": "messaging"
+      }
+    },
+    {
+      "id": "role-store",
+      "label": "role store",
+      "kind": "role",
+      "draw": {
+        "role": "store"
+      }
+    },
+    {
+      "id": "role-external",
+      "label": "role external",
+      "kind": "role",
+      "draw": {
+        "role": "external"
+      }
+    },
+    {
+      "id": "role-system",
+      "label": "role system",
+      "kind": "role",
+      "draw": {
+        "role": "system"
+      }
+    },
+    {
+      "id": "role-neutral",
+      "label": "role neutral",
+      "kind": "role",
+      "draw": {
+        "role": "neutral"
+      }
+    }
+  ],
+  "edges": [],
+  "groups": [],
+  "meta": {}
+}

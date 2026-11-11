@@ -116,17 +116,18 @@ describe('engine choice with engine "auto"', () => {
   });
 });
 
-describe('output file names are unchanged', () => {
-  // Measured before the registry existed, for this graph, rankdir TB, name-less requests.
+describe('output file names', () => {
+  // Measured for this graph, rankdir TB, name-less requests. Re-pinned once when RENDER_VERSION went 1 -> 2
+  // (shapes-and-ends: the style specs and draw-mode pictures changed, so every file name changes once).
   const PINNED: Record<string, string> = {
-    'classic light elk': '3a7fa0b6a9ec',
-    'classic light graphviz': '64d9e8f5b5d4',
-    'classic dark elk': 'e0ff256ac281',
-    'classic dark graphviz': '110f740599e2',
-    'line light elk': 'd47e79d70ca7',
-    'line light graphviz': '7d01450af371',
-    'line dark elk': 'e08f0d55ebea',
-    'line dark graphviz': 'f275afdced9e',
+    'classic light elk': '0bc27ab21da5',
+    'classic light graphviz': 'cc5ae9b2be9d',
+    'classic dark elk': 'ae337f38c9fe',
+    'classic dark graphviz': '6ce121fbe834',
+    'line light elk': '73d98e5bdea8',
+    'line light graphviz': '1537755ef24a',
+    'line dark elk': '025c7f0e1692',
+    'line dark graphviz': '6fc13f8eddef',
   };
   const g = () =>
     parse({
@@ -150,8 +151,8 @@ describe('output file names are unchanged', () => {
       timeoutMs: 1,
     }) as RenderRequest;
 
-  it('RENDER_VERSION is still 1 (no built-in token changed)', () => {
-    expect(RENDER_VERSION).toBe(1);
+  it('RENDER_VERSION is 2 (shapes-and-ends changed the built-in tokens)', () => {
+    expect(RENDER_VERSION).toBe(2);
   });
   it.each(Object.entries(PINNED))('content hash of %s', (key, hash) => {
     const [style, theme, engine] = key.split(' ') as [Style, 'light' | 'dark', 'elk' | 'graphviz'];

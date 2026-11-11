@@ -7,6 +7,7 @@ import { layoutLabel } from '../labels.ts';
 import type { Model } from '../model.ts';
 import { esc, n } from '../svg.ts';
 import { toneDefs } from '../theme.ts';
+import { endGlyph } from './ends.ts';
 import type { LegendEntry } from './legend.ts';
 import { cutCodePoints, layoutDraw } from './text.ts';
 import { EMPHASIS_BUMP, THICK_WIDTH, baseWidth, dashElk } from './tokens.ts';
@@ -81,6 +82,12 @@ function sample(e: LegendEntry, m: Model, x: number, cy: number): string {
   }
   if (s.t === 'swatch')
     return `<rect x="${x}" y="${n(cy - SAMPLE_H / 2)}" width="${SAMPLE_W}" height="${SAMPLE_H}" rx="2" fill="${s.fill}" stroke="${t.nodeStroke}" stroke-width="1"/>`;
+  if (s.t === 'tone')
+    return `<rect x="${x}" y="${n(cy - SAMPLE_H / 2)}" width="${SAMPLE_W}" height="${SAMPLE_H}" rx="2" fill="${s.fill}" stroke="${t.nodeStroke}" stroke-width="1"/><text x="${x + SAMPLE_W / 2}" y="${n(cy + 3.5)}" text-anchor="middle" font-size="10" fill="${s.text}">${esc(s.mark)}</text>`;
+  if (s.t === 'end') {
+    const w = baseWidth(t);
+    return `<line x1="${x}" y1="${n(cy)}" x2="${x + SAMPLE_W}" y2="${n(cy)}" stroke="${t.edge}" stroke-width="${n(w)}"/>${endGlyph(s.end, x + SAMPLE_W, cy, t.edge, t.bg, w)}`;
+  }
   if (s.t === 'step')
     return `<circle cx="${x + SAMPLE_W / 2}" cy="${n(cy)}" r="7" fill="${t.bg}" stroke="${m.highlight}" stroke-width="1.5"/><text x="${x + SAMPLE_W / 2}" y="${n(cy + 3.5)}" text-anchor="middle" font-size="10" fill="${t.text}">1</text>`;
   return '';

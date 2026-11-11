@@ -32,7 +32,7 @@ describe.each(LINE)('%s tokens', (name) => {
   const t = THEMES[name];
   it('is black on white or white on black; fills are the page color or a tone (a pattern), never a tint', () => {
     expect(t.tokens.shape.node).toBe('pill');
-    expect(t.tokens.shape.group).toBe('dotted');
+    expect(t.tokens.group.title).toBe('band');
     expect(t.bg).toBe(name === 'line-dark' ? '#000000' : '#ffffff');
     expect(t.text).toBe(name === 'line-dark' ? '#ffffff' : '#000000');
     expect(t.kindFills[0]).toBe(t.bg);

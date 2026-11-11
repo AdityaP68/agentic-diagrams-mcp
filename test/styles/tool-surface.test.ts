@@ -9,8 +9,9 @@ import { describe, expect, it } from 'vitest';
 import { repo } from '../helpers/styles.ts';
 
 // `npm run tools:cost` on tag readable-code-graphs (the code before the style registry: it added the `detail` input
-// to three tools, 8,835 on draw-block): 18 tools, 8,971 tokens.
-const TOKENS_BEFORE = 8971;
+// to three tools, 8,835 on draw-block): 18 tools, 8,971 tokens. Shapes and ends then lengthened the render_graph
+// description (node shape, role, tone; edge head, tail), deliberately: 8,982.
+const TOKENS_BEFORE = 8982;
 const TOOLS_BEFORE = 18;
 const TOKEN_CAP = 9400;
 

@@ -21,14 +21,21 @@ export interface ErrorDetail {
   hint?: string;
 }
 
+// Written without parameter properties so it also runs under Node's type stripping (render workers import it).
 export class DiagramError extends Error {
+  readonly code: ErrorCode;
+  readonly detail: ErrorDetail;
+  readonly issues: ErrorDetail[];
   constructor(
-    readonly code: ErrorCode,
+    code: ErrorCode,
     message: string,
-    readonly detail: ErrorDetail = {},
-    readonly issues: ErrorDetail[] = [],
+    detail: ErrorDetail = {},
+    issues: ErrorDetail[] = [],
   ) {
     super(message);
+    this.code = code;
+    this.detail = detail;
+    this.issues = issues;
     this.name = 'DiagramError';
   }
 }

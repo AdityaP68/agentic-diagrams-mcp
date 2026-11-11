@@ -87,7 +87,10 @@ const commonTokens = {
     tick: type(12),
   },
   stroke: { node: 1.2, edge: 1.2, highlight: 2, zone: 1, unresolvedDash: '5 3' },
-  shape: { node: 'rect', group: 'solid', edgeCorner: 'sharp' },
+  shape: { node: 'rect' },
+  node: { fill: 'solid' },
+  group: { title: 'inline' },
+  tile: { stroke: 'page' },
   radius: { node: 4, zone: 4, edgeCorner: 0 },
   layout: {
     grid: 0,
@@ -141,10 +144,13 @@ const LIGHT = () => ({
     onAccent: '#ffffff',
     halo: '#ffffff',
   },
-  fills: { kind: ['#ffffff', '#a5d8ff', '#5f9fd0'] },
+  fills: {
+    kind: ['#ffffff', '#a5d8ff', '#5f9fd0'],
+    tone: { good: '#ffffff', warn: '#ffffff', bad: '#ffffff' },
+  },
   kit: kit('#8a8a8a', '#000000'),
   series: { colours: ['#1c4e80', '#b45309'], repeat: 'cycle' },
-  ramp: ['#8c8c8c', '#1c4e80'],
+  ramp: ['#8c8c8c', '#0f2f55'],
   ...structuredClone(commonTokens),
 });
 
@@ -167,7 +173,10 @@ const DARK = () => ({
     onAccent: '#000000',
     halo: '#000000',
   },
-  fills: { kind: ['#000000', '#1c4e80', '#2e6da4'] },
+  fills: {
+    kind: ['#000000', '#1c4e80', '#2e6da4'],
+    tone: { good: '#000000', warn: '#000000', bad: '#000000' },
+  },
   kit: kit('#707070', '#ffffff'),
   series: { colours: ['#ffb347', '#7dd3fc'], repeat: 'cycle' },
   ramp: ['#8c8c8c', '#a5d8ff'],
@@ -343,18 +352,24 @@ export function scanForkFiles(root = repo): ForkHit[] {
 
 // ---------- shape.* compares ------------------------------------------------------------------------------------------
 
-/** A `shape.node`, `shape.group` or `shape.edgeCorner` access (also `x['shape'].node`). */
+/**
+ * A style token that selects a look: `shape.node`, `shape.group`, `shape.edgeCorner` (also `x['shape'].node`), and the
+ * explicit tokens of the shapes-and-ends milestone `node.fill`, `group.title`, `tile.stroke` and `arrow`.
+ */
 const isShapeToken = (n: ts.Node, sf: ts.SourceFile): boolean => {
-  if (!ts.isPropertyAccessExpression(n) || !['node', 'group', 'edgeCorner'].includes(n.name.text))
-    return false;
+  if (!ts.isPropertyAccessExpression(n)) return false;
   const o = n.expression;
-  return (
-    (ts.isPropertyAccessExpression(o) && o.name.text === 'shape') ||
+  const owner = (name: string) =>
+    (ts.isPropertyAccessExpression(o) && o.name.text === name) ||
     (ts.isElementAccessExpression(o) &&
       isStr(o.argumentExpression) &&
-      o.argumentExpression.text === 'shape') ||
-    (ts.isIdentifier(o) && o.getText(sf) === 'shape')
-  );
+      o.argumentExpression.text === name) ||
+    (ts.isIdentifier(o) && o.getText(sf) === name);
+  if (['node', 'group', 'edgeCorner'].includes(n.name.text) && owner('shape')) return true;
+  if (n.name.text === 'fill' && owner('node')) return true;
+  if (n.name.text === 'title' && owner('group')) return true;
+  if (n.name.text === 'stroke' && owner('tile')) return true;
+  return n.name.text === 'arrow';
 };
 /**
  * Finds every compare of a `shape.*` token with a string: `===`, `!==`, `==`, `!=` against a string literal, a
@@ -400,49 +415,20 @@ export function scanShapeCompares(file: string, text: string): ForkHit[] {
   return hits;
 }
 
+/** Where a `switch` over the Shape and End vocabularies is the point (spec "Style tokens", fork scan). */
+const SHAPE_SCAN_EXEMPT = (rel: string): boolean =>
+  rel === 'src/render/draw/shapes.ts' || rel === 'src/render/draw/ends.ts';
+
 export function scanShapeFiles(root = repo): ForkHit[] {
-  return forkFiles(root).flatMap((f) => scanShapeCompares(f, readFileSync(join(root, f), 'utf8')));
+  return forkFiles(root)
+    .filter((f) => !SHAPE_SCAN_EXEMPT(f))
+    .flatMap((f) => scanShapeCompares(f, readFileSync(join(root, f), 'utf8')));
 }
 
 /**
- * The compares of `shape.*` that exist today. `node === 'pill'` and `group === 'dotted'` select whole look bundles
- * (unfilled nodes, open arrowheads, the group title band, the tile stroke), not one property; explicit tokens
- * (`node.fill`, `arrow`, `tile.stroke`, `group.title`) belong to the shapes-and-ends milestone, which removes these.
+ * The compares of style tokens that select a look and are allowed outside the registry: none. The shapes-and-ends
+ * milestone replaced every one by an explicit token (`node.fill`, `arrow`, `group.title`, `tile.stroke`,
+ * `radius.edgeCorner`) read as a value, never compared with a string.
  */
-export const SHAPE_COMPARES_ALLOWED: readonly { file: string; text: string; selects: string }[] = [
-  {
-    file: 'src/diagrams/common.ts',
-    text: "this.t.tokens.shape.node === 'pill'",
-    selects: 'fully rounded rectangles in the custom kinds',
-  },
-  {
-    file: 'src/fs/render/common.ts',
-    text: "theme.tokens.shape.group === 'dotted'",
-    selects: 'the tile stroke colour of the folder pictures',
-  },
-  {
-    file: 'src/render/dot.ts',
-    text: "k.shape.group === 'dotted'",
-    selects: 'solid (not rounded and filled) group boxes in Graphviz',
-  },
-  {
-    file: 'src/render/dot.ts',
-    text: "k.shape.node === 'pill'",
-    selects: 'unfilled nodes with an outline only',
-  },
-  {
-    file: 'src/render/elk.ts',
-    text: "k.shape.edgeCorner === 'round'",
-    selects: 'rounded corners of orthogonal edges',
-  },
-  {
-    file: 'src/render/elk.ts',
-    text: "k.shape.group === 'dotted'",
-    selects: 'dotted groups with a title band',
-  },
-  {
-    file: 'src/render/elk.ts',
-    text: "k.shape.node === 'pill'",
-    selects: 'unfilled nodes and open arrowheads',
-  },
-];
+export const SHAPE_COMPARES_ALLOWED: readonly { file: string; text: string; selects: string }[] =
+  [];

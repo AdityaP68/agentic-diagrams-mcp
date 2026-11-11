@@ -1,6 +1,7 @@
 // Shared bits for the filesystem renderers. Pure; worker-safe.
 import { SYSTEM_FONT_STACK } from '../../render/font.ts';
 import { cleanLabel } from '../../render/labels.ts';
+import { looksOf } from '../../render/styles/looks.ts';
 import { esc } from '../../render/svg.ts';
 import { toneDefs, type Theme, type ThemeName } from '../../render/theme.ts';
 import type { Metric } from '../tree.ts';
@@ -60,7 +61,7 @@ export function annotation(n: FsNode, metric: Metric): string {
  * outline; the others with a page-coloured gap.
  */
 export const tileStroke = (theme: Theme): string =>
-  theme.tokens.shape.group === 'dotted' ? theme.nodeStroke : theme.bg;
+  looksOf(theme.tokens).outlineTiles ? theme.nodeStroke : theme.bg;
 
 export function branchFill(theme: Theme, i: number): string {
   return theme.kindFills[1 + (i % (theme.kindFills.length - 1))]!;

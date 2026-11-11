@@ -50,6 +50,25 @@ export function contrastRatio(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+const hex2 = (n: number): string => n.toString(16).padStart(2, '0');
+
+/** Level fill `i` (0..4) of the tone ramp: `ramp[0] + (ramp[1] - ramp[0]) * i / 4` per sRGB channel, rounded half up. */
+export function levelFill(ramp: readonly [string, string], i: number): string {
+  const a = parseHex(ramp[0]);
+  const b = parseHex(ramp[1]);
+  let out = '#';
+  for (let c = 0; c < 3; c++) out += hex2(Math.floor(a[c]! + ((b[c]! - a[c]!) * i) / 4 + 0.5));
+  return out;
+}
+
+/** Text colour on a level fill: ink or page, whichever contrasts more (ties: ink). */
+export function levelText(t: Pick<Tokens, 'colour' | 'ramp'>, i: number): string {
+  const bg = levelFill(t.ramp, i);
+  return contrastRatio(t.colour.ink, bg) >= contrastRatio(t.colour.page, bg)
+    ? t.colour.ink
+    : t.colour.page;
+}
+
 // ---- colour-vision separation --------------------------------------------------------------------------------------
 
 // Machado, Oliveira and Fernandes (2009), severity 1.0, applied to linear sRGB.
@@ -216,6 +235,22 @@ function checkVariant(style: string, variant: 'light' | 'dark', t: Tokens, shape
   for (const [bn, bc] of common) pair('text', NEED_TEXT, 'colour.muted', t.colour.muted, bn, bc);
   for (const [bn, bc] of [...common, ...inkOnly])
     pair('text', NEED_TEXT, 'colour.ink', t.colour.ink, bn, bc);
+  // tone fills carry ink or muted text; a level fill carries the better of ink and page (`levelText`). The tone mark is
+  // ink on the page colour, which is the pair `colour.ink` on `colour.page` already judged above.
+  for (const k of ['good', 'warn', 'bad'] as const) {
+    const bg = t.fills.tone[k];
+    pair('text', NEED_TEXT, 'colour.muted', t.colour.muted, `fills.tone.${k}`, bg);
+    pair('text', NEED_TEXT, 'colour.ink', t.colour.ink, `fills.tone.${k}`, bg);
+  }
+  for (let i = 0; i < 5; i++)
+    pair(
+      'text',
+      NEED_TEXT,
+      `tone.level-${i}.text`,
+      levelText(t, i),
+      `tone.level-${i}`,
+      levelFill(t.ramp, i),
+    );
   // `kit.blackText` is drawn on `kit.blackFill` only; `colour.accentText` is not drawn by any painter yet, so the gate
   // skips it until one does
   pair('text', NEED_TEXT, 'kit.blackText', t.kit.blackText, 'kit.blackFill', t.kit.blackFill);

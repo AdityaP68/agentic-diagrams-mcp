@@ -34,6 +34,10 @@ const CHOICES: Record<string, string[]> = {
   node: ['rect', 'pill'],
   group: ['solid', 'dotted'],
   edgeCorner: ['sharp', 'round'],
+  fill: ['solid', 'outline'],
+  arrow: ['filled', 'open'],
+  title: ['inline', 'band'],
+  stroke: ['page', 'outline'],
 };
 
 /** A different value of the same kind: a colour, a number, a choice, a flag or a dash string. */
@@ -103,7 +107,6 @@ export function expandBraces(p: string, depth = 0): string[] {
  * and mirrored in the spec). The tone `rotate` of a dots mark is ignored by design (dots have no direction).
  */
 export const NOT_DRAWN: readonly string[] = [
-  'arrow',
   'colour.accentText',
   'colour.halo',
   'colour.onAccent',

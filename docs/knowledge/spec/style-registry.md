@@ -25,7 +25,7 @@ Every picture is drawn from one table of named styles. A style has two variants,
 Tokens = {
   colour: { page, ink, muted, soft, outline, edge, zoneFill, zoneStroke, unresolvedFill, unresolvedStroke,
             highlight, accent, accentText, onAccent, halo }   all Colour, except zoneFill and unresolvedFill (Fill: line draws zones as a tone)
-  fills:  { kind: Fill[2..24] }                                                     slot 0 is the neutral fill
+  fills:  { kind: Fill[2..24], tone: { good, warn, bad } (Fill) }                   slot 0 is the neutral fill
   kit:    { hl, hlStroke, dep, path, sorted, pivot, range, redFill, redStroke, blackFill, blackText,
             mutedFill, head, bar }                                                  all Fill
   series: { colours: Colour[1..32], repeat: "shade" | "cycle" }
@@ -35,10 +35,11 @@ Tokens = {
   type:   { node, nodeSmall, edgeLabel, group, title, takeaway, legend, tick }:
             { size: 8..48, family: "sans"|"mono", weight: "regular"|"bold" }
   stroke: { node, edge, highlight, zone: 0.5..6, unresolvedDash: string /^\d+( \d+)*$/ }
-  shape:  { node: "rect"|"pill", group: "solid"|"dotted", edgeCorner: "sharp"|"round" }
+  shape:  { node: "rect"|"pill" }      node: { fill: "solid"|"outline" }      group: { title: "inline"|"band" }
+  tile:   { stroke: "page"|"outline" }
   radius: { node, zone, edgeCorner: 0..24 }
   layout: { grid: 0|4|8, groupPad, groupHead, nodeGap, minNodeHeight, pillPad: 0..64, preferElk: boolean }
-  halo:   { opacity: 0..1 }      shadow: "none"      icon: "none"      arrow: "filled" }
+  halo:   { opacity: 0..1 }      shadow: "none"      icon: "none"      arrow: "filled"|"open" }
 ```
 
 - `Colour` is `#rrggbb`, lowercase. `Fill` is a `Colour` or `tone:<name>` naming a key of the same variant's `tones`.
@@ -47,7 +48,7 @@ Tokens = {
 
 <!-- not-drawn:start -->
 
-- `arrow`, `icon`, `shadow`, `colour.soft`, `colour.halo`, `colour.accentText`, `colour.onAccent`
+- `icon`, `shadow`, `colour.soft`, `colour.halo`, `colour.accentText`, `colour.onAccent`
 - `type.{nodeSmall,group,title,takeaway,legend,tick}.{size,family,weight}`, `type.edgeLabel.{family,weight}`, `type.node.weight`
 - `tones.{dots,dense,accent-dots}.rotate` (a dots mark has no direction)
 
@@ -55,7 +56,7 @@ Tokens = {
 
 Drawn through one engine only: `stroke.unresolvedDash` is the dash of unresolved nodes and edges in ELK (Graphviz has its own dash); `stroke.highlight` is the width of a highlighted node or edge in both engines; `layout.preferElk` is read from the light variant of the style.
 
-- Both built-ins parse with `StyleSpecSchema`. In `classic`, `shape` is `rect`/`solid`/`sharp`, `layout.grid` 0, `layout.preferElk` false. In `line`, `shape` is `pill`/`dotted`/`round`, `layout.grid` 4, `layout.preferElk` true, `type.node.family` `mono`, and no `fills.kind` slot is a tinted colour (each is the page colour or a `tone:`); `line` sets `shapeBacked: true` (its kinds differ by pattern, not by colour).
+- Both built-ins parse with `StyleSpecSchema`. In `classic`, `shape.node` is `rect`, `node.fill` `solid`, `arrow` `filled`, `group.title` `inline`, `tile.stroke` `page`, `radius.edgeCorner` 0, `layout.grid` 0, `layout.preferElk` false. In `line`, `shape.node` is `pill`, `node.fill` `outline`, `arrow` `open`, `group.title` `band`, `tile.stroke` `outline`, `radius.edgeCorner` 6, `layout.grid` 4, `layout.preferElk` true, `type.node.family` `mono`, and no `fills.kind` slot is a tinted colour (each is the page colour or a `tone:`); `line` sets `shapeBacked: true` (its kinds differ by pattern, not by colour).
 
 ## Stable fill
 
@@ -91,6 +92,6 @@ Drawn through one engine only: `stroke.unresolvedDash` is the dash of unresolved
 
 ## Open points (known, owned by a later milestone)
 
-- `shape.node === 'pill'` and `shape.group === 'dotted'` still select whole look bundles in the painters: unfilled nodes, open arrowheads, the group title band, the tile stroke of the folder pictures (and `shape.edgeCorner === 'round'` the rounded orthogonal edges). A style cannot take one of these without the others. Explicit tokens (`node.fill`, `arrow`, `tile.stroke`, `group.title`) belong to the shapes-and-ends milestone, which removes the compares. Until then the fork scan lists every allowed `shape.*` compare (`SHAPE_COMPARES_ALLOWED` in `test/helpers/styles.ts`): a new one outside the list fails, and a listed one that is gone fails as stale.
+- Done by shapes-and-ends: the look bundles are explicit tokens (`node.fill`, `arrow`, `group.title`, `tile.stroke`, `radius.edgeCorner`); `shape.group` and `shape.edgeCorner` are gone and `SHAPE_COMPARES_ALLOWED` is empty (`docs/knowledge/spec/shapes-and-ends.md`).
 - `ThemeName`, `THEMES`, `PALETTE` (charts), `RAMP` (heatmap) and `HIGHLIGHT` (graphs) are per-style tables, four entries each, derived from the registry at load. They go when the third style arrives (a painter then reads the tokens of the theme it was handed); today a new style needs its entries there (`theme.ts`, `THEME_SOURCE`).
 - `stroke.unresolvedDash` reaches ELK only; Graphviz writes its own dash. `layout.preferElk` is read from the light variant.

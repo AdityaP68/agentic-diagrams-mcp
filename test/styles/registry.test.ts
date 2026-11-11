@@ -101,7 +101,14 @@ describe('built-in styles', () => {
     'classic %s: rect nodes, solid groups, sharp corners, no grid, Graphviz by default',
     (v) => {
       const t: Json = resolveTokens('classic', v);
-      expect(t.shape).toEqual({ node: 'rect', group: 'solid', edgeCorner: 'sharp' });
+      expect(t.shape).toEqual({ node: 'rect' });
+      expect([t.node.fill, t.arrow, t.group.title, t.tile.stroke]).toEqual([
+        'solid',
+        'filled',
+        'inline',
+        'page',
+      ]);
+      expect(t.radius.edgeCorner).toBe(0);
       expect(t.layout.grid).toBe(0);
       expect(t.layout.preferElk).toBe(false);
     },
@@ -110,7 +117,14 @@ describe('built-in styles', () => {
     'line %s: pill nodes, dotted groups, round corners, grid 4, ELK, mono, no tinted fill',
     (v) => {
       const t: Json = resolveTokens('line', v);
-      expect(t.shape).toEqual({ node: 'pill', group: 'dotted', edgeCorner: 'round' });
+      expect(t.shape).toEqual({ node: 'pill' });
+      expect([t.node.fill, t.arrow, t.group.title, t.tile.stroke]).toEqual([
+        'outline',
+        'open',
+        'band',
+        'outline',
+      ]);
+      expect(t.radius.edgeCorner).toBeGreaterThan(0);
       expect(t.layout.grid).toBe(4);
       expect(t.layout.preferElk).toBe(true);
       expect(t.type.node.family).toBe('mono');
@@ -302,7 +316,9 @@ describe('StyleSpecSchema is strict', () => {
     ['halo.opacity', Number.NaN],
     ['shadow', 'soft'],
     ['icon', 'lucide'],
-    ['arrow', 'open'],
+    ['arrow', 'vee'],
+    ['shape.group', 'solid'],
+    ['shape.edgeCorner', 'sharp'],
   ];
   it.each(BAD)('rejects %s = %j (light and dark)', (path, value) => {
     for (const v of VARIANTS) {

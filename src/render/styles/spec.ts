@@ -44,7 +44,11 @@ const TokensObject = z.strictObject({
     onAccent: hex,
     halo: hex,
   }),
-  fills: z.strictObject({ kind: z.array(fillRef).min(2).max(24) }),
+  fills: z.strictObject({
+    kind: z.array(fillRef).min(2).max(24),
+    // tone fills of the `tone` draw field (good, warn, bad); the other tones come from `ramp` and `fills.kind[0]`
+    tone: z.strictObject({ good: fillRef, warn: fillRef, bad: fillRef }),
+  }),
   kit: z.strictObject({
     hl: fillRef,
     hlStroke: fillRef,
@@ -84,11 +88,11 @@ const TokensObject = z.strictObject({
     zone: num(0.5, 6),
     unresolvedDash: z.string().regex(/^\d+( \d+)*$/),
   }),
-  shape: z.strictObject({
-    node: z.enum(['rect', 'pill']),
-    group: z.enum(['solid', 'dotted']),
-    edgeCorner: z.enum(['sharp', 'round']),
-  }),
+  // `shape.node` is the name of the default node shape; the look bundles are explicit tokens below
+  shape: z.strictObject({ node: z.enum(['rect', 'pill']) }),
+  node: z.strictObject({ fill: z.enum(['solid', 'outline']) }),
+  group: z.strictObject({ title: z.enum(['inline', 'band']) }),
+  tile: z.strictObject({ stroke: z.enum(['page', 'outline']) }),
   radius: z.strictObject({ node: num(0, 24), zone: num(0, 24), edgeCorner: num(0, 24) }),
   layout: z.strictObject({
     grid: z.union([z.literal(0), z.literal(4), z.literal(8)]),
@@ -102,7 +106,7 @@ const TokensObject = z.strictObject({
   halo: z.strictObject({ opacity: num(0, 1) }),
   shadow: z.literal('none'),
   icon: z.literal('none'),
-  arrow: z.literal('filled'),
+  arrow: z.enum(['filled', 'open']),
 });
 
 /** One variant: a complete set of tokens. A `tone:` reference must name a tone of this variant (at most 12 tones). */
@@ -116,6 +120,7 @@ export const TokensSchema = TokensObject.superRefine((t, ctx) => {
       ctx.addIssue({ code: 'custom', path, message: `unknown tone ${v.slice(5)}` });
   };
   t.fills.kind.forEach((v, i) => check(v, ['fills', 'kind', i]));
+  for (const k of ['good', 'warn', 'bad'] as const) check(t.fills.tone[k], ['fills', 'tone', k]);
   for (const [k, v] of Object.entries(t.kit)) check(v, ['kit', k]);
   check(t.colour.zoneFill, ['colour', 'zoneFill']);
   check(t.colour.unresolvedFill, ['colour', 'unresolvedFill']);

@@ -49,11 +49,20 @@ describe('JSON Schema export', () => {
       'badge',
       'description',
       'emphasis',
+      'role',
+      'shape',
       'subtitle',
+      'tone',
     ]);
     const edgeDraw = schema.properties.edges.items.properties.draw;
     expect(edgeDraw.additionalProperties).toBe(false);
-    expect(Object.keys(edgeDraw.properties).sort()).toEqual(['emphasis', 'step', 'style']);
+    expect(Object.keys(edgeDraw.properties).sort()).toEqual([
+      'emphasis',
+      'head',
+      'step',
+      'style',
+      'tail',
+    ]);
     expect(schema.properties.groups.items.properties.draw).toBeUndefined();
   });
 

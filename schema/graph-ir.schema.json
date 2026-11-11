@@ -90,6 +90,53 @@
                   "highlight",
                   "muted"
                 ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "box",
+                  "rounded",
+                  "pill",
+                  "circle",
+                  "circle-thick",
+                  "bullseye",
+                  "diamond",
+                  "hexagon",
+                  "cylinder",
+                  "queue",
+                  "document",
+                  "note",
+                  "person"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "frontend",
+                  "edge",
+                  "service",
+                  "workflow",
+                  "messaging",
+                  "store",
+                  "external",
+                  "system",
+                  "neutral"
+                ]
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "good",
+                  "warn",
+                  "bad",
+                  "neutral",
+                  "level-0",
+                  "level-1",
+                  "level-2",
+                  "level-3",
+                  "level-4"
+                ]
               }
             },
             "additionalProperties": false
@@ -183,6 +230,38 @@
                 "enum": [
                   "highlight",
                   "muted"
+                ]
+              },
+              "head": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "arrow",
+                  "open",
+                  "triangle-hollow",
+                  "diamond",
+                  "diamond-filled",
+                  "circle",
+                  "crow-one",
+                  "crow-zero-one",
+                  "crow-one-many",
+                  "crow-zero-many"
+                ]
+              },
+              "tail": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "arrow",
+                  "open",
+                  "triangle-hollow",
+                  "diamond",
+                  "diamond-filled",
+                  "circle",
+                  "crow-one",
+                  "crow-zero-one",
+                  "crow-one-many",
+                  "crow-zero-many"
                 ]
               }
             },

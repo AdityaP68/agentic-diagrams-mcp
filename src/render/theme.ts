@@ -1,6 +1,6 @@
 // Design tokens (svg-style-guide skill). All text/background pairs are >= 4.5:1 (WCAG AA); meaning is never color-only
 // (unresolved items are also dashed). Pure; worker-safe.
-import { DEFAULT_STYLE_ID, resolveTokens } from './styles/registry.ts';
+import { DEFAULT_STYLE_ID, kindSlot, resolveTokens } from './styles/registry.ts';
 import type { Tokens, Variant } from './styles/spec.ts';
 
 export type ThemeName = 'light' | 'dark' | 'line-light' | 'line-dark';
@@ -127,6 +127,10 @@ export const NODE_PAD_Y = 8;
 export const NODE_MAX_TEXT_WIDTH = 220;
 export const NODE_MAX_LINES = 3;
 export const MIN_NODE_W = 48;
+
+/** The fill of a kind in draw mode: stable, whatever other kinds are drawn (`stableFill` of the style registry). */
+export const stableKindFill = (theme: Theme, kind: string | undefined): string =>
+  theme.kindFills[kindSlot(theme.kindFills.length, kind)]!;
 
 /**
  * Fill for a node kind: kinds are sorted and assigned palette slots in order, so the result is independent of

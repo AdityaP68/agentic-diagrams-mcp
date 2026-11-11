@@ -26,6 +26,7 @@ export const LINE: StyleSpec = {
         halo: '#ffffff',
       },
       fills: {
+        tone: { good: '#ffffff', warn: '#ffffff', bad: '#ffffff' },
         kind: [
           '#ffffff',
           'tone:dots',
@@ -177,9 +178,10 @@ export const LINE: StyleSpec = {
       },
       shape: {
         node: 'pill',
-        group: 'dotted',
-        edgeCorner: 'round',
       },
+      node: { fill: 'outline' },
+      group: { title: 'band' },
+      tile: { stroke: 'outline' },
       radius: {
         node: 18,
         zone: 2,
@@ -199,7 +201,7 @@ export const LINE: StyleSpec = {
       },
       shadow: 'none',
       icon: 'none',
-      arrow: 'filled',
+      arrow: 'open',
     },
     dark: {
       colour: {
@@ -220,6 +222,7 @@ export const LINE: StyleSpec = {
         halo: '#000000',
       },
       fills: {
+        tone: { good: '#000000', warn: '#000000', bad: '#000000' },
         kind: [
           '#000000',
           'tone:dots',
@@ -371,9 +374,10 @@ export const LINE: StyleSpec = {
       },
       shape: {
         node: 'pill',
-        group: 'dotted',
-        edgeCorner: 'round',
       },
+      node: { fill: 'outline' },
+      group: { title: 'band' },
+      tile: { stroke: 'outline' },
       radius: {
         node: 18,
         zone: 2,
@@ -393,7 +397,7 @@ export const LINE: StyleSpec = {
       },
       shadow: 'none',
       icon: 'none',
-      arrow: 'filled',
+      arrow: 'open',
     },
   },
 };

@@ -5,6 +5,7 @@ import { STEP_FONT, edgeLook } from './draw/tokens.ts';
 import { FONT_FAMILY, MONO_FONT_FAMILY } from './font.ts';
 import { cleanLabel } from './labels.ts';
 import { GROUP_FONT_SIZE, isLarge, type Model, type Rankdir } from './model.ts';
+import { looksOf } from './styles/looks.ts';
 
 export function quote(s: string): string {
   // & first: Graphviz decodes HTML entities in labels, which ELK would show literally
@@ -30,8 +31,9 @@ function labelOf(lines: string[]): string {
 export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
   const t = m.theme;
   const k = t.tokens;
-  // pill nodes draw in Graphviz as unfilled rounded boxes in ink with open arrowheads (no pills or dots in Graphviz)
-  const outline = k.shape.node === 'pill';
+  // outline nodes draw in Graphviz as unfilled rounded boxes in ink; an open arrow is the `vee` head (no pills or dots)
+  const looks = looksOf(k);
+  const outline = looks.outlineNodes;
   const nodeFont = k.type.node.family === 'mono' ? MONO_FONT_FAMILY : FONT_FAMILY;
   const out: string[] = [];
   const kw = m.directed ? 'digraph' : 'graph';
@@ -44,7 +46,7 @@ export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
     `  node [shape=box, style=${outline ? '"rounded"' : '"rounded,filled"'}, fixedsize=true, fontname=${quote(nodeFont)}, fontsize=${m.fontSize}, fontcolor=${quote(t.text)}, color=${quote(t.nodeStroke)}, penwidth=${k.stroke.node}];`,
   );
   out.push(
-    `  edge [color=${quote(t.edge)}, arrowsize=0.8${outline ? `, arrowhead=vee, penwidth=${k.stroke.edge}` : ''}, fontname=${quote(nodeFont)}, fontsize=${m.edgeFontSize}, fontcolor=${quote(t.mutedText)}];`,
+    `  edge [color=${quote(t.edge)}, arrowsize=0.8${looks.openArrow ? `, arrowhead=vee, penwidth=${k.stroke.edge}` : ''}, fontname=${quote(nodeFont)}, fontsize=${m.edgeFontSize}, fontcolor=${quote(t.mutedText)}];`,
   );
 
   const childGroups = new Map<string | undefined, number[]>();
@@ -82,7 +84,7 @@ export function toDot(m: Model, rankdir: Rankdir, packColumns = 0): string {
     const gr = m.groups[gi]!;
     out.push(`${indent}subgraph ${quote(`cluster_${gi}`)} {`);
     out.push(
-      `${indent}  label=${labelOf(gr.label.lines)}; labeljust=l; style=${k.shape.group === 'dotted' ? '"solid"' : '"rounded,filled"'}; fillcolor=${quote(t.clusterFill)}; color=${quote(t.clusterStroke)}; margin=14;`,
+      `${indent}  label=${labelOf(gr.label.lines)}; labeljust=l; style=${looks.bandGroups ? '"solid"' : '"rounded,filled"'}; fillcolor=${quote(t.clusterFill)}; color=${quote(t.clusterStroke)}; margin=14;`,
     );
     for (const c of childGroups.get(gr.id) ?? []) emitGroup(c, `${indent}  `);
     for (const ni of groupNodes.get(gr.id) ?? []) out.push(nodeStmt(ni, `${indent}  `));

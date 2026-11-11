@@ -7,21 +7,21 @@ import { openWorkspace, type Workspace } from '../helpers/readable-fixtures.ts';
 
 const BEFORE: Record<string, Summary> = {
   render_graph: {
-    names: ['graph-25d4eaa695db.dot', 'graph-25d4eaa695db.svg'],
+    names: ['graph-351b1bfa364f.dot', 'graph-351b1bfa364f.svg'],
     svgSha256: '93c6d762abb6e8a81a220c2512dd43f4657a645585d4c1d5fccca430f59e925a',
     keys: ['engine', 'files', 'stats'],
     collapsedToDepth: undefined,
     hasReadable: false,
   },
   'render_graph.big': {
-    names: ['graph-c2911780f002.dot', 'graph-c2911780f002.svg'],
+    names: ['graph-3cd02644e9d5.dot', 'graph-3cd02644e9d5.svg'],
     svgSha256: '33ecac1955ea9f3c839de7ad50bea080520a5dc8928b613f9b02a86800050145',
     keys: ['engine', 'files', 'stats'],
     collapsedToDepth: undefined,
     hasReadable: false,
   },
   'transform_graph.big': {
-    names: ['graph-c2911780f002.dot', 'graph-c2911780f002.svg'],
+    names: ['graph-3cd02644e9d5.dot', 'graph-3cd02644e9d5.svg'],
     svgSha256: '33ecac1955ea9f3c839de7ad50bea080520a5dc8928b613f9b02a86800050145',
     keys: ['cycles', 'engine', 'files', 'highlighted', 'shown', 'stats', 'status'],
     collapsedToDepth: undefined,
@@ -29,8 +29,8 @@ const BEFORE: Record<string, Summary> = {
   },
   'transform_graph.collapse': {
     names: [
-      'imports-hl2ef7845d-graph-cff8ba0d5a74.dot',
-      'imports-hl2ef7845d-graph-cff8ba0d5a74.svg',
+      'imports-hl2ef7845d-graph-d88b3cb308e1.dot',
+      'imports-hl2ef7845d-graph-d88b3cb308e1.svg',
     ],
     svgSha256: 'd55ddfc12ee247f2e7dd9564d3e61f58a41ef7a0cde59b27dcdf0c3eeca6ff17',
     keys: ['cycles', 'engine', 'files', 'highlighted', 'shown', 'stats', 'status'],
@@ -38,7 +38,7 @@ const BEFORE: Record<string, Summary> = {
     hasReadable: false,
   },
   analyze_schema: {
-    names: ['graph-c2ab8c2fe11f.dot', 'graph-c2ab8c2fe11f.svg'],
+    names: ['graph-483a497c50b4.dot', 'graph-483a497c50b4.svg'],
     svgSha256: '17a3a951394edd7b7dfdb2f37604f258d47d4ae7489920a3b607a62107ffc492',
     keys: ['engine', 'files'],
     collapsedToDepth: undefined,

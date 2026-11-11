@@ -16,7 +16,7 @@ import { DEFAULT_STYLE_ID, getStyle, isBuiltIn, specHash } from './styles/regist
 import { THEMES, styledTheme, type ThemeName } from './theme.ts';
 
 /** Bump when output bytes change on purpose (invalidates content-hash names). */
-export const RENDER_VERSION = 1;
+export const RENDER_VERSION = 2;
 
 export type EngineChoice = 'auto' | 'graphviz' | 'elk';
 export type Format = 'svg' | 'png' | 'both';
@@ -63,6 +63,8 @@ const PREVIEW_PNG: PngVariant = { maxWidth: 800, maxHeight: 1000, maxBytes: 150_
  * DAG-like graphs are far faster, e.g. a 2000-node DAG renders in ~3 s with Graphviz):
  *   Graphviz flat 1000 nodes / 2500 edges ~30 s; grouped 500 / 1000 ~1.7 s (large-graph profile on).
  *   ELK grouped 250 / 600 ~21 s, 400 / 1000 over 60 s and >1 GB heap.
+ * Shape mode on Graphviz (layout then read-back) at the 1,000-node cap measured 23 s flat and 31 s grouped under load, so
+ * it can pass the default 30 s deadline and end in TIMEOUT (no behavior change).
  * The worker timeout (limits.timeoutMs) remains the backstop; larger graphs must be reduced first (transform_graph).
  */
 export const RENDER_LIMITS = {
@@ -185,6 +187,11 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
               n.draw.description ?? null,
               n.draw.badge ?? null,
               n.draw.emphasis ?? null,
+              ...(n.draw.shape !== undefined ||
+              n.draw.role !== undefined ||
+              n.draw.tone !== undefined
+                ? [n.draw.shape ?? null, n.draw.role ?? null, n.draw.tone ?? null]
+                : []),
             ],
           ]
         : []),
@@ -197,7 +204,17 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       ...highlightOf(e.attrs),
       ...(drawMode ? [['k', e.kind ?? null]] : []), // the legend prints edge kinds
       ...(e.draw
-        ? [['d', e.draw.style ?? null, e.draw.step ?? null, e.draw.emphasis ?? null]]
+        ? [
+            [
+              'd',
+              e.draw.style ?? null,
+              e.draw.step ?? null,
+              e.draw.emphasis ?? null,
+              ...(e.draw.head !== undefined || e.draw.tail !== undefined
+                ? [e.draw.head ?? null, e.draw.tail ?? null]
+                : []),
+            ],
+          ]
         : []),
       ...(e.id !== undefined && noteEdges.has(e.id) ? [['i', e.id]] : []),
     ]),

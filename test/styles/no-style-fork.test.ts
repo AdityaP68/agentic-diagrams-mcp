@@ -176,20 +176,27 @@ describe('shape.* compares: only the listed ones', () => {
       'stale entry in SHAPE_COMPARES_ALLOWED',
     ).toEqual([]);
   });
-  it('every allowed entry says what look it selects', () => {
-    expect(SHAPE_COMPARES_ALLOWED.length).toBeGreaterThan(0);
-    for (const a of SHAPE_COMPARES_ALLOWED) {
-      expect(a.selects.length, a.text).toBeGreaterThan(10);
-      expect(a.file).toMatch(/^src\/(render|diagrams|fs\/render)\//);
-    }
+  it('the allowed list is empty: every look is an explicit token read as a value', () => {
+    expect(SHAPE_COMPARES_ALLOWED).toEqual([]);
   });
-  it('a new compare added to a copy of an allowed file is caught', () => {
-    const [a] = SHAPE_COMPARES_ALLOWED;
-    const extra = `${a!.text};\nconst z = k.shape.edgeCorner === 'sharp';\n`;
-    const hits = shape(extra, a!.file).map((h) => `${h.file}: ${h.text}`);
-    expect(hits).toContain(`${a!.file}: k.shape.edgeCorner === 'sharp'`);
-    expect(
-      hits.filter((x) => !SHAPE_COMPARES_ALLOWED.some((y) => `${y.file}: ${y.text}` === x)),
-    ).toEqual([`${a!.file}: k.shape.edgeCorner === 'sharp'`]);
+  it.each([
+    ['node.fill', "if (k.node.fill === 'outline') draw();"],
+    ['arrow', "if (k.arrow === 'open') draw();"],
+    ['group.title', "switch (k.group.title) { case 'band': draw(); break; }"],
+    ['tile.stroke', "const s = k.tile.stroke !== 'page';"],
+  ])('finds a compare of %s', (_n, src) => {
+    expect(shape(src).length).toBeGreaterThan(0);
+  });
+  it('a compare added to any scanned file is caught and not excused by an allowed list', () => {
+    const hits = shape("const z = k.shape.edgeCorner === 'sharp';\n", 'src/render/elk.ts');
+    expect(hits.map((h) => h.text)).toEqual(["k.shape.edgeCorner === 'sharp'"]);
+  });
+  it('the vocabulary files of the shapes and the ends are the only exemption of this scan', () => {
+    const files = forkFiles();
+    expect(files).toContain('src/render/elk.ts');
+    // they hold the switch over Shape and End; the scan skips them (and only them) on purpose
+    const hits = scanShapeFiles().map((h) => h.file);
+    expect(hits).not.toContain('src/render/draw/shapes.ts');
+    expect(hits).not.toContain('src/render/draw/ends.ts');
   });
 });

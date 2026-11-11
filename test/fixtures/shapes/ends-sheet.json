@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "a0",
+      "label": "from 0",
+      "kind": "box"
+    },
+    {
+      "id": "b0",
+      "label": "to 0",
+      "kind": "box"
+    },
+    {
+      "id": "a1",
+      "label": "from 1",
+      "kind": "box"
+    },
+    {
+      "id": "b1",
+      "label": "to 1",
+      "kind": "box"
+    },
+    {
+      "id": "a2",
+      "label": "from 2",
+      "kind": "box"
+    },
+    {
+      "id": "b2",
+      "label": "to 2",
+      "kind": "box"
+    },
+    {
+      "id": "a3",
+      "label": "from 3",
+      "kind": "box"
+    },
+    {
+      "id": "b3",
+      "label": "to 3",
+      "kind": "box"
+    },
+    {
+      "id": "a4",
+      "label": "from 4",
+      "kind": "box"
+    },
+    {
+      "id": "b4",
+      "label": "to 4",
+      "kind": "box"
+    },
+    {
+      "id": "a5",
+      "label": "from 5",
+      "kind": "box"
+    },
+    {
+      "id": "b5",
+      "label": "to 5",
+      "kind": "box"
+    },
+    {
+      "id": "a6",
+      "label": "from 6",
+      "kind": "box"
+    },
+    {
+      "id": "b6",
+      "label": "to 6",
+      "kind": "box"
+    },
+    {
+      "id": "a7",
+      "label": "from 7",
+      "kind": "box"
+    },
+    {
+      "id": "b7",
+      "label": "to 7",
+      "kind": "box"
+    },
+    {
+      "id": "a8",
+      "label": "from 8",
+      "kind": "box"
+    },
+    {
+      "id": "b8",
+      "label": "to 8",
+      "kind": "box"
+    },
+    {
+      "id": "a9",
+      "label": "from 9",
+      "kind": "box"
+    },
+    {
+      "id": "b9",
+      "label": "to 9",
+      "kind": "box"
+    },
+    {
+      "id": "a10",
+      "label": "from 10",
+      "kind": "box"
+    },
+    {
+      "id": "b10",
+      "label": "to 10",
+      "kind": "box"
+    },
+    {
+      "id": "a11",
+      "label": "from 11",
+      "kind": "box"
+    },
+    {
+      "id": "b11",
+      "label": "to 11",
+      "kind": "box"
+    },
+    {
+      "id": "a12",
+      "label": "from 12",
+      "kind": "box"
+    },
+    {
+      "id": "b12",
+      "label": "to 12",
+      "kind": "box"
+    },
+    {
+      "id": "a13",
+      "label": "from 13",
+      "kind": "box"
+    },
+    {
+      "id": "b13",
+      "label": "to 13",
+      "kind": "box"
+    },
+    {
+      "id": "a14",
+      "label": "from 14",
+      "kind": "box"
+    },
+    {
+      "id": "b14",
+      "label": "to 14",
+      "kind": "box"
+    },
+    {
+      "id": "a15",
+      "label": "from 15",
+      "kind": "box"
+    },
+    {
+      "id": "b15",
+      "label": "to 15",
+      "kind": "box"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a0",
+      "target": "b0",
+      "id": "e0",
+      "draw": {
+        "head": "none"
+      }
+    },
+    {
+      "source": "a1",
+      "target": "b1",
+      "id": "e1",
+      "draw": {
+        "head": "arrow"
+      }
+    },
+    {
+      "source": "a2",
+      "target": "b2",
+      "id": "e2",
+      "draw": {
+        "head": "open"
+      }
+    },
+    {
+      "source": "a3",
+      "target": "b3",
+      "id": "e3",
+      "draw": {
+        "head": "triangle-hollow"
+      }
+    },
+    {
+      "source": "a4",
+      "target": "b4",
+      "id": "e4",
+      "draw": {
+        "head": "diamond"
+      }
+    },
+    {
+      "source": "a5",
+      "target": "b5",
+      "id": "e5",
+      "draw": {
+        "head": "diamond-filled"
+      }
+    },
+    {
+      "source": "a6",
+      "target": "b6",
+      "id": "e6",
+      "draw": {
+        "head": "circle"
+      }
+    },
+    {
+      "source": "a7",
+      "target": "b7",
+      "id": "e7",
+      "draw": {
+        "head": "crow-one"
+      }
+    },
+    {
+      "source": "a8",
+      "target": "b8",
+      "id": "e8",
+      "draw": {
+        "head": "crow-zero-one"
+      }
+    },
+    {
+      "source": "a9",
+      "target": "b9",
+      "id": "e9",
+      "draw": {
+        "head": "crow-one-many"
+      }
+    },
+    {
+      "source": "a10",
+      "target": "b10",
+      "id": "e10",
+      "draw": {
+        "head": "crow-zero-many"
+      }
+    },
+    {
+      "source": "a11",
+      "target": "b11",
+      "id": "e11",
+      "draw": {
+        "tail": "diamond"
+      }
+    },
+    {
+      "source": "a12",
+      "target": "b12",
+      "id": "e12",
+      "draw": {
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "source": "a13",
+      "target": "b13",
+      "id": "e13",
+      "draw": {
+        "tail": "circle"
+      }
+    },
+    {
+      "source": "a14",
+      "target": "b14",
+      "id": "e14",
+      "unresolved": true,
+      "reason": "not analyzed",
+      "draw": {
+        "head": "triangle-hollow"
+      }
+    },
+    {
+      "source": "a15",
+      "target": "b15",
+      "id": "e15",
+      "draw": {
+        "head": "triangle-hollow",
+        "emphasis": "highlight"
+      }
+    }
+  ],
+  "groups": [],
+  "meta": {}
+}

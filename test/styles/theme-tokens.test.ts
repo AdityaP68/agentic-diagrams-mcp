@@ -127,8 +127,9 @@ describe('the registry describes the same four themes', () => {
       const t: any = resolveTokens(styleOf(n), variantOf(n));
       const isLine = n.startsWith('line');
       expect(t.shape.node, n).toBe(isLine ? 'pill' : 'rect');
-      expect(t.shape.group, n).toBe(isLine ? 'dotted' : 'solid');
-      expect(t.shape.edgeCorner, n).toBe(isLine ? 'round' : 'sharp');
+      expect(t.node.fill, n).toBe(isLine ? 'outline' : 'solid');
+      expect(t.group.title, n).toBe(isLine ? 'band' : 'inline');
+      expect(t.radius.edgeCorner > 0, n).toBe(isLine);
     }
   });
 });

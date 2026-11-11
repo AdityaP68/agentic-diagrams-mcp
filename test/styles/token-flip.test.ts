@@ -69,9 +69,28 @@ const CASES: { name: string; draw: Draw }[] = [
     'sankey|-',
     'heatmap|-',
     'pyramid|-',
+    'folder-treemap|-',
   ].map((k) => ({ name: k, draw: parity(k) })),
   { name: 'kinds|graphviz', draw: graphDraw('graphviz') },
   { name: 'kinds|elk', draw: graphDraw('elk') },
+  // the shape, tone, role and end sheets (spec "Sheets"): they draw `node.fill`, `arrow`, `fills.tone`, group titles
+  ...(['shape-sheet', 'ends-sheet'] as const).flatMap((sheet) =>
+    (['elk', 'graphviz'] as const).map((engine) => ({
+      name: `${sheet}|${engine}`,
+      draw: async (theme: ThemeName) =>
+        (
+          (await runJob({
+            kind: engine,
+            graph: GraphSchema.parse(
+              JSON.parse(
+                readFileSync(join(import.meta.dirname, `../fixtures/shapes/${sheet}.json`), 'utf8'),
+              ),
+            ),
+            opts: { theme, rankdir: 'LR' },
+          } as never)) as { svg: string }
+        ).svg,
+    })),
+  ),
   { name: 'pie-24|-', draw: (theme) => drawDiagram('pie', manySlices, theme).svg },
   { name: 'choose-engine', draw: () => chooseEngine(plain, 'auto') },
 ];
