@@ -1900,7 +1900,8 @@ describe('analyze_imports: render', () => {
     const fx = buildTs();
     try {
       const c = await connect({ outDir: fx.newOutDir(), roots: [fx.base] });
-      const r = await analyze(c, { path: fx.root, render: true });
+      // full: the counts below include type-only imports in cycles (the readable default leaves them out)
+      const r = await analyze(c, { path: fx.root, render: true, detail: 'full' });
       const s = ok(r);
       const g = readIr(s);
       const shown = g.nodes.filter((n: any) => n.kind !== 'package');

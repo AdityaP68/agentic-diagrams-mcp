@@ -2,7 +2,13 @@
 // ids to collapse by, so a graph that does not fit the engine caps is skipped with a reason (the saved IR stays).
 import { createHash } from 'node:crypto';
 import { DiagramError } from '../errors.ts';
-import { highlightCycles, type RenderOptions, type RenderOutcome } from '../graph/render.ts';
+import {
+  drawHighlighted,
+  highlightCycles,
+  prepareReadable,
+  type RenderOptions,
+  type RenderOutcome,
+} from '../graph/render.ts';
 import type { Graph } from '../ir/schema.ts';
 import { RENDER_LIMITS, renderGraph } from '../render/index.ts';
 import type { Sandbox } from '../sandbox.ts';
@@ -13,6 +19,8 @@ export interface SymbolRenderOptions extends Omit<
 > {
   hideExternals: boolean;
   hideUnresolved: boolean;
+  /** Which tool draws (the title and the unit of the counts); only used by `detail: "readable"`. */
+  tool?: 'calls' | 'types';
 }
 
 const fits = (g: Graph): boolean =>
@@ -39,6 +47,7 @@ export async function renderSymbolGraph(
   if (o.hideExternals) kinds.add('external');
   if (o.hideUnresolved) kinds.add('unresolved');
   const g = hide(source, kinds);
+  if (o.detail === 'readable' && g.nodes.length > 0) return renderReadableSymbols(g, o, sandbox);
   const shown = { nodes: g.nodes.length, edges: g.edges.length };
   const hl = o.highlightCycles ? highlightCycles(g) : { graph: g, cycles: 0, nodes: 0, edges: 0 };
   const base = { cycles: hl.cycles, highlighted: { nodes: hl.nodes, edges: hl.edges }, shown };
@@ -88,4 +97,58 @@ export async function renderSymbolGraph(
       };
     throw e;
   }
+}
+
+/** Calls and types, readable: D collapsed by group when it is over the threshold, then dressed (see graph/readable.ts). */
+async function renderReadableSymbols(
+  d: Graph,
+  o: SymbolRenderOptions,
+  sandbox: Sandbox,
+): Promise<RenderOutcome> {
+  const t0 = Date.now();
+  let prep: ReturnType<typeof prepareReadable>;
+  try {
+    prep = prepareReadable(d, {
+      by: 'group',
+      tool: o.tool ?? 'calls',
+      rootName: o.rootName ?? '',
+      highlightCycles: o.highlightCycles,
+      capLoop: false,
+      deadline: t0 + Math.floor(o.timeoutMs / 2),
+    });
+  } catch (e) {
+    if (e instanceof DiagramError && e.code === 'TIMEOUT')
+      return {
+        status: 'skipped',
+        reason: `${e.code}: ${e.message}${e.detail.hint ? ` (${e.detail.hint})` : ''}`,
+        cycles: 0,
+        highlighted: { nodes: 0, edges: 0 },
+        shown: { nodes: d.nodes.length, edges: d.edges.length },
+      };
+    throw e;
+  }
+  const base = {
+    cycles: prep.hl.cycles,
+    highlighted: { nodes: prep.hl.nodes, edges: prep.hl.edges },
+    shown: prep.shown,
+    readable: prep.readable,
+    ...(prep.collapsedToDepth !== undefined ? { collapsedToDepth: prep.collapsedToDepth } : {}),
+  };
+  if (!fits(prep.drawn))
+    return {
+      status: 'skipped',
+      reason: `${prep.shown.nodes} nodes and ${prep.shown.edges} edges exceed the Graphviz render caps (${RENDER_LIMITS.graphviz.nodes} nodes, ${RENDER_LIMITS.graphviz.edges} edges): use mode forward or reverse with an entry and a smaller depth, or transform_graph`,
+      ...base,
+    };
+  const out = await drawHighlighted(
+    prep.drawn,
+    prep.hl,
+    o,
+    'graph',
+    Math.max(1, o.timeoutMs - (Date.now() - t0)),
+    sandbox,
+  );
+  return 'result' in out
+    ? { status: 'rendered', result: out.result, ...base }
+    : { status: 'skipped', reason: out.skipped, ...base };
 }

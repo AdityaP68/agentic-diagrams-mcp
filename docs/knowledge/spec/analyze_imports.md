@@ -49,3 +49,5 @@ Specifier text used in ids and labels is sanitized: control, zero-width and bidi
 `PATH_DENIED` (outside roots, secret path), `NOT_FOUND`, `INVALID_INPUT` (not a directory), `TIMEOUT`, `LIMIT_EXCEEDED` (never for analysis size: truncation is reported instead), `INTERNAL`. Determinism: the same tree gives byte-identical IR and file names.
 
 - Python import root: when the path (or a parent inside the read roots) has `__init__.py`, the import root is the parent of the top-most package, found by walking up through the Sandbox (at most 16 levels, no `pyproject.toml`). `import <package>.x` resolves inside the path; a bare folder without `__init__.py` never makes a name project-owned (it only resolves modules inside it for the scripts next to it). Ids stay relative to the path. analyze_calls and analyze_types use the same resolution.
+
+- Readable renders: `detail: "readable"` (default) collapses past 60 nodes with counts on the lines and adds a title, takeaway, legend and notes; `detail: "full"` draws as before. Contract: `docs/knowledge/spec/readable-code-graphs.md`.

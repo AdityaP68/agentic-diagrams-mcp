@@ -4,6 +4,7 @@ import { analyzeImports } from '../imports/analyze.ts';
 import { safe, type ToolContext } from './context.ts';
 import {
   addRenderPreview,
+  detailShape,
   renderOptions,
   renderShape,
   renderSummary,
@@ -49,6 +50,7 @@ export function register(ctx: ToolContext): void {
           .regex(/^[A-Za-z0-9._-]{1,48}$/)
           .optional(),
         ...renderShape,
+        ...detailShape,
       },
       annotations: {
         readOnlyHint: false,

@@ -1,0 +1,70 @@
+// Spec test list 19: no other tool changes. render_graph, transform_graph (with render) and analyze_schema (with
+// render) give the same file names, the same render result keys and the same SVG bytes as before the feature. The
+// expected values were captured from the tools before the feature was built (test/helpers/readable-baseline.ts).
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { captureOtherTools, type Summary } from '../helpers/readable-baseline.ts';
+import { openWorkspace, type Workspace } from '../helpers/readable-fixtures.ts';
+
+const BEFORE: Record<string, Summary> = {
+  render_graph: {
+    names: ['graph-25d4eaa695db.dot', 'graph-25d4eaa695db.svg'],
+    svgSha256: '93c6d762abb6e8a81a220c2512dd43f4657a645585d4c1d5fccca430f59e925a',
+    keys: ['engine', 'files', 'stats'],
+    collapsedToDepth: undefined,
+    hasReadable: false,
+  },
+  'render_graph.big': {
+    names: ['graph-c2911780f002.dot', 'graph-c2911780f002.svg'],
+    svgSha256: '33ecac1955ea9f3c839de7ad50bea080520a5dc8928b613f9b02a86800050145',
+    keys: ['engine', 'files', 'stats'],
+    collapsedToDepth: undefined,
+    hasReadable: false,
+  },
+  'transform_graph.big': {
+    names: ['graph-c2911780f002.dot', 'graph-c2911780f002.svg'],
+    svgSha256: '33ecac1955ea9f3c839de7ad50bea080520a5dc8928b613f9b02a86800050145',
+    keys: ['cycles', 'engine', 'files', 'highlighted', 'shown', 'stats', 'status'],
+    collapsedToDepth: undefined,
+    hasReadable: false,
+  },
+  'transform_graph.collapse': {
+    names: [
+      'imports-hl2ef7845d-graph-cff8ba0d5a74.dot',
+      'imports-hl2ef7845d-graph-cff8ba0d5a74.svg',
+    ],
+    svgSha256: 'd55ddfc12ee247f2e7dd9564d3e61f58a41ef7a0cde59b27dcdf0c3eeca6ff17',
+    keys: ['cycles', 'engine', 'files', 'highlighted', 'shown', 'stats', 'status'],
+    collapsedToDepth: undefined,
+    hasReadable: false,
+  },
+  analyze_schema: {
+    names: ['graph-c2ab8c2fe11f.dot', 'graph-c2ab8c2fe11f.svg'],
+    svgSha256: '17a3a951394edd7b7dfdb2f37604f258d47d4ae7489920a3b607a62107ffc492',
+    keys: ['engine', 'files'],
+    collapsedToDepth: undefined,
+    hasReadable: false,
+  },
+};
+
+let ws: Workspace;
+beforeAll(async () => {
+  ws = await openWorkspace();
+});
+afterAll(async () => ws.close());
+
+describe('tools outside the three code analyzers keep their bytes (spec test 19)', () => {
+  it('render_graph, transform_graph with render and analyze_schema render as before', async () => {
+    const now = await captureOtherTools(ws);
+    expect(Object.keys(now).sort()).toEqual(Object.keys(BEFORE).sort());
+    for (const [name, before] of Object.entries(BEFORE)) expect(now[name], name).toEqual(before);
+  }, 240_000);
+
+  it('a 70-node graph through render_graph and transform_graph is drawn whole: no 60-node collapse, no frame', async () => {
+    const now = await captureOtherTools(ws);
+    expect(now['render_graph.big']!.collapsedToDepth).toBeUndefined();
+    expect(now['transform_graph.big']!.collapsedToDepth).toBeUndefined();
+    expect(now['transform_graph.big']!.hasReadable).toBe(false);
+    // transform_graph draws the same bytes as render_graph for the same graph: no analyzer dressing
+    expect(now['transform_graph.big']!.svgSha256).toBe(now['render_graph.big']!.svgSha256);
+  }, 240_000);
+});

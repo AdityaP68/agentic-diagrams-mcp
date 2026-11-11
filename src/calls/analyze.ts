@@ -110,7 +110,13 @@ export async function analyzeCalls(
     else {
       render = await renderSymbolGraph(
         graph,
-        { ...input.render, ...(input.name ? { name: input.name } : {}), timeoutMs: remaining },
+        {
+          ...input.render,
+          tool: 'calls',
+          rootName: loaded.discovery.rootName,
+          ...(input.name ? { name: input.name } : {}),
+          timeoutMs: remaining,
+        },
         sandbox,
       );
       if (render.status === 'skipped' && render.reason?.startsWith('TIMEOUT'))

@@ -78,6 +78,7 @@ describe('M7b tools over stdio', () => {
       render: true,
       format: 'both',
       engine: 'graphviz',
+      detail: 'full', // the golden below is the full picture, as drawn before the readable default
       renderUnresolved: true,
     });
     expect(r.isError).toBeFalsy();

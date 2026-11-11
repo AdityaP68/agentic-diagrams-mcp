@@ -191,7 +191,12 @@ export async function analyzeImports(
     } else {
       render = await renderGraphWithCycles(
         graph,
-        { ...input.render, ...(input.name ? { name: input.name } : {}), timeoutMs: remaining },
+        {
+          ...input.render,
+          rootName: discovery.rootName,
+          ...(input.name ? { name: input.name } : {}),
+          timeoutMs: remaining,
+        },
         sandbox,
       );
       if (render.status === 'skipped' && render.reason?.startsWith('TIMEOUT'))

@@ -71,6 +71,7 @@ describe('M4 tools over stdio', () => {
       render: true,
       format: 'both',
       engine: 'graphviz',
+      detail: 'full', // the golden below is the full picture, as drawn before the readable default
     });
     expect(r.isError).toBeFalsy();
     const sc = r.structuredContent;
