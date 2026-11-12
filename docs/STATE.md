@@ -17,7 +17,7 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`, verdict `docs/reviews/product-verdict.md`): **Phase 6 build** in the order of `docs/plans/phase6-design-review.md`, owner-decision defaults in force. Done: truth pass, milestones 1-10 (last: shapes-and-ends), all merged here; next: member-rows.
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`, verdict `docs/reviews/product-verdict.md`): **Phase 6 build** in the order of `docs/plans/phase6-design-review.md`, owner-decision defaults in force. Done: truth pass, milestones 1-10 (last: shapes-and-ends), all merged here. On branch `member-rows` (tag `readable-pictures`, not yet merged): picture-quality fix after owner feedback (readable collapse limits lines to 40, counts takeaway on small pictures, path-tail labels and file counts). In progress: member-rows (plan and 16 failing tests written; implementer on IR and analyzer facts, then dress and painter, then sheets and goldens, Opus review). Then lifecycle-kind, architecture-kind, audience-views, decision-table, fold-partitions.
 
 ## Where we left off (2026-11-02)
 
