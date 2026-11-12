@@ -15,7 +15,7 @@ D = the analyzer graph after the existing hide options (`renderExternals`, `rend
 
 1. `analyze_imports` with `collapseDepth` given: D is collapsed by folder to that depth (as today); the picture is dressed as below.
 2. Otherwise, N <= 60: D is drawn whole (`notCollapsed: "under-threshold"`).
-3. Otherwise, collapse: `analyze_imports` by folder path; `analyze_calls` and `analyze_types` by group. Depths are tried from the deepest (the most folder segments in a node id, or the longest group chain; at most 32) down to 1; the first depth whose result has at most 60 nodes AND at most 40 lines (edges) is used. When no depth meets both, the deepest depth within 60 nodes is used; when none is within 60 nodes, depth 1 is used and `overThreshold: true` is set.
+3. Otherwise, collapse: `analyze_imports` by folder path; `analyze_calls` and `analyze_types` by group. Depths are tried from the deepest (the most folder segments in a node id, or the longest group chain; at most 32) down to 1; the first depth whose result has at most 60 nodes AND at most 40 lines (edges) is used. When no depth meets both, the depth with the fewest lines among those within 60 nodes is used (the deepest on a tie); when none is within 60 nodes, depth 1 is used and `overThreshold: true` is set.
 4. Over 60 nodes and nothing to collapse by (no node id has a folder, or no node has a group): D is drawn whole with `notCollapsed: "no-folders"` (imports) or `"no-groups"` (calls, types).
 5. The render caps still apply after this (status `skipped` with a reason, as today).
 

@@ -259,3 +259,18 @@ describe('weights never pass the safe integer limit', () => {
     expect(withLabels.edges[0]!.label).toBe(String(M));
   });
 });
+
+describe('readableCollapse, no depth within the line limit', () => {
+  it('picks the depth with the fewest lines among those within the box limit', () => {
+    // 8 folders x 3 subfolders x 2 files, every file importing every other: depth 2 has 24 boxes (within 30) and
+    // about 550 lines, depth 1 has 8 boxes and 56 lines (still over 40): depth 1 has the fewest lines
+    const ids: string[] = [];
+    for (let t = 0; t < 8; t++)
+      for (let s = 0; s < 3; s++) for (const f of ['a', 'b']) ids.push(`t${t}/s${s}/${f}.ts`);
+    const edges = ids.flatMap((a) => ids.filter((b) => b !== a).map((b) => edge(a, b)));
+    const r = readableCollapse(mk(ids.map(file), edges), { ...opts, threshold: 30 });
+    expect(r.info.collapsed).toMatchObject({ depth: 1, boxes: 8 });
+    expect(r.info.collapsed?.to.edges).toBe(56);
+    expect(r.info.collapsed?.overThreshold).toBeUndefined();
+  });
+});

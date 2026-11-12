@@ -43,8 +43,9 @@ describe('prepareReadable cap loop', () => {
   it('without the loop (symbol pictures, explicit depth) the first collapse stays', () => {
     const d = dense();
     const p = prepareReadable(d, { ...base, capLoop: false, deadline: FAR });
-    expect(p.readable.collapsed).toMatchObject({ depth: 2, boxes: 55 });
-    expect(p.shown.edges).toBe(2970);
+    // no depth has at most 40 lines: the one with the fewest lines among those within 60 boxes is the first collapse
+    expect(p.readable.collapsed).toMatchObject({ depth: 1, boxes: 11 });
+    expect(p.shown.edges).toBe(110);
     const e = prepareReadable(d, { ...base, capLoop: true, explicitDepth: 2, deadline: FAR });
     expect(e.readable.collapsed).toMatchObject({ depth: 2, boxes: 55 });
   });

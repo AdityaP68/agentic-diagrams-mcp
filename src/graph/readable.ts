@@ -10,7 +10,7 @@ import { addWeights, collapse, edgeWeight, isPreserved } from './transform.ts';
 export const READABLE_NODES = 60;
 /**
  * A collapse is also kept shallower while it still draws more lines than this (a picture with 24 boxes and 100 lines is
- * as unreadable as the original); when no depth meets both limits the old rule applies (deepest depth within the boxes).
+ * as unreadable as the original); when no depth meets both limits the depth with the fewest lines among those within the box limit is used (the deepest on a tie), else depth 1.
  */
 export const READABLE_EDGES = 40;
 /** The deepest depth ever tried; also the cap of the attempts per render. */
@@ -187,18 +187,20 @@ export function readableCollapse(
       info: { threshold: o.threshold, notCollapsed: o.by === 'path' ? 'no-folders' : 'no-groups' },
     };
   let last: { graph: Graph; internalWeight: number } | undefined;
-  let nodeFit: { depth: number; r: { graph: Graph; internalWeight: number } } | undefined;
+  let fewest: { depth: number; r: { graph: Graph; internalWeight: number } } | undefined;
   let depth = max;
   for (; depth >= 1; depth--) {
     last = collapseCounted(g, o.by, depth, o.deadline, o.budget);
     if (last.graph.nodes.length > o.threshold) continue;
-    nodeFit ??= { depth, r: last };
+    // the deepest depth wins a tie: only a strictly smaller number of lines moves the fallback shallower
+    if (!fewest || last.graph.edges.length < fewest.r.graph.edges.length)
+      fewest = { depth, r: last };
     if (last.graph.edges.length <= READABLE_EDGES) break;
   }
   if (depth < 1) {
-    // no depth meets both limits: the deepest within the box limit, else depth 1 (the last attempt) stays
-    depth = nodeFit ? nodeFit.depth : 1;
-    last = nodeFit ? nodeFit.r : last;
+    // no depth meets both limits: of those within the box limit the one with the fewest lines, else depth 1 (the last attempt) stays
+    depth = fewest ? fewest.depth : 1;
+    last = fewest ? fewest.r : last;
   }
   const chosen = last!;
   const collapsed = describeCollapse(g, chosen.graph, {
