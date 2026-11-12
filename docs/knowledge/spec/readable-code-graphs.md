@@ -15,7 +15,7 @@ D = the analyzer graph after the existing hide options (`renderExternals`, `rend
 
 1. `analyze_imports` with `collapseDepth` given: D is collapsed by folder to that depth (as today); the picture is dressed as below.
 2. Otherwise, N <= 60: D is drawn whole (`notCollapsed: "under-threshold"`).
-3. Otherwise, collapse: `analyze_imports` by folder path; `analyze_calls` and `analyze_types` by group. Depths are tried from the deepest (the most folder segments in a node id, or the longest group chain; at most 32) down to 1; the first depth whose result has at most 60 nodes is used. When none has, depth 1 is used and `overThreshold: true` is set.
+3. Otherwise, collapse: `analyze_imports` by folder path; `analyze_calls` and `analyze_types` by group. Depths are tried from the deepest (the most folder segments in a node id, or the longest group chain; at most 32) down to 1; the first depth whose result has at most 60 nodes AND at most 40 lines (edges) is used. When no depth meets both, the deepest depth within 60 nodes is used; when none is within 60 nodes, depth 1 is used and `overThreshold: true` is set.
 4. Over 60 nodes and nothing to collapse by (no node id has a folder, or no node has a group): D is drawn whole with `notCollapsed: "no-folders"` (imports) or `"no-groups"` (calls, types).
 5. The render caps still apply after this (status `skipped` with a reason, as today).
 
@@ -41,9 +41,10 @@ Nodes are never removed to reach the threshold: unresolved nodes, packages and n
 
 ## The picture (`detail: "readable"`)
 
+- Collapsed boxes: boxes that share a label are labelled with the tail of their folder path (as many segments as it takes to tell them apart, at least 2); every box carries the subtitle `N files` (`1 file`). Counts and path segments only.
 - Edge labels: each line of a collapsed picture carries its weight as decimal digits, no separators or spaces (`"1"`, `"12"`, `"1200"`); a weight of 1 is drawn as `"1"`. An uncollapsed picture gets no new edge labels.
 - Title (`g.frame-title`), the fixed facts first so that a cut (title: 2 lines, draw spec) only ever takes the end of the root name: `Imports: <root>`, `Calls: <root>` or `Types: <root>`; when collapsed `Imports (depth D): <root>` (and so for calls, types). `<root>` is the analyzed folder name, cleaned like labels and cut to 60 code points with `…`; empty after cleaning, the title is the word alone (`Imports`, or `Imports (depth D)` when collapsed).
-- Takeaway (`g.frame-takeaway`) only when collapsed or `no-folders`/`no-groups`:
+- Takeaway (`g.frame-takeaway`): always present. Under the threshold: `N nodes, M lines.` (`, K unresolved` before the full stop when K > 0), integers only. When collapsed or `no-folders`/`no-groups`:
   - collapsed: `F nodes shown as T: M merged into B boxes; numbers on lines count U.` with U = `import statements`, `call sites`, `relations`; with `overThreshold` the sentence `Over 60 boxes: use collapseDepth or transform_graph focus.` (imports) or `Over 60 boxes.` (calls, types) comes FIRST, followed by a space and the sentence above. In a narrow picture the frame (3 lines, draw spec) may cut the end of the takeaway with an ellipsis; the advice is never the part that goes.
   - `N nodes, not collapsed: no folders.` / `... no groups.`
 - Type-only edges (`attrs.typeOnly: true`, imports only) have class `draw_style_dotted` and dash `1 5` (ELK) or `1,5` (Graphviz). An unresolved type-only edge keeps the unresolved dash and colour. A type-only edge is never highlighted.

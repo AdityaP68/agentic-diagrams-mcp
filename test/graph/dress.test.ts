@@ -34,9 +34,9 @@ describe('dress', () => {
     ],
   );
 
-  it('gives a plain title, no labels and no takeaway to a small picture', () => {
+  it('gives a plain title, no labels and a counts-only takeaway to a small picture', () => {
     const out = dress(g, { tool: 'imports', rootName: 'proj', info, cycles: 0 });
-    expect(out.draw).toEqual({ title: 'Imports: proj' });
+    expect(out.draw).toEqual({ title: 'Imports: proj', takeaway: '2 nodes, 2 lines.' });
     expect(out.edges.every((e) => e.label === undefined)).toBe(true);
   });
 

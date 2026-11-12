@@ -645,11 +645,15 @@ export function expectWholePicture(
   expect(drawnNodeCount(svg)).toBe(d.nodes.length);
   for (const l of edgeLabels(svg)) expect(l).toBe('');
   expect(titleOf(svg)).toBe(titleTemplate(o.tool, o.root));
-  expect(takeawayOf(svg)).toBe(
-    o.why === 'under-threshold'
-      ? undefined
-      : `${d.nodes.length} nodes, not collapsed: ${o.why === 'no-folders' ? 'no folders' : 'no groups'}.`,
-  );
+  if (o.why === 'under-threshold')
+    // a small picture says what it shows: counts of the drawn nodes and lines, and unresolved lines when there are any
+    expect(takeawayOf(svg)).toMatch(
+      new RegExp(`^${d.nodes.length} nodes, ${d.edges.length} lines(, [0-9]+ unresolved)?\\.$`),
+    );
+  else
+    expect(takeawayOf(svg)).toBe(
+      `${d.nodes.length} nodes, not collapsed: ${o.why === 'no-folders' ? 'no folders' : 'no groups'}.`,
+    );
   expect(rd.summary).toBe(summaryTemplate(rd));
   expect(notesOf(svg)).toBe(notesTemplate(render, rd));
   return rd;

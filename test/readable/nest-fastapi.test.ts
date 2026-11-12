@@ -69,10 +69,11 @@ describe('nest shape (spec test 5)', () => {
     expect(c.from.nodes).toBe(Object.keys(nestShapeFiles()).length);
     expect(c.kept).toBe(0); // no externals and nothing unresolved: every file is merged
     expect(c.merged).toBe(c.from.nodes);
-    // 4 folder levels: 72 folders at depth 4 (over 60), 24 at depth 3
-    expect(c.depth).toBe(3);
-    expect(c.to.nodes).toBe(24);
-    expect(titleOf(p.svg)).toBe('Imports (depth 3): nest-shape');
+    // 4 folder levels: 72 folders at depth 4 (over 60), 24 at depth 3 (still over the line limit), fewer at depth 2
+    expect(c.depth).toBe(2);
+    expect(c.to.nodes).toBe(6);
+    expect(c.to.edges).toBeLessThanOrEqual(40);
+    expect(titleOf(p.svg)).toBe('Imports (depth 2): nest-shape');
     // the IR has external nodes for nothing: from.weight is the sum of the IR's edge counts
     expect(p.ir.nodes.every((n: any) => n.kind !== 'package')).toBe(true);
     expect(c.from.weight).toBe(

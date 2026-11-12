@@ -8,6 +8,11 @@ import { addWeights, collapse, edgeWeight, isPreserved } from './transform.ts';
 
 /** A picture with more nodes than this is collapsed (owner decision O3; a constant on purpose, see the plan, D2). */
 export const READABLE_NODES = 60;
+/**
+ * A collapse is also kept shallower while it still draws more lines than this (a picture with 24 boxes and 100 lines is
+ * as unreadable as the original); when no depth meets both limits the old rule applies (deepest depth within the boxes).
+ */
+export const READABLE_EDGES = 40;
 /** The deepest depth ever tried; also the cap of the attempts per render. */
 export const MAX_ATTEMPT_DEPTH = 32;
 /** Group chains are followed this far (the same walk as `collapse`). */
@@ -182,12 +187,19 @@ export function readableCollapse(
       info: { threshold: o.threshold, notCollapsed: o.by === 'path' ? 'no-folders' : 'no-groups' },
     };
   let last: { graph: Graph; internalWeight: number } | undefined;
+  let nodeFit: { depth: number; r: { graph: Graph; internalWeight: number } } | undefined;
   let depth = max;
   for (; depth >= 1; depth--) {
     last = collapseCounted(g, o.by, depth, o.deadline, o.budget);
-    if (last.graph.nodes.length <= o.threshold) break;
+    if (last.graph.nodes.length > o.threshold) continue;
+    nodeFit ??= { depth, r: last };
+    if (last.graph.edges.length <= READABLE_EDGES) break;
   }
-  if (depth < 1) depth = 1; // none fits: the last attempt (depth 1) stays
+  if (depth < 1) {
+    // no depth meets both limits: the deepest within the box limit, else depth 1 (the last attempt) stays
+    depth = nodeFit ? nodeFit.depth : 1;
+    last = nodeFit ? nodeFit.r : last;
+  }
   const chosen = last!;
   const collapsed = describeCollapse(g, chosen.graph, {
     by: o.by,

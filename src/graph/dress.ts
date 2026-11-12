@@ -3,7 +3,7 @@
 // graph (edge attrs.count, attrs.typeOnly, edge.unresolved, node attrs.collapsed) and builds every text from a fixed
 // template filled with integers and the analyzed folder's name. The input graph is never changed; the saved IR is
 // written before this runs.
-import type { Graph, GraphEdge } from '../ir/schema.ts';
+import type { Graph, GraphEdge, GraphNode } from '../ir/schema.ts';
 import { cleanLabel } from '../render/labels.ts';
 import { edgeWeight } from './transform.ts';
 import type { ReadableInfo } from './readable.ts';
@@ -56,6 +56,43 @@ export function readableSummary(
 /** Edge of a drawn graph that stands for type-only imports. */
 export const isTypeOnly = (e: GraphEdge): boolean => e.attrs.typeOnly === true;
 
+const FILES = (n: number): string => `${n} ${n === 1 ? 'file' : 'files'}`;
+const folderSegments = (n: GraphNode): string[] => n.id.replace(/\/$/, '').split('/');
+const tail = (segs: string[], k: number): string => segs.slice(-k).join('/');
+
+/**
+ * Collapsed boxes: boxes that share a label get the tail of their folder path (as many segments as it takes to tell
+ * them apart), and every box says how many files it holds. Counts and path segments only.
+ */
+function labelBoxes(nodes: GraphNode[], by: 'path' | 'group'): GraphNode[] {
+  const boxes = nodes.filter((n) => n.attrs.collapsed === true);
+  const byLabel = new Map<string, GraphNode[]>();
+  for (const n of boxes) {
+    const key = n.label ?? n.id;
+    byLabel.set(key, [...(byLabel.get(key) ?? []), n]);
+  }
+  const relabel = new Map<string, string>();
+  if (by === 'path') {
+    for (const same of byLabel.values()) {
+      if (same.length < 2) continue;
+      const segs = same.map(folderSegments);
+      const longest = Math.max(...segs.map((x) => x.length));
+      let k = 2;
+      while (k < longest && new Set(segs.map((x) => tail(x, k))).size < same.length) k++;
+      same.forEach((n, i) => relabel.set(n.id, tail(segs[i]!, k)));
+    }
+  }
+  return nodes.map((n) => {
+    if (n.attrs.collapsed !== true) return n;
+    const files = typeof n.attrs.files === 'number' ? n.attrs.files : undefined;
+    return {
+      ...n,
+      label: relabel.get(n.id) ?? n.label,
+      ...(files !== undefined ? { draw: { ...n.draw, subtitle: FILES(files) } } : {}),
+    };
+  });
+}
+
 export function dress(g: Graph, f: DressFacts): Graph {
   const c = f.info.collapsed;
   const root = rootLabel(f.rootName);
@@ -72,6 +109,11 @@ export function dress(g: Graph, f: DressFacts): Graph {
     takeaway = `${over}${c.from.nodes} nodes shown as ${c.to.nodes}: ${c.merged} merged into ${c.boxes} boxes; numbers on lines count ${UNIT[f.tool]}.`;
   } else if (f.info.notCollapsed === 'no-folders' || f.info.notCollapsed === 'no-groups') {
     takeaway = `${g.nodes.length} nodes, not collapsed: ${f.info.notCollapsed === 'no-folders' ? 'no folders' : 'no groups'}.`;
+  } else {
+    // a small picture says what it shows: counts only (integers), no file text
+    const lines = g.edges.length;
+    const open = g.edges.filter((e) => e.unresolved === true).length;
+    takeaway = `${g.nodes.length} nodes, ${lines} lines${open > 0 ? `, ${open} unresolved` : ''}.`;
   }
   const notes: { text: string }[] = [];
   if (f.cycles > 0) notes.push({ text: `Highlighted: ${f.cycles} cycles.` });
@@ -90,6 +132,7 @@ export function dress(g: Graph, f: DressFacts): Graph {
   });
   return {
     ...g,
+    nodes: c ? labelBoxes(g.nodes, c.by) : g.nodes,
     edges,
     draw: {
       ...g.draw,
