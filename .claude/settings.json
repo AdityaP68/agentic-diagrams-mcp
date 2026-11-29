@@ -11,7 +11,13 @@
       "Bash(git log*)",
       "Bash(git add*)",
       "Bash(git commit*)",
-      "Bash(git tag*)"
+      "Bash(git tag*)",
+      "Bash(git switch -c *)",
+      "Bash(git switch --detach *)",
+      "Bash(git branch --list*)",
+      "Bash(git rev-parse *)",
+      "Bash(git show *)",
+      "Bash(uptime)"
     ],
     "deny": [
       "Bash(curl*)",
