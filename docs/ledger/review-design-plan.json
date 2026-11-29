@@ -1,6 +1,38 @@
 [
-  { "task_id": "review-design-research", "milestone": "product-review", "title": "Product review P4: design moodboard (links plus our notes)", "estimate_fresh_tokens": 100000, "baseline_est_fresh_tokens": 100000, "baseline_method": "plan-time", "model_mix": "sonnet" },
-  { "task_id": "review-design-mocks", "milestone": "product-review", "title": "Product review P4: direction mocks (board, studio, blueprint) and critique panel", "estimate_fresh_tokens": 180000, "baseline_est_fresh_tokens": 180000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-authored-design", "milestone": "product-review", "title": "Product review P4: authored kinds, audience profiles, spec and content rules design (plan only)", "estimate_fresh_tokens": 130000, "baseline_est_fresh_tokens": 130000, "baseline_method": "plan-time", "model_mix": "opus" },
-  { "task_id": "review-usability", "milestone": "product-review", "title": "Product review P4: output usability (embedding, editing, accessibility, CI)", "estimate_fresh_tokens": 50000, "baseline_est_fresh_tokens": 50000, "baseline_method": "plan-time", "model_mix": "sonnet" }
+  {
+    "task_id": "review-design-research",
+    "milestone": "product-review",
+    "title": "Product review P4: design moodboard (links plus our notes)",
+    "estimate_fresh_tokens": 100000,
+    "baseline_est_fresh_tokens": 100000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  },
+  {
+    "task_id": "review-design-mocks",
+    "milestone": "product-review",
+    "title": "Product review P4: direction mocks (board, studio, blueprint) and critique panel",
+    "estimate_fresh_tokens": 180000,
+    "baseline_est_fresh_tokens": 180000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-authored-design",
+    "milestone": "product-review",
+    "title": "Product review P4: authored kinds, audience profiles, spec and content rules design (plan only)",
+    "estimate_fresh_tokens": 130000,
+    "baseline_est_fresh_tokens": 130000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus"
+  },
+  {
+    "task_id": "review-usability",
+    "milestone": "product-review",
+    "title": "Product review P4: output usability (embedding, editing, accessibility, CI)",
+    "estimate_fresh_tokens": 50000,
+    "baseline_est_fresh_tokens": 50000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet"
+  }
 ]

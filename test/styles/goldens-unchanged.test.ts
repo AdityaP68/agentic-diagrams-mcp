@@ -66,12 +66,14 @@ describe('existing goldens are untouched', () => {
       ctx.skip();
       return;
     }
-    const now = JSON.parse(readFileSync(join(repo, 'test/golden/style-parity.json'), 'utf8')) as Record<
-      string,
-      string
-    >;
+    const now = JSON.parse(
+      readFileSync(join(repo, 'test/golden/style-parity.json'), 'utf8'),
+    ) as Record<string, string>;
     const may = (k: string) => k.startsWith('draw|') || k === 'heatmap|-|classic|dark';
-    expect(Object.keys(before).filter((k) => !(k in now)), 'no entry is removed').toEqual([]);
+    expect(
+      Object.keys(before).filter((k) => !(k in now)),
+      'no entry is removed',
+    ).toEqual([]);
     const changed = Object.keys(before).filter((k) => now[k] !== before[k]);
     expect(
       changed.filter((k) => !may(k)),
@@ -90,10 +92,9 @@ describe('existing goldens are untouched', () => {
       ctx.skip();
       return;
     }
-    const now = JSON.parse(readFileSync(join(repo, 'test/golden/style-spec-hashes.json'), 'utf8')) as Record<
-      string,
-      unknown
-    >;
+    const now = JSON.parse(
+      readFileSync(join(repo, 'test/golden/style-spec-hashes.json'), 'utf8'),
+    ) as Record<string, unknown>;
     for (const k of Object.keys(before)) expect(now[k], `entry ${k}`).toEqual(before[k]);
     expect(Object.keys(now).filter((k) => !(k in before))).toEqual(['2']);
   });

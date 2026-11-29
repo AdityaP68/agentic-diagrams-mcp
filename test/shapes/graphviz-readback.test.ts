@@ -383,7 +383,10 @@ describe('groups without nodes (Graphviz writes an empty cluster with no box)', 
   const titles = (g: string) => [...g.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
 
   it('one empty group next to a drawn pair renders with engine graphviz', async () => {
-    const d = await drawStyled('classic', emptyGroupPicture(), { engine: 'graphviz', theme: 'light' });
+    const d = await drawStyled('classic', emptyGroupPicture(), {
+      engine: 'graphviz',
+      theme: 'light',
+    });
     expect(d.result.engine).toBe('graphviz');
     expect(nodeGroups(d.svg).length).toBe(2);
   }, 60_000);

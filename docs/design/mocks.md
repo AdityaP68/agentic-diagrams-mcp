@@ -13,17 +13,18 @@ Every PNG was opened at least once. Board pictures 01, 02, 03, 07 were first ope
 
 ## BOARD (owner favourite)
 
-| # | picture | self-critique |
-|---|---------|---------------|
-| 01 | import graph, src/render | Roles, red path 1 to 4 and dashed lazy import read clearly, but 33 thin grey lines still make a staircase hairball; needs a real router and fewer long runs. Weakest board picture. |
-| 02 | class diagram with members | Fields, types, optionality, caps and refs all readable; unresolved fields in red tie to the product idea. Spacing uneven, Provenance floats alone. |
-| 03 | architecture, trust zones | Left-to-right flow, numbered red path, dashed data through the sandbox, shapes by kind. Wide 2.7:1 strip with empty lower left; the return line 7 runs close to the zone label. |
-| 04 | sequence, 11 steps plus opt | Clear, numbered, three line styles. Message labels sit above the line only; badge crowds the arrow start; opt frame is plain. |
-| 05 | bar chart with 85 target | Direct labels inside bars, our bar the only red, gap arrow. Good. Bars are pastel blue so rivals look like "ours" at a glance unless the label is read. |
-| 06 | SWOT | Readable but flat: four equal cards, empty lower third in each (could shrink). The single accent is only a bar by the takeaway. |
-| 07 | Order platform container view | Matches the Excalidraw rival in content, with title, legend, red steps 1 to 7, shapes (cylinder, cloud, hub bar), zones left to right. Cleaner than ours today and comparable to the rival; label boxes sit on zone borders in two places. |
+| #   | picture                       | self-critique                                                                                                                                                                                                                              |
+| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 01  | import graph, src/render      | Roles, red path 1 to 4 and dashed lazy import read clearly, but 33 thin grey lines still make a staircase hairball; needs a real router and fewer long runs. Weakest board picture.                                                        |
+| 02  | class diagram with members    | Fields, types, optionality, caps and refs all readable; unresolved fields in red tie to the product idea. Spacing uneven, Provenance floats alone.                                                                                         |
+| 03  | architecture, trust zones     | Left-to-right flow, numbered red path, dashed data through the sandbox, shapes by kind. Wide 2.7:1 strip with empty lower left; the return line 7 runs close to the zone label.                                                            |
+| 04  | sequence, 11 steps plus opt   | Clear, numbered, three line styles. Message labels sit above the line only; badge crowds the arrow start; opt frame is plain.                                                                                                              |
+| 05  | bar chart with 85 target      | Direct labels inside bars, our bar the only red, gap arrow. Good. Bars are pastel blue so rivals look like "ours" at a glance unless the label is read.                                                                                    |
+| 06  | SWOT                          | Readable but flat: four equal cards, empty lower third in each (could shrink). The single accent is only a bar by the takeaway.                                                                                                            |
+| 07  | Order platform container view | Matches the Excalidraw rival in content, with title, legend, red steps 1 to 7, shapes (cylinder, cloud, hub bar), zones left to right. Cleaner than ours today and comparable to the rival; label boxes sit on zone borders in two places. |
 
 Tokens used (board):
+
 - Fonts: DejaVu Sans only (no mono). Title 28, body 16, tech line 15 (`small+1`), edge labels and legend 14 to 16, class members 15, zone labels 15, badge number 14.
 - Colour: ink `#1e1e1e`, muted `#495057`, soft `#868e96`, bg `#ffffff`. Role fills: client yellow `#ffec99`, gateway orange `#ffd8a8`, service blue `#a5d8ff`, broker green `#b2f2bb`, workflow violet `#d0bfff`, store and external grey `#e9ecef`. Outline `#1e1e1e`. One accent red `#e03131` (highlighted path, step badges, unresolved fields, target line, our bar).
 - Stroke: outlines 2, edges 2 (accent 2.75, secondary 1.8), zone 2 dashed `10 8` stroke `#868e96`, no fill, label top left. Async dash `6.4 4.8`, reply dotted.
@@ -32,16 +33,17 @@ Tokens used (board):
 
 ## STUDIO
 
-| # | picture | self-critique |
-|---|---------|---------------|
-| 01 | import graph | Calm, warm, thick brown lines; same hairball problem as board but quieter. Role tints are too close to each other (cream, peach, stone), roles blur. |
-| 02 | class diagram | Best of the studio set: cream headers, white bodies, soft shadow, orange only for unresolved fields. Edge colour is a single brown, so refs and ownership differ only by glyph. |
-| 03 | architecture | Warm zones, thick orange path with filled arrowheads, pleasant. Fills are so subtle that kinds rely on shape; zone tint almost equals page tint. |
-| 04 | sequence | Strong, thick edges and filled heads; opt frame is a tinted card. Same label placement issue as board. |
-| 05 | bar chart | Neutral sand bars, one orange bar: the strongest "one accent" example in the whole set. |
-| 06 | SWOT | Cards with a coloured spine and shadow look finished; the orange spine on Weaknesses competes with the accent meaning. |
+| #   | picture       | self-critique                                                                                                                                                                   |
+| --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | import graph  | Calm, warm, thick brown lines; same hairball problem as board but quieter. Role tints are too close to each other (cream, peach, stone), roles blur.                            |
+| 02  | class diagram | Best of the studio set: cream headers, white bodies, soft shadow, orange only for unresolved fields. Edge colour is a single brown, so refs and ownership differ only by glyph. |
+| 03  | architecture  | Warm zones, thick orange path with filled arrowheads, pleasant. Fills are so subtle that kinds rely on shape; zone tint almost equals page tint.                                |
+| 04  | sequence      | Strong, thick edges and filled heads; opt frame is a tinted card. Same label placement issue as board.                                                                          |
+| 05  | bar chart     | Neutral sand bars, one orange bar: the strongest "one accent" example in the whole set.                                                                                         |
+| 06  | SWOT          | Cards with a coloured spine and shadow look finished; the orange spine on Weaknesses competes with the accent meaning.                                                          |
 
 Tokens used (studio):
+
 - Fonts: DejaVu Sans; title 28 (faux semibold), body 16, small 14, members 15, zone labels 15 (faux semibold).
 - Colour: bg `#f5f0e8`, ink `#2b2620`, muted `#6b6257`, soft `#9a9084`; surface `#fffdf9`; role surfaces client `#f6ead3`, gateway `#f4e0cc`, broker `#e5eedf`, workflow `#ebe4f1`, store `#ece6dc`, external `#efebe4`; strokes `#8c8070`, `#a38b66`, `#7d9275`, `#8d7aa3`; zone fill `#efe8dc`, stroke `#c9bfb0`; accent terracotta `#d9480f` (text variant `#b53a08`).
 - Stroke: nodes 1.5, edges 3 (accent 3.5), zones 1.5 solid. Radius 10 (zones 16), edge corner radius 14, arrowhead filled triangle.
@@ -49,16 +51,17 @@ Tokens used (studio):
 
 ## BLUEPRINT
 
-| # | picture | self-critique |
-|---|---------|---------------|
-| 01 | import graph | Mono file names and the neon path read well on navy; thin lines suit the many edges, so the hairball is the least bad here. Role distinction is lost (all outlines blue). |
-| 02 | class diagram | Most convincing blueprint: mono members, thin outlines, neon only on unresolved fields. Header and body share a fill, so the split relies on one line. |
-| 03 | architecture | Technical and crisp, neon numbered path stands out. Grid and dashed zones add noise at 1.25 px lines; box text is small. |
-| 04 | sequence | Good contrast; dotted lifelines and thin lines feel precise. Reply arrows in dim blue vs neon steps need a legend glyph. |
-| 05 | bar chart | Neon bar and target line pop; grid behind the bars competes with the 25 percent gridlines. |
-| 06 | SWOT | Weakest blueprint picture: it is text in four dark boxes with no technical character, lower thirds empty. |
+| #   | picture       | self-critique                                                                                                                                                             |
+| --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | import graph  | Mono file names and the neon path read well on navy; thin lines suit the many edges, so the hairball is the least bad here. Role distinction is lost (all outlines blue). |
+| 02  | class diagram | Most convincing blueprint: mono members, thin outlines, neon only on unresolved fields. Header and body share a fill, so the split relies on one line.                    |
+| 03  | architecture  | Technical and crisp, neon numbered path stands out. Grid and dashed zones add noise at 1.25 px lines; box text is small.                                                  |
+| 04  | sequence      | Good contrast; dotted lifelines and thin lines feel precise. Reply arrows in dim blue vs neon steps need a legend glyph.                                                  |
+| 05  | bar chart     | Neon bar and target line pop; grid behind the bars competes with the 25 percent gridlines.                                                                                |
+| 06  | SWOT          | Weakest blueprint picture: it is text in four dark boxes with no technical character, lower thirds empty.                                                                 |
 
 Tokens used (blueprint):
+
 - Fonts: DejaVu Sans Mono for node labels, class members, module names, code-derived text (`th.monoAll`); DejaVu Sans for title (26), edge labels and legend (13); body 15, members 14.
 - Colour: bg `#0b1b33` with 40 px grid `#16335a` at 0.8 px, ink `#d6e4f5`, muted `#8fa8c8`, soft `#5f7ba0`; surfaces `#102746` (store `#0d2038`), outline `#6ea8e8`, zone stroke `#3f628f`; one neon accent `#2ee6a6` (path, badges, target, our bar, unresolved fields; on-accent text `#04210f`).
 - Stroke: nodes 1.25, edges 1.25 (accent 2), zones 1 dashed `3 5`. Radius 3, arrowhead filled small triangle, no shadow. Role differences are shape only (colour carries no role).

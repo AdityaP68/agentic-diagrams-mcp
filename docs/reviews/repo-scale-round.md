@@ -10,11 +10,11 @@
 
 5 repositories (nest 2,755 files, fastapi 3,239, flask 236, spring-petclinic-microservices 200, pagila 19 files, 71 tables), one task text, the same 5 questions each (25), keys computed from reference-tool output before any picture existed (a helper; the main thread re-checked three keys against the source (nest's `common` has no import of another package, fastapi's `params` and `openapi` imports, nest's package counts)). Three conditions, one picture per repo each: **ours** (diagram-mcp through the review driver, up to 6 renders), **hand** (Read, Grep, Bash only, Mermaid, D2 or Graphviz, about 45 calls), **ref** (madge-class tool defaults: dependency-cruiser, pydeps, a pom script, a foreign-key script). Makers never saw the questions. One blind judge per condition answered from the picture alone (zoom with `sips` allowed, 8 opens per picture); one grader scored all 75 answers against the key with the conditions relabelled W, X, Y (the map was applied only afterwards).
 
-| condition | in full (of 25) | wrong | "cannot tell" | nest | fastapi | flask | petclinic | pagila |
-| --------- | --------------- | ----- | ------------- | ---- | ------- | ----- | --------- | ------ |
-| hand      | **20 (80%)**    | 4     | 1             | 5    | 2       | 4     | 4         | 5      |
-| ours      | 17 (68%, 70% with the one partial) | 5 | 2     | 4    | 1       | 5     | 2         | 5      |
-| ref       | 13 (52%)        | 1     | 11            | 1    | 3       | 3     | 2         | 4      |
+| condition | in full (of 25)                    | wrong | "cannot tell" | nest | fastapi | flask | petclinic | pagila |
+| --------- | ---------------------------------- | ----- | ------------- | ---- | ------- | ----- | --------- | ------ |
+| hand      | **20 (80%)**                       | 4     | 1             | 5    | 2       | 4     | 4         | 5      |
+| ours      | 17 (68%, 70% with the one partial) | 5     | 2             | 4    | 1       | 5     | 2         | 5      |
+| ref       | 13 (52%)                           | 1     | 11            | 1    | 3       | 3     | 2         | 4      |
 
 Tough grading calls (listed by the grader) move each score by at most about 2 points (for example a lenient reading of one list question as partial); the order does not change.
 

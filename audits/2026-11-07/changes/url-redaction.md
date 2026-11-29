@@ -34,4 +34,5 @@ Redact at the single function every id and label passes through, and prove it wi
 - Tradeoff recorded: a secret that is short, lowercase and contains no digit mix, in a path segment, is not recognised; only the structure rules above can catch it.
 
 ## Merge review (Opus, whole branch)
+
 - L1 (fixed): OpenAPI refs starting with `#` skipped `redactUrl`, so `#/components/schemas/X?token=SECRET` reached the label and id. All refs now go through `redactUrl` (plain pointers are unchanged); regression test in `url-redaction.e2e.test.ts`.

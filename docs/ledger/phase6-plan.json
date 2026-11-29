@@ -1,65 +1,65 @@
 [
- {
-  "task_id": "phase6-truth-pass",
-  "milestone": "phase6",
-  "title": "Phase 6: text-only truth pass (README, catalog counts, brief)",
-  "estimate_fresh_tokens": 40000,
-  "baseline_est_fresh_tokens": 40000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "limits-narrow-only",
-  "milestone": "phase6",
-  "title": "Phase 6 m1: found config can only lower limits, with floors and a warning",
-  "estimate_fresh_tokens": 40000,
-  "baseline_est_fresh_tokens": 40000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "git-text-opt-in",
-  "milestone": "phase6",
-  "title": "Phase 6 m2: commit subjects off by default, notice when on",
-  "estimate_fresh_tokens": 40000,
-  "baseline_est_fresh_tokens": 40000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "cut-report",
-  "milestone": "phase6",
-  "title": "Phase 6 m3: label cut counter in render_graph stats, tool-definition budget test",
-  "estimate_fresh_tokens": 50000,
-  "baseline_est_fresh_tokens": 50000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "secret-name-files-only",
-  "milestone": "phase6",
-  "title": "Phase 6 m4: secret name check applies to files, not folders",
-  "estimate_fresh_tokens": 40000,
-  "baseline_est_fresh_tokens": 40000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "loss-is-unresolved",
-  "milestone": "phase6",
-  "title": "Phase 6 m5: silent analyzer losses become unresolved with reason codes",
-  "estimate_fresh_tokens": 90000,
-  "baseline_est_fresh_tokens": 90000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- },
- {
-  "task_id": "python-package-root",
-  "milestone": "phase6",
-  "title": "Phase 6 m6: python package root and own-package imports",
-  "estimate_fresh_tokens": 90000,
-  "baseline_est_fresh_tokens": 90000,
-  "baseline_method": "plan-time",
-  "model_mix": "sonnet+opus"
- }
+  {
+    "task_id": "phase6-truth-pass",
+    "milestone": "phase6",
+    "title": "Phase 6: text-only truth pass (README, catalog counts, brief)",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": 40000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "limits-narrow-only",
+    "milestone": "phase6",
+    "title": "Phase 6 m1: found config can only lower limits, with floors and a warning",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": 40000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "git-text-opt-in",
+    "milestone": "phase6",
+    "title": "Phase 6 m2: commit subjects off by default, notice when on",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": 40000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "cut-report",
+    "milestone": "phase6",
+    "title": "Phase 6 m3: label cut counter in render_graph stats, tool-definition budget test",
+    "estimate_fresh_tokens": 50000,
+    "baseline_est_fresh_tokens": 50000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "secret-name-files-only",
+    "milestone": "phase6",
+    "title": "Phase 6 m4: secret name check applies to files, not folders",
+    "estimate_fresh_tokens": 40000,
+    "baseline_est_fresh_tokens": 40000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "loss-is-unresolved",
+    "milestone": "phase6",
+    "title": "Phase 6 m5: silent analyzer losses become unresolved with reason codes",
+    "estimate_fresh_tokens": 90000,
+    "baseline_est_fresh_tokens": 90000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  },
+  {
+    "task_id": "python-package-root",
+    "milestone": "phase6",
+    "title": "Phase 6 m6: python package root and own-package imports",
+    "estimate_fresh_tokens": 90000,
+    "baseline_est_fresh_tokens": 90000,
+    "baseline_method": "plan-time",
+    "model_mix": "sonnet+opus"
+  }
 ]

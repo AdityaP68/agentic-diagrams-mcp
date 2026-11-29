@@ -1,8 +1,56 @@
 [
-  { "task_id": "review-tools-setup", "milestone": "product-review", "title": "Product review: reference tools installed outside the repo, corpus cloned at pinned commits", "estimate_fresh_tokens": 30000, "baseline_est_fresh_tokens": 30000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-analyzer-truth", "milestone": "product-review", "title": "Product review: analyzer truth against reference tools and hand-checked samples", "estimate_fresh_tokens": 340000, "baseline_est_fresh_tokens": 340000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-scale", "milestone": "product-review", "title": "Product review: scale and performance", "estimate_fresh_tokens": 50000, "baseline_est_fresh_tokens": 50000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-anatomy-cards", "milestone": "product-review", "title": "Product review: anatomy cards for the 13 first-wave authored kinds", "estimate_fresh_tokens": 100000, "baseline_est_fresh_tokens": 100000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-comprehension", "milestone": "product-review", "title": "Product review: first comprehension run on today's pictures", "estimate_fresh_tokens": 60000, "baseline_est_fresh_tokens": 60000, "baseline_method": "plan-time", "model_mix": "opus+sonnet" },
-  { "task_id": "review-agent-cost", "milestone": "product-review", "title": "Product review: agent workflow, reliability and cost (owner runs, session analysis)", "estimate_fresh_tokens": 60000, "baseline_est_fresh_tokens": 60000, "baseline_method": "plan-time", "model_mix": "opus" }
+  {
+    "task_id": "review-tools-setup",
+    "milestone": "product-review",
+    "title": "Product review: reference tools installed outside the repo, corpus cloned at pinned commits",
+    "estimate_fresh_tokens": 30000,
+    "baseline_est_fresh_tokens": 30000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-analyzer-truth",
+    "milestone": "product-review",
+    "title": "Product review: analyzer truth against reference tools and hand-checked samples",
+    "estimate_fresh_tokens": 340000,
+    "baseline_est_fresh_tokens": 340000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-scale",
+    "milestone": "product-review",
+    "title": "Product review: scale and performance",
+    "estimate_fresh_tokens": 50000,
+    "baseline_est_fresh_tokens": 50000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-anatomy-cards",
+    "milestone": "product-review",
+    "title": "Product review: anatomy cards for the 13 first-wave authored kinds",
+    "estimate_fresh_tokens": 100000,
+    "baseline_est_fresh_tokens": 100000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-comprehension",
+    "milestone": "product-review",
+    "title": "Product review: first comprehension run on today's pictures",
+    "estimate_fresh_tokens": 60000,
+    "baseline_est_fresh_tokens": 60000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus+sonnet"
+  },
+  {
+    "task_id": "review-agent-cost",
+    "milestone": "product-review",
+    "title": "Product review: agent workflow, reliability and cost (owner runs, session analysis)",
+    "estimate_fresh_tokens": 60000,
+    "baseline_est_fresh_tokens": 60000,
+    "baseline_method": "plan-time",
+    "model_mix": "opus"
+  }
 ]
