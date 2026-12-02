@@ -103,6 +103,10 @@ transitions: unlabelled arrows; no start point; Cancelled and Refunded missing
 
 Wrong: states are verbs and a method name (internal and not for partners); no start point or final marks; unlabelled transitions; the timeout and who triggers each change are missing.
 
+## Implementation
+
+Drawn by `render_diagram` kind `lifecycle` (spec `docs/knowledge/spec/lifecycle.md`, syntax note `docs/knowledge/syntax/lifecycle.md`). The live checks are the codes above, except `lifecycle-initial-per-region` and `lifecycle-transition-event`, which the schema enforces; `lifecycle-guard-overlap` and `lifecycle-density` are added.
+
 ## What today's renderer cannot draw
 
 - Initial dot and final bullseye (drawn as plain boxes).

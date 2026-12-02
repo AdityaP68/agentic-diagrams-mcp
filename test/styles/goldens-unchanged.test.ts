@@ -35,6 +35,11 @@ const ADDED_NAMES = new Set([
   'test/golden/member-rows-sheet.graphviz.classic-light.svg',
   'test/golden/schema.shop.rows.svg',
   'test/golden/infra.compose-ports.rows.svg',
+  // lifecycle kind (docs/plans/lifecycle-kind.md): exactly these new goldens, by name
+  'test/golden/lifecycle.order.light.svg',
+  'test/golden/lifecycle.order.dark.svg',
+  'test/golden/lifecycle.order.engineer.light.svg',
+  'test/golden/lifecycle.order.ir.json',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

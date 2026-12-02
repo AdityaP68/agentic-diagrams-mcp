@@ -11,8 +11,9 @@ import { repo } from '../helpers/styles.ts';
 // `npm run tools:cost` on tag readable-code-graphs (the code before the style registry: it added the `detail` input
 // to three tools, 8,835 on draw-block): 18 tools, 8,971 tokens. Shapes and ends then lengthened the render_graph
 // description (node shape, role, tone; edge head, tail), deliberately: 8,982. Member rows then named the compartments
-// and end labels there, deliberately: 8,988.
-const TOKENS_BEFORE = 8988;
+// and end labels there, deliberately: 8,988. The lifecycle kind then added one word to the render_diagram kind list,
+// deliberately: 8,994.
+const TOKENS_BEFORE = 8994;
 const TOOLS_BEFORE = 18;
 const TOKEN_CAP = 9400;
 

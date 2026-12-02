@@ -25,3 +25,5 @@
 - 2026-11-11T12:13:11.595Z shapes-and-ends review: fixed fill slots for every analyzer kind (calls method and constructor, types enum and abstract, infra, bpmn, git, schema, openapi) so no analyzer's kinds share a slot; readable goldens and draw parity entries re-blessed
 - 2026-11-12T22:01:30.935Z readable collapse also limits lines to 40; small pictures get a counts takeaway; collapsed boxes get path-tail labels and file-count subtitles
 - 2026-11-29T08:01:23.234Z member rows: new sheet, schema and compose pictures; Java type tree gets rows, stereotypes and UML ends; schema and TypeScript types IR gain cardinality attrs
+- 2026-12-02T14:06:54.801Z lifecycle kind: the order lifecycle pictures (light, dark, engineer light) and its lowered IR
+- 2026-12-02T17:04:50.182Z lifecycle kind: timeout edge kind and one merged label bracket in the order lifecycle pictures

@@ -2,6 +2,8 @@
 // parameters, or a Mermaid-exportable spec. Never draws and never writes.
 import type { Config } from '../config.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
+import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
+import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { buildStructure } from '../ds/build/index.ts';
 import { ModelError } from '../ds/common.ts';
 import {
@@ -26,6 +28,9 @@ export const AUTHORING_KINDS: readonly string[] = [
   ...TRACE_KINDS,
   ...MERMAID_TYPES.map((t) => `mermaid:${t}`),
 ];
+
+/** validate_diagram lists at most this many check items; `total` and `counts` still count every finding. */
+const VALIDATE_ITEMS = 100;
 
 export type Verdict = Record<string, unknown> & { valid: boolean };
 
@@ -71,6 +76,11 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
   if ((KIND_IDS as readonly string[]).includes(kind)) {
     const v = validateCustomDiagram(kind, source);
     if (!v.valid) throw invalidSpec(kind, v.issues);
+    if (kind === LIFECYCLE_ID) {
+      const spec = v.spec as LifecycleSpec;
+      const checks = lifecycleChecks(spec, VALIDATE_ITEMS, config.limits.timeoutMs);
+      return { valid: checks.counts.error === 0, kind, stats: lifecycleStats(spec), checks };
+    }
     return { valid: true, kind };
   }
   try {

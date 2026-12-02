@@ -1,0 +1,34 @@
+# Syntax note: `lifecycle`
+
+Tool: `render_diagram` with `kind: "lifecycle"` (and `validate_diagram`). A state machine or object lifecycle: which statuses an object has, which are final, and what moves it from one to the next. Drawn by the graph pipeline (top to bottom, start dot, rounded states, diamond choices, bullseye finals), with live checks in the result. For the messages of one run use `sequence`; for who does the work use `bpmn`.
+
+```json
+{
+  "title": "Order statuses",
+  "subject": "order",
+  "initial": "pending",
+  "states": [
+    { "id": "pending", "label": "Pending" },
+    { "id": "paid", "label": "Paid" },
+    { "id": "failed", "label": "Payment failed" },
+    { "id": "delivered", "label": "Delivered", "type": "final" },
+    { "id": "cancelled", "label": "Cancelled", "type": "final" }
+  ],
+  "transitions": [
+    { "from": "pending", "to": "paid", "event": "payment captured", "by": "system" },
+    { "from": "pending", "to": "failed", "event": "payment declined", "by": "system" },
+    { "from": "failed", "to": "pending", "event": "retry with another card", "by": "shopper" },
+    { "from": "failed", "to": "cancelled", "event": "no retry", "after": "30 min", "by": "system" },
+    { "from": "paid", "to": "delivered", "event": "driver confirms", "by": "driver" }
+  ]
+}
+```
+
+- Top level: `title` (1..120), `subject` (1..60), `initial` (a state id), `states` (1..60), `transitions` (0..240); optional `takeaway` (1..160), `audience` (`engineer` default, `business`, `external`), `noFinalReason` (1..120, for a lifecycle that never ends).
+- State: `id` (`A-Z a-z 0-9 _ -`, up to 64, unique), `label` (1..60), optional `type` (`normal`, `final`, `choice`), `description` (1..160), `internalName` (1..60, shown only for `engineer`).
+- Transition: `from`, `to` (state ids), `event` (1..60; required unless `from` is a `choice` state), `guard` (1..80; required when `from` is a `choice` state), optional `action` (1..80), `by` (1..40, who triggers it), `after` (1..40, a timeout; the arrow is dashed).
+- Labels: `engineer` shows `event [guard] / action`; `business` and `external` show `event (by)`. A timeout adds `(after 30 min)`.
+- Checks run on every call and come back as `checks` (`counts`, `items`, `total`): errors are `lifecycle-reachable`, `lifecycle-no-dead-end`, `lifecycle-deterministic`; warnings are `lifecycle-guard-overlap`, `lifecycle-final-marked`, `lifecycle-trigger-stated` (business and external), `lifecycle-density`; info is `lifecycle-state-names`. Items carry a code, a fixed hint and a path such as `states[3]`, never your text. The picture is drawn even when there are errors; `validate_diagram` returns `valid: false` for them.
+- Density per audience (states / transitions, choice states not counted): business 12 / 16, engineer 20 / 30, external 10 / 14. Past that, split the diagram.
+- Name states as nouns or adjectives ("Paid"), not commands ("Pay").
+- The source `.json` saved beside the picture is the lowered Graph IR; `render_graph` on it draws the same picture.

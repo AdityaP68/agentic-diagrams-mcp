@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "@start",
+      "label": "",
+      "kind": "start",
+      "draw": {
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "pending",
+      "label": "Pending",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "paid",
+      "label": "Paid",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "failed",
+      "label": "Payment failed",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "description": "The payment was declined or timed out."
+      }
+    },
+    {
+      "id": "picking",
+      "label": "Picking",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "ready",
+      "label": "Ready",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "out",
+      "label": "Out for delivery",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded"
+      }
+    },
+    {
+      "id": "delivered",
+      "label": "Delivered",
+      "kind": "state",
+      "draw": {
+        "shape": "bullseye",
+        "badge": "final"
+      }
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "kind": "state",
+      "draw": {
+        "shape": "bullseye",
+        "badge": "final"
+      }
+    },
+    {
+      "id": "refunded",
+      "label": "Refunded",
+      "kind": "state",
+      "draw": {
+        "shape": "bullseye",
+        "badge": "final"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "@start",
+      "target": "pending",
+      "kind": "transition"
+    },
+    {
+      "source": "pending",
+      "target": "paid",
+      "kind": "transition",
+      "label": "payment captured (system)"
+    },
+    {
+      "source": "pending",
+      "target": "failed",
+      "kind": "transition",
+      "label": "payment declined or timed out (system)"
+    },
+    {
+      "source": "failed",
+      "target": "pending",
+      "kind": "transition",
+      "label": "retry with another card (shopper)"
+    },
+    {
+      "source": "failed",
+      "target": "cancelled",
+      "kind": "timeout",
+      "label": "no retry (system, after 30 min)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "paid",
+      "target": "picking",
+      "kind": "transition",
+      "label": "picking starts (store)"
+    },
+    {
+      "source": "picking",
+      "target": "ready",
+      "kind": "transition",
+      "label": "all items picked (store)"
+    },
+    {
+      "source": "ready",
+      "target": "out",
+      "kind": "transition",
+      "label": "driver collects (driver)"
+    },
+    {
+      "source": "out",
+      "target": "delivered",
+      "kind": "transition",
+      "label": "driver confirms (driver)"
+    },
+    {
+      "source": "paid",
+      "target": "cancelled",
+      "kind": "transition",
+      "label": "shopper cancels (shopper)"
+    },
+    {
+      "source": "picking",
+      "target": "cancelled",
+      "kind": "transition",
+      "label": "shopper cancels (shopper)"
+    },
+    {
+      "source": "cancelled",
+      "target": "refunded",
+      "kind": "transition",
+      "label": "refund completed (system)"
+    }
+  ],
+  "provenance": {
+    "analyzer": "lifecycle",
+    "version": "1"
+  },
+  "draw": {
+    "title": "Order statuses",
+    "takeaway": "Only Delivered, Cancelled and Refunded are final."
+  }
+}

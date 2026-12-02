@@ -152,6 +152,12 @@ export const SUPPORT: Record<string, Support> = {
     guide: 'layer-stack',
     evidence: ['test/golden/layer-stack.light.svg'],
   },
+  lifecycle: {
+    tools: ['render_diagram', 'validate_diagram'],
+    guide: 'lifecycle',
+    evidence: ['test/golden/lifecycle.order.light.svg'],
+    note: 'states, transitions and live checks (reachable, dead ends, deterministic, trigger stated); drawn through the graph pipeline',
+  },
   cycle: custom('cycle'),
   gantt: custom('gantt'),
   // Mermaid text only

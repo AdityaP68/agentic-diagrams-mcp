@@ -5,6 +5,7 @@ import type { RoleName, ShapeName, ToneName } from '../../ir/draw.ts';
 import { ROLE_NAMES } from '../../ir/draw.ts';
 import { levelFill, levelText } from '../styles/contrast.ts';
 import { defaultNodeShape } from '../styles/looks.ts';
+import type { MNode } from '../model.ts';
 import type { Tokens } from '../styles/spec.ts';
 
 /** The fixed slot of `fills.kind` of every role (slot 0 is the neutral fill). */
@@ -105,3 +106,10 @@ export const effectiveShape = (
   d: { shape?: ShapeName; role?: RoleName } | undefined,
   k: Pick<Tokens, 'shape'>,
 ): ShapeName => d?.shape ?? roleShape(d?.role) ?? defaultNodeShape(k);
+
+/** A circle with no text at all is the start dot: painted solid in the ink colour, and not a kind in the legend. */
+export const isStartDot = (
+  n: Pick<MNode, 'shape' | 'label' | 'subtitle' | 'description'>,
+): boolean =>
+  n.shape === 'circle' &&
+  [n.label, n.subtitle, n.description].every((b) => (b?.lines ?? []).every((ln) => ln === ''));

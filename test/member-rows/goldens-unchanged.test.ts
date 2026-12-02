@@ -42,6 +42,13 @@ const PINNED_AT_START: Record<string, string> = {
 };
 const ADDED_PATTERN =
   /^test\/golden\/(member-rows-sheet\.(elk\.(classic|line)-(light|dark)|graphviz\.classic-light)\.svg|schema\.shop\.rows\.svg|infra\.compose-ports\.rows\.svg)$/;
+// lifecycle kind (docs/plans/lifecycle-kind.md): exactly these new goldens, by name
+const ADDED_NAMES = new Set([
+  'test/golden/lifecycle.order.light.svg',
+  'test/golden/lifecycle.order.dark.svg',
+  'test/golden/lifecycle.order.engineer.light.svg',
+  'test/golden/lifecycle.order.ir.json',
+]);
 
 describe('existing goldens', () => {
   it(`only the planned goldens differ from ${BASE}; the four already-moved readable goldens keep their bytes`, (ctx) => {
@@ -79,7 +86,9 @@ describe('existing goldens', () => {
     const untracked = git('ls-files', '--others', '--exclude-standard', 'test/golden')
       .split('\n')
       .filter(Boolean);
-    expect([...added, ...untracked].filter((f) => !ADDED_PATTERN.test(f))).toEqual([]);
+    expect(
+      [...added, ...untracked].filter((f) => !ADDED_PATTERN.test(f) && !ADDED_NAMES.has(f)),
+    ).toEqual([]);
   });
   it('style-parity.json and style-spec-hashes.json are identical to the base (rows add no style tokens)', (ctx) => {
     if (!haveBase()) return ctx.skip();

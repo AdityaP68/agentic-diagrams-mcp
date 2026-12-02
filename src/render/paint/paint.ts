@@ -431,8 +431,10 @@ function shapeBody(
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   const r = Math.min(box.w, box.h) / 2;
+  // a circle with no text is a start dot: solid in the ink colour
+  const fill = shape === 'circle' && empty ? m.theme.text : nd.fill;
   const main = round
-    ? `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${nd.fill}" stroke="${stroke}" stroke-width="${n(width)}"${dash}/>`
+    ? `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${n(width)}"${dash}/>`
     : `<path d="${outlinePath(shape, box, k)}" fill="${nd.fill}" stroke="${stroke}" stroke-width="${n(width)}"${dash}/>`;
   let out = main;
   if (shape === 'bullseye') {

@@ -1,0 +1,125 @@
+// Lifecycle kind (state machine / object lifecycle): the strict spec, the raw pre-check that refuses over-cap input
+// before zod walks it, and the cross-reference rules. The spec is lowered to a Graph IR (`lifecycle-lower.ts`) and drawn
+// by the graph pipeline; it never draws here. Contract: docs/knowledge/spec/lifecycle.md. Pure and worker-safe.
+import { z } from 'zod';
+import {
+  addIssue,
+  issuesFromZod,
+  label,
+  list,
+  rawLimits,
+  uniqueIds,
+  type Issue,
+  type Parsed,
+} from './common.ts';
+
+export const LIFECYCLE_ID = 'lifecycle';
+export const MAX_STATES = 60;
+export const MAX_TRANSITIONS = 240;
+
+export const AUDIENCE_IDS = ['engineer', 'business', 'external'] as const;
+export type LifecycleAudience = (typeof AUDIENCE_IDS)[number];
+
+const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const Id = z.string().regex(ID_RE, 'must match ^[A-Za-z0-9_-]{1,64}$');
+
+const State = z.strictObject({
+  id: Id,
+  label: label(60),
+  type: z.enum(['normal', 'final', 'choice']).optional(),
+  description: label(160).optional(),
+  internalName: label(60).optional(),
+});
+
+const Transition = z.strictObject({
+  from: Id,
+  to: Id,
+  event: label(60).optional(),
+  guard: label(80).optional(),
+  action: label(80).optional(),
+  by: label(40).optional(),
+  after: label(40).optional(),
+});
+
+export const LifecycleSchema = z
+  .strictObject({
+    title: label(120),
+    takeaway: label(160).optional(),
+    subject: label(60),
+    audience: z.enum(AUDIENCE_IDS).default('engineer'),
+    initial: Id,
+    states: list(State, MAX_STATES, 1),
+    transitions: list(Transition, MAX_TRANSITIONS),
+    noFinalReason: label(120).optional(),
+  })
+  .superRefine((spec, ctx) => {
+    const ids = uniqueIds(
+      ctx,
+      spec.states.map((s) => s.id),
+      'states',
+      'id',
+    );
+    const choice = new Set<string>();
+    for (const s of spec.states) if (s.type === 'choice') choice.add(s.id);
+    // a value that already failed the id pattern has its one issue; it is not also reported as an unknown state
+    if (ID_RE.test(spec.initial) && !ids.has(spec.initial))
+      addIssue(ctx, ['initial'], 'must be the id of a state');
+    spec.transitions.forEach((t, i) => {
+      const fromKnown = ids.has(t.from);
+      if (!fromKnown && ID_RE.test(t.from))
+        addIssue(ctx, ['transitions', i, 'from'], 'must be the id of a state');
+      if (!ids.has(t.to) && ID_RE.test(t.to))
+        addIssue(ctx, ['transitions', i, 'to'], 'must be the id of a state');
+      if (!fromKnown) return;
+      if (choice.has(t.from)) {
+        if (t.guard === undefined)
+          addIssue(
+            ctx,
+            ['transitions', i, 'guard'],
+            'a transition from a choice state needs a guard',
+          );
+      } else if (t.event === undefined)
+        addIssue(
+          ctx,
+          ['transitions', i, 'event'],
+          'a transition needs an event (only a choice state may leave without one)',
+        );
+    });
+  });
+
+export type LifecycleSpec = z.infer<typeof LifecycleSchema>;
+
+const isPlain = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Over-cap arrays are refused on the raw object, with exactly one issue, before zod walks any element. */
+function preCheck(input: unknown): Issue | undefined {
+  if (!isPlain(input)) return undefined;
+  const caps: [string, number][] = [
+    ['states', MAX_STATES],
+    ['transitions', MAX_TRANSITIONS],
+  ];
+  for (const [key, max] of caps) {
+    if (!Object.hasOwn(input, key)) continue;
+    const v = input[key];
+    if (Array.isArray(v) && v.length > max)
+      return {
+        path: key,
+        expected: `<= ${max} ${key}`,
+        got: `array(${v.length})`,
+        hint: `split the diagram: at most ${max} ${key}`,
+      };
+  }
+  return undefined;
+}
+
+/** The raw guard, the array pre-check, then the strict schema. */
+export function parseLifecycle(input: unknown): Parsed<LifecycleSpec> {
+  const lim = rawLimits(input);
+  if (lim) return { ok: false, issues: [lim] };
+  const pre = preCheck(input);
+  if (pre) return { ok: false, issues: [pre] };
+  const r = LifecycleSchema.safeParse(input);
+  if (r.success) return { ok: true, spec: r.data };
+  return { ok: false, issues: issuesFromZod(r.error, input).slice(0, 50) };
+}

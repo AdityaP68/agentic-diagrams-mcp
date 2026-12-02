@@ -1,10 +1,12 @@
 // Tools owned by milestone M6: render_diagram (the custom SVG kit). See docs/knowledge/spec/render_diagram.md.
 import { z } from 'zod';
 import { validateCustomDiagram, KIND_IDS, type Issue } from '../diagrams/index.ts';
+import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { DiagramError, ok } from '../errors.ts';
 import type { M6Stats } from '../render/custom/m6.ts';
 import { renderCustom } from '../render/custom.ts';
 import { addPreview, safe, type ToolContext } from './context.ts';
+import { renderLifecycle } from './lifecycle-render.ts';
 
 const specPath = (p: string): string =>
   p === '(root)' ? 'spec' : p === 'kind' ? 'kind' : 'spec.' + p;
@@ -72,6 +74,20 @@ export function register(ctx: ToolContext): void {
       const t0 = Date.now();
       const v = validateCustomDiagram(args.kind, args.spec);
       if (!v.valid) throw invalidSpec(args.kind, v.issues);
+      // the lifecycle kind is lowered to a Graph IR and drawn by the graph pipeline, not by the kit
+      if (args.kind === LIFECYCLE_ID)
+        return renderLifecycle(
+          {
+            spec: v.spec as LifecycleSpec,
+            theme: args.theme,
+            format: args.format,
+            name: args.name,
+            preview: args.preview,
+          },
+          config,
+          sandbox,
+          t0,
+        );
       const r = await renderCustom(
         {
           name: 'm6',

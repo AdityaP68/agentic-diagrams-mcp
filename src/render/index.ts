@@ -31,6 +31,10 @@ export interface RenderRequest {
   /** Also return a small PNG for inline viewing. */
   preview: boolean;
   timeoutMs: number;
+  /** File name stem in front of the content hash (default `graph`); a fixed word of the caller, never user text. */
+  stem?: string;
+  /** Saved as the source file instead of the engine's own source (the caller's IR; the picture is unchanged). */
+  sourceText?: string;
 }
 
 export interface RenderedFile {
@@ -52,6 +56,8 @@ export interface RenderResult {
     pngHeight?: number;
     durationMs: number;
   };
+  /** The drawn picture's size in SVG user units. */
+  size: { width: number; height: number };
   preview?: { png: Uint8Array; width: number; height: number };
 }
 
@@ -316,7 +322,7 @@ export async function renderGraph(
   assertRenderable(g, engine);
   assertConfiguredLimits(g, sandbox);
   const budgetEnd = t0 + req.timeoutMs;
-  const base = `${req.name ? `${req.name}-` : ''}graph-${contentHash(g, engine, req)}`;
+  const base = `${req.name ? `${req.name}-` : ''}${req.stem ?? 'graph'}-${contentHash(g, engine, req)}`;
   const opts = { theme: req.theme, rankdir: req.rankdir };
 
   // fail on bad names before doing any work
@@ -333,7 +339,7 @@ export async function renderGraph(
     const finished = await finishRender(
       {
         svg: svgRes.svg,
-        sourceText: svgRes.source,
+        sourceText: req.sourceText ?? svgRes.source,
         names,
         format: req.format,
         preview: req.preview,
@@ -342,7 +348,11 @@ export async function renderGraph(
       },
       sandbox,
     );
-    return { ...finished, truncatedLabels: svgRes.truncatedLabels ?? 0 };
+    return {
+      ...finished,
+      truncatedLabels: svgRes.truncatedLabels ?? 0,
+      size: svgSize(svgRes.svg),
+    };
   });
 
   return {
@@ -358,6 +368,15 @@ export async function renderGraph(
       ...(fin.pngWidth ? { pngWidth: fin.pngWidth, pngHeight: fin.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },
+    size: fin.size,
     ...(fin.preview ? { preview: fin.preview } : {}),
   };
+}
+
+/** Width and height written on the root `<svg>` element of a picture this module drew (0 when absent). */
+function svgSize(svg: string): { width: number; height: number } {
+  const head = svg.slice(0, 400);
+  const num = (name: string): number =>
+    Number(new RegExp(`\\s${name}="(\\d+(?:\\.\\d+)?)"`).exec(head)?.[1] ?? 0);
+  return { width: num('width'), height: num('height') };
 }

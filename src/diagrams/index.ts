@@ -21,8 +21,16 @@ import { TIMELINE } from './timeline.ts';
 import { TWO_BY_TWO } from './two-by-two.ts';
 import { VENN } from './venn.ts';
 import { noteFixup } from '../request-context.ts';
+import { LIFECYCLE_ID, parseLifecycle } from './lifecycle.ts';
 import { normalizeSpec } from './spec-aliases.ts';
-import { parseSpec, type DiagramSvg, type Issue, type KindDef, type ThemeName } from './common.ts';
+import {
+  parseSpec,
+  type DiagramSvg,
+  type Issue,
+  type KindDef,
+  type Parsed,
+  type ThemeName,
+} from './common.ts';
 
 export type { DiagramSvg, Issue, ThemeName } from './common.ts';
 
@@ -56,6 +64,7 @@ export const KIND_IDS = [
   'chart-sunburst',
   'sankey',
   'chord',
+  LIFECYCLE_ID,
 ] as const;
 export type KindId = (typeof KIND_IDS)[number];
 
@@ -92,6 +101,11 @@ const KINDS = new Map<string, KindDef<never>>(
   ].map((k) => [k.id, k as unknown as KindDef<never>]),
 );
 
+/** Kinds that are lowered to a Graph IR and drawn by the graph pipeline (not by the kit): their own parse. */
+const LOWERED = new Map<string, (spec: unknown) => Parsed<unknown>>([
+  [LIFECYCLE_ID, parseLifecycle],
+]);
+
 export type Validation =
   { valid: true; kind: KindId; spec: unknown } | { valid: false; kind: string; issues: Issue[] };
 
@@ -100,6 +114,13 @@ export type Validation =
  * unknown references), size limits, and layout-dependent limits. Issues carry path/expected/got.
  */
 export function validateCustomDiagram(kind: string, spec: unknown): Validation {
+  const lowered = typeof kind === 'string' ? LOWERED.get(kind) : undefined;
+  if (lowered) {
+    const p = lowered(spec);
+    return p.ok
+      ? { valid: true, kind: kind as KindId, spec: p.spec }
+      : { valid: false, kind, issues: p.issues };
+  }
   const def =
     typeof kind === 'string' ? (KINDS.get(kind) as KindDef<unknown> | undefined) : undefined;
   if (!def)
@@ -131,6 +152,8 @@ export function validateCustomDiagram(kind: string, spec: unknown): Validation {
 
 /** Validate and draw. Throws a plain Error when the spec is invalid (callers validate first for structured errors). */
 export function drawDiagram(kind: string, spec: unknown, theme: ThemeName): DiagramSvg {
+  if (LOWERED.has(kind))
+    throw new Error(`${kind} is lowered to a Graph IR and drawn by render_diagram, not by the kit`);
   const v = validateCustomDiagram(kind, spec);
   if (!v.valid)
     throw new Error(`invalid ${kind} spec: ${v.issues[0]?.path}: ${v.issues[0]?.expected}`);

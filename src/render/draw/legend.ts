@@ -7,6 +7,7 @@ import { paint, stableKindFill } from '../theme.ts';
 import { VIS_GLYPH, VIS_ORDER } from './compartments.ts';
 import { END_WORDS } from './ends.ts';
 import {
+  isStartDot,
   roleFill,
   roleSlot,
   rolesOfSlot,
@@ -166,7 +167,7 @@ export function buildLegend(
         .join(', '),
     });
 
-  // kind entries count only the nodes whose fill shows their kind (no tone, no role)
+  // kind entries count only the nodes whose fill shows their kind (no tone, no role, not a start dot)
   const kinds = [
     ...new Set(
       m.nodes.flatMap((n) =>
@@ -174,7 +175,8 @@ export function buildLegend(
         !n.unresolved &&
         n.emphasis !== 'muted' &&
         n.tone === undefined &&
-        n.role === undefined
+        n.role === undefined &&
+        !isStartDot(n)
           ? [n.kind]
           : [],
       ),

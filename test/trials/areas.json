@@ -55,6 +55,7 @@
     "specs-and-charts": {
       "paths": [
         "src/diagrams/",
+        "src/checks/",
         "src/render/custom",
         "src/authoring/",
         "src/tools/m6.ts",
