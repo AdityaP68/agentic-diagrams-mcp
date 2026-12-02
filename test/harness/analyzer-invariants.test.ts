@@ -77,7 +77,7 @@ const ANALYZERS: Analyzer[] = [
   {
     tool: 'analyze_infra',
     files: {
-      'docker-compose.yml': `# ${CANARY}_c1\nservices:\n  web:\n    image: nginx\n    environment:\n      TOKEN: ${CANARY}_e1\n    command: echo ${CANARY}_cmd\n    depends_on: [db]\n  db:\n    image: postgres\n`,
+      'docker-compose.yml': `# ${CANARY}_c1\nservices:\n  web:\n    image: nginx\n    environment:\n      TOKEN: ${CANARY}_e1\n    command: echo ${CANARY}_cmd\n    ports:\n      - { target: 80, published: 8080, name: ${CANARY}_port }\n    depends_on: [db]\n  db:\n    image: postgres\n`,
       'chart/Chart.yaml': `apiVersion: v2\nname: chart\nversion: 0.1.0\n`,
       'chart/templates/dep.yaml': `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: {{ .Values.${CANARY}_n | default "${CANARY}_d3" }}\nspec:\n  replicas: 1\n`,
     },
@@ -174,10 +174,17 @@ describe.each(ANALYZERS)('$tool keeps the analyzer invariants', (a) => {
       expect(String(w)).not.toMatch(/(?:^|[\s'"(])(?:\/|[A-Za-z]:\\)[^\s]*\//);
     }
     // the readable render (the default of the three code analyzers) carries a title, takeaway and notes: no file text there
-    if (['analyze_imports', 'analyze_calls', 'analyze_types'].includes(a.tool)) {
-      const rr = await call({ render: true, format: 'svg', preview: false });
+    // member rows: the schema and infra renders are dressed (columns, ports), so they are scanned too
+    const CODE = ['analyze_imports', 'analyze_calls', 'analyze_types'];
+    if ([...CODE, 'analyze_schema', 'analyze_infra'].includes(a.tool)) {
+      const rr = await call(
+        CODE.includes(a.tool)
+          ? { render: true, format: 'svg', preview: false }
+          : { render: 'svg', preview: false },
+      );
       expect(rr.isError, JSON.stringify(rr.structuredContent?.error)).toBeFalsy();
-      expect(rr.structuredContent.render.status).toBe('rendered');
+      if (CODE.includes(a.tool)) expect(rr.structuredContent.render.status).toBe('rendered');
+      expect(rr.structuredContent.render.files.length).toBeGreaterThan(0);
       const svgFile = rr.structuredContent.render.files.find((f: any) => f.kind === 'svg');
       const svgText = readFileSync(svgFile.path, 'utf8');
       expect(svgText).not.toContain(CANARY);

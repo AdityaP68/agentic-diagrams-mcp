@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import type { Config } from '../config.ts';
 import { DiagramError } from '../errors.ts';
+import { dressMembers, type RowsInfo } from '../graph/dress-members.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import { renderGraph, type RenderedFile } from '../render/index.ts';
 import type { Rankdir } from '../render/model.ts';
@@ -177,8 +178,16 @@ export async function finishPipeline(
         throw new DiagramError('TIMEOUT', `analysis exceeded ${timeoutMs} ms`, {
           expected: `<= ${timeoutMs} ms`,
         });
+      // schema and infra pictures are always dressed (member rows, crow's feet); the saved IR is already written
+      let drawn = graph;
+      let rows: RowsInfo | undefined;
+      if (req.analyzer === 'schema' || req.analyzer === 'infra') {
+        const dressed = dressMembers(graph, req.analyzer, { threshold: 40, rowsPerNode: 40 });
+        drawn = dressed.graph;
+        rows = dressed.rows;
+      }
       const r = await renderGraph(
-        graph,
+        drawn,
         {
           engine: 'auto',
           format: req.render.render,
@@ -196,6 +205,10 @@ export async function finishPipeline(
         files,
         ...(r.stats.pngWidth ? { pngWidth: r.stats.pngWidth, pngHeight: r.stats.pngHeight } : {}),
         ...(r.preview ? { preview: { width: r.preview.width, height: r.preview.height } } : {}),
+        ...(rows ? { rows } : {}),
+        ...(rows && r.stats.truncatedLabels > 0
+          ? { truncatedLabels: r.stats.truncatedLabels }
+          : {}),
       };
       previewPng = r.preview?.png;
     } catch (e) {

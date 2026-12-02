@@ -77,7 +77,12 @@ export const SUPPORT: Record<string, Support> = {
   'class-diagram': {
     tools: ['analyze_types', 'export_mermaid'],
     guide: 'analyzers',
-    evidence: ['test/golden/m7b.types.ts.ir.txt', 'test/golden/m8.class-diagram.mmd'],
+    evidence: [
+      'test/golden/m7b.types.ts.ir.txt',
+      'test/golden/m8.class-diagram.mmd',
+      'test/golden/types.java-tree.readable.svg',
+    ],
+    note: 'analyze_types pictures draw field and method rows with UML ends (rows up to 40 boxes, 40 per box)',
   },
   'git-graph': {
     tools: ['analyze_git', 'export_mermaid'],
@@ -88,13 +93,25 @@ export const SUPPORT: Record<string, Support> = {
   'er-diagram': {
     tools: ['analyze_schema', 'export_mermaid'],
     guide: 'analyzers',
-    evidence: ['test/golden/m7a.schema.er.txt', 'test/golden/m8.er-diagram.mmd'],
+    evidence: [
+      'test/golden/m7a.schema.er.txt',
+      'test/golden/m8.er-diagram.mmd',
+      'test/golden/schema.shop.rows.svg',
+    ],
+    note: "analyze_schema pictures draw column rows with key marks and crow's-foot ends (rows up to 40 boxes, 40 per box)",
   },
   'schema-dependency': analyzer('analyze_schema', ['test/golden/m7a.schema.dependency.txt']),
   'openapi-endpoint-tree': analyzer('analyze_openapi', ['test/golden/m7a.openapi.txt']),
   'helm-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'helm'),
   'k8s-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'kubernetes'),
-  'docker-compose': analyzer('analyze_infra', ['test/golden/m7a.infra.txt'], 'compose'),
+  'docker-compose': {
+    ...analyzer(
+      'analyze_infra',
+      ['test/golden/m7a.infra.txt', 'test/golden/infra.compose-ports.rows.svg'],
+      'compose',
+    ),
+    note: 'compose services list their port numbers as rows (up to 40 boxes, 40 per box)',
+  },
   'terraform-graph': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'terraform'),
   'ci-cd-dag': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'github-actions'),
   bpmn: analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),

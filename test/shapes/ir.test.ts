@@ -480,6 +480,7 @@ describe('JSON Schema and docs', () => {
     expect(nodeDraw.additionalProperties).toBe(false);
     expect(Object.keys(nodeDraw.properties).sort()).toEqual([
       'badge',
+      'compartments',
       'description',
       'emphasis',
       'role',
@@ -494,6 +495,7 @@ describe('JSON Schema and docs', () => {
     expect(edgeDraw.additionalProperties).toBe(false);
     expect(Object.keys(edgeDraw.properties).sort()).toEqual([
       'emphasis',
+      'endLabels',
       'head',
       'step',
       'style',

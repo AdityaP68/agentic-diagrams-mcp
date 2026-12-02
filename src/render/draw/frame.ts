@@ -137,7 +137,8 @@ export function frameSvg(engineSvg: string, m: Model): Framed {
 
   // legend entries: flow left to right, wrap at the text width
   const entries = d.legend.map((e) => {
-    const label = lay(e.label, SMALL_SIZE, 1, LABEL_MAX);
+    // the vis entry is fixed words only and lists every glyph drawn: it gets the whole line, never cut at LABEL_MAX
+    const label = lay(e.label, SMALL_SIZE, 1, e.key === 'vis' ? textW : LABEL_MAX);
     const w = (e.sample.t === 'none' ? 0 : SAMPLE_W + 6) + (label ? label.width : 0);
     return { e, label, w };
   });

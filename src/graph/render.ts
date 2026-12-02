@@ -17,6 +17,7 @@ import type { Sandbox } from '../sandbox.ts';
 import { stronglyConnected } from './scc.ts';
 import { inDrawMode } from '../ir/draw-mode.ts';
 import { dress, isTypeOnly, readableSummary, type CodeTool } from './dress.ts';
+import type { RowsInfo } from './dress-members.ts';
 import {
   MAX_ATTEMPT_DEPTH,
   READABLE_NODES,
@@ -67,6 +68,8 @@ export interface RenderOutcome {
   shown: { nodes: number; edges: number };
   /** Only for `detail: "readable"`. */
   readable?: ReadableResult;
+  /** Member rows of a types picture (`detail: "readable"` only): see dress-members.ts. */
+  rows?: RowsInfo;
   result?: RenderResult;
 }
 

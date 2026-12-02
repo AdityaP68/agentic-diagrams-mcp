@@ -72,6 +72,10 @@ export function renderSummary(r: RenderOutcome): Record<string, unknown> {
     highlighted: r.highlighted,
     shown: r.shown,
     ...(r.readable ? { readable: r.readable } : {}),
+    ...(r.rows ? { rows: r.rows } : {}),
+    ...(r.rows && x && x.stats.truncatedLabels > 0
+      ? { truncatedLabels: x.stats.truncatedLabels }
+      : {}),
     ...(x
       ? {
           engine: x.engine,

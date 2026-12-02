@@ -10,6 +10,9 @@ export interface ComposeDoc {
   doc: Record<string, unknown>;
 }
 
+const MAX_PORT_ITEMS = 20;
+const MAX_PORT_CHARS = 500;
+
 const isNameLike = (s: string): boolean =>
   !/^[./~$]/.test(s) && !s.includes('/') && !s.includes('\\');
 
@@ -64,7 +67,20 @@ export function analyzeCompose(
             ? `${str(get(p, 'published')) ?? ''}:${str(get(p, 'target')) ?? ''}`
             : (str(p) ?? ''),
         )
-        .filter(Boolean);
+        .filter(Boolean)
+        // a comma inside one item would read as two items in the comma-joined attr: keep it one item the grammar rejects
+        .map((p) => clean(p.replaceAll(',', ';'), 500));
+      // whole items only: at most 20 and 500 characters joined; what is left out is counted, never cut mid-item
+      let keptPorts = 0;
+      let portChars = 0;
+      while (keptPorts < ports.length && keptPorts < MAX_PORT_ITEMS) {
+        const next = portChars + (keptPorts > 0 ? 1 : 0) + ports[keptPorts]!.length;
+        if (next > MAX_PORT_CHARS) break;
+        portChars = next;
+        keptPorts++;
+      }
+      const portsLeftOut = ports.length - keptPorts;
+      if (portsLeftOut > 0) b.truncated.add('ports');
       const build = get(svc, 'build');
       const buildContext = typeof build === 'string' ? build : str(get(build, 'context'));
       const image = str(get(svc, 'image'));
@@ -92,7 +108,8 @@ export function analyzeCompose(
                 ? '(redacted)'
                 : clean(redactUrl(image), 200),
           build: buildContext === undefined ? undefined : clean(redactUrl(buildContext), 200),
-          ports: ports.length ? ports.slice(0, 20).join(',') : undefined,
+          ports: keptPorts ? ports.slice(0, keptPorts).join(',') : undefined,
+          portsTruncated: portsLeftOut > 0 ? portsLeftOut : undefined,
           envCount: envNames.length,
           envNames: envNames.length ? envNames.slice(0, 20).join(',') : undefined,
           envFiles: Array.isArray(envFile) ? envFile.length : envFile !== undefined ? 1 : undefined,

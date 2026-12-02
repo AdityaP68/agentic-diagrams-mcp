@@ -2,6 +2,7 @@
 // ids to collapse by, so a graph that does not fit the engine caps is skipped with a reason (the saved IR stays).
 import { createHash } from 'node:crypto';
 import { DiagramError } from '../errors.ts';
+import { collapsedRows, dressMembers, type RowsInfo } from '../graph/dress-members.ts';
 import {
   drawHighlighted,
   highlightCycles,
@@ -140,15 +141,27 @@ async function renderReadableSymbols(
       reason: `${prep.shown.nodes} nodes and ${prep.shown.edges} edges exceed the Graphviz render caps (${RENDER_LIMITS.graphviz.nodes} nodes, ${RENDER_LIMITS.graphviz.edges} edges): use mode forward or reverse with an entry and a smaller depth, or transform_graph`,
       ...base,
     };
+  // member rows and UML ends on types pictures; merged (collapsed) boxes mix kinds, so they get neither
+  let drawn = prep.drawn;
+  let rows: RowsInfo | undefined;
+  if (o.tool === 'types') {
+    if (prep.readable.collapsed) rows = collapsedRows();
+    else {
+      const dressed = dressMembers(drawn, 'types', { threshold: 40, rowsPerNode: 40 });
+      drawn = dressed.graph;
+      rows = dressed.rows;
+    }
+  }
   const out = await drawHighlighted(
-    prep.drawn,
+    drawn,
     prep.hl,
     o,
     'graph',
     Math.max(1, o.timeoutMs - (Date.now() - t0)),
     sandbox,
   );
+  const withRows = { ...base, ...(rows ? { rows } : {}) };
   return 'result' in out
-    ? { status: 'rendered', result: out.result, ...base }
-    : { status: 'skipped', reason: out.skipped, ...base };
+    ? { status: 'rendered', result: out.result, ...withRows }
+    : { status: 'skipped', reason: out.skipped, ...withRows };
 }

@@ -17,13 +17,11 @@ Charts (`m11`), hardening (`m12`), daily output folders (`m13`), line style, exp
 
 ## Current work (update at each step; this survives compaction)
 
-**Product review** on branch `product-review` (plan `docs/plans/product-review.md`, verdict `docs/reviews/product-verdict.md`): **Phase 6 build** in the order of `docs/plans/phase6-design-review.md`, owner-decision defaults in force. Done: truth pass, milestones 1-10 (last: shapes-and-ends), all merged here. On branch `member-rows` (tag `readable-pictures`, not yet merged): picture-quality fix after owner feedback (readable collapse limits lines to 40, counts takeaway on small pictures, path-tail labels and file counts). In progress: member-rows (plan and 16 failing tests written; implementer on IR and analyzer facts, then dress and painter, then sheets and goldens, Opus review). Then lifecycle-kind, architecture-kind, audience-views, decision-table, fold-partitions.
+**Product review** on branch `product-review` (plan `docs/plans/product-review.md`, verdict `docs/reviews/product-verdict.md`): **Phase 6 build** in the order of `docs/plans/phase6-design-review.md`, owner-decision defaults in force. Done: truth pass, milestones 1-10 (last: shapes-and-ends), all merged here. On branch `member-rows` (tag `readable-pictures`, not yet merged): picture-quality fix after owner feedback (readable collapse limits lines to 40, counts takeaway on small pictures, path-tail labels and file counts). Done: member-rows (tag `member-rows`; owner acceptance batch pending). Autonomous loop running: `docs/loop/queue.md` (untracked during the run); next lifecycle-kind.
 
-## Where we left off (2026-11-02)
+## Checks and open trial question
 
-**Wide graphs A-C done** (tag `wide-graphs`, `docs/plans/wide-graphs.md`): folder groups, shared-prefix caption, packing. D-F wait for the owner. Gate runs need the Mac awake (sleep and iCloud sync cause timeouts).
-
-Job: draw a diagram on demand, few failed calls, good pictures; the plugin only generates (no editing), only when asked. Free check: `npm run build && npm run showcase` (68 kinds, all draw; `work/showcase/out/index.html`). Agent check by batch: `node scripts/trial/run.mjs --tasks changed|area:<name> --repos-dir ~/trial-repos --budget 1` (`test/trials/areas.json`, `--dry` lists; shared code runs smoke), then `npm run trial:pictures`. Last batch (class-diagrams, owner): petclinic 1.00; flask 0.78 with `associations: false` (was 0.51); its 10 "extra" edges are real classes under `if TYPE_CHECKING:` in `globals.py` that the truth (`pyInheritance`, top-level classes only) misses: fix the truth or decide they do not count. Details `docs/trials/README.md`; company use `docs/plans/company-rollout.md`; multi-host last.
+Showcase (free) and agent trial batches (`--budget 1`, owner-run), the last class-diagram batch and its open flask `TYPE_CHECKING` question, gate-run notes: `docs/history/since-v1.md` (last section).
 
 ## Next steps after that
 

@@ -14,6 +14,7 @@ import {
   type MarkerId,
 } from '../draw/tokens.ts';
 import { endClasses, endMarkers, headOf, tailOf } from '../draw/ends.ts';
+import { paintCompartments } from '../draw/compartments.ts';
 import { toneLetter } from '../draw/marks.ts';
 import { detailPath, outlinePath, ringRadius, shapeBox, clipEnd } from '../draw/shapes.ts';
 import type { EndName } from '../../ir/draw.ts';
@@ -26,6 +27,57 @@ const LINE_H = Math.round(FONT_SIZE * 1.3);
 const MARGIN = 16;
 const TONE_MARK_RADIUS = 8;
 const TONE_MARK_FONT = 11;
+/** End labels (spec member-rows "End labels"): 18 px along the route from its end, 10 px beside it. */
+const END_LABEL_ALONG = 18;
+const END_LABEL_BESIDE = 10;
+const END_LABEL_SHORT = 40;
+const END_LABEL_HALO = 3;
+/** Corner radius cap of a node with compartments (its bottom corners follow it). */
+const COMPARTMENT_RADIUS = 8;
+
+/**
+ * The point `dist` px along a polyline from its target end (`fromEnd`) or its source end, and the direction of travel
+ * (source to target) there. On a route shorter than 40 px the distance is a third of the length.
+ */
+export function pointAlong(
+  pts: LaidPt[],
+  fromEnd: boolean,
+): { x: number; y: number; dx: number; dy: number } {
+  const seg: { a: LaidPt; b: LaidPt; len: number }[] = [];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]!;
+    const b = pts[i]!;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len > 0) seg.push({ a, b, len });
+    total += len;
+  }
+  if (seg.length === 0) {
+    const p = pts[0] ?? { x: 0, y: 0 };
+    return { x: p.x, y: p.y, dx: 1, dy: 0 };
+  }
+  const want = total < END_LABEL_SHORT ? total / 3 : END_LABEL_ALONG;
+  let left = fromEnd ? total - want : want;
+  for (const sg of seg) {
+    if (left <= sg.len) {
+      const t = left / sg.len;
+      return {
+        x: sg.a.x + (sg.b.x - sg.a.x) * t,
+        y: sg.a.y + (sg.b.y - sg.a.y) * t,
+        dx: (sg.b.x - sg.a.x) / sg.len,
+        dy: (sg.b.y - sg.a.y) / sg.len,
+      };
+    }
+    left -= sg.len;
+  }
+  const last = seg[seg.length - 1]!;
+  return {
+    x: last.b.x,
+    y: last.b.y,
+    dx: (last.b.x - last.a.x) / last.len,
+    dy: (last.b.y - last.a.y) / last.len,
+  };
+}
 
 /** A polyline with rounded corners: every bend becomes a small quadratic curve (the line style's circuit look). */
 export function roundedPath(pts: { x: number; y: number }[], radius: number): string {
@@ -130,7 +182,9 @@ export function drawSvg(m: Model, laid: Laid): string {
     ].map((ln) => ({ ln, size: m.fontSize - 2 }));
     const rows = [...nd.label.lines.map((ln) => ({ ln, size: m.fontSize })), ...extras];
     // shape mode: the text sits in the room the shape leaves for it; otherwise in the middle of the box
-    const inner = shaped ? shapeBox(nd.shape!, textBlock(nd), k).inner : { x: 0, y: 0, w, h };
+    // with compartments the header band is as wide as the whole box: the text is centred in it
+    const inner0 = shaped ? shapeBox(nd.shape!, textBlock(nd), k).inner : { x: 0, y: 0, w, h };
+    const inner = nd.compartments ? { ...inner0, x: 0, w } : inner0;
     const top = y + inner.y + (inner.h - rows.length * lineH) / 2;
     const text = rows
       .map(
@@ -143,13 +197,29 @@ export function drawSvg(m: Model, laid: Laid): string {
     const hl = nd.hlStroke ?? m.highlight;
     let box: string;
     if (shaped) {
+      const radius = Math.min(k.radius.node, COMPARTMENT_RADIUS);
+      const tk = nd.compartments ? { ...k, radius: { ...k.radius, node: radius } } : k;
       box = shapeBody(
         m,
         nd,
         { x, y, w, h },
         rows.every((r) => r.ln === ''),
         dash,
+        tk,
       );
+      if (nd.compartments) {
+        const stroke = nd.highlight ? hl : nd.stroke;
+        const sw = nd.highlight ? Math.max(k.stroke.highlight, k.stroke.node) : k.stroke.node;
+        box += paintCompartments(
+          nd.compartments,
+          { x, y, w, h },
+          nd.headH ?? 0,
+          { page: t.bg, ink: t.text, muted: t.mutedText, outline: t.nodeStroke },
+          { strokeWidth: sw, radius: nd.shape === 'box' ? 0 : radius, fontAttr: nodeFont },
+        );
+        // the outline again on top, so the bodies do not cover the inner half of its stroke
+        box += `<path d="${outlinePath(nd.shape!, { x, y, w, h }, tk)}" fill="none" stroke="${stroke}" stroke-width="${n(sw)}"${dash}/>`;
+      }
     } else {
       // an unresolved node that is highlighted keeps its own outline; the amber one is the second outline
       const second = `<rect x="${n(x + 4)}" y="${n(y + 4)}" width="${n(Math.max(0, w - 8))}" height="${n(Math.max(0, h - 8))}" rx="${Math.max(0, NODE_PAD_Y - 3)}" fill="none" stroke="${m.highlight}" stroke-width="1"/>`;
@@ -205,7 +275,10 @@ export function drawSvg(m: Model, laid: Laid): string {
         const clip = (nodeIndex: number, from: LaidPt, to: LaidPt): LaidPt => {
           const b = boxOf.get(nodeIndex);
           const shape = m.nodes[nodeIndex]?.shape;
-          return b && shape ? clipEnd(shape, b, from, to, { radius: k.radius.node }) : to;
+          const r = m.nodes[nodeIndex]?.compartments
+            ? Math.min(k.radius.node, COMPARTMENT_RADIUS)
+            : k.radius.node;
+          return b && shape ? clipEnd(shape, b, from, to, { radius: r }) : to;
         };
         pts = [...pts];
         pts[0] = clip(me.source, pts[1]!, pts[0]!);
@@ -259,6 +332,19 @@ export function drawSvg(m: Model, laid: Laid): string {
       me.label.lines.forEach((ln, li) => {
         g += `<text x="${n(lab.x + lab.width / 2)}" y="${n(lab.y + (li + 1) * edgeLineH - 3)}" text-anchor="middle" font-size="${m.edgeFontSize}"${nodeFont} fill="${t.mutedText}">${esc(ln)}</text>`;
       });
+    }
+    if (me.endLabels) {
+      const flat = e.kind === 'bezier' ? flattenBezier(pts) : pts;
+      const ink = me.unresolved ? t.unresolvedStroke : t.text;
+      for (const end of ['head', 'tail'] as const) {
+        const text = me.endLabels[end];
+        if (text === undefined) continue;
+        const p = pointAlong(flat, end === 'head');
+        // left of the direction of travel as the viewer sees it (y points down)
+        const ex = p.x + p.dy * END_LABEL_BESIDE;
+        const ey = p.y - p.dx * END_LABEL_BESIDE;
+        g += `<g class="end-label" data-end="${end}"><text x="${n(ex)}" y="${n(ey)}" dy="0.35em" text-anchor="middle" font-size="${m.edgeFontSize}"${nodeFont} fill="${ink}" stroke="${t.bg}" stroke-width="${END_LABEL_HALO}" stroke-linejoin="round" paint-order="stroke">${esc(text)}</text></g>`;
+      }
     }
     if (me.step !== undefined) {
       const at =
@@ -333,9 +419,8 @@ function shapeBody(
   box: { x: number; y: number; w: number; h: number },
   empty: boolean,
   dash: string,
+  k: Model['theme']['tokens'] = m.theme.tokens,
 ): string {
-  const t = m.theme;
-  const k = t.tokens;
   const outline = looksOf(k).outlineNodes;
   const shape = nd.shape!;
   const round = shape === 'circle' || shape === 'circle-thick' || shape === 'bullseye';

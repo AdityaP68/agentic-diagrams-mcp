@@ -192,6 +192,15 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
               n.draw.tone !== undefined
                 ? [n.draw.shape ?? null, n.draw.role ?? null, n.draw.tone ?? null]
                 : []),
+              ...(n.draw.compartments !== undefined
+                ? [
+                    n.draw.compartments.map((k) => [
+                      k.title ?? null,
+                      k.more ?? null,
+                      k.rows.map((r) => [r.name, r.type ?? null, r.vis ?? null, r.key ?? null]),
+                    ]),
+                  ]
+                : []),
             ],
           ]
         : []),
@@ -212,6 +221,9 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
               e.draw.emphasis ?? null,
               ...(e.draw.head !== undefined || e.draw.tail !== undefined
                 ? [e.draw.head ?? null, e.draw.tail ?? null]
+                : []),
+              ...(e.draw.endLabels !== undefined
+                ? [[e.draw.endLabels.head ?? null, e.draw.endLabels.tail ?? null]]
                 : []),
             ],
           ]

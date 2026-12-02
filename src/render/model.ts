@@ -3,9 +3,10 @@ import type { EndName, RoleName, ShapeName, ToneName } from '../ir/draw.ts';
 import { inDrawMode, inShapeMode } from '../ir/draw-mode.ts';
 import type { Graph } from '../ir/schema.ts';
 import { buildLegend, capLegend, type LegendEntry } from './draw/legend.ts';
-import { effectiveShape, roleFill, toneFill, toneText } from './draw/marks.ts';
+import { layoutCompartments, type Compartments } from './draw/compartments.ts';
+import { effectiveShape, roleFill, roleShape, toneFill, toneText } from './draw/marks.ts';
 import { shapeBox } from './draw/shapes.ts';
-import { layoutDraw } from './draw/text.ts';
+import { cutCodePoints, layoutDraw } from './draw/text.ts';
 import { BADGE_FONT, BADGE_MAX_WIDTH } from './draw/tokens.ts';
 import { layoutLabel, type LabelBox } from './labels.ts';
 import {
@@ -52,6 +53,9 @@ export interface MNode {
   tone?: ToneName;
   /** Shape mode only: the effective shape the box was sized for and the painter draws. */
   shape?: ShapeName;
+  /** Shape mode only (`draw.compartments`): the laid-out bands under the header band, and the header band's height. */
+  compartments?: Compartments;
+  headH?: number;
   /** Outline colour when highlighted (an unresolved node keeps its own). */
   hlStroke?: string;
   /** Name colour when it differs from the theme's text (muted nodes). */
@@ -73,6 +77,9 @@ export interface MEdge {
   /** Shape mode only (`draw.head`, `draw.tail`). */
   head?: EndName;
   tail?: EndName;
+  /** Shape mode only (`draw.endLabels`): cleaned texts (nothing for a label empty after cleaning) and the cuts. */
+  endLabels?: { head?: string; tail?: string };
+  endLabelCuts?: number;
 }
 export interface MGroup {
   id: string;
@@ -163,7 +170,9 @@ export function countTruncated(m: Pick<Model, 'nodes' | 'edges' | 'groups' | 'ca
     if (x.subtitle?.truncated) n++;
     if (x.description?.truncated) n++;
     if (x.badge?.truncated) n++;
+    n += x.compartments?.cuts ?? 0;
   }
+  for (const x of m.edges) n += x.endLabelCuts ?? 0;
   return n;
 }
 
@@ -226,6 +235,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ...(emphasis ? { emphasis } : {}),
       ...(e.draw?.head !== undefined ? { head: e.draw.head } : {}),
       ...(e.draw?.tail !== undefined ? { tail: e.draw.tail } : {}),
+      ...(shapeMode ? endLabelsOf(e.draw?.endLabels) : {}),
     };
   });
   const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));
@@ -311,7 +321,12 @@ function drawNode(
   }
   const d = n.draw;
   const k = theme.tokens;
-  if (shapeMode) out.shape = effectiveShape(d, k);
+  // rows are rectangles: they win over the shape a role implies (and over the style's pill)
+  if (shapeMode)
+    out.shape =
+      d?.compartments !== undefined
+        ? (d.shape ?? (roleShape(d.role) !== undefined ? 'box' : 'rounded'))
+        : effectiveShape(d, k);
   if (!d) return shapeMode ? shapeSized(out, k) : out;
   const mono = k.type.node.family === 'mono';
   const opts = { fontSize, maxWidth: NODE_MAX_TEXT_WIDTH, mono };
@@ -326,7 +341,12 @@ function drawNode(
       mono,
     });
   const extra = (out.subtitle?.height ?? 0) + (out.description?.height ?? 0);
-  if (shapeMode) return shapeSized(out, k);
+  if (shapeMode) {
+    const sized = shapeSized(out, k);
+    return d.compartments !== undefined
+      ? withCompartments(sized, d.compartments, k, fontSize, mono)
+      : sized;
+  }
   if (extra > 0) {
     const w = Math.max(out.label.width, out.subtitle?.width ?? 0, out.description?.width ?? 0);
     out.width = snap(Math.max(MIN_NODE_W, w + 2 * (NODE_PAD_X + k.layout.pillPad)), k.layout.grid);
@@ -335,6 +355,48 @@ function drawNode(
       k.layout.grid,
     );
   }
+  return out;
+}
+
+/** The cleaned end label texts of an edge (24 code points never exceeded; empty after cleaning counts 1). */
+function endLabelsOf(
+  given: { head?: string; tail?: string } | undefined,
+): Pick<MEdge, 'endLabels' | 'endLabelCuts'> {
+  if (!given) return {};
+  const out: { head?: string; tail?: string } = {};
+  let cuts = 0;
+  for (const end of ['head', 'tail'] as const) {
+    const raw = given[end];
+    if (raw === undefined) continue;
+    const c = cutCodePoints(raw, 24);
+    if (c.text === '') cuts++;
+    else {
+      out[end] = c.text;
+      if (c.cut) cuts++;
+    }
+  }
+  return { endLabels: out, ...(cuts > 0 ? { endLabelCuts: cuts } : {}) };
+}
+
+/** A shape-mode node with compartments: the header band keeps the box of the text block, the bands go under it. */
+function withCompartments(
+  out: MNode,
+  raw: NonNullable<NonNullable<Graph['nodes'][number]['draw']>['compartments']>,
+  k: Theme['tokens'],
+  fontSize: number,
+  mono: boolean,
+): MNode {
+  const grid = k.layout.grid;
+  const laid = layoutCompartments(raw, {
+    fontSize: fontSize - 2,
+    mono,
+    headerW: out.width,
+    snapW: (w) => snap(w, grid),
+  });
+  out.headH = out.height;
+  out.width = laid.width;
+  out.height = snap(out.height + laid.body.height, grid);
+  out.compartments = laid.body;
   return out;
 }
 

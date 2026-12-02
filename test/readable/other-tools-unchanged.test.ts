@@ -1,6 +1,8 @@
-// Spec test list 19: no other tool changes. render_graph, transform_graph (with render) and analyze_schema (with
-// render) give the same file names, the same render result keys and the same SVG bytes as before the feature. The
-// expected values were captured from the tools before the feature was built (test/helpers/readable-baseline.ts).
+// Spec test list 19: no other tool changes. render_graph and transform_graph (with render) give the same file names,
+// the same render result keys and the same SVG bytes as before the feature; those values were captured from the tools
+// before the feature was built (test/helpers/readable-baseline.ts). Schema renders left the unchanged set by owner
+// decisions O2/OM1 (docs/knowledge/spec/member-rows.md line 119: always dressed); the analyze_schema entry pins the
+// dressed render.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { captureOtherTools, type Summary } from '../helpers/readable-baseline.ts';
 import { openWorkspace, type Workspace } from '../helpers/readable-fixtures.ts';
@@ -38,9 +40,9 @@ const BEFORE: Record<string, Summary> = {
     hasReadable: false,
   },
   analyze_schema: {
-    names: ['graph-483a497c50b4.dot', 'graph-483a497c50b4.svg'],
-    svgSha256: '17a3a951394edd7b7dfdb2f37604f258d47d4ae7489920a3b607a62107ffc492',
-    keys: ['engine', 'files'],
+    names: ['graph-5ca82fd16cdc.json', 'graph-5ca82fd16cdc.svg'],
+    svgSha256: 'c8e17839261b4c5a4aaf77a9b772425e8f1e7149bb945f860f190b87043aaea3',
+    keys: ['engine', 'files', 'rows'],
     collapsedToDepth: undefined,
     hasReadable: false,
   },

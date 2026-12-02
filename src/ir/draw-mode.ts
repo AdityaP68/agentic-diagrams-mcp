@@ -11,18 +11,28 @@ export function inDrawMode(g: {
   return false;
 }
 
-/** True when any node `draw` has `shape`, `role` or `tone`, or any edge `draw` has `head` or `tail` (implies draw mode). */
+/** True when any node `draw` has `shape`, `role`, `tone` or `compartments`, or any edge `draw` has `head`, `tail` or `endLabels` (implies draw mode). */
 export function inShapeMode(g: {
-  nodes: { draw?: { shape?: unknown; role?: unknown; tone?: unknown } | undefined }[];
-  edges: { draw?: { head?: unknown; tail?: unknown } | undefined }[];
+  nodes: {
+    draw?: { shape?: unknown; role?: unknown; tone?: unknown; compartments?: unknown } | undefined;
+  }[];
+  edges: { draw?: { head?: unknown; tail?: unknown; endLabels?: unknown } | undefined }[];
 }): boolean {
   for (const n of g.nodes) {
     const d = n.draw;
-    if (d && (d.shape !== undefined || d.role !== undefined || d.tone !== undefined)) return true;
+    if (
+      d &&
+      (d.shape !== undefined ||
+        d.role !== undefined ||
+        d.tone !== undefined ||
+        d.compartments !== undefined)
+    )
+      return true;
   }
   for (const e of g.edges) {
     const d = e.draw;
-    if (d && (d.head !== undefined || d.tail !== undefined)) return true;
+    if (d && (d.head !== undefined || d.tail !== undefined || d.endLabels !== undefined))
+      return true;
   }
   return false;
 }

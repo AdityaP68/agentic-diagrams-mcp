@@ -1,7 +1,7 @@
 // Every file in test/golden/ is compared by the tests that own it; this guard additionally checks, against the commit this
 // work was cut from (`e473c5b`), that no existing golden was edited, renamed or deleted except the ones named in
 // MOVED (the planned moves of shapes-and-ends, docs/plans/shapes-and-ends.md section 3): a change that only "updates
-// the snapshots" cannot pass. New files are allowed only when named in ADDED_PATTERN.
+// the snapshots" cannot pass. New files are allowed only when matched by ADDED_PATTERN or listed in ADDED_NAMES.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,10 +18,24 @@ const MOVED = new Set([
   'test/golden/imports.ts-repo.readable.svg',
   'test/golden/types.java-tree.readable.svg',
   'test/golden/m11.heatmap.dark.svg',
+  // member rows (docs/plans/member-rows.md section 4): additive cardinality facts in two IR goldens; the java-tree
+  // readable picture above moves again (rows, stereotypes, UML ends)
+  'test/golden/m7a.schema.er.txt',
+  'test/golden/m7b.types.ts.ir.txt',
 ]);
 // the two pin tables are compared entry by entry below, not as whole files
 const TABLES = ['test/golden/style-parity.json', 'test/golden/style-spec-hashes.json'];
 const ADDED_PATTERN = /^test\/golden\/(shape|ends)-sheet\.[a-z0-9.-]+\.svg$/;
+// member rows (docs/plans/member-rows.md section 4): exactly these new goldens, by name
+const ADDED_NAMES = new Set([
+  'test/golden/member-rows-sheet.elk.classic-dark.svg',
+  'test/golden/member-rows-sheet.elk.classic-light.svg',
+  'test/golden/member-rows-sheet.elk.line-dark.svg',
+  'test/golden/member-rows-sheet.elk.line-light.svg',
+  'test/golden/member-rows-sheet.graphviz.classic-light.svg',
+  'test/golden/schema.shop.rows.svg',
+  'test/golden/infra.compose-ports.rows.svg',
+]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -43,7 +57,7 @@ describe('existing goldens are untouched', () => {
       [],
     );
   });
-  it('the only new goldens of this change are the shape and ends sheets', () => {
+  it('the only new goldens are the shape and ends sheets and the named member-rows goldens', () => {
     try {
       git('rev-parse', '--verify', '--quiet', `${BASE}^{commit}`);
     } catch {
@@ -56,7 +70,9 @@ describe('existing goldens are untouched', () => {
     const untracked = git('ls-files', '--others', '--exclude-standard', 'test/golden')
       .split('\n')
       .filter(Boolean);
-    expect([...added, ...untracked].filter((f) => !ADDED_PATTERN.test(f))).toEqual([]);
+    expect(
+      [...added, ...untracked].filter((f) => !ADDED_PATTERN.test(f) && !ADDED_NAMES.has(f)),
+    ).toEqual([]);
   });
   it('style-parity.json: only draw entries and the classic dark heatmap differ from the base, the rest and all keys are kept', (ctx) => {
     let before: Record<string, string>;

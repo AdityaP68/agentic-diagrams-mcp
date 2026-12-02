@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "class-account",
+      "label": "Account",
+      "kind": "class",
+      "draw": {
+        "subtitle": "«interface»",
+        "compartments": [
+          {
+            "title": "fields",
+            "rows": [
+              { "name": "id", "type": "string", "vis": "private" },
+              { "name": "owner", "type": "Owner", "vis": "public" },
+              { "name": "balance", "type": "number", "vis": "protected" },
+              { "name": "cache", "vis": "package" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "class-repo",
+      "label": "Repository",
+      "kind": "class",
+      "draw": {
+        "compartments": [
+          {
+            "title": "fields",
+            "rows": [
+              { "name": "items", "type": "Map<string, Account>", "vis": "private" },
+              { "name": "size", "type": "number", "vis": "public" }
+            ]
+          },
+          {
+            "title": "methods",
+            "rows": [
+              { "name": "save(a)", "type": "void", "vis": "public" },
+              { "name": "load(id)", "type": "Account", "vis": "protected" }
+            ],
+            "more": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-orders",
+      "label": "orders",
+      "kind": "table",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              { "name": "id", "type": "bigint", "key": "pk" },
+              { "name": "user_id", "type": "bigint", "key": "fk" },
+              { "name": "order_no", "type": "int", "key": "uq" },
+              { "name": "region_id", "type": "int", "key": "pk-fk" },
+              { "name": "ref_id", "type": "int", "key": "uq-fk" },
+              { "name": "note", "type": "text" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-users",
+      "label": "users",
+      "kind": "table",
+      "draw": {
+        "compartments": [{ "rows": [] }, { "title": "extra", "rows": [{ "name": "email" }] }]
+      }
+    },
+    {
+      "id": "compose:web",
+      "label": "web",
+      "kind": "service",
+      "draw": {
+        "compartments": [
+          {
+            "title": "ports",
+            "rows": [{ "name": "8080:80/tcp" }, { "name": "443" }],
+            "more": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved:ext",
+      "label": "ExternalThing",
+      "kind": "class",
+      "unresolved": true,
+      "reason": "not analyzed",
+      "draw": {
+        "compartments": [{ "rows": [{ "name": "run()", "type": "void", "vis": "public" }] }]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-assoc",
+      "source": "class-account",
+      "target": "class-repo",
+      "kind": "association",
+      "draw": { "head": "open", "endLabels": { "head": "0..*", "tail": "1" } }
+    },
+    {
+      "id": "e-fk",
+      "source": "table-orders",
+      "target": "table-users",
+      "kind": "fk",
+      "draw": { "head": "crow-one", "tail": "crow-zero-many" }
+    },
+    {
+      "id": "e-dep",
+      "source": "compose:web",
+      "target": "table-users",
+      "kind": "depends_on"
+    },
+    {
+      "id": "e-unres",
+      "source": "class-repo",
+      "target": "unresolved:ext",
+      "kind": "uses",
+      "unresolved": true,
+      "reason": "not analyzed",
+      "draw": { "head": "open", "endLabels": { "head": "?" } }
+    }
+  ],
+  "groups": [],
+  "meta": {}
+}

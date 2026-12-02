@@ -25,7 +25,7 @@ function check(c: Counter): void {
 
 /**
  * Cap pre-check on the raw (untrusted, count-capped) input, before the schema runs: stops at the first cap crossed
- * with LIMIT_EXCEEDED. Counts only string values of the six text fields; anything malformed is left to zod.
+ * with LIMIT_EXCEEDED. Counts only string values of the text fields (compartment and row text, end labels included); anything malformed is left to zod.
  */
 export function assertDrawBudget(raw: unknown): void {
   if (!isObj(raw)) return;
@@ -51,11 +51,31 @@ export function assertDrawBudget(raw: unknown): void {
       text(c, n.draw.description);
       text(c, n.draw.badge);
       check(c);
+      if (Array.isArray(n.draw.compartments))
+        for (const k of n.draw.compartments) {
+          c.items++;
+          check(c);
+          if (!isObj(k)) continue;
+          text(c, k.title);
+          if (Array.isArray(k.rows))
+            for (const r of k.rows) {
+              c.items++;
+              if (isObj(r)) {
+                text(c, r.name);
+                text(c, r.type);
+              }
+              check(c);
+            }
+        }
     }
   if (Array.isArray(raw.edges))
     for (const e of raw.edges) {
       if (!isObj(e) || !isObj(e.draw)) continue;
       c.items++;
+      if (isObj(e.draw.endLabels)) {
+        text(c, e.draw.endLabels.head);
+        text(c, e.draw.endLabels.tail);
+      }
       check(c);
     }
 }

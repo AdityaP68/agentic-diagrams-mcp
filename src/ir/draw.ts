@@ -92,6 +92,22 @@ export const GraphDrawSchema = z.strictObject({
   notes: z.array(NoteSchema).max(30).optional(),
 });
 
+export const VIS_NAMES = ['public', 'private', 'protected', 'package'] as const;
+export const KEY_NAMES = ['pk', 'fk', 'pk-fk', 'uq', 'uq-fk'] as const;
+
+/** One member row of a compartment (spec: docs/knowledge/spec/member-rows.md): words in the IR, glyphs in the picture. */
+export const RowSchema = z.strictObject({
+  name: Text(200),
+  type: Text(200).optional(),
+  vis: z.enum(VIS_NAMES).optional(),
+  key: z.enum(KEY_NAMES).optional(),
+});
+export const CompartmentSchema = z.strictObject({
+  title: Text(40).optional(),
+  rows: z.array(RowSchema).max(200),
+  more: z.number().int().min(1).max(1_000_000_000).optional(),
+});
+
 export const NodeDrawSchema = z.strictObject({
   subtitle: Text(80).optional(),
   description: Text(160).optional(),
@@ -100,6 +116,7 @@ export const NodeDrawSchema = z.strictObject({
   shape: z.enum(SHAPE_NAMES).optional(),
   role: z.enum(ROLE_NAMES).optional(),
   tone: z.enum(TONE_NAMES).optional(),
+  compartments: z.array(CompartmentSchema).max(4).optional(),
 });
 
 export const EdgeDrawSchema = z.strictObject({
@@ -108,8 +125,10 @@ export const EdgeDrawSchema = z.strictObject({
   emphasis: Emphasis.optional(),
   head: z.enum(END_NAMES).optional(),
   tail: z.enum(END_NAMES).optional(),
+  endLabels: z.strictObject({ head: Text(24).optional(), tail: Text(24).optional() }).optional(),
 });
 
+export type Row = z.infer<typeof RowSchema>;
 export type GraphDraw = z.infer<typeof GraphDrawSchema>;
 export type NodeDraw = z.infer<typeof NodeDrawSchema>;
 export type EdgeDraw = z.infer<typeof EdgeDrawSchema>;
@@ -165,14 +184,37 @@ export function checkDraw(
       sum(n.text);
     }
   }
-  for (const n of g.nodes)
-    if (n.draw) {
+  g.nodes.forEach((n, i) => {
+    if (!n.draw) return;
+    c.items++;
+    sum(n.draw.subtitle);
+    sum(n.draw.description);
+    sum(n.draw.badge);
+    const comps = n.draw.compartments;
+    if (!comps) return;
+    // rows are rectangles: a shape that is not one cannot hold them (a role's own shape yields to the rows)
+    const shape = n.draw.shape;
+    if (shape !== undefined && shape !== 'box' && shape !== 'rounded')
+      add(
+        ['nodes', i, 'draw', 'compartments'],
+        `compartments need shape "box" or "rounded", not "${shape}"`,
+      );
+    for (const k of comps) {
       c.items++;
-      sum(n.draw.subtitle);
-      sum(n.draw.description);
-      sum(n.draw.badge);
+      sum(k.title);
+      for (const r of k.rows) {
+        c.items++;
+        sum(r.name);
+        sum(r.type);
+      }
     }
-  for (const e of g.edges) if (e.draw) c.items++;
+  });
+  for (const e of g.edges)
+    if (e.draw) {
+      c.items++;
+      sum(e.draw.endLabels?.head);
+      sum(e.draw.endLabels?.tail);
+    }
   if (c.items > MAX_DRAW_ITEMS)
     add(['draw'], `draw items ${c.items} exceed limit ${MAX_DRAW_ITEMS}`);
   if (c.bytes > MAX_DRAW_TEXT_BYTES)

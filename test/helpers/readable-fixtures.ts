@@ -452,7 +452,9 @@ export function pictureOf(r: any): Picture {
   const files: any[] = sc.render?.files ?? [];
   const svgFile = files.find((f) => f.kind === 'svg');
   const pngFile = files.find((f) => f.kind === 'png');
-  const irText = sc.graphFile ? readFileSync(sc.graphFile.path, 'utf8') : '';
+  // the code tools report the saved IR as `graphFile`, the pipeline tools (schema, infra, ...) as `ir`
+  const irPath: string | undefined = sc.graphFile?.path ?? sc.ir?.path;
+  const irText = irPath ? readFileSync(irPath, 'utf8') : '';
   return {
     sc,
     render: sc.render,

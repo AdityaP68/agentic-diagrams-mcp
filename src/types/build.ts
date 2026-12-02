@@ -111,6 +111,8 @@ interface EdgeAcc {
   count: number;
   field?: string;
   reason?: string;
+  /** Associations: the card class shared by every folded field (`none` = a field without a class, `mixed` = they differ). */
+  card?: string;
 }
 
 /** Identifier chains inside a type text (`Map<string, Repo>` gives `Map`, `Repo`, `string`), without duplicates. */
@@ -119,6 +121,38 @@ function collectTypeNames(typeText: string | undefined): string[] {
   const out = new Set<string>();
   for (const m of typeText.matchAll(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g)) out.add(m[0]);
   return [...out].sort(cmp);
+}
+
+const MANY_TYPES = new Set(
+  (
+    'Array ReadonlyArray List ArrayList LinkedList Set HashSet TreeSet SortedSet Collection Iterable Sequence ' +
+    'MutableSequence Map HashMap TreeMap Dict Mapping Record Vec Stream Iterator list set frozenset tuple dict ' +
+    'Tuple Deque deque'
+  ).split(' '),
+);
+const OPTIONAL_TOKENS = new Set(['null', 'undefined', 'None']);
+
+/**
+ * Cardinality class of a field type text, from identifier tokens and the `[]` mark only (spec member-rows 5.1):
+ * `0..*` for arrays and collection or map types, `0..1` for Optional and unions with null, else undefined.
+ * A user type that shares a collection name is counted as that collection (name-based, by design).
+ */
+function typeCardClass(typeText: string | undefined): '0..*' | '0..1' | undefined {
+  if (!typeText || typeText === '(complex)') return undefined;
+  if (typeText.includes('[]')) return '0..*';
+  const chains = [...typeText.matchAll(/[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*/g)].map(
+    (m) => m[0],
+  );
+  let first = 0;
+  if (chains[0] === 'readonly') first = 1;
+  const head = chains[first];
+  if (head !== undefined) {
+    const last = head.slice(head.lastIndexOf('.') + 1); // typing.List, java.util.List
+    if (MANY_TYPES.has(last)) return '0..*';
+    if (last === 'Optional') return '0..1';
+  }
+  for (const c of chains) if (OPTIONAL_TOKENS.has(c)) return '0..1';
+  return undefined;
 }
 
 export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBuildResult {
@@ -196,7 +230,9 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
         const vis = VIS[fn.vis ?? 'public'] ?? '+';
         const ret = fn.ret && fn.ret !== '(complex)' ? fn.ret : '';
         const key = text(`method:${vis}${fn.name}${paramText(fn)}`, 120);
-        if (!(key in attrs)) attrs[key] = text(ret, 200);
+        // overloads whose keys are equal after the cut keep one row; the others are counted as dropped members
+        if (Object.hasOwn(attrs, key)) dropped++;
+        else attrs[key] = text(ret, 200);
       }
       if (dropped > 0) {
         attrs.membersTruncated = dropped;
@@ -225,12 +261,14 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
     kind: string,
     field?: string,
     reason?: string,
+    card?: string,
   ): void => {
     const key = `${src}\u0000${dst}\u0000${kind}`;
     const e = edges.get(key);
     if (e) {
       e.count++;
       if (field !== undefined && (e.field === undefined || field < e.field)) e.field = field;
+      if (e.card !== undefined && e.card !== (card ?? 'none')) e.card = 'mixed';
     } else
       edges.set(key, {
         src,
@@ -239,6 +277,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
         count: 1,
         ...(field !== undefined ? { field } : {}),
         ...(reason ? { reason } : {}),
+        ...(kind === 'association' ? { card: card ?? 'none' } : {}),
       });
   };
   const sink = (
@@ -305,7 +344,14 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
         for (const name of collectTypeNames(m.type)) {
           const ent = idx.resolveName(f, name, 'type');
           if (ent?.k === 'type' && !(ent.f === f.idx && ent.t === ti))
-            addEdge(src, idOfType(ent.f, ent.t), 'association', m.name);
+            addEdge(
+              src,
+              idOfType(ent.f, ent.t),
+              'association',
+              m.name,
+              undefined,
+              typeCardClass(m.type),
+            );
         }
       }
       if (o.includeSignatureTypes) {
@@ -370,6 +416,7 @@ export function buildTypeGraph(idx: SymbolIndex, o: TypesBuildOptions): TypesBui
       attrs: {
         ...(e.count > 1 ? { count: e.count } : {}),
         ...(e.field !== undefined ? { via: text(e.field) } : {}),
+        ...(e.card === '0..*' || e.card === '0..1' ? { targetCard: e.card } : {}),
       },
       ...(e.reason ? { unresolved: true, reason: e.reason } : {}),
     };

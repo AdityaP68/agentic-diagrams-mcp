@@ -4,6 +4,7 @@ import type { EndName, ToneName } from '../../ir/draw.ts';
 import { END_NAMES, ROLE_NAMES, TONE_NAMES } from '../../ir/draw.ts';
 import type { Model } from '../model.ts';
 import { paint, stableKindFill } from '../theme.ts';
+import { VIS_GLYPH, VIS_ORDER } from './compartments.ts';
 import { END_WORDS } from './ends.ts';
 import {
   roleFill,
@@ -34,7 +35,7 @@ export type LegendSample =
   | { t: 'none' };
 
 export interface LegendEntry {
-  /** `unresolved`, `style:<s>`, `emphasis:highlight`, `emphasis:muted`, `step`, `tone:<Tone>`, `role:<Role>`, `end:<End>`, `kind:<i>`, `more`. */
+  /** `unresolved`, `style:<s>`, `emphasis:highlight`, `emphasis:muted`, `step`, `tone:<Tone>`, `role:<Role>`, `end:<End>`, `vis`, `kind:<i>`, `more`. */
   key: string;
   sample: LegendSample;
   /** Raw text; cleaned and wrapped when drawn. */
@@ -152,6 +153,18 @@ export function buildLegend(
     if (endsUsed.has(end) && words !== undefined)
       out.push({ key: `end:${end}`, sample: { t: 'end', end }, label: words });
   }
+
+  // member rows: the visibility glyphs drawn, when at least one is not `public`
+  const visUsed = new Set<string>();
+  for (const nd of m.nodes) for (const v of nd.compartments?.vis ?? []) visUsed.add(v);
+  if ([...visUsed].some((v) => v !== 'public'))
+    out.push({
+      key: 'vis',
+      sample: { t: 'none' },
+      label: VIS_ORDER.filter((v) => visUsed.has(v))
+        .map((v) => `${VIS_GLYPH[v]} ${v}`)
+        .join(', '),
+    });
 
   // kind entries count only the nodes whose fill shows their kind (no tone, no role)
   const kinds = [

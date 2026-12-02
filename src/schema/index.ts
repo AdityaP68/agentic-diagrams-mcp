@@ -144,6 +144,42 @@ export function analyzeSchema(
     for (const fk of t.fks) flag(t, fk.cols, (c) => (c.fk = true));
   }
 
+  // cardinality facts of a foreign key (spec member-rows 5.2): the child's column flags and key sets, case-insensitive
+  const setKey = (cols: string[]): string =>
+    [...new Set(cols.map(norm))].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0)).join('\u0000');
+  const uniqueSets = new Map<TableDef, Set<string>>();
+  const uniqueSetsOf = (t: TableDef): Set<string> => {
+    let u = uniqueSets.get(t);
+    if (!u) {
+      u = new Set<string>();
+      if (t.pk.length) u.add(setKey(t.pk));
+      for (const x of t.uniques) if (x.length) u.add(setKey(x));
+      for (const i of t.indexes) if (i.unique && i.cols.length) u.add(setKey(i.cols));
+      for (const c of t.cols) if (c.uq) u.add(setKey([c.name]));
+      uniqueSets.set(t, u);
+    }
+    return u;
+  };
+  const fkCards = (t: TableDef, fk: FkDef): { sourceCard?: string; targetCard?: string } => {
+    if (fk.cols.length === 0) return {};
+    let m = colMaps.get(t);
+    if (!m) {
+      m = new Map();
+      for (const c of t.cols) if (!m.has(norm(c.name))) m.set(norm(c.name), c);
+      colMaps.set(t, m);
+    }
+    let notNull = true;
+    for (const n of fk.cols) {
+      const c = m.get(norm(n));
+      if (!c) return {};
+      if (!c.nn && !c.pk) notNull = false;
+    }
+    return {
+      sourceCard: uniqueSetsOf(t).has(setKey(fk.cols)) ? '0..1' : '0..*',
+      targetCard: notNull ? '1' : '0..1',
+    };
+  };
+
   // links (foreign keys, inheritance, partitions) in table order
   const links: Link[] = [];
   for (const t of order) {
@@ -264,6 +300,7 @@ export function analyzeSchema(
             onDelete: fk.onDelete,
             onUpdate: fk.onUpdate,
             inline: fk.inline,
+            ...(view === 'er' ? fkCards(l.child, fk) : {}),
           }
         : {},
       unresolved,

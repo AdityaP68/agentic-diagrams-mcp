@@ -64,7 +64,9 @@
      "columns": "user_id",
      "refColumns": "id",
      "onDelete": "CASCADE",
-     "inline": true
+     "inline": true,
+     "sourceCard": "0..*",
+     "targetCard": "0..1"
     },
     "id": "fk:app.orders:0",
     "kind": "fk",
@@ -76,7 +78,9 @@
     "attrs": {
      "columns": "parent_id",
      "refColumns": "id",
-     "inline": false
+     "inline": false,
+     "sourceCard": "0..*",
+     "targetCard": "0..1"
     },
     "id": "fk:app.orders:1",
     "kind": "fk",
@@ -89,7 +93,9 @@
      "columns": "id",
      "refColumns": "id",
      "constraint": "fk_x",
-     "inline": false
+     "inline": false,
+     "sourceCard": "0..1",
+     "targetCard": "1"
     },
     "id": "fk:app.orders:2",
     "kind": "fk",
