@@ -77,12 +77,21 @@ function spawn(
       done(() => reject(new DiagramError('CANCELLED', 'the request was cancelled')));
     if (signal?.aborted) onAbort();
     else signal?.addEventListener('abort', onAbort, { once: true });
-    worker.once('message', (m: { ok: boolean; result?: SvgResult | PngResult[]; error?: string }) =>
-      done(() => {
-        if (m.ok) return resolve(m.result!);
-        process.stderr.write(`[diagram-mcp] render job failed: ${m.error}\n`);
-        reject(new DiagramError('INTERNAL', 'render engine failed; see server stderr'));
-      }),
+    worker.once(
+      'message',
+      (m: { ok: boolean; result?: SvgResult | PngResult[]; error?: string; timedOut?: boolean }) =>
+        done(() => {
+          if (m.ok) return resolve(m.result!);
+          if (m.timedOut)
+            return reject(
+              new DiagramError('TIMEOUT', `render exceeded ${timeoutMs} ms`, {
+                expected: `<= ${timeoutMs} ms`,
+                hint: 'reduce the graph (transform_graph) or raise limits.timeoutMs',
+              }),
+            );
+          process.stderr.write(`[diagram-mcp] render job failed: ${m.error}\n`);
+          reject(new DiagramError('INTERNAL', 'render engine failed; see server stderr'));
+        }),
     );
     worker.once('error', (e: Error & { code?: string }) =>
       done(() => {

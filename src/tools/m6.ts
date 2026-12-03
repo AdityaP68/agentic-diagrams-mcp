@@ -1,45 +1,17 @@
 // Tools owned by milestone M6: render_diagram (the custom SVG kit). See docs/knowledge/spec/render_diagram.md.
 import { z } from 'zod';
-import { validateCustomDiagram, KIND_IDS, type Issue } from '../diagrams/index.ts';
+import { CANVAS_ID } from '../diagrams/canvas.ts';
+import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
-import { DiagramError, ok } from '../errors.ts';
+import { ok } from '../errors.ts';
 import type { M6Stats } from '../render/custom/m6.ts';
 import { renderCustom } from '../render/custom.ts';
 import { addPreview, safe, type ToolContext } from './context.ts';
+import { renderCanvas } from './canvas-render.ts';
 import { renderLifecycle } from './lifecycle-render.ts';
+import { invalidSpec } from './spec-errors.ts';
 
-const specPath = (p: string): string =>
-  p === '(root)' ? 'spec' : p === 'kind' ? 'kind' : 'spec.' + p;
-
-/** Structured INVALID_INPUT from spec issues (path, expected, got per issue; the first one is the headline). */
-export function invalidSpec(kind: string, issues: Issue[]): DiagramError {
-  const first = issues[0];
-  return new DiagramError(
-    'INVALID_INPUT',
-    'Invalid ' +
-      kind +
-      ' spec: ' +
-      issues.length +
-      ' issue(s); first at ' +
-      first?.path +
-      ': ' +
-      (first?.hint ?? first?.expected),
-    first
-      ? {
-          path: specPath(first.path),
-          expected: first.expected,
-          got: first.got,
-          ...(first.hint ? { hint: first.hint } : {}),
-        }
-      : {},
-    issues.map((i) => ({
-      path: specPath(i.path),
-      expected: i.expected,
-      got: i.got,
-      ...(i.hint ? { hint: i.hint } : {}),
-    })),
-  );
-}
+export { invalidSpec };
 
 export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
@@ -72,6 +44,20 @@ export function register(ctx: ToolContext): void {
     },
     safe(async (args) => {
       const t0 = Date.now();
+      // the canvas kind takes a full spec or a patch on a saved one: its own tool validates both
+      if (args.kind === CANVAS_ID)
+        return renderCanvas(
+          {
+            spec: args.spec,
+            theme: args.theme,
+            format: args.format,
+            name: args.name,
+            preview: args.preview,
+          },
+          config,
+          sandbox,
+          t0,
+        );
       const v = validateCustomDiagram(args.kind, args.spec);
       if (!v.valid) throw invalidSpec(args.kind, v.issues);
       // the lifecycle kind is lowered to a Graph IR and drawn by the graph pipeline, not by the kit

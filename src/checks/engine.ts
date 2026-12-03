@@ -12,10 +12,13 @@ export interface Finding {
   hint: string;
 }
 
-/** What every rule is handed: the checked document's lists and optional audience (the engine reads only these). */
+/**
+ * What every rule is handed: the checked document's lists and optional audience (the engine reads only these). A
+ * document without `states` and `transitions` (a canvas) passes `RunOptions.cap` instead.
+ */
 export interface CheckInput {
-  states: readonly unknown[];
-  transitions: readonly unknown[];
+  states?: readonly unknown[];
+  transitions?: readonly unknown[];
   audience?: string | undefined;
   [key: string]: unknown;
 }
@@ -36,6 +39,8 @@ export interface RunOptions {
   /** Absolute time, in the units of `now`, after which no further rule starts. */
   deadline: number;
   now?: () => number;
+  /** Most findings one rule may emit (default: the input's states plus transitions); a rule past it adds `checks-incomplete`. */
+  cap?: number;
 }
 
 export const INCOMPLETE_CODE = 'checks-incomplete';
@@ -52,7 +57,7 @@ export function runChecks<I extends CheckInput>(
 ): Finding[] {
   const now = opts.now ?? Date.now;
   const audience = input.audience ?? DEFAULT_AUDIENCE;
-  const cap = input.states.length + input.transitions.length;
+  const cap = opts.cap ?? (input.states?.length ?? 0) + (input.transitions?.length ?? 0);
   const seen = new Set<string>();
   for (const r of rules) {
     if (seen.has(r.code)) throw new Error(`duplicate check code: ${r.code}`);

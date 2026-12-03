@@ -158,6 +158,12 @@ export const SUPPORT: Record<string, Support> = {
     evidence: ['test/golden/lifecycle.order.light.svg'],
     note: 'states, transitions and live checks (reachable, dead ends, deterministic, trigger stated); drawn through the graph pipeline',
   },
+  canvas: {
+    tools: ['render_diagram', 'validate_diagram'],
+    guide: 'canvas',
+    evidence: ['test/golden/canvas.base.light.svg'],
+    note: 'authored grid of lanes and time columns with boxes, arrows, zones and a legend; live checks; edit a saved picture with a patch {base, ops}',
+  },
   cycle: custom('cycle'),
   gantt: custom('gantt'),
   // Mermaid text only

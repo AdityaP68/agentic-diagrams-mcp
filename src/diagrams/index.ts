@@ -21,6 +21,7 @@ import { TIMELINE } from './timeline.ts';
 import { TWO_BY_TWO } from './two-by-two.ts';
 import { VENN } from './venn.ts';
 import { noteFixup } from '../request-context.ts';
+import { CANVAS_ID, parseCanvas } from './canvas.ts';
 import { LIFECYCLE_ID, parseLifecycle } from './lifecycle.ts';
 import { normalizeSpec } from './spec-aliases.ts';
 import {
@@ -65,6 +66,7 @@ export const KIND_IDS = [
   'sankey',
   'chord',
   LIFECYCLE_ID,
+  CANVAS_ID,
 ] as const;
 export type KindId = (typeof KIND_IDS)[number];
 
@@ -101,9 +103,10 @@ const KINDS = new Map<string, KindDef<never>>(
   ].map((k) => [k.id, k as unknown as KindDef<never>]),
 );
 
-/** Kinds that are lowered to a Graph IR and drawn by the graph pipeline (not by the kit): their own parse. */
+/** Kinds with their own parse and their own render tool (lowered to a Graph IR, or drawn by their own worker): not drawn by the kit. */
 const LOWERED = new Map<string, (spec: unknown) => Parsed<unknown>>([
   [LIFECYCLE_ID, parseLifecycle],
+  [CANVAS_ID, parseCanvas],
 ]);
 
 export type Validation =
@@ -153,7 +156,7 @@ export function validateCustomDiagram(kind: string, spec: unknown): Validation {
 /** Validate and draw. Throws a plain Error when the spec is invalid (callers validate first for structured errors). */
 export function drawDiagram(kind: string, spec: unknown, theme: ThemeName): DiagramSvg {
   if (LOWERED.has(kind))
-    throw new Error(`${kind} is lowered to a Graph IR and drawn by render_diagram, not by the kit`);
+    throw new Error(`${kind} has its own render path in render_diagram, not the kit`);
   const v = validateCustomDiagram(kind, spec);
   if (!v.valid)
     throw new Error(`invalid ${kind} spec: ${v.issues[0]?.path}: ${v.issues[0]?.expected}`);

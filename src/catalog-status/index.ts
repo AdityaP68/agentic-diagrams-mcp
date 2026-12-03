@@ -1,4 +1,5 @@
 // Which catalog ids are `supported`. One file per milestone; each milestone edits only its own file.
+import { SUPPORTED_IDS as canvas } from './canvas.ts';
 import { SUPPORTED_IDS as layerStack } from './layer-stack.ts';
 import { SUPPORTED_IDS as lifecycle } from './lifecycle.ts';
 import { SUPPORTED_IDS as m11 } from './m11.ts';
@@ -23,4 +24,5 @@ export const SUPPORTED: ReadonlySet<string> = new Set([
   ...m11,
   ...layerStack,
   ...lifecycle,
+  ...canvas,
 ]);

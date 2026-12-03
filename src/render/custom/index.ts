@@ -8,6 +8,7 @@ export interface CustomModule {
 }
 
 export const CUSTOM = {
+  canvas: () => import('./canvas.ts') as Promise<CustomModule>,
   m5: () => import('./m5.ts') as Promise<CustomModule>,
   m6: () => import('./m6.ts') as Promise<CustomModule>,
 };

@@ -60,6 +60,7 @@ export const CATALOG: CatalogEntry[] = [
   ...rows('behavior', ['C'], 'M6', ['request-path-trace']),
   ...rows('behavior', ['G'], 'M2', ['decision-tree']),
   ...rows('behavior', ['G'], 'lifecycle', ['lifecycle']),
+  ...rows('behavior', ['C'], 'canvas', ['canvas']),
   ...rows('data', ['G', 'M'], 'M7', ['er-diagram']),
   ...rows('data', ['G'], 'M7', ['schema-dependency', 'openapi-endpoint-tree', 'data-lineage']),
   ...rows('infra', ['G'], 'M7', [

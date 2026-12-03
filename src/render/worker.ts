@@ -10,5 +10,11 @@ try {
   const result = await runJob(workerData);
   parentPort!.postMessage({ ok: true, result });
 } catch (e) {
-  parentPort!.postMessage({ ok: false, error: e instanceof Error ? e.message : String(e) });
+  // a job that ran out of its own time slice (the canvas layout) is a timeout for the caller, not an engine failure
+  const timedOut = (e as { code?: unknown } | null)?.code === 'TIMEOUT';
+  parentPort!.postMessage({
+    ok: false,
+    error: e instanceof Error ? e.message : String(e),
+    ...(timedOut ? { timedOut } : {}),
+  });
 }

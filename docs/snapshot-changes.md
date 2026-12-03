@@ -27,3 +27,5 @@
 - 2026-11-29T08:01:23.234Z member rows: new sheet, schema and compose pictures; Java type tree gets rows, stereotypes and UML ends; schema and TypeScript types IR gain cardinality attrs
 - 2026-12-02T14:06:54.801Z lifecycle kind: the order lifecycle pictures (light, dark, engineer light) and its lowered IR
 - 2026-12-02T17:04:50.182Z lifecycle kind: timeout edge kind and one merged label bracket in the order lifecycle pictures
+- 2026-12-03T08:33:20.212Z canvas kind: the base canvas picture, light and dark
+- 2026-12-03T09:08:13.037Z canvas kind: the base canvas picture, light and dark, after the shape text fit

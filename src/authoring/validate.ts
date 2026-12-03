@@ -1,6 +1,8 @@
 // validate_diagram for every authoring kind: a Graph IR, a custom diagram spec, data-structure and trace
 // parameters, or a Mermaid-exportable spec. Never draws and never writes.
 import type { Config } from '../config.ts';
+import { canvasChecks, canvasStats, canvasSummary } from '../diagrams/canvas-checks.ts';
+import { CANVAS_ID, type CanvasSpec } from '../diagrams/canvas.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
 import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
@@ -80,6 +82,12 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
       const spec = v.spec as LifecycleSpec;
       const checks = lifecycleChecks(spec, VALIDATE_ITEMS, config.limits.timeoutMs);
       return { valid: checks.counts.error === 0, kind, stats: lifecycleStats(spec), checks };
+    }
+    if (kind === CANVAS_ID) {
+      const spec = v.spec as CanvasSpec;
+      // spec phase only, contrast against the light theme (a patch form was refused by the parse, at `base`)
+      const checks = canvasSummary(canvasChecks(spec, 'light'), VALIDATE_ITEMS);
+      return { valid: checks.counts.error === 0, kind, stats: canvasStats(spec), checks };
     }
     return { valid: true, kind };
   }

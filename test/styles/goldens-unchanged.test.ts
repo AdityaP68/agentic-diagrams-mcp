@@ -40,6 +40,9 @@ const ADDED_NAMES = new Set([
   'test/golden/lifecycle.order.dark.svg',
   'test/golden/lifecycle.order.engineer.light.svg',
   'test/golden/lifecycle.order.ir.json',
+  // authoring canvas (docs/plans/authoring-canvas.md): exactly these new goldens, by name
+  'test/golden/canvas.base.light.svg',
+  'test/golden/canvas.base.dark.svg',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
