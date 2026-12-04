@@ -2,6 +2,8 @@
 import { z } from 'zod';
 import { CANVAS_ID } from '../diagrams/canvas.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
+import { sequenceSummary } from '../diagrams/sequence-checks.ts';
+import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { ok } from '../errors.ts';
 import type { M6Stats } from '../render/custom/m6.ts';
@@ -12,6 +14,9 @@ import { renderLifecycle } from './lifecycle-render.ts';
 import { invalidSpec } from './spec-errors.ts';
 
 export { invalidSpec };
+
+/** render_diagram lists at most this many check items; `total` and `counts` still count every finding. */
+const RENDER_ITEMS = 10;
 
 export function register(ctx: ToolContext): void {
   const { server, config, sandbox } = ctx;
@@ -88,6 +93,21 @@ export function register(ctx: ToolContext): void {
         sandbox,
       );
       const s = r.stats as M6Stats;
+      const checks =
+        args.kind === 'sequence'
+          ? sequenceSummary(
+              v.spec as Sequence,
+              RENDER_ITEMS,
+              config.limits.timeoutMs - (Date.now() - t0),
+            )
+          : undefined;
+      const warnings: string[] = [];
+      if (s.truncatedLabels > 0)
+        warnings.push(
+          `${s.truncatedLabels} label(s) were shortened with an ellipsis to fit their boxes; the full text is in the SVG tooltips and the saved source`,
+        );
+      if (checks && checks.counts.error > 0)
+        warnings.push(`${checks.counts.error} check error(s): see checks`);
       const result = ok({
         kind: args.kind,
         files: r.files,
@@ -99,13 +119,8 @@ export function register(ctx: ToolContext): void {
           ...(r.pngWidth ? { pngWidth: r.pngWidth, pngHeight: r.pngHeight } : {}),
           durationMs: Date.now() - t0,
         },
-        ...(s.truncatedLabels > 0
-          ? {
-              warnings: [
-                `${s.truncatedLabels} label(s) were shortened with an ellipsis to fit their boxes; the full text is in the SVG tooltips and the saved source`,
-              ],
-            }
-          : {}),
+        ...(checks ? { checks } : {}),
+        ...(warnings.length ? { warnings } : {}),
         ...(r.preview ? { preview: { width: r.preview.width, height: r.preview.height } } : {}),
       });
       return addPreview(result, r.preview?.png);

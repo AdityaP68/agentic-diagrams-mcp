@@ -47,6 +47,10 @@ const ADDED_NAMES = new Set([
   'test/golden/canvas.dispute.light.svg',
   'test/golden/canvas.dispute.dark.svg',
   'test/golden/canvas.transfer-states.light.svg',
+  // sequence frames (docs/plans/sequence-frames.md section 5): exactly these new goldens, by name
+  'test/golden/sequence.frames.light.svg',
+  'test/golden/sequence.frames.dark.svg',
+  'test/golden/sequence.card-authorization.light.svg',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

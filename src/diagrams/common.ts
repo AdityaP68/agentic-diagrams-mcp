@@ -451,6 +451,16 @@ export class Canvas {
     this.block(w, x, top, { fill: this.t.text });
   }
 
+  /** The extent of everything drawn so far. */
+  bounds(): { x0: number; y0: number; x1: number; y1: number } {
+    return { x0: this.x0, y0: this.y0, x1: this.x1, y1: this.y1 };
+  }
+
+  /** How far finish() will move the drawing so that its content starts at PAD. */
+  offset(): { dx: number; dy: number } {
+    return { dx: PAD - this.x0, dy: PAD - this.y0 };
+  }
+
   /** Size the canvas to its content (origin moved to PAD), wrap in the SVG frame. */
   finish(name: string): DiagramSvg {
     if (this.x0 === Infinity) this.grow(0, 0, 40, 40);
@@ -489,12 +499,15 @@ export class Canvas {
 export const slotFill = (t: Theme, i: number): string =>
   t.kindFills[1 + (i % (t.kindFills.length - 1))]!;
 
-export interface KindDef<S = unknown> {
+export type KindDef<S = unknown> = {
   id: string;
-  schema: z.ZodType<S>;
   render(spec: S, theme: ThemeName): DiagramSvg;
   /** Extra semantic checks that need layout (e.g. width caps); returns structured issues. */
   check?(spec: S): Issue[];
   /** Raw nesting limit for recursive specs (default MAX_RAW_DEPTH). */
   maxDepth?: number;
-}
+} & (
+  | { schema: z.ZodType<S>; parse?: never }
+  /** A kind with its own pre-checks and item-by-item parse (it runs the raw guard itself). */
+  | { schema?: never; parse(input: unknown): Parsed<S> }
+);

@@ -1,0 +1,168 @@
+{
+  "title": "Card payment authorization",
+  "takeaway": "CardNet gets one answer in under 300 ms, and a repeated request never creates a second hold",
+  "numbered": true,
+  "participants": [
+    { "id": "net", "label": "CardNet" },
+    { "id": "auth", "label": "Card authorization" },
+    { "id": "db", "label": "Authorization DB" },
+    { "id": "cards", "label": "Card issuing" },
+    { "id": "fraud", "label": "Fraud scoring" },
+    { "id": "ledger", "label": "Ledger" },
+    { "id": "bus", "label": "Event bus" }
+  ],
+  "messages": [
+    { "from": "net", "to": "auth", "text": "0100 request", "activate": true },
+    { "from": "auth", "to": "db", "text": "claim idempotency key", "time": "10 ms" },
+    {
+      "frame": "break",
+      "guard": "key already seen",
+      "messages": [
+        { "from": "db", "to": "auth", "text": "stored response", "kind": "reply" },
+        { "from": "auth", "to": "net", "text": "same 0110, no new hold", "kind": "reply" }
+      ]
+    },
+    { "from": "auth", "to": "cards", "text": "card status and limits", "time": "20 ms" },
+    { "from": "cards", "to": "auth", "text": "status, limits used", "kind": "reply" },
+    {
+      "frame": "break",
+      "guard": "card blocked, expired or over limit",
+      "messages": [
+        {
+          "from": "auth",
+          "to": "net",
+          "text": "0110 decline rc 62, 54 or 61",
+          "kind": "reply",
+          "color": "red"
+        }
+      ]
+    },
+    { "from": "auth", "to": "fraud", "text": "score(txn, key)", "time": "60 ms" },
+    {
+      "frame": "alt",
+      "guard": "score arrives in time",
+      "messages": [{ "from": "fraud", "to": "auth", "text": "score and verdict", "kind": "reply" }],
+      "else": [
+        {
+          "guard": "timeout at 60 ms, no retry",
+          "messages": [
+            { "from": "auth", "to": "auth", "text": "local fallback rules", "color": "orange" }
+          ]
+        }
+      ]
+    },
+    { "from": "auth", "to": "ledger", "text": "hold(amount, key)", "time": "80 ms" },
+    {
+      "frame": "alt",
+      "guard": "funds available",
+      "messages": [
+        {
+          "from": "ledger",
+          "to": "auth",
+          "text": "hold created",
+          "kind": "reply",
+          "color": "green"
+        },
+        { "from": "auth", "to": "db", "text": "store the decision", "time": "20 ms" },
+        {
+          "from": "auth",
+          "to": "net",
+          "text": "0110 approve rc 00",
+          "kind": "reply",
+          "color": "green",
+          "deactivate": true
+        }
+      ],
+      "else": [
+        {
+          "guard": "insufficient funds",
+          "messages": [
+            {
+              "from": "ledger",
+              "to": "auth",
+              "text": "hold refused",
+              "kind": "reply",
+              "color": "red"
+            },
+            {
+              "from": "auth",
+              "to": "net",
+              "text": "0110 decline rc 51",
+              "kind": "reply",
+              "color": "red",
+              "deactivate": true
+            }
+          ]
+        },
+        {
+          "guard": "timeout: no reply after 40 ms",
+          "messages": [
+            {
+              "frame": "loop",
+              "guard": "retry once, same key",
+              "messages": [
+                {
+                  "from": "auth",
+                  "to": "ledger",
+                  "text": "hold(amount, same key)",
+                  "color": "orange"
+                },
+                {
+                  "from": "ledger",
+                  "to": "auth",
+                  "text": "first result, or silence",
+                  "kind": "reply",
+                  "color": "orange"
+                }
+              ]
+            },
+            { "from": "auth", "to": "db", "text": "queue release_hold(key)", "color": "orange" },
+            {
+              "from": "auth",
+              "to": "net",
+              "text": "0110 decline rc 91",
+              "kind": "reply",
+              "color": "red",
+              "deactivate": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "db",
+      "to": "bus",
+      "text": "publish card.auth.decided",
+      "kind": "async",
+      "color": "purple"
+    },
+    {
+      "frame": "opt",
+      "guard": "a release was queued",
+      "messages": [
+        {
+          "from": "db",
+          "to": "ledger",
+          "text": "release_hold(key)",
+          "kind": "async",
+          "color": "orange"
+        },
+        { "note": "A late hold with this key is refused", "over": "ledger" }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "over": ["auth", "db"],
+      "text": "Idempotency key: network id, reference number, card token and date",
+      "after": 2
+    }
+  ],
+  "legend": [
+    { "label": "Approve path", "color": "green" },
+    { "label": "Decline", "color": "red" },
+    { "label": "Timeout, retry, repair", "color": "orange" },
+    { "label": "Event after the answer", "color": "purple" },
+    { "label": "Reply", "kind": "reply" }
+  ]
+}

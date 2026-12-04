@@ -138,7 +138,10 @@ export const SUPPORT: Record<string, Support> = {
   'taxonomy-tree': graphIr(),
   'learning-path': graphIr(),
   // custom SVG kit (render_diagram)
-  sequence: custom('sequence'),
+  sequence: {
+    ...custom('sequence'),
+    note: 'alt, opt, loop and other frames, activation bars, colour and legend, time marks; live checks; Mermaid export takes flat messages only',
+  },
   fishbone: custom('fishbone'),
   swot: custom('swot'),
   venn: custom('venn'),
