@@ -121,5 +121,5 @@ export function parseLifecycle(input: unknown): Parsed<LifecycleSpec> {
   if (pre) return { ok: false, issues: [pre] };
   const r = LifecycleSchema.safeParse(input);
   if (r.success) return { ok: true, spec: r.data };
-  return { ok: false, issues: issuesFromZod(r.error, input).slice(0, 50) };
+  return { ok: false, issues: issuesFromZod(r.error, input, LifecycleSchema).slice(0, 50) };
 }

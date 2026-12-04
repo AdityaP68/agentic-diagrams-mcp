@@ -2,6 +2,7 @@
 // Canvas that draws SVG while recording every text and box (so tests can prove nothing overflows or overlaps).
 // Pure and worker-safe: no fs, no value imports of errors.ts/sandbox.ts, no enums, no parameter properties.
 import { z } from 'zod';
+import { unknownFieldHint } from '../ir/allowed-keys.ts';
 import { measureText, SYSTEM_FONT_STACK } from '../render/font.ts';
 import { cleanLabel, layoutLabel } from '../render/labels.ts';
 import { defaultNodeShape } from '../render/styles/looks.ts';
@@ -109,7 +110,8 @@ function valueAt(input: unknown, path: ReadonlyArray<PropertyKey>): unknown {
   return cur;
 }
 
-export function issuesFromZod(err: z.ZodError, input: unknown): Issue[] {
+/** With `schema` (the one that produced the error), unknown keys list the allowed ones. */
+export function issuesFromZod(err: z.ZodError, input: unknown, schema?: z.ZodType): Issue[] {
   return err.issues.map((i) => {
     const issue = i as { expected?: unknown; message: string; keys?: string[] };
     const path: PropertyKey[] = [...i.path];
@@ -118,7 +120,9 @@ export function issuesFromZod(err: z.ZodError, input: unknown): Issue[] {
       path: pathStr(path),
       expected: typeof issue.expected === 'string' ? issue.expected : issue.message,
       got: safeGot(valueAt(input, path)),
-      hint: issue.message,
+      // the walk takes zod's path: the object, before the unknown key was appended
+      hint:
+        schema && i.code === 'unrecognized_keys' ? unknownFieldHint(schema, i.path) : issue.message,
     };
   });
 }
@@ -160,7 +164,7 @@ export function parseSpec<S>(schema: z.ZodType<S>, input: unknown, maxDepth?: nu
   if (lim) return { ok: false, issues: [lim] };
   const r = schema.safeParse(input);
   if (r.success) return { ok: true, spec: r.data };
-  return { ok: false, issues: issuesFromZod(r.error, input).slice(0, 50) };
+  return { ok: false, issues: issuesFromZod(r.error, input, schema).slice(0, 50) };
 }
 
 /** superRefine helper: report a cross-reference problem at an exact path. */

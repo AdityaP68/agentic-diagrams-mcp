@@ -49,7 +49,7 @@ export function parseGraph(source: unknown, config: Config): Graph {
   for (const code of read.fixups) noteFixup(code);
   const parsed = GraphSchema.safeParse(read.value);
   if (!parsed.success) {
-    const e = invalidInput(parsed.error, read.value, 'graph');
+    const e = invalidInput(parsed.error, read.value, 'graph', GraphSchema);
     // the issues name `source` / `target`, which the agent may not have written: say what was done
     if (read.fixups.length === 0) throw e;
     throw new DiagramError(

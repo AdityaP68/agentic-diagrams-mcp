@@ -87,6 +87,9 @@ const Top = z.strictObject({
   legend: list(LegendEntry, MAX_LEGEND).optional(),
 });
 
+/** The shapes `parseSequence` reads, for the guide consistency test. */
+export const SEQUENCE_SCHEMAS = { Top, Message, InlineNote, FrameShell };
+
 export type SeqMessage = z.infer<typeof Message>;
 export type SeqNoteItem = z.infer<typeof InlineNote>;
 export interface SeqBranch {
@@ -154,8 +157,9 @@ function preCheck(input: unknown): Issue | undefined {
 const joinPath = (base: string, rest: string): string =>
   rest === '(root)' ? base : rest.startsWith('[') ? base + rest : `${base}.${rest}`;
 
-const prefixed = (base: string, error: z.ZodError, value: unknown): Issue[] =>
-  issuesFromZod(error, value).map((i) => ({ ...i, path: joinPath(base, i.path) }));
+/** `schema` is the item's own: the item arrays above are `unknown`, so the walk cannot start at `Top`. */
+const prefixed = (base: string, error: z.ZodError, value: unknown, schema: z.ZodType): Issue[] =>
+  issuesFromZod(error, value, schema).map((i) => ({ ...i, path: joinPath(base, i.path) }));
 
 /** Parse one item array; `depth` is the number of frames around it. Recursion is bounded by MAX_FRAME_DEPTH. */
 function parseItems(raw: unknown[], base: string, depth: number, issues: Issue[]): SeqItem[] {
@@ -175,7 +179,7 @@ function parseItems(raw: unknown[], base: string, depth: number, issues: Issue[]
       }
       const r = FrameShell.safeParse(item);
       if (!r.success) {
-        issues.push(...prefixed(path, r.error, item).slice(0, MAX_ISSUES));
+        issues.push(...prefixed(path, r.error, item, FrameShell).slice(0, MAX_ISSUES));
         continue;
       }
       const f = r.data;
@@ -200,7 +204,7 @@ function parseItems(raw: unknown[], base: string, depth: number, issues: Issue[]
     const schema = isPlain(item) && Object.hasOwn(item, 'note') ? InlineNote : Message;
     const r = schema.safeParse(item);
     if (r.success) out.push(r.data);
-    else issues.push(...prefixed(path, r.error, item).slice(0, MAX_ISSUES));
+    else issues.push(...prefixed(path, r.error, item, schema).slice(0, MAX_ISSUES));
   }
   return out;
 }
@@ -297,7 +301,7 @@ export function parseSequence(raw: unknown): Parsed<Sequence> {
   const pre = preCheck(raw);
   if (pre) return { ok: false, issues: [pre] };
   const top = Top.safeParse(raw);
-  const issues = top.success ? [] : issuesFromZod(top.error, raw);
+  const issues = top.success ? [] : issuesFromZod(top.error, raw, Top);
   const items =
     isPlain(raw) && Array.isArray(raw.messages) && raw.messages.length <= MAX_MESSAGES
       ? parseItems(raw.messages, 'messages', 0, issues)

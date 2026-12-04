@@ -282,7 +282,7 @@ export function parseCanvas(input: unknown): Parsed<CanvasSpec> {
   if (r.success) return { ok: true, spec: canonical(r.data) };
   const error = r.error;
   // an unknown key is named only when it is a plain identifier (F8); zod's own text would quote it
-  const issues = issuesFromZod(error, input).map((iss, n) => {
+  const issues = issuesFromZod(error, input, CanvasSchema).map((iss, n) => {
     const z0 = error.issues[n];
     if (z0?.code !== 'unrecognized_keys' || !z0.keys[0]) return iss;
     const key = safeKey(z0.keys[0]);
@@ -290,7 +290,6 @@ export function parseCanvas(input: unknown): Parsed<CanvasSpec> {
       ...iss,
       path: z0.path.length ? `${pathStr(z0.path)}.${key}` : key,
       expected: 'a key of this object',
-      hint: 'unknown key',
     };
   });
   return { ok: false, issues: issues.slice(0, 50) };

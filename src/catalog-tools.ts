@@ -13,6 +13,17 @@ export interface Support {
   proof?: string;
   /** Caveat shown in listings and the matrix (for example: drawn as plain boxes). */
   note?: string;
+  /** How to author this type from an inline spec, when `tools` has no good way: ask diagram_catalog for `type`. */
+  inline?: Inline;
+  /** Why there is no inline route. */
+  noInline?: string;
+}
+export interface Inline {
+  tool: 'render_graph' | 'render_diagram';
+  /** The render_diagram kind. */
+  kind?: string;
+  /** Catalog id whose guide has the format. */
+  type: string;
 }
 export interface Planned {
   reason: string;
@@ -37,12 +48,22 @@ const mermaidOnly = (id: string): Support => ({
   guide: `mermaid-${id}`,
   evidence: [`test/golden/m8.${id}.mmd`],
 });
-/** Graph IR types whose notation (diamonds, pseudo states, persons) exists only in the Mermaid export. */
+/** An inline route through the Graph IR; `type` names the graph-ir type to ask the guide for. */
+const asGraph = (type: string): { inline: Inline } => ({
+  inline: { tool: 'render_graph', type },
+});
+/** An inline route through a render_diagram kind (also its catalog id). */
+const asKind = (kind: string): { inline: Inline } => ({
+  inline: { tool: 'render_diagram', kind, type: kind },
+});
+const SHAPES_BY_DRAW =
+  'draw.shape (diamond, circle, bullseye, person, cylinder, ...); kind alone only picks the fill';
+/** Graph IR types that also have a Mermaid notation export. */
 const mermaidGraph = (id: string, evidence: string[]): Support => ({
   tools: ['export_mermaid', 'render_graph'],
   guide: 'graph-ir',
   evidence: [`test/golden/m8.${id}.mmd`, ...evidence],
-  note: 'export_mermaid draws the notation; render_graph draws every node as a plain box (kind only changes the fill)',
+  note: `export_mermaid draws the notation; render_graph draws the shapes set in ${SHAPES_BY_DRAW}`,
 });
 const ds = (id: string): Support => ({
   tools: ['render_data_structure'],
@@ -58,7 +79,7 @@ const graphIr = (): Support => ({
   tools: ['render_graph'],
   guide: 'graph-ir',
   evidence: ['test/m9/graph-types.test.ts'],
-  note: 'drawn as labelled boxes and edges (groups as clusters); kind is a convention, not a shape',
+  note: `boxes and edges by default (groups as clusters); other shapes come from ${SHAPES_BY_DRAW}`,
 });
 const analyzer = (tool: string, evidence: string[], proof?: string): Support => ({
   tools: [tool],
@@ -69,11 +90,26 @@ const analyzer = (tool: string, evidence: string[], proof?: string): Support => 
 
 export const SUPPORT: Record<string, Support> = {
   // filesystem and code analyzers
-  'folder-tree': analyzer('analyze_filesystem', ['test/golden/fs.tree.size.svg']),
-  treemap: analyzer('analyze_filesystem', ['test/golden/fs.treemap.size.svg']),
-  sunburst: analyzer('analyze_filesystem', ['test/golden/fs.sunburst.size.svg']),
-  'import-graph': analyzer('analyze_imports', ['test/golden/m4.imports.ts-repo.ir.txt']),
-  'call-graph': analyzer('analyze_calls', ['test/golden/m7b.calls.ts.ir.txt']),
+  'folder-tree': {
+    ...analyzer('analyze_filesystem', ['test/golden/fs.tree.size.svg']),
+    ...asGraph('taxonomy-tree'),
+  },
+  treemap: {
+    ...analyzer('analyze_filesystem', ['test/golden/fs.treemap.size.svg']),
+    ...asKind('chart-treemap'),
+  },
+  sunburst: {
+    ...analyzer('analyze_filesystem', ['test/golden/fs.sunburst.size.svg']),
+    ...asKind('chart-sunburst'),
+  },
+  'import-graph': {
+    ...analyzer('analyze_imports', ['test/golden/m4.imports.ts-repo.ir.txt']),
+    ...asGraph('component-diagram'),
+  },
+  'call-graph': {
+    ...analyzer('analyze_calls', ['test/golden/m7b.calls.ts.ir.txt']),
+    ...asGraph('component-diagram'),
+  },
   'class-diagram': {
     tools: ['analyze_types', 'export_mermaid'],
     guide: 'analyzers',
@@ -83,6 +119,7 @@ export const SUPPORT: Record<string, Support> = {
       'test/golden/types.java-tree.readable.svg',
     ],
     note: 'analyze_types pictures draw field and method rows with UML ends (rows up to 40 boxes, 40 per box)',
+    ...asGraph('component-diagram'),
   },
   'git-graph': {
     tools: ['analyze_git', 'export_mermaid'],
@@ -99,11 +136,24 @@ export const SUPPORT: Record<string, Support> = {
       'test/golden/schema.shop.rows.svg',
     ],
     note: "analyze_schema pictures draw column rows with key marks and crow's-foot ends (rows up to 40 boxes, 40 per box)",
+    ...asGraph('component-diagram'),
   },
-  'schema-dependency': analyzer('analyze_schema', ['test/golden/m7a.schema.dependency.txt']),
-  'openapi-endpoint-tree': analyzer('analyze_openapi', ['test/golden/m7a.openapi.txt']),
-  'helm-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'helm'),
-  'k8s-topology': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'kubernetes'),
+  'schema-dependency': {
+    ...analyzer('analyze_schema', ['test/golden/m7a.schema.dependency.txt']),
+    ...asGraph('component-diagram'),
+  },
+  'openapi-endpoint-tree': {
+    ...analyzer('analyze_openapi', ['test/golden/m7a.openapi.txt']),
+    ...asGraph('taxonomy-tree'),
+  },
+  'helm-topology': {
+    ...analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'helm'),
+    ...asGraph('deployment-diagram'),
+  },
+  'k8s-topology': {
+    ...analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'kubernetes'),
+    ...asGraph('deployment-diagram'),
+  },
   'docker-compose': {
     ...analyzer(
       'analyze_infra',
@@ -111,15 +161,31 @@ export const SUPPORT: Record<string, Support> = {
       'compose',
     ),
     note: 'compose services list their port numbers as rows (up to 40 boxes, 40 per box)',
+    ...asGraph('deployment-diagram'),
   },
-  'terraform-graph': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'terraform'),
-  'ci-cd-dag': analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'github-actions'),
-  bpmn: analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),
-  swimlane: analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),
+  'terraform-graph': {
+    ...analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'terraform'),
+    ...asGraph('deployment-diagram'),
+  },
+  'ci-cd-dag': {
+    ...analyzer('analyze_infra', ['test/m7a/gt-infra-b.e2e.test.ts'], 'github-actions'),
+    ...asGraph('process-flow'),
+  },
+  bpmn: {
+    ...analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']),
+    noInline: 'reads BPMN XML; for a hand-drawn process use flowchart or canvas',
+  },
+  swimlane: { ...analyzer('analyze_bpmn', ['test/golden/m7a.bpmn.txt']), ...asKind('canvas') },
   // Graph IR diagrams drawn by render_graph (flowcharts, architecture maps, org charts, networks, trees)
   flowchart: mermaidGraph('flowchart', ['test/m9/graph-types.test.ts']),
-  'state-machine': mermaidGraph('state-machine', ['test/m9/graph-types.test.ts']),
-  'mind-map': mermaidGraph('mind-map', ['test/m9/graph-types.test.ts']),
+  'state-machine': {
+    ...mermaidGraph('state-machine', ['test/m9/graph-types.test.ts']),
+    ...asKind('lifecycle'),
+  },
+  'mind-map': {
+    ...mermaidGraph('mind-map', ['test/m9/graph-types.test.ts']),
+    note: 'export_mermaid draws the notation; render_graph draws every node as a plain box (kind only changes the fill)',
+  },
   'c4-context': mermaidGraph('c4-context', ['test/m9/graph-types.test.ts']),
   'c4-container': mermaidGraph('c4-container', ['test/m9/graph-types.test.ts']),
   'c4-component': mermaidGraph('c4-component', ['test/m9/graph-types.test.ts']),

@@ -2,7 +2,7 @@
 // file name), never through a path or name taken from the caller. Pure apart from reading those package files.
 import { readFileSync } from 'node:fs';
 import { CATALOG } from '../catalog.ts';
-import { PLANNED, SUPPORT } from '../catalog-tools.ts';
+import { PLANNED, SUPPORT, type Inline } from '../catalog-tools.ts';
 import { KIND_IDS } from '../diagrams/index.ts';
 import { DS_KINDS, TRACE_KINDS } from '../ds/schema.ts';
 import { DiagramError } from '../errors.ts';
@@ -72,6 +72,8 @@ export interface Guide {
   variant?: 'mermaid';
   variants: string[];
   validateKind?: string;
+  inline?: Inline;
+  noInline?: string;
   markdown: string;
   example?: unknown;
 }
@@ -114,6 +116,8 @@ export function guideFor(type: string, variant?: 'mermaid'): Guide {
     ...(variant ? { variant } : {}),
     variants,
     ...(validateKind ? { validateKind } : {}),
+    ...(support.inline ? { inline: support.inline } : {}),
+    ...(support.noInline ? { noInline: support.noInline } : {}),
     markdown,
     ...(example !== undefined ? { example } : {}),
   };

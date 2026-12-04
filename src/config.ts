@@ -134,7 +134,7 @@ export function loadConfig(opts: LoadOptions = {}): Config {
       throw new DiagramError('INVALID_INPUT', 'config file is not valid JSON', { path: filePath });
     }
     const parsed = FileConfigSchema.safeParse(json);
-    if (!parsed.success) throw invalidInput(parsed.error, json, 'config file');
+    if (!parsed.success) throw invalidInput(parsed.error, json, 'config file', FileConfigSchema);
     file = parsed.data;
     baseDir = dirname(filePath);
   }

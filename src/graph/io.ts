@@ -27,7 +27,7 @@ export function parseGraphHard(source: unknown, aliases = false): Graph {
   const read = aliases ? applyEdgeAliases(source) : { value: source, fixups: [] };
   for (const code of read.fixups) noteFixup(code);
   const parsed = GraphSchema.safeParse(read.value);
-  if (!parsed.success) throw invalidInput(parsed.error, read.value, 'graph');
+  if (!parsed.success) throw invalidInput(parsed.error, read.value, 'graph', GraphSchema);
   return parsed.data;
 }
 

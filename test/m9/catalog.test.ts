@@ -74,8 +74,7 @@ describe('catalog rows', () => {
       ).toBe(true);
     }
     // types drawn as plain boxes say so
-    for (const id of ['flowchart', 'decision-tree', 'state-machine', 'c4-context', 'mind-map'])
-      expect(SUPPORT[id]!.note, id).toMatch(/box/);
+    expect(SUPPORT['mind-map']!.note).toMatch(/box/);
   });
 
   it('keeps charts and the other unimplemented types out of the supported set', () => {

@@ -116,7 +116,7 @@ function assertSpecBudget(spec: unknown): void {
 
 function parse<S extends z.ZodType>(schema: S, spec: unknown): z.infer<S> {
   const r = schema.safeParse(spec);
-  if (!r.success) throw invalidInput(r.error, spec, 'spec');
+  if (!r.success) throw invalidInput(r.error, spec, 'spec', schema);
   return r.data;
 }
 

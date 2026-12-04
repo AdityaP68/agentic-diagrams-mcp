@@ -1,5 +1,6 @@
 // Structured errors the model can act on. Tool handlers never leak stack traces or file contents.
 import type { z } from 'zod';
+import { unknownFieldHint } from './ir/allowed-keys.ts';
 
 export type ErrorCode =
   | 'INVALID_INPUT'
@@ -67,21 +68,27 @@ function valueAt(input: unknown, path: ReadonlyArray<PropertyKey>): unknown {
   return cur;
 }
 
-/** Map a zod error to per-issue details (path, expected, got). */
-export function issuesFromZod(err: z.ZodError, input: unknown): ErrorDetail[] {
+/** Map a zod error to per-issue details (path, expected, got). With `schema`, unknown keys list the allowed ones. */
+export function issuesFromZod(err: z.ZodError, input: unknown, schema?: z.ZodType): ErrorDetail[] {
   return err.issues.map((i) => {
     const issue = i as { expected?: unknown; message: string; path: PropertyKey[] };
     return {
       path: pathToString(i.path),
       expected: typeof issue.expected === 'string' ? issue.expected : issue.message,
       got: safeGot(valueAt(input, i.path)),
-      hint: issue.message,
+      hint:
+        schema && i.code === 'unrecognized_keys' ? unknownFieldHint(schema, i.path) : issue.message,
     };
   });
 }
 
-export function invalidInput(err: z.ZodError, input: unknown, what = 'input'): DiagramError {
-  const issues = issuesFromZod(err, input);
+export function invalidInput(
+  err: z.ZodError,
+  input: unknown,
+  what = 'input',
+  schema?: z.ZodType,
+): DiagramError {
+  const issues = issuesFromZod(err, input, schema);
   const first = issues[0];
   return new DiagramError(
     'INVALID_INPUT',
