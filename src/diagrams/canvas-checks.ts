@@ -9,8 +9,12 @@ import { colourKey, type CanvasSpec } from './canvas.ts';
 
 /** The numbers and flags of a layout that the layout-phase rules read (the full layout has more). */
 export interface CheckLayout {
-  boxes: readonly { clipped: readonly string[] }[];
-  edges: readonly { label?: { clipped: boolean }; through: readonly number[] }[];
+  boxes: readonly { clipped: readonly string[]; crowded?: boolean }[];
+  edges: readonly {
+    label?: { clipped: boolean; overlap?: boolean };
+    through: readonly number[];
+    fallback?: boolean;
+  }[];
   rows: readonly { clipped: boolean }[];
   columns: readonly { clipped: boolean }[];
   crossings: number;
@@ -276,6 +280,39 @@ const LAYOUT_RULES: readonly Rule<CanvasInput>[] = [
       const l = input.layout;
       if (l === undefined) return;
       if (l.crossings > Math.max(3, Math.floor((input.spec.edges ?? []).length / 5))) emit('edges');
+    },
+  },
+  {
+    code: 'canvas-label-overlap',
+    severity: 'warn',
+    hint: 'This arrow label overlaps a box or another label; shorten it or open space around the arrow.',
+    run(input, emit, tick) {
+      input.layout?.edges.forEach((e, i) => {
+        if (tick()) return;
+        if (e.label?.overlap === true) emit(`edges[${i}].label`);
+      });
+    },
+  },
+  {
+    code: 'canvas-route-fallback',
+    severity: 'info',
+    hint: 'No route around the boxes was found; this arrow is drawn straight.',
+    run(input, emit, tick) {
+      input.layout?.edges.forEach((e, i) => {
+        if (tick()) return;
+        if (e.fallback === true) emit(`edges[${i}]`);
+      });
+    },
+  },
+  {
+    code: 'canvas-port-crowded',
+    severity: 'info',
+    hint: 'Too many arrows meet one side of this box; spread them over other sides or boxes.',
+    run(input, emit, tick) {
+      input.layout?.boxes.forEach((b, i) => {
+        if (tick()) return;
+        if (b.crowded === true) emit(`boxes[${i}]`);
+      });
     },
   },
 ];

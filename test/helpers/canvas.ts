@@ -616,6 +616,63 @@ export function columnWidth(spec: any, columnIndex: number): number {
 }
 
 /**
+ * R2's condition (D27: a "direct" edge, placed without the lattice): an auto edge between two different one-cell boxes of
+ * one row or column with only empty cells between them and no exit/enter. Spanned boxes are not judged.
+ */
+export function isDirectEdge(spec: any, e: any): boolean {
+  if (e.route === 'straight' || e.from === e.to || e.exit !== undefined || e.enter !== undefined)
+    return false;
+  const a = spec.boxes.find((x: any) => x.id === e.from);
+  const b = spec.boxes.find((x: any) => x.id === e.to);
+  const single = (x: any) => x && (x.rowSpan ?? 1) === 1 && (x.colSpan ?? 1) === 1;
+  if (!single(a) || !single(b)) return false;
+  const at = (x: any) => ({
+    r: spec.rows.findIndex((q: any) => q.id === x.row),
+    c: spec.columns.findIndex((q: any) => q.id === x.col),
+  });
+  const p = at(a);
+  const q = at(b);
+  if ((p.r === q.r) === (p.c === q.c)) return false; // neither (or both: one cell) shared
+  return !spec.boxes.some((x: any) => {
+    if (x.id === a.id || x.id === b.id) return false;
+    const o = at(x);
+    const rEnd = o.r + (x.rowSpan ?? 1) - 1;
+    const cEnd = o.c + (x.colSpan ?? 1) - 1;
+    if (p.r === q.r)
+      return o.r <= p.r && p.r <= rEnd && cEnd > Math.min(p.c, q.c) && o.c < Math.max(p.c, q.c);
+    return o.c <= p.c && p.c <= cEnd && rEnd > Math.min(p.r, q.r) && o.r < Math.max(p.r, q.r);
+  });
+}
+
+/**
+ * The allowed shapes of a direct edge (D17, D27): 2 points, or 4 axis-parallel points running along the shared row (or
+ * column), with one jog whose middle segment lies inside a gutter between the two boxes.
+ */
+export function isDirectShape(spec: any, layout: any, e: any, pts: [number, number][]): boolean {
+  const a = spec.boxes.find((x: any) => x.id === e.from);
+  const b = spec.boxes.find((x: any) => x.id === e.to);
+  const sameRow = a.row === b.row;
+  const run = sameRow ? 0 : 1; // the coordinate the edge advances in
+  const off = 1 - run;
+  if (pts.length === 2) return pts[0]![off] === pts[1]![off];
+  if (pts.length !== 4) return false;
+  const [p0, p1, p2, p3] = pts as [number, number][];
+  if (p0![off] !== p1![off] || p1![run] !== p2![run] || p2![off] !== p3![off]) return false;
+  if (p1![off] === p2![off]) return false;
+  const list: any[] = sameRow ? layout.columns : layout.rows;
+  const ids: any[] = sameRow ? spec.columns : spec.rows;
+  const i = ids.findIndex((q: any) => q.id === (sameRow ? a.col : a.row));
+  const j = ids.findIndex((q: any) => q.id === (sameRow ? b.col : b.row));
+  const mid = p1![run]!;
+  for (let k = Math.min(i, j); k < Math.max(i, j); k++) {
+    const lo = sameRow ? list[k].x + list[k].w : list[k].y + list[k].h;
+    const hi = sameRow ? list[k + 1].x : list[k + 1].y;
+    if (mid >= lo && mid <= hi) return true;
+  }
+  return false;
+}
+
+/**
  * G1, G2, G4 and R1-R4 of spec section 3 checked on a layout of `spec` (30a rules only). Returns the problems found.
  * The spec is the parsed spec; only ids, cells, spans, routes and sides are read from it.
  */
@@ -709,7 +766,6 @@ export function layoutProblems(spec: any, layout: any): string[] {
     for (let r = r0; r < r0 + (b.rowSpan ?? 1); r++)
       for (let c = c0; c < c0 + (b.colSpan ?? 1); c++) occupied.add(`${r}:${c}`);
   }
-  const boxById = new Map<string, any>(spec.boxes.map((b: any) => [b.id, b]));
   const lines: Pt[][] = [];
   (spec.edges ?? []).forEach((e: any, k: number) => {
     const le = layout.edges[k];
@@ -762,29 +818,11 @@ export function layoutProblems(spec: any, layout: any): string[] {
         if (pts[i]![0] !== pts[i + 1]![0] && pts[i]![1] !== pts[i + 1]![1])
           bad.push(`R2 edge ${e.id} segment ${i} is not axis-parallel`);
       if (through.length) bad.push(`R2 edge ${e.id} meets the interior of boxes ${through}`);
-      // same row (or column) with only empty cells between, no exit/enter: one straight segment
-      const a = boxById.get(e.from);
-      const b = boxById.get(e.to);
-      if (a && b && e.exit === undefined && e.enter === undefined && e.from !== e.to) {
-        const single = (x: any) => (x.rowSpan ?? 1) === 1 && (x.colSpan ?? 1) === 1;
-        if (single(a) && single(b)) {
-          const ra = ri.get(a.row)!;
-          const rb = ri.get(b.row)!;
-          const ca = ci.get(a.col)!;
-          const cb = ci.get(b.col)!;
-          let clear = false;
-          if (ra === rb && ca !== cb) {
-            clear = true;
-            for (let c = Math.min(ca, cb) + 1; c < Math.max(ca, cb); c++)
-              if (occupied.has(`${ra}:${c}`)) clear = false;
-          } else if (ca === cb && ra !== rb) {
-            clear = true;
-            for (let r = Math.min(ra, rb) + 1; r < Math.max(ra, rb); r++)
-              if (occupied.has(`${r}:${ca}`)) clear = false;
-          }
-          if (clear && pts.length !== 2) bad.push(`R2 edge ${e.id} should be one straight segment`);
-        }
-      }
+      // direct edges (D27, D17): one straight segment, or a 4-point jog whose middle segment is in a gutter between the boxes
+      if (isDirectEdge(spec, e) && !isDirectShape(spec, layout, e, pts))
+        bad.push(
+          `R2 edge ${e.id} should be one straight segment or one jog in the gutter between its boxes`,
+        );
     }
   });
   // R4
@@ -896,3 +934,802 @@ export const NASTY: [string, string][] = [
   ['quotes and entities', `q"'&amp;<b>&`],
   ['astral', `${cp(0x1f600)}${cp(0x10400)}x${cp(0x1d11e)}`],
 ];
+
+// =====================================================================================================================
+// Additions for the routing sub-item (spec rows marked 30b: R5-R8, canvas-label-overlap, canvas-route-fallback).
+// Only exports are added above this line's file; everything below is written from the spec text (sections 3, 5, 8, 9,
+// 10 F7) and from the lead's brief for the known defects of the 30a pictures.
+// =====================================================================================================================
+
+/** The two codes of the routing sub-item with their exact hints and severities (spec section 5 and F7). */
+export const HINTS_30B: Record<string, string> = {
+  ...HINTS,
+  'canvas-label-overlap':
+    'This arrow label overlaps a box or another label; shorten it or open space around the arrow.',
+  'canvas-route-fallback': 'No route around the boxes was found; this arrow is drawn straight.',
+  'canvas-port-crowded':
+    'Too many arrows meet one side of this box; spread them over other sides or boxes.',
+};
+export const SEVERITY_30B: Record<string, 'error' | 'warn' | 'info'> = {
+  ...SEVERITY,
+  'canvas-label-overlap': 'warn',
+  'canvas-route-fallback': 'info',
+  'canvas-port-crowded': 'info',
+};
+
+/** wellFormedChecks with the two routing codes known. */
+export function wellFormedChecks30b(checks: any, limit: number): string[] {
+  const problems: string[] = [];
+  const keys = Object.keys(checks).sort();
+  if (JSON.stringify(keys) !== JSON.stringify(['counts', 'items', 'total']))
+    problems.push(`keys ${keys}`);
+  const c = checks.counts;
+  if (checks.total !== c.error + c.warn + c.info) problems.push('total is not the sum of counts');
+  if (checks.items.length > limit) problems.push(`more than ${limit} items`);
+  for (const it of checks.items) {
+    const k = Object.keys(it).sort().join(',');
+    if (!['code,hint,path,severity', 'code,hint,path,related,severity'].includes(k))
+      problems.push(`item keys ${k}`);
+    if (!(it.code in HINTS_30B)) problems.push(`unknown code ${it.code}`);
+    if (it.hint !== HINTS_30B[it.code]) problems.push(`hint of ${it.code}`);
+    if (it.severity !== SEVERITY_30B[it.code]) problems.push(`severity of ${it.code}`);
+    if (!PATH_SHAPE.test(it.path)) problems.push(`path ${it.path}`);
+    for (const r of it.related ?? []) if (!RELATED_SHAPE.test(r)) problems.push(`related ${r}`);
+  }
+  for (let i = 1; i < checks.items.length; i++)
+    if (compareItems(checks.items[i - 1], checks.items[i]) > 0) problems.push(`order at ${i}`);
+  return problems;
+}
+
+// ---------- the seam, loaded lazily (the module paths sit in variables so that the typecheck needs no types) --------
+
+const CANVAS_MOD = '../../src/diagrams/canvas.ts';
+const LAYOUT_MOD = '../../src/render/canvas/layout.ts';
+const CHECKS_MOD = '../../src/diagrams/canvas-checks.ts';
+
+/** parseCanvas with the real schema, then layoutCanvas(spec, { theme, ...extra }); `extra` carries seam options such as maxVisits. */
+export async function layoutOfSpec(
+  raw: unknown,
+  extra: Record<string, unknown> = {},
+  theme: 'light' | 'dark' = 'light',
+): Promise<{ spec: any; layout: any }> {
+  const { parseCanvas } = (await import(/* @vite-ignore */ CANVAS_MOD)) as any;
+  const parsed = parseCanvas(clone(raw));
+  if (!parsed.ok)
+    throw new Error(`parseCanvas refused: ${JSON.stringify(parsed.issues).slice(0, 400)}`);
+  const { layoutCanvas } = (await import(/* @vite-ignore */ LAYOUT_MOD)) as any;
+  return { spec: parsed.spec, layout: layoutCanvas(parsed.spec, { theme, ...extra }) };
+}
+/** canvasChecks(spec, theme, layout): the engine findings in emission order. */
+export async function seamChecks(
+  spec: any,
+  layout: any,
+  theme: 'light' | 'dark' = 'light',
+): Promise<any[]> {
+  const { canvasChecks } = (await import(/* @vite-ignore */ CHECKS_MOD)) as any;
+  return canvasChecks(spec, theme, layout);
+}
+
+// ---------- route geometry (R5, R6, R8) ---------------------------------------------------------------------------
+
+type Seg = [Pt, Pt];
+const segsOf = (pts: Pt[]): Seg[] => {
+  const out: Seg[] = [];
+  for (let i = 0; i + 1 < pts.length; i++)
+    if (pts[i]![0] !== pts[i + 1]![0] || pts[i]![1] !== pts[i + 1]![1])
+      out.push([pts[i]!, pts[i + 1]!]);
+  return out;
+};
+/** Auto routes (and loops, which are drawn as the east loop for both route values, F6). */
+export const isAutoEdge = (e: any): boolean => e.route !== 'straight' || e.from === e.to;
+
+/** Direction changes of a polyline (a U-turn counts). */
+export function bendCount(pts: Pt[]): number {
+  const s = segsOf(pts);
+  const dir = (g: Seg): number =>
+    g[0][1] === g[1][1] ? Math.sign(g[1][0] - g[0][0]) : 2 * Math.sign(g[1][1] - g[0][1]);
+  let n = 0;
+  for (let i = 1; i < s.length; i++) if (dir(s[i - 1]!) !== dir(s[i]!)) n++;
+  return n;
+}
+
+/** R8: every auto route has at most 6 bends. */
+export function bendProblems(spec: any, layout: any, max = 6): string[] {
+  const bad: string[] = [];
+  (spec.edges ?? []).forEach((e: any, k: number) => {
+    if (!isAutoEdge(e)) return;
+    const n = bendCount(layout.edges[k].points);
+    if (n > max) bad.push(`R8 edge ${e.id} has ${n} bends`);
+  });
+  return bad;
+}
+
+/**
+ * R5: parallel segments of different auto edges that overlap along their axis by a positive length are at least
+ * `minGap` px apart (a gap of 0 is a collinear overlap).
+ */
+export function trackProblems(spec: any, layout: any, minGap = 6): string[] {
+  const bad: string[] = [];
+  // D2: sides with more ports than floor(L / 6) - 1 promise no gap; segments that end in such a port are exempt
+  const crowdedPts = new Set<string>();
+  for (const g of portGroups(spec, layout).values())
+    if (g.list.length > Math.floor(g.length / 6) - 1)
+      for (const q of g.list) crowdedPts.add(`${q.pt[0]},${q.pt[1]}`);
+  const touchesCrowded = (g: [Pt, Pt]): boolean =>
+    crowdedPts.has(`${g[0][0]},${g[0][1]}`) || crowdedPts.has(`${g[1][0]},${g[1][1]}`);
+  const edges: any[] = spec.edges ?? [];
+  const per: Seg[][] = edges.map((e, k) => (isAutoEdge(e) ? segsOf(layout.edges[k].points) : []));
+  // C10: diamond, circle and bullseye boxes keep one port per side, so edges that share such a port also share their first
+  // stub; those pairs are exempt (the spec does not say how R5 and C10 meet; see the report)
+  const shape = new Map<string, string>(spec.boxes.map((b: any) => [b.id, b.shape ?? 'rounded']));
+  const sharedPort = new Set<string>();
+  edges.forEach((e, k) => {
+    if (!isAutoEdge(e) || layout.edges[k].points.length < 2) return;
+    const p: Pt[] = layout.edges[k].points;
+    if (['diamond', 'circle', 'bullseye'].includes(shape.get(e.from) ?? ''))
+      sharedPort.add(`${p[0]![0]},${p[0]![1]}`);
+    if (['diamond', 'circle', 'bullseye'].includes(shape.get(e.to) ?? ''))
+      sharedPort.add(`${p[p.length - 1]![0]},${p[p.length - 1]![1]}`);
+  });
+  const hasEnd = (g: Seg, key: string): boolean =>
+    sharedPort.has(key) && (`${g[0][0]},${g[0][1]}` === key || `${g[1][0]},${g[1][1]}` === key);
+  const common = (g: Seg, h: Seg): boolean =>
+    [...sharedPort].some((key) => hasEnd(g, key) && hasEnd(h, key));
+  for (let i = 0; i < edges.length; i++)
+    for (let j = i + 1; j < edges.length; j++)
+      for (const s of per[i]!)
+        for (const t of per[j]!) {
+          const sh = s[0][1] === s[1][1];
+          const th = t[0][1] === t[1][1];
+          if (sh !== th) continue; // perpendicular (or one is not axis-parallel): not parallel tracks
+          if (common(s, t) || touchesCrowded(s) || touchesCrowded(t)) continue;
+          const a = sh ? 0 : 1; // the axis the segments run along
+          const b = 1 - a; // the coordinate that names the track
+          const at = (g: Seg, i: 0 | 1, k: number): number => g[i]![k]!;
+          const lo = Math.max(
+            Math.min(at(s, 0, a), at(s, 1, a)),
+            Math.min(at(t, 0, a), at(t, 1, a)),
+          );
+          const hi = Math.min(
+            Math.max(at(s, 0, a), at(s, 1, a)),
+            Math.max(at(t, 0, a), at(t, 1, a)),
+          );
+          const gap = Math.abs(at(s, 0, b) - at(t, 0, b));
+          if (hi > lo && gap < minGap)
+            bad.push(
+              `R5 edges ${edges[i].id} and ${edges[j].id} run ${gap} px apart over ${hi - lo} px (${sh ? 'horizontal' : 'vertical'} at ${at(s, 0, b)} and ${at(t, 0, b)})`,
+            );
+        }
+  return bad;
+}
+
+/** Which side of its box an auto route end uses, read from the direction of the first (or last) segment. */
+function sideOfEnd(pts: Pt[], atEnd: boolean): 'n' | 'e' | 's' | 'w' | undefined {
+  const s = segsOf(pts);
+  if (s.length === 0) return undefined;
+  const g = atEnd ? s[s.length - 1]! : s[0]!;
+  const [p, q] = g;
+  if (p[1] === q[1]) {
+    const right = q[0] > p[0];
+    return atEnd ? (right ? 'w' : 'e') : right ? 'e' : 'w';
+  }
+  const down = q[1] > p[1];
+  return atEnd ? (down ? 'n' : 's') : down ? 's' : 'n';
+}
+
+interface PortEntry {
+  pt: Pt;
+  other: Pt;
+  edge: string;
+  index: number;
+}
+/** Auto route ends grouped by `boxId:side` (spreading boxes only: diamond, circle, bullseye keep one port, C10), with the side length. */
+export function portGroups(
+  spec: any,
+  layout: any,
+): Map<string, { list: PortEntry[]; length: number }> {
+  const lb = new Map<string, any>(layout.boxes.map((b: any) => [b.id, b]));
+  const shape = new Map<string, string>(spec.boxes.map((b: any) => [b.id, b.shape ?? 'rounded']));
+  const groups = new Map<string, { list: PortEntry[]; length: number }>();
+  const centre = (id: string): Pt => {
+    const b = lb.get(id);
+    return [b.x + b.w / 2, b.y + b.h / 2];
+  };
+  (spec.edges ?? []).forEach((e: any, k: number) => {
+    if (!isAutoEdge(e)) return;
+    const pts: Pt[] = layout.edges[k].points;
+    const put = (boxId: string, side: string | undefined, pt: Pt, other: string) => {
+      if (!side || ['diamond', 'circle', 'bullseye'].includes(shape.get(boxId) ?? '')) return;
+      const key = `${boxId}:${side}`;
+      const b = lb.get(boxId);
+      const g =
+        groups.get(key) ??
+        groups.set(key, { list: [], length: side === 'e' || side === 'w' ? b.h : b.w }).get(key)!;
+      g.list.push({ pt, other: centre(other), edge: e.id, index: k });
+    };
+    put(e.from, sideOfEnd(pts, false), pts[0]!, e.to);
+    put(e.to, sideOfEnd(pts, true), pts[pts.length - 1]!, e.from);
+  });
+  return groups;
+}
+
+/** D2: the n port offsets on a side of length L: round(L * k / (n + 1)), k = 1..n. */
+export const portOffsets = (n: number, length: number): number[] =>
+  Array.from({ length: n }, (_, i) => Math.round((length * (i + 1)) / (n + 1)));
+
+/**
+ * R6 and D3: auto route ends on one side of one box are at distinct points (sides within the D2 capacity only) and ordered
+ * along the side by the other end's box centre (y for e/w sides, x for n/s sides, ascending; ties by edge index).
+ * With `order` false only distinctness is checked. Diamond, circle and bullseye boxes are skipped (C10).
+ */
+export function portProblems(spec: any, layout: any, opts: { order?: boolean } = {}): string[] {
+  const bad: string[] = [];
+  for (const [key, g] of portGroups(spec, layout)) {
+    const list = g.list;
+    if (list.length > Math.floor(g.length / 6) - 1) continue; // crowded: R5 and R6 are not promised
+    for (let i = 0; i < list.length; i++)
+      for (let j = i + 1; j < list.length; j++)
+        if (list[i]!.pt[0] === list[j]!.pt[0] && list[i]!.pt[1] === list[j]!.pt[1])
+          bad.push(
+            `R6 edges ${list[i]!.edge} and ${list[j]!.edge} share the point ${list[i]!.pt} on ${key}`,
+          );
+    if (!opts.order) continue;
+    const side = key.split(':').pop()!;
+    const along = side === 'e' || side === 'w' ? 1 : 0;
+    for (let i = 0; i < list.length; i++)
+      for (let j = 0; j < list.length; j++) {
+        const a = list[i]!;
+        const b = list[j]!;
+        const before =
+          a.other[along]! < b.other[along]! ||
+          (a.other[along] === b.other[along] && a.index < b.index);
+        if (before && !(a.pt[along]! < b.pt[along]!))
+          bad.push(
+            `R6 on ${key}: ${a.edge} (other end at ${a.other[along]}, index ${a.index}) is not before ${b.edge} (other end at ${b.other[along]}, index ${b.index})`,
+          );
+      }
+  }
+  return bad;
+}
+
+/** D2 gutters: every row or column gutter is at least max(24, 6 x (tracks + 1)) px, tracks being the distinct coordinates of auto segments inside it. */
+export function gutterProblems(spec: any, layout: any): string[] {
+  const bad: string[] = [];
+  const edges: any[] = spec.edges ?? [];
+  const segs: Seg[] = [];
+  edges.forEach((e, k) => {
+    if (isAutoEdge(e)) segs.push(...segsOf(layout.edges[k].points));
+  });
+  const check = (kind: string, i: number, lo: number, hi: number, horizontal: boolean) => {
+    if (hi <= lo) return;
+    const tracks = new Set<number>();
+    for (const g of segs) {
+      const isH = g[0][1] === g[1][1];
+      if (isH !== horizontal) continue;
+      const c = horizontal ? g[0][1] : g[0][0];
+      if (c > lo && c < hi) tracks.add(c);
+    }
+    const need = Math.max(24, 6 * (tracks.size + 1));
+    if (hi - lo < need)
+      bad.push(`${kind} gutter ${i} is ${hi - lo} px for ${tracks.size} tracks (needs ${need})`);
+  };
+  layout.rows.forEach((r: any, i: number, a: any[]) => {
+    if (i + 1 < a.length) check('row', i, r.y + r.h, a[i + 1].y, true);
+    else check('row', i, r.y + r.h, layout.height, true);
+  });
+  layout.columns.forEach((c: any, i: number, a: any[]) => {
+    if (i + 1 < a.length) check('column', i, c.x + c.w, a[i + 1].x, false);
+    else check('column', i, c.x + c.w, layout.width, false);
+  });
+  return bad;
+}
+
+/** R5, R6 (distinct points) and R8 together. */
+export const routingProblems = (spec: any, layout: any): string[] => [
+  ...trackProblems(spec, layout),
+  ...portProblems(spec, layout),
+  ...bendProblems(spec, layout),
+];
+
+// ---------- label geometry (R7 and the known defects of the 30a pictures) ------------------------------------------
+
+/** Two rectangles meet when they overlap by more than 1 px in both axes (D4: 1 px tolerance). */
+export const rectsMeet = (a: Rect, b: Rect): boolean =>
+  Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 &&
+  Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
+const ptRectDist = (p: Pt, r: Rect): number =>
+  Math.hypot(
+    Math.max(r.x - p[0], 0, p[0] - (r.x + r.w)),
+    Math.max(r.y - p[1], 0, p[1] - (r.y + r.h)),
+  );
+const ptSegDist = (p: Pt, a: Pt, b: Pt): number => {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const len2 = dx * dx + dy * dy;
+  const t =
+    len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2));
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+};
+const segsTouch = (a: Pt, b: Pt, c: Pt, d: Pt): boolean => {
+  const on = (p: Pt, q: Pt, r: Pt) =>
+    Math.min(p[0], q[0]) <= r[0] &&
+    r[0] <= Math.max(p[0], q[0]) &&
+    Math.min(p[1], q[1]) <= r[1] &&
+    r[1] <= Math.max(p[1], q[1]);
+  const o1 = orient(a, b, c);
+  const o2 = orient(a, b, d);
+  const o3 = orient(c, d, a);
+  const o4 = orient(c, d, b);
+  if (o1 !== o2 && o3 !== o4) return true;
+  return (
+    (o1 === 0 && on(a, b, c)) ||
+    (o2 === 0 && on(a, b, d)) ||
+    (o3 === 0 && on(c, d, a)) ||
+    (o4 === 0 && on(c, d, b))
+  );
+};
+/** Distance between a closed rectangle and a polyline (0 when they touch). */
+export function rectPolylineDistance(r: Rect, pts: Pt[]): number {
+  const corners: Pt[] = [
+    [r.x, r.y],
+    [r.x + r.w, r.y],
+    [r.x + r.w, r.y + r.h],
+    [r.x, r.y + r.h],
+  ];
+  let best = Infinity;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const p = pts[i]!;
+    const q = pts[i + 1]!;
+    if (ptRectDist(p, r) === 0 || ptRectDist(q, r) === 0) return 0;
+    for (let c = 0; c < 4; c++) if (segsTouch(p, q, corners[c]!, corners[(c + 1) % 4]!)) return 0;
+    best = Math.min(best, ptRectDist(p, r), ptRectDist(q, r));
+    for (const c of corners) best = Math.min(best, ptSegDist(c, p, q));
+  }
+  return best;
+}
+
+/** D5: lane lines between consecutive labelled rows (horizontal, y) and consecutive labelled columns (vertical, x), at the gutter midpoints. */
+export function laneLines(spec: any, layout: any): { ys: number[]; xs: number[] } {
+  const ys: number[] = [];
+  const xs: number[] = [];
+  layout.rows.forEach((r: any, i: number, a: any[]) => {
+    if (
+      i + 1 < a.length &&
+      spec.rows[i].label !== undefined &&
+      spec.rows[i + 1].label !== undefined
+    )
+      ys.push((r.y + r.h + a[i + 1].y) / 2);
+  });
+  layout.columns.forEach((c: any, i: number, a: any[]) => {
+    if (
+      i + 1 < a.length &&
+      spec.columns[i].label !== undefined &&
+      spec.columns[i + 1].label !== undefined
+    )
+      xs.push((c.x + c.w + a[i + 1].x) / 2);
+  });
+  return { ys, xs };
+}
+
+/**
+ * R7 with D4: the indexes of the edges whose label meets a box rect, another label rect, an arrowhead area or a lane line
+ * (1 px tolerance). Meeting another edge's line is allowed. Distance to the own route is a separate fact (D6).
+ */
+export function labelViolations(spec: any, layout: any): number[] {
+  const out: number[] = [];
+  const labelled: { k: number; r: Rect }[] = [];
+  (spec.edges ?? []).forEach((_e: any, k: number) => {
+    const l = layout.edges[k]?.label;
+    if (l) labelled.push({ k, r: l });
+  });
+  const heads = headZones(spec, layout);
+  const lanes = laneLines(spec, layout);
+  for (const { k, r } of labelled) {
+    let bad = false;
+    for (const b of layout.boxes) if (rectsMeet(r, b)) bad = true;
+    for (const o of labelled) if (o.k !== k && rectsMeet(r, o.r)) bad = true;
+    for (const h of heads) if (rectsMeet(r, h.r)) bad = true;
+    for (const y of lanes.ys) if (y > r.y + 1 && y < r.y + r.h - 1) bad = true;
+    for (const x of lanes.xs) if (x > r.x + 1 && x < r.x + r.w - 1) bad = true;
+    if (bad) out.push(k);
+  }
+  return out;
+}
+
+/** D6: every drawn label is within 12 px of its own route, also when no free place was found. */
+export function labelDistanceProblems(spec: any, layout: any): string[] {
+  const bad: string[] = [];
+  (spec.edges ?? []).forEach((e: any, k: number) => {
+    const l = layout.edges[k]?.label;
+    if (!l) return;
+    const d = rectPolylineDistance(l, layout.edges[k].points);
+    if (d > 12) bad.push(`label of ${e.id} is ${d.toFixed(1)} px from its route`);
+  });
+  return bad;
+}
+
+/** The arrowhead (or tail) marks of the default `arrow` end: 10 px long and 10 px wide at the end of the route. */
+export function headZones(spec: any, layout: any): { edge: number; r: Rect }[] {
+  const out: { edge: number; r: Rect }[] = [];
+  const zone = (tip: Pt, from: Pt): Rect => {
+    if (tip[1] === from[1])
+      return { x: tip[0] > from[0] ? tip[0] - 10 : tip[0], y: tip[1] - 5, w: 10, h: 10 };
+    return { x: tip[0] - 5, y: tip[1] > from[1] ? tip[1] - 10 : tip[1], w: 10, h: 10 };
+  };
+  (spec.edges ?? []).forEach((e: any, k: number) => {
+    const s = segsOf(layout.edges[k].points);
+    if (s.length === 0) return;
+    if ((e.head ?? 'arrow') !== 'none')
+      out.push({ edge: k, r: zone(s[s.length - 1]![1], s[s.length - 1]![0]) });
+    if ((e.tail ?? 'none') !== 'none') out.push({ edge: k, r: zone(s[0]![0], s[0]![1]) });
+  });
+  return out;
+}
+
+/** The vertical dashed lines of the SVG (the lines between time columns): x, y1, y2. */
+export function dashedVerticalLines(svg: string): { x: number; y1: number; y2: number }[] {
+  const out: { x: number; y1: number; y2: number }[] = [];
+  for (const m of svg.matchAll(/<line\b([^>]*)>/g)) {
+    const a = m[1]!;
+    if (!/stroke-dasharray/.test(a)) continue;
+    const n = (k: string) => Number(new RegExp(`\\b${k}="(-?\\d+(?:\\.\\d+)?)"`).exec(a)?.[1]);
+    const [x1, y1, x2, y2] = [n('x1'), n('y1'), n('x2'), n('y2')];
+    if (x1 === x2 && y2 - y1 >= 20) out.push({ x: x1, y1, y2 });
+  }
+  return out;
+}
+
+/**
+ * The part of D4 beyond boxes and other labels, with readable reasons: a label meets an arrowhead area (any edge) or a lane
+ * line (D5). Meeting another arrow's line is allowed and not reported. `_svg` is unused (lane lines come from the layout).
+ */
+export function labelNuisances(spec: any, layout: any, _svg?: string): string[] {
+  void _svg;
+  const bad: string[] = [];
+  const heads = headZones(spec, layout);
+  const lanes = laneLines(spec, layout);
+  (spec.edges ?? []).forEach((e: any, k: number) => {
+    const r: Rect | undefined = layout.edges[k]?.label;
+    if (!r) return;
+    for (const h of heads)
+      if (rectsMeet(r, h.r))
+        bad.push(`label of ${e.id} meets the arrowhead of ${spec.edges[h.edge].id}`);
+    for (const y of lanes.ys)
+      if (y > r.y + 1 && y < r.y + r.h - 1)
+        bad.push(`label of ${e.id} sits on the lane line y=${y}`);
+    for (const x of lanes.xs)
+      if (x > r.x + 1 && x < r.x + r.w - 1)
+        bad.push(`label of ${e.id} sits on the lane line x=${x}`);
+  });
+  return [...new Set(bad)];
+}
+
+// ---------- fixtures of the routing sub-item ------------------------------------------------------------------------
+
+/** LINE with `n` edges a -> c (ids x1..xn): they all have to go around b, through the same gutters. */
+export const parallelAround = (n: number, labelled = false): any =>
+  edit(line(), (c) => {
+    c.edges = Array.from({ length: n }, (_, i) => ({
+      id: `x${i + 1}`,
+      from: 'a',
+      to: 'c',
+      ...(labelled ? { label: `Via ${i + 1}` } : {}),
+    }));
+  });
+
+/** Spec section 6, canvas-label-overlap: boxes a, b in one unlabelled row; `n` parallel edges a -> b (ids p0..), each with WWW(8). */
+export const labelledPair = (n: number): any => ({
+  title: 'Pair',
+  rows: [{ id: 'r' }],
+  columns: [{ id: 'c1' }, { id: 'c2' }],
+  boxes: [
+    { id: 'a', row: 'r', col: 'c1', label: 'A' },
+    { id: 'b', row: 'r', col: 'c2', label: 'B' },
+  ],
+  edges: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, from: 'a', to: 'b', label: www(8) })),
+});
+
+/** Four boxes in a 2 x 2 grid; the two diagonals cross unless one of them goes around the outside. */
+export const diagonals = (): any => ({
+  title: 'Diagonals',
+  rows: [{ id: 'r1' }, { id: 'r2' }],
+  columns: [{ id: 'c1' }, { id: 'c2' }],
+  boxes: [
+    { id: 'nw', row: 'r1', col: 'c1', label: 'NW' },
+    { id: 'ne', row: 'r1', col: 'c2', label: 'NE' },
+    { id: 'sw', row: 'r2', col: 'c1', label: 'SW' },
+    { id: 'se', row: 'r2', col: 'c2', label: 'SE' },
+  ],
+  edges: [
+    { id: 'd1', from: 'nw', to: 'se' },
+    { id: 'd2', from: 'ne', to: 'sw' },
+  ],
+});
+
+/** Two rows of three; both rows are blocked in the middle, so each detour has a crossing-free choice (top and bottom). */
+export const nestedDetours = (): any => ({
+  title: 'Detours',
+  rows: [{ id: 'r1' }, { id: 'r2' }],
+  columns: [{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }],
+  boxes: [
+    { id: 'l1', row: 'r1', col: 'c1', label: 'L1' },
+    { id: 'm1', row: 'r1', col: 'c2', label: 'M1' },
+    { id: 'r1b', row: 'r1', col: 'c3', label: 'R1' },
+    { id: 'l2', row: 'r2', col: 'c1', label: 'L2' },
+    { id: 'm2', row: 'r2', col: 'c2', label: 'M2' },
+    { id: 'r2b', row: 'r2', col: 'c3', label: 'R2' },
+  ],
+  edges: [
+    { id: 'n1', from: 'l1', to: 'r1b' },
+    { id: 'n2', from: 'l2', to: 'r2b' },
+  ],
+});
+
+/** One source `s` in the middle row of column 1 and `n` targets (3 or 5) in column 2, one per row: a fan-out. */
+export const fanOut = (n: 3 | 5 = 3): any => ({
+  title: 'Fan out',
+  rows: Array.from({ length: n }, (_, i) => ({ id: `r${i}` })),
+  columns: [{ id: 'c1' }, { id: 'c2' }],
+  boxes: [
+    { id: 's', row: `r${(n - 1) / 2}`, col: 'c1', label: 'S' },
+    ...Array.from({ length: n }, (_, i) => ({
+      id: `t${i}`,
+      row: `r${i}`,
+      col: 'c2',
+      label: `T${i}`,
+    })),
+  ],
+  edges: Array.from({ length: n }, (_, i) => ({ id: `f${i}`, from: 's', to: `t${i}` })),
+});
+/** The mirror image of fanOut: `n` sources in column 1, one target in the middle row of column 2. */
+export const fanIn = (n: 3 | 5 = 3): any => {
+  const s = fanOut(n);
+  return {
+    ...s,
+    title: 'Fan in',
+    edges: s.edges.map((e: any) => ({ id: e.id, from: e.to, to: e.from })),
+    boxes: s.boxes.map((b: any) => ({ ...b, col: b.col === 'c1' ? 'c2' : 'c1' })),
+  };
+};
+
+/**
+ * `n` edges leave the east side of one box `s` (exit "e") for `n` targets in the next column, one per row: the ports on
+ * one side of `s` are n (D2), on a side of length equal to the height of `s`.
+ */
+export const sideFan = (n: number): any => ({
+  title: 'Side fan',
+  rows: Array.from({ length: n }, (_, i) => ({ id: `r${i}` })),
+  columns: [{ id: 'c1' }, { id: 'c2' }],
+  boxes: [
+    { id: 's', row: `r${Math.floor(n / 2)}`, col: 'c1', label: 'S' },
+    ...Array.from({ length: n }, (_, i) => ({
+      id: `t${i}`,
+      row: `r${i}`,
+      col: 'c2',
+      label: `T${i}`,
+    })),
+  ],
+  edges: Array.from({ length: n }, (_, i) => ({ id: `f${i}`, from: 's', to: `t${i}`, exit: 'e' })),
+});
+
+/**
+ * The benchmark of spec section 8: a 24 x 24 grid, 120 boxes spread over the checkerboard cells (r + c even), 200 edges
+ * between far boxes (about half the list apart), every label of the text at its cap (box labels 2 lines, edge labels
+ * 3 lines at 160 px and longer).
+ */
+export const worstCase = (): any => {
+  const cells: [number, number][] = [];
+  for (let r = 0; r < 24; r++)
+    for (let c = 0; c < 24; c++) if ((r + c) % 2 === 0) cells.push([r, c]);
+  const chosen = Array.from(
+    { length: 120 },
+    (_, i) => cells[Math.floor((i * cells.length) / 120)]!,
+  );
+  return {
+    title: 'Worst case',
+    rows: Array.from({ length: 24 }, (_, i) => ({ id: `r${i}` })),
+    columns: Array.from({ length: 24 }, (_, i) => ({ id: `c${i}` })),
+    boxes: chosen.map(([r, c], i) => ({
+      id: `b${i}`,
+      row: `r${r}`,
+      col: `c${c}`,
+      label: www(8),
+    })),
+    edges: Array.from({ length: 200 }, (_, i) => ({
+      id: `e${i}`,
+      from: `b${i % 120}`,
+      to: `b${(i + 57 + ((i * 13) % 17)) % 120}`,
+      label: wwwCut(16, 79),
+    })),
+  };
+};
+
+const bx = (
+  id: string,
+  row: string,
+  col: string,
+  label: string,
+  more: Record<string, unknown> = {},
+) => ({
+  id,
+  row,
+  col,
+  label,
+  ...more,
+});
+const ed = (
+  id: string,
+  from: string,
+  to: string,
+  label?: string,
+  more: Record<string, unknown> = {},
+) => ({
+  id,
+  from,
+  to,
+  ...(label !== undefined ? { label } : {}),
+  ...more,
+});
+
+/**
+ * Brief 04 (card dispute and chargeback, work/excalidraw-trial/BRIEF.md): six lanes, seven time columns, decisions in
+ * yellow, outcomes green and red, a legend. Content only; invented data. Written for the routing tests: it has fan-in on
+ * the two outcome boxes, long jumps across lanes, antiparallel pairs and labels on most arrows.
+ */
+export const dispute = (): any => ({
+  title: '04. Card dispute and chargeback process',
+  takeaway: 'Read left to right; each row is who acts. Days are calendar days unless marked.',
+  rows: [
+    { id: 'cust', label: 'Customer' },
+    { id: 'agent', label: 'Support agent' },
+    { id: 'spec', label: 'Disputes specialist' },
+    { id: 'ledger', label: 'Ledger service' },
+    { id: 'net', label: 'CardNet' },
+    { id: 'merch', label: 'Merchant and its bank' },
+  ],
+  columns: [
+    { id: 't0', label: 'Day 0' },
+    { id: 't1', label: 'Days 0-10' },
+    { id: 't2', label: 'Within 5 business days' },
+    { id: 't3', label: 'Up to 45 days' },
+    { id: 't4', label: 'Up to 10 days' },
+    { id: 't5', label: 'Up to 30 days' },
+    { id: 't6', label: 'Result' },
+  ],
+  boxes: [
+    bx('report', 'cust', 't0', '1. Reports a charge', { body: 'In app or by phone' }),
+    bx('open', 'agent', 't0', '2. Opens the case', { body: 'Verifies identity' }),
+    bx('take', 'agent', 't1', '3. Can we take it?', { shape: 'diamond', color: 'yellow' }),
+    bx('refuse', 'agent', 't2', 'Not accepted', { body: 'Say why in writing', color: 'red' }),
+    bx('evid', 'cust', 't1', '4. Sends evidence', { body: 'Limit: 10 days' }),
+    bx('credit', 'spec', 't1', '5. Credit now?', { shape: 'diamond', color: 'yellow' }),
+    bx('prov', 'ledger', 't1', '6. Provisional credit', { body: 'Temporary' }),
+    bx('file', 'spec', 't2', '7. Files the chargeback', { body: 'After full evidence' }),
+    bx('pass', 'net', 't2', '8. Passes it on'),
+    bx('reply', 'merch', 't3', '9. Merchant replies', { body: 'Limit: 45 days' }),
+    bx('proof', 'spec', 't3', '10. Checks their proof'),
+    bx('answer', 'cust', 't4', '11. Customer answers', { body: 'Limit: 10 days' }),
+    bx('fight', 'spec', 't4', '12. Fight on?', { shape: 'diamond', color: 'yellow' }),
+    bx('prearb', 'merch', 't5', '13. Pre-arbitration', { body: 'Limit: 30 days' }),
+    bx('arb', 'spec', 't5', '14. Arbitrate?', { shape: 'diamond', color: 'yellow' }),
+    bx('rules', 'net', 't5', '15. CardNet rules', { body: 'About 60 days' }),
+    bx('won', 'cust', 't6', 'Won: credit is final', { color: 'green' }),
+    bx('lost', 'agent', 't6', 'Lost: tell the customer', { color: 'red' }),
+    bx('undo', 'ledger', 't6', 'Reverse the credit', { color: 'red' }),
+  ],
+  edges: [
+    ed('e1', 'report', 'open'),
+    ed('e2', 'open', 'take'),
+    ed('e3', 'take', 'refuse', 'no', { color: 'red' }),
+    ed('e4', 'take', 'evid', 'yes'),
+    ed('e5', 'evid', 'credit'),
+    ed('e6', 'credit', 'prov', 'fraud: now'),
+    ed('e7', 'prov', 'file'),
+    ed('e8', 'credit', 'file', 'by day 10'),
+    ed('e9', 'file', 'pass'),
+    ed('e10', 'pass', 'reply'),
+    ed('e11', 'reply', 'proof', 'sends proof'),
+    ed('e12', 'proof', 'answer'),
+    ed('e13', 'answer', 'fight'),
+    ed('e14', 'proof', 'fight', 'no reply'),
+    ed('e15', 'fight', 'prearb', 'yes'),
+    ed('e16', 'fight', 'lost', 'no', { color: 'red', style: 'dashed' }),
+    ed('e17', 'prearb', 'arb', 'rejects'),
+    ed('e18', 'arb', 'rules', 'yes'),
+    ed('e19', 'arb', 'lost', 'no', { color: 'red', style: 'dashed' }),
+    ed('e20', 'rules', 'won', 'we win', { color: 'green' }),
+    ed('e21', 'rules', 'lost', 'merchant wins', { color: 'red' }),
+    ed('e22', 'lost', 'undo'),
+    ed('e23', 'reply', 'won', 'accepts', { color: 'green', style: 'dashed' }),
+  ],
+  legend: [
+    { id: 'l1', color: 'yellow', label: 'Decision' },
+    { id: 'l2', color: 'green', label: 'Customer wins' },
+    { id: 'l3', color: 'red', label: 'Customer loses' },
+    { id: 'l4', style: 'dashed', label: 'Limit missed or accepted' },
+  ],
+});
+
+/**
+ * Brief 10 (transfer state machine): three lanes (ends before money moves, main path, reversal and unknown), one time
+ * column per step, colour by money status, thick happy path, dashed failures, a legend. Content only; invented data.
+ */
+export const transferStates = (): any => ({
+  title: '10. Transfer state machine',
+  takeaway: 'Labels read: trigger [guard] / action.',
+  rows: [
+    { id: 'top', label: 'Ends before money moves' },
+    { id: 'main', label: 'Main path' },
+    { id: 'low', label: 'Reversal, return, unknown' },
+  ],
+  columns: Array.from({ length: 10 }, (_, i) => ({ id: `k${i + 1}` })),
+  boxes: [
+    bx('created', 'main', 'k1', 'CREATED', { color: 'blue', body: 'asks for quote' }),
+    bx('auth', 'main', 'k2', 'AWAITING_AUTH', { color: 'blue', body: 'timer: 10 min' }),
+    bx('screen', 'main', 'k3', 'SCREENING', { color: 'blue', body: 'sanctions + fraud' }),
+    bx('reserve', 'main', 'k4', 'RESERVING', { color: 'yellow', body: 'ledger hold' }),
+    bx('convert', 'main', 'k5', 'CONVERTING', { color: 'yellow', body: 'FX trade' }),
+    bx('debit', 'main', 'k6', 'DEBITING', { color: 'orange', body: 'capture hold' }),
+    bx('submit', 'main', 'k7', 'SUBMITTED', { color: 'orange', body: 'sent to rail' }),
+    bx('transit', 'main', 'k8', 'IN_TRANSIT', { color: 'orange', body: '2 business days' }),
+    bx('done', 'main', 'k9', 'COMPLETED', { color: 'green', body: 'final' }),
+    bx('rejected', 'top', 'k1', 'REJECTED', { color: 'red' }),
+    bx('cancelled', 'top', 'k2', 'CANCELLED', { color: 'red' }),
+    bx('review', 'top', 'k3', 'IN_REVIEW', { color: 'teal', body: 'case open, 24 h' }),
+    bx('expired', 'top', 'k4', 'EXPIRED', { color: 'red' }),
+    bx('failed', 'low', 'k4', 'FAILED', { color: 'red', body: 'money back' }),
+    bx('reversing', 'low', 'k5', 'REVERSING', { color: 'purple', body: 'undo in reverse order' }),
+    bx('stuck', 'low', 'k6', 'STUCK', { color: 'teal', body: 'page on-call' }),
+    bx('unknown', 'low', 'k7', 'UNKNOWN', { color: 'grey', body: 'inquire, no resend' }),
+    bx('recall', 'low', 'k8', 'RECALL_REQUESTED', { color: 'grey' }),
+    bx('returning', 'low', 'k9', 'RETURNING', { color: 'purple' }),
+    bx('returned', 'low', 'k10', 'RETURNED', { color: 'red', body: 'refunded' }),
+  ],
+  edges: [
+    ed('t1', 'created', 'auth', 'quote received', { style: 'thick' }),
+    ed('t2', 'created', 'rejected', 'invalid or over limit', { style: 'dashed' }),
+    ed('t3', 'auth', 'screen', 'customer confirms', { style: 'thick' }),
+    ed('t4', 'auth', 'cancelled', 'customer cancels', { style: 'dashed' }),
+    ed('t5', 'auth', 'expired', '10 min, not confirmed', { style: 'dashed' }),
+    ed('t6', 'screen', 'reserve', 'cleared', { style: 'thick' }),
+    ed('t7', 'screen', 'review', 'possible match'),
+    ed('t8', 'screen', 'rejected', 'confirmed hit', { style: 'dashed' }),
+    ed('t9', 'review', 'reserve', 'analyst clears'),
+    ed('t10', 'review', 'rejected', 'analyst rejects', { style: 'dashed' }),
+    ed('t11', 'review', 'expired', '24 h, no decision', { style: 'dashed' }),
+    ed('t12', 'reserve', 'convert', 'hold placed', { style: 'thick' }),
+    ed('t13', 'reserve', 'debit', 'same currency', { style: 'thick' }),
+    ed('t14', 'reserve', 'reversing', 'hold unknown', { style: 'dashed' }),
+    ed('t15', 'convert', 'debit', 'trade booked', { style: 'thick' }),
+    ed('t16', 'convert', 'reversing', 'trade fails', { style: 'dashed' }),
+    ed('t17', 'debit', 'submit', 'debit posted', { style: 'thick' }),
+    ed('t18', 'debit', 'reversing', 'debit rejected', { style: 'dashed' }),
+    ed('t19', 'submit', 'transit', 'partner accepts', { style: 'thick' }),
+    ed('t20', 'submit', 'unknown', 'no reply in 30 s'),
+    ed('t21', 'submit', 'reversing', 'partner rejects', { style: 'dashed' }),
+    ed('t22', 'unknown', 'transit', 'inquiry: accepted'),
+    ed('t23', 'unknown', 'reversing', 'inquiry: rejected', { style: 'dashed' }),
+    ed('t24', 'unknown', 'stuck', 'no answer in 24 h'),
+    ed('t25', 'reversing', 'failed', 'every undo confirmed', { style: 'dashed' }),
+    ed('t26', 'reversing', 'stuck', 'dead letter'),
+    ed('t27', 'stuck', 'reversing', 'fixed, replay'),
+    ed('t28', 'transit', 'done', 'credit confirmed', { style: 'thick' }),
+    ed('t29', 'transit', 'returning', 'return received', { style: 'dashed' }),
+    ed('t30', 'transit', 'recall', 'customer asks recall'),
+    ed('t31', 'recall', 'returning', 'partner returns funds', { style: 'dashed' }),
+    ed('t32', 'returning', 'returned', 'refund posted', { style: 'dashed' }),
+    ed('t33', 'done', 'returning', 'late return', { style: 'dashed' }),
+  ],
+  legend: [
+    { id: 'g1', color: 'blue', label: 'No money held yet' },
+    { id: 'g2', color: 'yellow', label: 'Funds held in ledger' },
+    { id: 'g3', color: 'orange', label: 'Money with partner' },
+    { id: 'g4', color: 'purple', label: 'Reversal in progress' },
+    { id: 'g5', color: 'teal', label: 'Needs people' },
+    { id: 'g6', color: 'grey', label: 'Outcome unknown' },
+    { id: 'g7', color: 'green', label: 'Completed' },
+    { id: 'g8', color: 'red', label: 'Final failure' },
+    { id: 'g9', style: 'thick', label: 'Happy path' },
+    { id: 'g10', style: 'dashed', label: 'Failure, reversal or return' },
+  ],
+});

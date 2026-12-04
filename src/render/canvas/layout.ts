@@ -5,16 +5,32 @@
 import type { CanvasSpec } from '../../diagrams/canvas.ts';
 import { DiagramError } from '../../errors.ts';
 import { measureText } from '../font.ts';
+import { placeLabels } from './labels.ts';
 import {
   Lattice,
+  Occupancy,
+  START,
+  END,
+  LAYOUT_VISITS,
   countCrossings,
+  describeRuns,
   eastX,
   meetsInterior,
   portAt,
   shapeExit,
   type Pt,
   type RouteBox,
+  type RunDesc,
+  type Topo,
 } from './route.ts';
+import {
+  assignPorts,
+  assignTracks,
+  gutterWidth,
+  keepsMidpoints,
+  routePoints,
+  type Plan,
+} from './tracks.ts';
 
 export { countCrossings };
 
@@ -129,6 +145,14 @@ const oneLine = (text: string, size: number): number => width(text, size);
 export interface CanvasLayout {
   width: number;
   height: number;
+  /** The rects of what is written around the grid (D31): labels and routes keep off them. */
+  furniture: {
+    title: { x: number; y: number; w: number; h: number };
+    takeaway?: { x: number; y: number; w: number; h: number };
+    legend: { x: number; y: number; w: number; h: number }[];
+    columnHeaders: { x: number; y: number; w: number; h: number }[];
+    rowHeaders: { x: number; y: number; w: number; h: number }[];
+  };
   rows: { id: string; y: number; h: number; clipped: boolean }[];
   columns: { id: string; x: number; w: number; clipped: boolean }[];
   boxes: {
@@ -140,12 +164,16 @@ export interface CanvasLayout {
     clipped: ('label' | 'body')[];
     /** The rect of the wrapped label and body block, inside the inner area of the shape (F1). */
     text: { x: number; y: number; w: number; h: number };
+    /** A side of the box holds more arrow ends than fit 6 px apart (D2); absent otherwise. */
+    crowded?: true;
   }[];
   edges: {
     id: string;
     points: [number, number][];
-    label?: { x: number; y: number; w: number; h: number; clipped: boolean };
+    label?: { x: number; y: number; w: number; h: number; clipped: boolean; overlap: boolean };
     through: number[];
+    /** No route was found (or the seam forced it): the edge is drawn straight (F7). */
+    fallback: boolean;
   }[];
   zones: { id: string; x: number; y: number; w: number; h: number }[];
   crossings: number;
@@ -186,6 +214,13 @@ export interface LayoutOptions {
   theme?: 'light' | 'dark';
   /** Absolute time (ms) after which layout stops with a TIMEOUT error. */
   deadline?: number;
+  /** The clock the deadline is read against (injectable for tests). */
+  now?: () => number;
+  /**
+   * Seam (F7, D23): an auto edge for which no side choice has produced a route within this many states is drawn straight
+   * instead (so 0 forces the fallback for every edge that needs a search). Everything else keeps its place.
+   */
+  maxVisits?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -269,11 +304,26 @@ function fitBox(shape: string, label: string, body: string | undefined, boxW: nu
 
 const clampN = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
+// Order keys for the search: a port is nudged by a hair towards the other end, so the cost sees the order the final ports have.
+const MAX_LABEL_GUTTER = 400;
+/** A legend entry: its 28 px sample and the gap before the words. */
+const LEGEND_SAMPLE = 36;
+/** The arrowhead area at a route end (D4): a label between two boxes also clears one at each end. */
+const HEAD_ZONE = 10;
+const NUDGE = 1e-3;
+const NUDGE_INDEX = 1e-6;
+
 export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   const deadline = opts.deadline;
+  const now = opts.now ?? Date.now;
   const check = (): void => {
-    if (deadline !== undefined && Date.now() > deadline)
+    if (deadline !== undefined && now() > deadline)
       throw new DiagramError('TIMEOUT', 'canvas layout exceeded its time slice');
+  };
+  // D24: every stage looks at the clock once in 1,024 steps (the time only stops the layout, it never changes it)
+  let steps = 0;
+  const tick = (): void => {
+    if ((++steps & 1023) === 0) check();
   };
   const rowIndex = new Map<string, number>();
   spec.rows.forEach((r, i) => rowIndex.set(r.id, i));
@@ -316,19 +366,12 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   let headerW = 0;
   for (const l of rowLabels) if (l !== undefined) headerW = Math.max(headerW, l.width + 2 * PAD_X);
 
-  // x positions
-  const colX: number[] = [];
-  let x = MARGIN + headerW + GUTTER;
-  for (let i = 0; i < C; i++) {
-    colX.push(x);
-    x += colW[i]! + GUTTER;
-  }
-  const right = x; // after the last gutter
-  const xs: number[] = [colX[0]! - GUTTER / 2];
-  for (let i = 0; i < C; i++) xs.push(colX[i]! + colW[i]! + GUTTER / 2);
-
-  // box texts and row heights
-  const unionW = (k: { c0: number; c1: number }): number => colX[k.c1]! + colW[k.c1]! - colX[k.c0]!;
+  // box texts and row heights (the width of a spanning box is measured with the minimum gutters)
+  const unionW = (k: { c0: number; c1: number }): number => {
+    let w = GUTTER * (k.c1 - k.c0);
+    for (let c = k.c0; c <= k.c1; c++) w += colW[c]!;
+    return w;
+  };
   const fits = spec.boxes.map((b, i) => {
     check();
     return fitBox(b.shape ?? 'rounded', b.label, b.body, unionW(cells[i]!) - 2 * INSET);
@@ -349,154 +392,375 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
     const need = fits[i]!.needH;
     if (need > have) rowH[k.r1] = rowH[k.r1]! + (need - have);
   });
-
-  // text blocks above the grid
-  // title and takeaway wrap at the width of the grid (the columns), at least 320 px
-  const lineMax = Math.max(MIN_PAGE_TEXT, right - MARGIN - headerW);
-  const title = wrapText(spec.title, SIZE.title, lineMax, 6);
-  const takeaway =
-    spec.takeaway === undefined ? undefined : wrapText(spec.takeaway, SIZE.takeaway, lineMax, 6);
-  let y = MARGIN;
-  const titleY = y;
-  y += title.lines.length * title.lh + 8;
-  const takeawayY = y;
-  if (takeaway !== undefined) y += takeaway.lines.length * takeaway.lh + 6;
-  // the legend: one wrapped row of samples
-  const legend: LegendPlacement[] = [];
-  const entries = (spec.legend ?? []).map((l) =>
+  const legendBlocks = (spec.legend ?? []).map((l) =>
     wrapText(l.label, SIZE.legend, LEGEND_LABEL_WIDTH, 2),
   );
-  if (entries.length > 0) {
-    y += 4;
-    let lx = MARGIN;
-    let rowStart = 0;
-    let rowTop = y;
-    let rowHeight = 0;
-    const closeRow = (end: number): void => {
-      for (let k = rowStart; k < end; k++) legend[k]!.rowH = rowHeight;
-    };
-    entries.forEach((block, i) => {
-      const w = 32 + 8 + block.width;
-      if (lx > MARGIN && lx + w > MARGIN + lineMax) {
-        closeRow(i);
-        rowTop += rowHeight + 6;
-        lx = MARGIN;
-        rowHeight = 0;
-        rowStart = i;
-      }
-      rowHeight = Math.max(rowHeight, Math.max(20, block.lines.length * block.lh));
-      legend.push({ x: lx, y: rowTop, rowH: 0, block });
-      lx += w + 20;
-    });
-    closeRow(legend.length);
-    y = rowTop + rowHeight + 6;
-  }
-  // column headers
+  const edgeLabels = edges.map((e) =>
+    e.label === undefined ? undefined : wrapText(e.label, SIZE.edge, EDGE_LABEL_WIDTH, EDGE_LINES),
+  );
   let colHeaderH = 0;
   for (const l of colLabels)
     if (l !== undefined) colHeaderH = Math.max(colHeaderH, l.lines.length * l.lh + 12);
-  const colHeaderTop = y;
-  if (colHeaderH > 0) y += colHeaderH;
-  // the grid
-  const rowY: number[] = [];
-  let gy = y + GUTTER;
-  for (let i = 0; i < R; i++) {
-    rowY.push(gy);
-    gy += rowH[i]! + GUTTER;
-  }
-  const bottom = gy;
-  const ys: number[] = [rowY[0]! - GUTTER / 2];
-  for (let i = 0; i < R; i++) ys.push(rowY[i]! + rowH[i]! + GUTTER / 2);
 
-  // legend extents
-  let textRight = MARGIN + Math.max(title.width, takeaway?.width ?? 0);
-  for (const e of legend) textRight = Math.max(textRight, e.x + 32 + 8 + e.block.width);
-  const pageW = Math.max(right, textRight) + MARGIN;
-  const pageH = bottom + MARGIN;
+  // ---- placement: everything with positions, for the gutter widths `gx` (C + 1 of them) and `gy` (R + 1)
+  const place = (gx: readonly number[], gy: readonly number[]) => {
+    const colX: number[] = [];
+    let x = MARGIN + headerW + gx[0]!;
+    for (let i = 0; i < C; i++) {
+      colX.push(x);
+      x += colW[i]! + gx[i + 1]!;
+    }
+    const right = x; // after the last gutter
+    const xs: number[] = [colX[0]! - gx[0]! / 2];
+    for (let i = 0; i < C; i++) xs.push(colX[i]! + colW[i]! + gx[i + 1]! / 2);
 
-  // box rectangles
-  const rects: RouteBox[] = spec.boxes.map((b, i) => {
-    const k = cells[i]!;
-    const bx = colX[k.c0]! + INSET;
-    const by = rowY[k.r0]! + INSET;
+    // title and takeaway wrap at the width of the grid (the columns), at least 320 px
+    const lineMax = Math.max(MIN_PAGE_TEXT, right - MARGIN - headerW);
+    const title = wrapText(spec.title, SIZE.title, lineMax, 6);
+    const takeaway =
+      spec.takeaway === undefined ? undefined : wrapText(spec.takeaway, SIZE.takeaway, lineMax, 6);
+    let y = MARGIN;
+    const titleY = y;
+    y += title.lines.length * title.lh + 8;
+    const takeawayY = y;
+    if (takeaway !== undefined) y += takeaway.lines.length * takeaway.lh + 6;
+    // the legend: one wrapped row of samples
+    const legend: LegendPlacement[] = [];
+    if (legendBlocks.length > 0) {
+      y += 4;
+      let lx = MARGIN;
+      let rowStart = 0;
+      let rowTop = y;
+      let rowHeight = 0;
+      const closeRow = (end: number): void => {
+        for (let k = rowStart; k < end; k++) legend[k]!.rowH = rowHeight;
+      };
+      legendBlocks.forEach((block, i) => {
+        const w = 32 + 8 + block.width;
+        if (lx > MARGIN && lx + w > MARGIN + lineMax) {
+          closeRow(i);
+          rowTop += rowHeight + 6;
+          lx = MARGIN;
+          rowHeight = 0;
+          rowStart = i;
+        }
+        rowHeight = Math.max(rowHeight, Math.max(20, block.lines.length * block.lh));
+        legend.push({ x: lx, y: rowTop, rowH: 0, block });
+        lx += w + 20;
+      });
+      closeRow(legend.length);
+      y = rowTop + rowHeight + 6;
+    }
+    const colHeaderTop = y;
+    if (colHeaderH > 0) y += colHeaderH;
+    // the grid
+    const rowY: number[] = [];
+    let gyc = y + gy[0]!;
+    for (let i = 0; i < R; i++) {
+      rowY.push(gyc);
+      gyc += rowH[i]! + gy[i + 1]!;
+    }
+    const bottom = gyc;
+    const ys: number[] = [rowY[0]! - gy[0]! / 2];
+    for (let i = 0; i < R; i++) ys.push(rowY[i]! + rowH[i]! + gy[i + 1]! / 2);
+    let textRight = MARGIN + Math.max(title.width, takeaway?.width ?? 0);
+    for (const e of legend) textRight = Math.max(textRight, e.x + 32 + 8 + e.block.width);
+    const pageW = Math.max(right, textRight) + MARGIN;
+    const pageH = bottom + MARGIN;
+    const rects: RouteBox[] = spec.boxes.map((b, i) => {
+      const k = cells[i]!;
+      const bx = colX[k.c0]! + INSET;
+      const by = rowY[k.r0]! + INSET;
+      return {
+        x: bx,
+        y: by,
+        w: colX[k.c1]! + colW[k.c1]! - INSET - bx,
+        h: rowY[k.r1]! + rowH[k.r1]! - INSET - by,
+        r0: k.r0,
+        r1: k.r1,
+        c0: k.c0,
+        c1: k.c1,
+        shape: b.shape ?? 'rounded',
+      };
+    });
     return {
-      x: bx,
-      y: by,
-      w: colX[k.c1]! + colW[k.c1]! - INSET - bx,
-      h: rowY[k.r1]! + rowH[k.r1]! - INSET - by,
-      r0: k.r0,
-      r1: k.r1,
-      c0: k.c0,
-      c1: k.c1,
-      shape: b.shape ?? 'rounded',
+      colX,
+      rowY,
+      xs,
+      ys,
+      title,
+      titleY,
+      takeaway,
+      takeawayY,
+      legend,
+      colHeaderTop,
+      pageW,
+      pageH,
+      rects,
     };
-  });
+  };
+  type Placed = ReturnType<typeof place>;
+
   const boxIndex = new Map<string, number>();
   spec.boxes.forEach((b, i) => boxIndex.set(b.id, i));
   const occupied = new Set<number>();
   for (const k of cells)
     for (let r = k.r0; r <= k.r1; r++) for (let c = k.c0; c <= k.c1; c++) occupied.add(r * 64 + c);
 
-  // routes
-  const lattice = new Lattice({ xs, ys, boxes: rects });
-  const edgeLabels = edges.map((e) =>
-    e.label === undefined ? undefined : wrapText(e.label, SIZE.edge, EDGE_LABEL_WIDTH, EDGE_LINES),
-  );
-  const routes: Pt[][] = edges.map((e) => {
-    check();
+  // ---- routes, first pass: the topology on the minimum gutters
+  const g1c = new Array<number>(C + 1).fill(GUTTER);
+  const g1r = new Array<number>(R + 1).fill(GUTTER);
+  const P1 = place(g1c, g1r);
+  const rects1 = P1.rects;
+  const lattice = new Lattice({ xs: P1.xs, ys: P1.ys, boxes: rects1 });
+  const occ = new Occupancy(P1.xs, P1.ys);
+  const plans: (Plan | undefined)[] = edges.map(() => undefined);
+  /** The edge is drawn straight: no route was found, or the seam forced it. */
+  const fallback: boolean[] = edges.map(() => false);
+  const forced: boolean[] = edges.map(() => false);
+  const search: number[] = [];
+
+  /** A port of the first pass nudged towards the other end (the order the final ports will have). */
+  const nudged = (bi: number, side: number, other: number, k: number): Pt => {
+    const r = rects1[bi]!;
+    const o = rects1[other]!;
+    const q = portAt(r, side);
+    if (side === 1 || side === 3) {
+      const cy = r.y + r.h / 2;
+      return [q[0], cy + NUDGE * (o.y + o.h / 2 - cy) + NUDGE_INDEX * (k + 1)];
+    }
+    const cx = r.x + r.w / 2;
+    return [cx + NUDGE * (o.x + o.w / 2 - cx) + NUDGE_INDEX * (k + 1), q[1]];
+  };
+
+  edges.forEach((e, k) => {
     const ai = boxIndex.get(e.from)!;
     const bi = boxIndex.get(e.to)!;
-    const a = rects[ai]!;
-    const b = rects[bi]!;
-    const acy = a.y + Math.floor(a.h / 2);
+    const a = rects1[ai]!;
+    const b = rects1[bi]!;
     if (ai === bi) {
-      const off = Math.min(12, Math.floor(a.h / 4));
-      const gx = xs[a.c1 + 1]!;
-      const x0 = eastX(a.shape, a, off);
-      return [
-        [x0, acy - off],
-        [gx, acy - off],
-        [gx, acy + off],
-        [x0, acy + off],
-      ];
+      plans[k] = {
+        kind: 'loop',
+        from: ai,
+        to: ai,
+        exit: 1,
+        enter: 1,
+        topo: { exit: 1, enter: 1, runs: [{ axis: 1, lane: a.c1 + 1, a: START, b: END }] },
+      };
+      const cy = a.y + a.h / 2;
+      const d: RunDesc = {
+        axis: 1,
+        lane: a.c1 + 1,
+        s: cy - 6,
+        e: cy + 6,
+        lo: -1,
+        hi: -1,
+        stubLo: true,
+        stubHi: true,
+        nbLo: -1,
+        nbHi: -1,
+      };
+      occ.add([d]);
+      return;
     }
-    const acx = a.x + Math.floor(a.w / 2);
-    const bcx = b.x + Math.floor(b.w / 2);
-    const bcy = b.y + Math.floor(b.h / 2);
-    if (e.route === 'straight')
-      return [shapeExit(a.shape, a, bcx, bcy), shapeExit(b.shape, b, acx, acy)];
+    if (e.route === 'straight') return;
     if (e.exit === undefined && e.enter === undefined) {
       // only empty cells between two boxes of the same row band (or column): one straight segment
       if (a.r0 === b.r0 && a.r1 === b.r1 && (a.c1 < b.c0 || b.c1 < a.c0)) {
-        const [l, r] = a.c1 < b.c0 ? [a, b] : [b, a];
+        const west = a.c1 < b.c0;
+        const [l, r] = west ? [a, b] : [b, a];
         let free = true;
         for (let c = l.c1 + 1; c < r.c0 && free; c++)
-          for (let k = a.r0; k <= a.r1; k++) if (occupied.has(k * 64 + c)) free = false;
-        if (free) return a === l ? [portAt(a, 1), portAt(b, 3)] : [portAt(a, 3), portAt(b, 1)];
+          for (let q = a.r0; q <= a.r1; q++) if (occupied.has(q * 64 + c)) free = false;
+        if (free) {
+          const exit = west ? 1 : 3;
+          plans[k] = { kind: 'direct', from: ai, to: bi, exit, enter: west ? 3 : 1 };
+          occ.addSegment(portAt(a, exit), portAt(b, west ? 3 : 1));
+          return;
+        }
       }
       if (a.c0 === b.c0 && a.c1 === b.c1 && (a.r1 < b.r0 || b.r1 < a.r0)) {
-        const [t, u] = a.r1 < b.r0 ? [a, b] : [b, a];
+        const above = a.r1 < b.r0;
+        const [t, u] = above ? [a, b] : [b, a];
         let free = true;
         for (let r = t.r1 + 1; r < u.r0 && free; r++)
-          for (let k = a.c0; k <= a.c1; k++) if (occupied.has(r * 64 + k)) free = false;
-        if (free) return a === t ? [portAt(a, 2), portAt(b, 0)] : [portAt(a, 0), portAt(b, 2)];
+          for (let q = a.c0; q <= a.c1; q++) if (occupied.has(r * 64 + q)) free = false;
+        if (free) {
+          const exit = above ? 2 : 0;
+          plans[k] = { kind: 'direct', from: ai, to: bi, exit, enter: above ? 0 : 2 };
+          occ.addSegment(portAt(a, exit), portAt(b, above ? 0 : 2));
+          return;
+        }
       }
     }
-    return (
-      lattice.route(a, b, e.exit, e.enter) ?? [
-        shapeExit(a.shape, a, bcx, bcy),
-        shapeExit(b.shape, b, acx, acy),
-      ]
+    search.push(k);
+  });
+  let visitsLeft = LAYOUT_VISITS;
+  for (const k of search) {
+    check();
+    // D20: when the visits of the layout are used up, every edge still to route takes the fallback
+    if (visitsLeft <= 0) {
+      fallback[k] = true;
+      continue;
+    }
+    const e = edges[k]!;
+    const ai = boxIndex.get(e.from)!;
+    const bi = boxIndex.get(e.to)!;
+    const res = lattice.route(
+      rects1[ai]!,
+      rects1[bi]!,
+      e.exit,
+      e.enter,
+      occ,
+      { from: (s) => nudged(ai, s, bi, k), to: (s) => nudged(bi, s, ai, k) },
+      visitsLeft,
+      tick,
     );
+    visitsLeft -= res.visits;
+    const topo = res.topo;
+    if (topo === undefined) {
+      fallback[k] = true;
+      continue;
+    }
+    if (opts.maxVisits !== undefined && (res.firstAt ?? res.visits) > opts.maxVisits)
+      forced[k] = true;
+    plans[k] = { kind: 'lattice', from: ai, to: bi, exit: topo.exit, enter: topo.enter, topo };
+    occ.add(
+      describeRuns(topo, P1.xs, P1.ys, nudged(ai, topo.exit, bi, k), nudged(bi, topo.enter, ai, k)),
+    );
+  }
+
+  // ---- ports, tracks and the gutters they need
+  const ports = assignPorts(plans, rects1);
+  // a loop on a round shape leaves and returns on its outline, one step above and below the middle
+  plans.forEach((p, k) => {
+    if (p?.kind !== 'loop') return;
+    const r = rects1[p.from]!;
+    if (!keepsMidpoints(r.shape)) return;
+    const off = Math.min(12, Math.floor(r.h / 4));
+    const acy = r.y + Math.floor(r.h / 2);
+    const x0 = eastX(r.shape, r, off) - r.x;
+    ports.rel[k] = [
+      [x0, acy - off - r.y],
+      [x0, acy + off - r.y],
+    ];
+  });
+  const absPorts = (rects: readonly RouteBox[]): ([Pt, Pt] | undefined)[] =>
+    plans.map((p, k) => {
+      const rel = ports.rel[k];
+      if (p === undefined || rel === undefined) return undefined;
+      const a = rects[p.from]!;
+      const b = rects[p.to]!;
+      return [
+        [a.x + rel[0][0], a.y + rel[0][1]],
+        [b.x + rel[1][0], b.y + rel[1][1]],
+      ];
+    });
+  check();
+  // a straight arrow whose two ports do not line up makes one jog in the gutter between its boxes (D17): from here on it is a
+  // route of one run along that gutter line, so the jog gets a track of its own like any other run (R5). It needs no search
+  // and never takes the fallback (D27)
+  const ports1 = absPorts(rects1);
+  const jogged = new Set<number>();
+  plans.forEach((p, k) => {
+    const pp = ports1[k];
+    if (p?.kind !== 'direct' || pp === undefined) return;
+    const across = p.exit === 1 || p.exit === 3;
+    const b = across ? 1 : 0;
+    if (pp[0][b] === pp[1][b]) return;
+    const low = rects1[p.exit === 1 || p.exit === 2 ? p.from : p.to]!;
+    const axis: 0 | 1 = across ? 1 : 0;
+    const lane = across ? low.c1 + 1 : low.r1 + 1;
+    const topo: Topo = {
+      exit: p.exit,
+      enter: p.enter,
+      runs: [{ axis, lane, a: START, b: END }],
+    };
+    plans[k] = { ...p, kind: 'lattice', topo };
+    jogged.add(k);
+  });
+  const tracks = assignTracks(plans, ports1, P1.xs, P1.ys, tick);
+  // a label on a direct arrow between neighbours needs room in the gutter between them: its width (or height) clear of the
+  // boxes, and in one half of the gutter when a lane line runs down the middle of it (D4, D5)
+  const needC = new Array<number>(C + 1).fill(0);
+  const needR = new Array<number>(R + 1).fill(0);
+  const anyColLabel = colLabels.some((c) => c !== undefined);
+  plans.forEach((p, k) => {
+    // D15: a label on an arrow straight across between neighbours (with or without its jog)
+    const blk = edgeLabels[k];
+    if (p === undefined || blk === undefined || (p.kind !== 'direct' && !jogged.has(k))) return;
+    const w = blk.width + 8;
+    const h = blk.lines.length * blk.lh + 4;
+    const a = rects1[p.from]!;
+    const b = rects1[p.to]!;
+    if (p.exit === 1 || p.exit === 3) {
+      const [l, r] = p.exit === 1 ? [a, b] : [b, a];
+      if (r.c0 !== l.c1 + 1) return;
+      const g = l.c1 + 1;
+      const gap = anyColLabel && g >= 1 && g <= C - 1 ? 2 * w : w;
+      needC[g] = Math.max(needC[g]!, gap + 2 * HEAD_ZONE + 2 - 2 * INSET);
+    } else {
+      const [t, u] = p.exit === 2 ? [a, b] : [b, a];
+      if (u.r0 !== t.r1 + 1) return;
+      const g = t.r1 + 1;
+      const lane =
+        g >= 1 && g <= R - 1 && (rowLabels[g - 1] !== undefined || rowLabels[g] !== undefined);
+      needR[g] = Math.max(needR[g]!, (lane ? 2 * h : h) + 2 * HEAD_ZONE + 2 - 2 * INSET);
+    }
+  });
+  const widen = (n: number, need: number): number =>
+    Math.ceil(Math.max(gutterWidth(n), Math.min(MAX_LABEL_GUTTER, need)) / 2) * 2;
+  const g2c = tracks.colCount.map((n, i) => widen(n, needC[i]!));
+  const g2r = tracks.rowCount.map((n, i) => widen(n, needR[i]!));
+  const same = g2c.every((v, i) => v === g1c[i]) && g2r.every((v, i) => v === g1r[i]);
+  const P: Placed = same ? P1 : place(g2c, g2r);
+  const { rects, xs, ys, colX, rowY, pageW, pageH } = P;
+  const portPts = absPorts(rects);
+
+  // ---- routes, second pass: the points
+  const straightPts = (ai: number, bi: number): Pt[] => {
+    const a = rects[ai]!;
+    const b = rects[bi]!;
+    const acx = a.x + Math.floor(a.w / 2);
+    const bcx = b.x + Math.floor(b.w / 2);
+    const acy = a.y + Math.floor(a.h / 2);
+    const bcy = b.y + Math.floor(b.h / 2);
+    return [shapeExit(a.shape, a, bcx, bcy), shapeExit(b.shape, b, acx, acy)];
+  };
+  const routes: Pt[][] = edges.map((e, k) => {
+    check();
+    const ai = boxIndex.get(e.from)!;
+    const bi = boxIndex.get(e.to)!;
+    const p = plans[k];
+    const pp = portPts[k];
+    if (p === undefined || pp === undefined) return straightPts(ai, bi);
+    if (p.kind === 'direct') return [pp[0], pp[1]];
+    const pts = routePoints(
+      p.topo!,
+      tracks.of[k]!,
+      pp[0],
+      pp[1],
+      xs,
+      ys,
+      tracks.rowCount,
+      tracks.colCount,
+    );
+    if (forced[k] && pts.length > 2) {
+      fallback[k] = true;
+      return straightPts(ai, bi);
+    }
+    return pts;
   });
 
   // the boxes whose interior a segment meets (the edge's own two boxes excepted)
+  check();
   const through = routes.map((pts, k) => {
     const e = edges[k]!;
     const own1 = boxIndex.get(e.from)!;
     const own2 = boxIndex.get(e.to)!;
     const hit: number[] = [];
     rects.forEach((r, bi) => {
+      tick();
       if (bi === own1 || bi === own2) return;
       for (let i = 0; i + 1 < pts.length; i++)
         if (meetsInterior(pts[i]!, pts[i + 1]!, r)) {
@@ -507,32 +771,68 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
     return hit;
   });
 
-  // edge label rectangles: centred on the middle of the longest segment (first on ties), kept inside the page
-  const labelRects = edgeLabels.map((blk, k) => {
-    if (blk === undefined) return undefined;
-    const pts = routes[k]!;
-    let best = -1;
-    let at = 0;
-    for (let i = 0; i + 1 < pts.length; i++) {
-      const len = Math.abs(pts[i + 1]![0] - pts[i]![0]) + Math.abs(pts[i + 1]![1] - pts[i]![1]);
-      if (len > best) {
-        best = len;
-        at = i;
-      }
-    }
-    const p = pts[at]!;
-    const q = pts[at + 1]!;
-    const w = blk.width + 8;
-    const h = blk.lines.length * blk.lh + 4;
-    const mx = Math.round((p[0] + q[0]) / 2);
-    const my = Math.round((p[1] + q[1]) / 2);
-    return {
-      x: clampN(Math.round(mx - w / 2), 2, Math.max(2, pageW - w - 2)),
-      y: clampN(Math.round(my - h / 2), 2, Math.max(2, pageH - h - 2)),
-      w,
-      h,
-      clipped: blk.clipped,
-    };
+  // ---- edge labels
+  const rowLines: number[] = [];
+  for (let i = 0; i + 1 < R; i++)
+    if (rowLabels[i] !== undefined || rowLabels[i + 1] !== undefined) rowLines.push(ys[i + 1]!);
+  const colLines: { x: number; y1: number; y2: number }[] = [];
+  if (colLabels.some((c) => c !== undefined))
+    for (let i = 1; i < xs.length - 1; i++)
+      colLines.push({ x: xs[i]!, y1: ys[0]!, y2: ys[ys.length - 1]! });
+  // D5 proper: between two consecutive labelled rows (columns)
+  const laneRows: number[] = [];
+  for (let i = 0; i + 1 < R; i++)
+    if (rowLabels[i] !== undefined && rowLabels[i + 1] !== undefined) laneRows.push(ys[i + 1]!);
+  const laneCols: number[] = [];
+  for (let i = 1; i < C; i++)
+    if (colLabels[i - 1] !== undefined && colLabels[i] !== undefined) laneCols.push(xs[i]!);
+  check();
+  // D31: what the page says around the grid is in the way of labels like a box is
+  const textRect = (x: number, y: number, block: Block, extra = 0) => ({
+    x,
+    y,
+    w: Math.ceil(block.width) + extra,
+    h: block.lines.length * block.lh,
+  });
+  const furniture: CanvasLayout['furniture'] = {
+    title: textRect(MARGIN, P.titleY, P.title),
+    ...(P.takeaway === undefined ? {} : { takeaway: textRect(MARGIN, P.takeawayY, P.takeaway) }),
+    legend: P.legend.map((e) => {
+      const r = textRect(e.x, e.y, e.block, LEGEND_SAMPLE);
+      return { ...r, h: Math.max(20, r.h) };
+    }),
+    columnHeaders: colLabels.flatMap((blk, i) =>
+      blk === undefined ? [] : [{ x: colX[i]!, y: P.colHeaderTop, w: colW[i]!, h: colHeaderH - 4 }],
+    ),
+    rowHeaders: rowLabels.flatMap((blk, i) =>
+      blk === undefined ? [] : [{ x: MARGIN, y: ys[i]!, w: headerW, h: ys[i + 1]! - ys[i]! }],
+    ),
+  };
+  const labelRects = placeLabels({
+    tick,
+    width: pageW,
+    height: pageH,
+    margin: MARGIN,
+    boxes: [
+      ...rects,
+      furniture.title,
+      ...(furniture.takeaway ? [furniture.takeaway] : []),
+      ...furniture.legend,
+      ...furniture.columnHeaders,
+      ...furniture.rowHeaders,
+    ],
+    edges: edges.map((e, k) => ({
+      points: routes[k]!,
+      head: (e.head ?? 'arrow') !== 'none',
+      tail: (e.tail ?? 'none') !== 'none',
+    })),
+    sizes: edgeLabels.map((blk) =>
+      blk === undefined ? undefined : { w: blk.width + 8, h: blk.lines.length * blk.lh + 4 },
+    ),
+    rowLines,
+    colLines,
+    laneRows,
+    laneCols,
   });
 
   const zoneRects = zones.map((z) => {
@@ -554,9 +854,21 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
       : wrapText(z.label, SIZE.zone, Math.max(24, zoneRects[i]!.w - 2 * INSET), 1),
   );
 
+  // D30: the page covers everything drawn, with the margin
+  let width = pageW;
+  let height = pageH;
+  const cover = (right: number, bottom: number): void => {
+    width = Math.max(width, Math.ceil(right) + MARGIN);
+    height = Math.max(height, Math.ceil(bottom) + MARGIN);
+  };
+  for (const r of labelRects) if (r !== undefined) cover(r.x + r.w, r.y + r.h);
+  for (const pts of routes) for (const q of pts) cover(q[0], q[1]);
+  for (const z of zoneRects) cover(z.x + z.w, z.y + z.h);
+
   const layout: CanvasLayout = {
-    width: pageW,
-    height: pageH,
+    width,
+    height,
+    furniture,
     rows: spec.rows.map((r, i) => ({
       id: r.id,
       y: rowY[i]!,
@@ -581,29 +893,55 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
         w: f.textW,
         h: f.textH,
       };
-      return { id: b.id, x: r.x, y: r.y, w: r.w, h: r.h, clipped, text };
+      return {
+        id: b.id,
+        x: r.x,
+        y: r.y,
+        w: r.w,
+        h: r.h,
+        clipped,
+        text,
+        ...(ports.crowded[i]! ? { crowded: true as const } : {}),
+      };
     }),
-    edges: edges.map((e, k) => ({
-      id: e.id,
-      points: routes[k]!,
-      ...(labelRects[k] !== undefined ? { label: labelRects[k]! } : {}),
-      through: through[k]!,
-    })),
+    edges: edges.map((e, k) => {
+      const lab = labelRects[k];
+      return {
+        id: e.id,
+        points: routes[k]!,
+        ...(lab !== undefined
+          ? {
+              label: {
+                x: lab.x,
+                y: lab.y,
+                w: lab.w,
+                h: lab.h,
+                clipped: edgeLabels[k]!.clipped,
+                overlap: lab.overlap,
+              },
+            }
+          : {}),
+        through: through[k]!,
+        fallback: fallback[k]!,
+      };
+    }),
     zones: zoneRects,
-    crossings: countCrossings(routes),
+    crossings: countCrossings(routes, tick),
   };
+  check();
 
   return {
     layout,
     textCuts: {
-      title: title.clipped,
-      takeaway: takeaway?.clipped === true,
-      legend: entries.map((e) => e.clipped),
+      title: P.title.clipped,
+      takeaway: P.takeaway?.clipped === true,
+      legend: legendBlocks.map((e) => e.clipped),
       zones: zoneLabels.map((z) => z?.clipped === true),
     },
-    title: { block: title, x: MARGIN, y: titleY },
-    takeaway: takeaway === undefined ? undefined : { block: takeaway, x: MARGIN, y: takeawayY },
-    legend,
+    title: { block: P.title, x: MARGIN, y: P.titleY },
+    takeaway:
+      P.takeaway === undefined ? undefined : { block: P.takeaway, x: MARGIN, y: P.takeawayY },
+    legend: P.legend,
     rowLabels,
     colLabels,
     boxText: fits.map((f) => ({ label: f.label, body: f.body, top: f.top, bottom: f.bottom })),
@@ -613,7 +951,7 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
     headerW,
     xs,
     ys,
-    colHeaderTop,
+    colHeaderTop: P.colHeaderTop,
     colHeaderH,
   };
 }

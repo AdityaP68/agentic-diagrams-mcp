@@ -48,6 +48,8 @@ Quirks learned during the build. Append as discovered.
 - ELK `elk.nodeSize.minimum` for compound nodes is in layout space, so it is transposed for TB/BT (`minSize()` in `elk.ts`); without it ELK ignores long group labels.
 - Graphviz decodes HTML entities and `\N`-style escapes in labels and tooltips; we escape `&` and replace backslashes in tooltips so both engines show the same text.
 
+- Canvas layout (M-series Mac, worst case: 24 x 24 grid, 120 boxes, 200 far edges with labels): about 0.6 s, 3,300 crossings (the 30a router had 4,586). Crossing cost is 1,000 per run passing a junction, plus 600 per run passing a junction where the new route turns and 60 per earlier run on a lattice interval (capped at 30); tracks are then ordered per gutter line by moving whole tracks until no move cuts the pairwise crossings. A route that needs more than 5 runs is searched again with the run count in the state (R8).
+
 ## Filesystem analyzer (M3)
 
 - `.gitignore` matching uses the `ignore` package (7.x): `ig.test(path)` returns `{ ignored, unignored }`; directories need a trailing `/`; paths must be relative and non-empty or it throws (we count a throw as `hostileName`). Git precedence is reproduced by testing each level's file from outermost to innermost, so deeper files override shallower ones; an ignored directory is never entered.

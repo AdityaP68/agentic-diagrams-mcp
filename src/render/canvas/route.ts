@@ -1,8 +1,11 @@
-// Arrow routing of the canvas kind (spec sections 3 and 8). Auto routes run on the gutter lattice: the junctions are the
-// crossings of the gutter centre lines (at most 25 x 25), a lattice edge is free when no box interior holds its middle, and
-// every edge is one shortest-path search with integer costs and fixed tie-breaks (cost, then state index, then direction
-// order N E S W), so an auto route never meets a box interior and the same spec gives the same routes. One track per
-// gutter in this version (parallel routes may share a gutter line). Pure integer geometry; no time, no randomness.
+// Arrow routing of the canvas kind (spec sections 3, 8 and 11). Auto routes run on the gutter lattice: the junctions are the
+// crossings of the gutter centre lines (at most 25 x 25), a lattice edge is free when no box interior holds its middle, so an
+// auto route never meets a box interior. Edges are searched one by one in index order with integer costs (D19): length in px
+// + 40 per bend + 1,000 per crossing with an already routed segment + 600 per turn at a junction per earlier run passing
+// straight through it + 60 per earlier run sharing a gutter segment (at most 30 counted) + 5,000 per run beyond the fifth.
+// Ties: cost, then enter side, exit side, node index, previous junction (sides in N E S W order). Visits are counted and
+// bounded (D20), never time, so the same spec gives the same routes. A route is kept as runs along gutter lines (topology);
+// tracks.ts puts the runs on separate tracks and the ports on the box sides. Pure integer geometry; no randomness.
 import type { Side } from '../../diagrams/canvas.ts';
 
 export type Pt = [number, number];
@@ -31,6 +34,9 @@ export interface RouteGrid {
 }
 
 const BEND = 40;
+/** D20: the states one search may take off its queue, and all searches of one layout together. */
+const SEARCH_VISITS = 40_000;
+export const LAYOUT_VISITS = 4_000_000;
 /** Direction order N E S W, the order every tie is broken in. */
 const DX = [0, 1, 0, -1] as const;
 const DY = [-1, 0, 1, 0] as const;
@@ -104,11 +110,15 @@ const boundsOf = (line: readonly Pt[]): Bounds => {
 };
 
 /** R4: segment pairs of different polylines that cross at a single point interior to both. */
-export function countCrossings(lines: readonly (readonly Pt[])[]): number {
+export function countCrossings(
+  lines: readonly (readonly Pt[])[],
+  tick: () => void = () => {},
+): number {
   const bounds = lines.map(boundsOf);
   let count = 0;
   for (let i = 0; i < lines.length; i++)
     for (let j = i + 1; j < lines.length; j++) {
+      tick();
       const a = bounds[i]!;
       const b = bounds[j]!;
       if (a.x1 < b.x0 || b.x1 < a.x0 || a.y1 < b.y0 || b.y1 < a.y0) continue;
@@ -240,23 +250,231 @@ class Heap {
   }
 }
 
-/** A way onto the lattice from a box side: the port, the point on the gutter line and the junctions next to it. */
+// ---------------------------------------------------------------------------------------------------------
+// Routes as topology: runs along gutter lines. A route is a stub from the port to the first gutter line, runs along gutter
+// lines (maximal straight stretches) and a stub into the target port. Where a run lies inside its gutter (its track) and
+// where the ports sit on the box sides are decided afterwards (tracks.ts), so the search only sees lanes.
+
+/** Marks of a run end that is a port (the route's first or last point along the lane) instead of a junction index. */
+export const START = -1;
+export const END = -2;
+
+/** A straight stretch along one gutter line. axis 0 runs along x on the horizontal line `lane`; axis 1 along y on the vertical line. */
+export interface Run {
+  axis: 0 | 1;
+  lane: number;
+  a: number;
+  b: number;
+}
+/** A route in lanes: the sides it leaves and enters (0 N, 1 E, 2 S, 3 W) and its runs from the source to the target. */
+export interface Topo {
+  exit: number;
+  enter: number;
+  runs: Run[];
+}
+
+/** The side of the lane the stub (or the neighbour) lies on, -1 towards smaller coordinates. */
+const exitSigma = (side: number): -1 | 1 => (side === 1 || side === 2 ? -1 : 1);
+const enterSigma = (side: number): -1 | 1 => (side === 3 || side === 0 ? 1 : -1);
+
+/** A run in numbers: its extent along its lane and the sides its two ends connect to (stubs or perpendicular runs). */
+export interface RunDesc {
+  axis: 0 | 1;
+  lane: number;
+  s: number;
+  e: number;
+  /** Side of the neighbour at the low end and at the high end. */
+  lo: -1 | 1;
+  hi: -1 | 1;
+  /** The low (high) end is the port stub, at coordinate s (e). */
+  stubLo: boolean;
+  stubHi: boolean;
+  /** The runs of the same route that start (end) at the low (high) end of this run; -1 for a port stub. */
+  nbLo: number;
+  nbHi: number;
+}
+
+/** The runs of a route in coordinates: p0 and p1 are the first and the last port. */
+export function describeRuns(
+  topo: Topo,
+  xs: readonly number[],
+  ys: readonly number[],
+  p0: Pt,
+  p1: Pt,
+): RunDesc[] {
+  const m = topo.runs.length;
+  const coord = (r: Run, v: number): number =>
+    v === START
+      ? p0[r.axis === 1 ? 1 : 0]
+      : v === END
+        ? p1[r.axis === 1 ? 1 : 0]
+        : r.axis === 1
+          ? ys[v]!
+          : xs[v]!;
+  const A = topo.runs.map((r) => coord(r, r.a));
+  const B = topo.runs.map((r) => coord(r, r.b));
+  const dir = A.map((a, i) => (B[i]! >= a ? 1 : -1));
+  return topo.runs.map((r, i): RunDesc => {
+    const sa: -1 | 1 = i === 0 ? exitSigma(topo.exit) : dir[i - 1] === 1 ? -1 : 1;
+    const sb: -1 | 1 = i === m - 1 ? enterSigma(topo.enter) : dir[i + 1] === 1 ? 1 : -1;
+    return dir[i] === 1
+      ? {
+          axis: r.axis,
+          lane: r.lane,
+          s: A[i]!,
+          e: B[i]!,
+          lo: sa,
+          hi: sb,
+          stubLo: i === 0,
+          stubHi: i === m - 1,
+          nbLo: i - 1,
+          nbHi: i + 1 < m ? i + 1 : -1,
+        }
+      : {
+          axis: r.axis,
+          lane: r.lane,
+          s: B[i]!,
+          e: A[i]!,
+          lo: sb,
+          hi: sa,
+          stubLo: i === m - 1,
+          stubHi: i === 0,
+          nbLo: i + 1 < m ? i + 1 : -1,
+          nbHi: i - 1,
+        };
+  });
+}
+
+/**
+ * What the routes placed so far occupy, for the crossing-aware cost (D7): how many earlier runs pass straight through each
+ * junction (a new run crossing there crosses them), the runs of every gutter line with the sides their ends connect to (two
+ * runs on one line either keep their order or swap, and a swap is a crossing), and the fixed straight segments.
+ */
+export class Occupancy {
+  readonly hPass: Uint16Array;
+  readonly vPass: Uint16Array;
+  /** Runs over the lattice interval to the east (south) of each junction. */
+  readonly hUse: Uint16Array;
+  readonly vUse: Uint16Array;
+  private lanes = new Map<number, RunDesc[]>();
+  private fixedH: { x0: number; x1: number; y: number }[] = [];
+  private fixedV: { y0: number; y1: number; x: number }[] = [];
+  constructor(
+    readonly xs: readonly number[],
+    readonly ys: readonly number[],
+  ) {
+    this.hPass = new Uint16Array(xs.length * ys.length);
+    this.vPass = new Uint16Array(xs.length * ys.length);
+    this.hUse = new Uint16Array(xs.length * ys.length);
+    this.vUse = new Uint16Array(xs.length * ys.length);
+  }
+  /** A fixed axis-parallel segment (a direct route). */
+  addSegment(p: Pt, q: Pt): void {
+    if (p[1] === q[1])
+      this.fixedH.push({ x0: Math.min(p[0], q[0]), x1: Math.max(p[0], q[0]), y: p[1] });
+    else if (p[0] === q[0])
+      this.fixedV.push({ y0: Math.min(p[1], q[1]), y1: Math.max(p[1], q[1]), x: p[0] });
+  }
+  add(descs: readonly RunDesc[]): void {
+    const cols = this.xs.length;
+    for (const d of descs) {
+      const key = d.axis * 1024 + d.lane;
+      const list = this.lanes.get(key);
+      if (list) list.push(d);
+      else this.lanes.set(key, [d]);
+      if (d.axis === 0) {
+        for (let ix = 0; ix < cols; ix++) {
+          if (d.s < this.xs[ix]! && this.xs[ix]! < d.e) this.hPass[d.lane * cols + ix]!++;
+          if (ix + 1 < cols && d.s < this.xs[ix + 1]! && this.xs[ix]! < d.e)
+            this.hUse[d.lane * cols + ix]!++;
+        }
+      } else {
+        for (let iy = 0; iy < this.ys.length; iy++) {
+          if (d.s < this.ys[iy]! && this.ys[iy]! < d.e) this.vPass[iy * cols + d.lane]!++;
+          if (iy + 1 < this.ys.length && d.s < this.ys[iy + 1]! && this.ys[iy]! < d.e)
+            this.vUse[iy * cols + d.lane]!++;
+        }
+      }
+    }
+  }
+  /** Crossings a candidate would add beyond the junction passes: swaps on shared lines and direct segments crossed. */
+  extra(descs: readonly RunDesc[]): number {
+    let n = 0;
+    for (const d of descs) {
+      const list = this.lanes.get(d.axis * 1024 + d.lane);
+      if (list) for (const q of list) if (Math.min(d.e, q.e) > Math.max(d.s, q.s)) n += swap(d, q);
+      if (d.axis === 1) {
+        const x = this.xs[d.lane]!;
+        for (const f of this.fixedH) if (f.x0 < x && x < f.x1 && d.s < f.y && f.y < d.e) n++;
+      } else {
+        const y = this.ys[d.lane]!;
+        for (const f of this.fixedV) if (f.y0 < y && y < f.y1 && d.s < f.x && f.x < d.e) n++;
+      }
+    }
+    return n;
+  }
+}
+
+const inside = (v: number, r: RunDesc): boolean => r.s < v && v < r.e;
+/**
+ * The crossings two runs of one gutter line have for each order of their tracks: [r below q, q below r]. A neighbour of a run
+ * (a stub, or the perpendicular run at its corner) lies on one side of it and crosses the other run's track when that track is
+ * on the same side and the other run spans the corner.
+ */
+export function swapCosts(r: RunDesc, q: RunDesc): [number, number] {
+  const lowerR =
+    (r.hi === 1 && inside(r.e, q) ? 1 : 0) +
+    (r.lo === 1 && inside(r.s, q) ? 1 : 0) +
+    (q.lo === -1 && inside(q.s, r) ? 1 : 0) +
+    (q.hi === -1 && inside(q.e, r) ? 1 : 0);
+  const lowerQ =
+    (q.hi === 1 && inside(q.e, r) ? 1 : 0) +
+    (q.lo === 1 && inside(q.s, r) ? 1 : 0) +
+    (r.lo === -1 && inside(r.s, q) ? 1 : 0) +
+    (r.hi === -1 && inside(r.e, q) ? 1 : 0);
+  return [lowerR, lowerQ];
+}
+const swap = (r: RunDesc, q: RunDesc): number => Math.min(...swapCosts(r, q));
+
+// ---------------------------------------------------------------------------------------------------------
+// The lattice
+
+/** A way onto the lattice from a box side: the gutter point in front of the side and the junctions next to it. */
 interface Attach {
   side: number;
   port: Pt;
   gutter: Pt;
   /** Length of the stub from the port to the gutter line. */
   stub: number;
-  /** Direction of the stub when leaving the box (N E S W as 0..3). */
-  out: number;
   horizontal: boolean;
-  /** Junction the gutter point is, or the (up to two) junctions it can reach along its line. */
-  atJunction: number | undefined;
   nodes: { j: number; dir: number; dist: number }[];
   /** The index of the lattice interval (between two junctions) the point lies in, for the direct case. */
   interval: number;
   lane: number;
 }
+
+/** The numbers a search needs about the ports of one candidate: the first and last port for each side, with the order tie-breaks. */
+export interface SearchPorts {
+  from: (side: number) => Pt;
+  to: (side: number) => Pt;
+}
+
+export interface SearchResult {
+  topo: Topo | undefined;
+  /** States taken off the queue, over all searches of this edge. */
+  visits: number;
+  /** The visits spent when the first side choice had produced a route. */
+  firstAt?: number;
+}
+
+const WRONG_TURN = 5000;
+const CROSS = 1000;
+/** Cost per run passing a junction where a new route turns: a corner there crosses the runs whose order cannot be arranged. */
+const TURN = 600;
+/** Cost per earlier run over a lattice interval (capped): crowded lines are avoided before tracks have to be spread. */
+const SHARE = 60;
+const SHARE_CAP = 30;
+export const MAX_RUNS = 5;
 
 export class Lattice {
   readonly grid: RouteGrid;
@@ -271,16 +489,16 @@ export class Lattice {
     this.rows = grid.ys.length;
     this.blockedH = new Uint8Array(this.cols * this.rows);
     this.blockedV = new Uint8Array(this.cols * this.rows);
-    const inside = (mx: number, my: number): boolean => {
+    const inBox = (mx: number, my: number): boolean => {
       for (const b of grid.boxes)
         if (mx > b.x && mx < b.x + b.w && my > b.y && my < b.y + b.h) return true;
       return false;
     };
     for (let iy = 0; iy < this.rows; iy++)
       for (let ix = 0; ix < this.cols; ix++) {
-        if (ix + 1 < this.cols && inside((grid.xs[ix]! + grid.xs[ix + 1]!) / 2, grid.ys[iy]!))
+        if (ix + 1 < this.cols && inBox((grid.xs[ix]! + grid.xs[ix + 1]!) / 2, grid.ys[iy]!))
           this.blockedH[iy * this.cols + ix] = 1;
-        if (iy + 1 < this.rows && inside(grid.xs[ix]!, (grid.ys[iy]! + grid.ys[iy + 1]!) / 2))
+        if (iy + 1 < this.rows && inBox(grid.xs[ix]!, (grid.ys[iy]! + grid.ys[iy + 1]!) / 2))
           this.blockedV[iy * this.cols + ix] = 1;
       }
   }
@@ -328,158 +546,236 @@ export class Lattice {
     // the interval of the line the gutter point lies in: levels[k] <= along < levels[k + 1]
     let k = 0;
     while (k + 1 < levels.length - 1 && levels[k + 1]! <= along) k++;
-    const out: Attach = {
-      side,
-      port,
-      gutter,
-      stub,
-      out: side,
-      horizontal,
-      atJunction: undefined,
-      nodes: [],
-      interval: k,
-      lane,
-    };
+    const out: Attach = { side, port, gutter, stub, horizontal, nodes: [], interval: k, lane };
     const mk = (kk: number): number =>
       horizontal ? this.junction(kk, lane) : this.junction(lane, kk);
     if (levels[k] === along) {
-      out.atJunction = mk(k);
+      out.nodes.push({ j: mk(k), dir: horizontal ? 3 : 0, dist: 0 });
+      out.nodes.push({ j: mk(k), dir: horizontal ? 1 : 2, dist: 0 });
       return out;
     }
-    if (levels[k + 1] === along) {
-      out.atJunction = mk(k + 1);
-      return out;
-    }
-    // the lattice edge between the two junctions must be free
     const edgeBlocked = horizontal
       ? this.blockedH[lane * this.cols + k] === 1
       : this.blockedV[k * this.cols + lane] === 1;
     if (edgeBlocked) return out;
-    const lo = mk(k);
-    const hi = mk(k + 1);
-    out.nodes.push({
-      j: lo,
-      dir: horizontal ? 3 : 0,
-      dist: along - levels[k]!,
-    });
-    out.nodes.push({
-      j: hi,
-      dir: horizontal ? 1 : 2,
-      dist: levels[k + 1]! - along,
-    });
+    out.nodes.push({ j: mk(k), dir: horizontal ? 3 : 0, dist: along - levels[k]! });
+    out.nodes.push({ j: mk(k + 1), dir: horizontal ? 1 : 2, dist: levels[k + 1]! - along });
     return out;
   }
 
-  /** The best auto route between two boxes, or undefined when the lattice offers none. */
-  route(from: RouteBox, to: RouteBox, exit?: Side, enter?: Side): Pt[] | undefined {
-    const exits = (exit ? [OUT[exit]] : [0, 1, 2, 3]).map((s) => this.attach(from, s));
-    const enters = (enter ? [OUT[enter]] : [0, 1, 2, 3]).map((s) => this.attach(to, s));
+  /** Cost of turning at junction j: a bend, and the runs passing there that the new corner may cross. */
+  private turn(occ: Occupancy, j: number): number {
+    return BEND + TURN * (occ.hPass[j]! + occ.vPass[j]!);
+  }
+
+  /** Cost of passing straight through junction j in direction d: the earlier runs that cross there. */
+  private pass(occ: Occupancy, j: number, d: number): number {
+    return CROSS * (d === 1 || d === 3 ? occ.vPass[j]! : occ.hPass[j]!);
+  }
+
+  /**
+   * The best auto route between two boxes: one shortest search per exit side over all enter sides, then the cheapest (D19).
+   * `budget` is what is left of the visits of the layout; `tick` is called once per state taken off a queue.
+   */
+  route(
+    from: RouteBox,
+    to: RouteBox,
+    exit: Side | undefined,
+    enter: Side | undefined,
+    occ: Occupancy,
+    ports: SearchPorts,
+    budget: number,
+    tick: () => void,
+  ): SearchResult {
+    const first = this.search(from, to, exit, enter, occ, ports, budget, false, tick);
+    if (first.topo === undefined || first.topo.runs.length <= MAX_RUNS) return first;
+    // R8: too many runs; look again with the number of runs in the state, and keep the first answer if that runs out (D23)
+    const again = this.search(from, to, exit, enter, occ, ports, budget - first.visits, true, tick);
+    return {
+      ...first,
+      topo: again.topo ?? first.topo,
+      visits: first.visits + again.visits,
+    };
+  }
+
+  private search(
+    from: RouteBox,
+    to: RouteBox,
+    exit: Side | undefined,
+    enter: Side | undefined,
+    occ: Occupancy,
+    ports: SearchPorts,
+    budget: number,
+    limited: boolean,
+    tick: () => void,
+  ): SearchResult {
+    const L = limited ? MAX_RUNS : 1;
+    const exitSides = exit ? [OUT[exit]] : [0, 1, 2, 3];
+    const enterSides = enter ? [OUT[enter]] : [0, 1, 2, 3];
+    const enters = enterSides.map((s) => this.attach(to, s));
     const N = this.cols * this.rows;
-    const dist = new Float64Array(N * 4).fill(Infinity);
-    const prev = new Int32Array(N * 4).fill(-1);
-    const src = new Int32Array(N * 4).fill(-1);
-    const heap = new Heap();
-    const relax = (s: number, c: number, p: number, a: number): void => {
-      if (c < dist[s]!) {
-        dist[s] = c;
-        prev[s] = p;
-        src[s] = a;
-        heap.push(c, s);
-      }
-    };
-    exits.forEach((a, ai) => {
-      if (a.atJunction !== undefined) relax(a.atJunction * 4 + a.out, a.stub, -1, ai);
-      else for (const n of a.nodes) relax(n.j * 4 + n.dir, a.stub + n.dist + BEND, -1, ai);
-    });
-    while (heap.size > 0) {
-      const [c, s] = heap.pop();
-      if (c > dist[s]!) continue;
-      const j = s >> 2;
-      const d = s & 3;
-      const [px, py] = this.point(j);
-      for (let nd = 0; nd < 4; nd++) {
-        if (nd === ((d + 2) & 3) || !this.free(j, nd)) continue;
-        const nj = this.junction((j % this.cols) + DX[nd]!, Math.floor(j / this.cols) + DY[nd]!);
-        const [qx, qy] = this.point(nj);
-        const len = Math.abs(qx - px) + Math.abs(qy - py);
-        relax(nj * 4 + nd, c + len + (nd === d ? 0 : BEND), s, src[s]!);
-      }
-    }
-    // candidates: [cost, enter index, kind (0 direct, 1 lattice), exit index, junction, direction]
-    let best: number[] | undefined;
-    let bestPath: Pt[] | undefined;
-    const consider = (key: number[], path: () => Pt[]): void => {
-      if (best !== undefined) {
-        let better = false;
-        for (let i = 0; i < key.length; i++) {
-          if (key[i]! !== best[i]!) {
-            better = key[i]! < best[i]!;
-            break;
-          }
-        }
-        if (!better) return;
-      }
-      best = key;
-      bestPath = path();
-    };
-    const inDir = (t: Attach): number => (t.out + 2) & 3;
-    enters.forEach((t, ti) => {
-      // the direct case: both gutter points lie on one free lattice edge
-      exits.forEach((a, ai) => {
-        if (
-          a.atJunction !== undefined ||
-          t.atJunction !== undefined ||
-          a.nodes.length === 0 ||
-          t.nodes.length === 0 ||
-          a.horizontal !== t.horizontal ||
-          a.lane !== t.lane ||
-          a.interval !== t.interval
-        )
-          return;
-        const same = a.gutter[0] === t.gutter[0] && a.gutter[1] === t.gutter[1];
-        const gap = Math.abs(a.gutter[0] - t.gutter[0]) + Math.abs(a.gutter[1] - t.gutter[1]);
-        const bends = same ? (a.out === inDir(t) ? 0 : 1) : 2;
-        consider([a.stub + gap + t.stub + bends * BEND, ti, 0, ai, 0, 0], () => [
-          a.port,
-          a.gutter,
-          t.gutter,
-          t.port,
-        ]);
-      });
-      const tail = (j: number, d: number): void => {
-        const s = j * 4 + d;
-        if (dist[s] === Infinity) return;
-        const base = dist[s]!;
-        const a = src[s]!;
-        const build = (via: Pt[]): Pt[] => {
-          const states: number[] = [];
-          for (let k = s; k >= 0; k = prev[k]!) states.push(k);
-          states.reverse();
-          const ex = exits[a]!;
-          const pts: Pt[] = [ex.port, ex.gutter];
-          for (const st of states) pts.push(this.point(st >> 2));
-          return [...pts, ...via, t.port];
-        };
-        if (t.atJunction !== undefined) {
-          if (t.atJunction !== j) return;
-          consider([base + t.stub + (d === inDir(t) ? 0 : BEND), ti, 1, a, j, d], () =>
-            build([t.gutter]),
-          );
-          return;
-        }
-        for (const n of t.nodes) {
-          if (n.j !== j) continue;
-          const e = (n.dir + 2) & 3; // travelling from the junction to the gutter point
-          const bends = (d === e ? 0 : 1) + 1;
-          consider([base + n.dist + t.stub + bends * BEND, ti, 1, a, j, d], () =>
-            build([t.gutter]),
-          );
+    let visits = 0;
+    let firstAt: number | undefined;
+    let best: { key: number[]; topo: Topo } | undefined;
+    const inDir = (t: Attach): number => (t.side + 2) & 3;
+    for (const xs of exitSides) {
+      if (visits >= budget) break;
+      const a = this.attach(from, xs);
+      if (a.nodes.length === 0) continue;
+      const dist = new Float64Array(N * 4 * L).fill(Infinity);
+      const prev = new Int32Array(N * 4 * L).fill(-1);
+      const heap = new Heap();
+      const relax = (s: number, c: number, p: number): void => {
+        if (c < dist[s]!) {
+          dist[s] = c;
+          prev[s] = p;
+          heap.push(c, s);
         }
       };
-      if (t.atJunction !== undefined) for (let d = 0; d < 4; d++) tail(t.atJunction, d);
-      else for (const n of t.nodes) for (let d = 0; d < 4; d++) tail(n.j, d);
+      for (const n of a.nodes) relax((n.j * 4 + n.dir) * L, a.stub + n.dist + BEND, -1);
+      let here = 0;
+      let stopped = false;
+      while (heap.size > 0) {
+        const [c, s] = heap.pop();
+        if (c > dist[s]!) continue;
+        if (visits >= budget || here >= SEARCH_VISITS) {
+          stopped = true;
+          break;
+        }
+        visits++;
+        here++;
+        tick();
+        const layer = s % L;
+        const base = (s - layer) / L;
+        const j = base >> 2;
+        const d = base & 3;
+        const [px, py] = this.point(j);
+        for (let nd = 0; nd < 4; nd++) {
+          if (nd === ((d + 2) & 3) || !this.free(j, nd)) continue;
+          const nj = this.junction((j % this.cols) + DX[nd]!, Math.floor(j / this.cols) + DY[nd]!);
+          const [qx, qy] = this.point(nj);
+          const len = Math.abs(qx - px) + Math.abs(qy - py);
+          const use =
+            nd === 1
+              ? occ.hUse[j]!
+              : nd === 3
+                ? occ.hUse[nj]!
+                : nd === 2
+                  ? occ.vUse[j]!
+                  : occ.vUse[nj]!;
+          if (nd !== d && layer + 1 >= L && limited) continue;
+          relax(
+            (nj * 4 + nd) * L + (nd !== d && limited ? layer + 1 : layer),
+            c +
+              len +
+              (nd === d ? this.pass(occ, j, d) : this.turn(occ, j)) +
+              SHARE * Math.min(use, SHARE_CAP),
+            s,
+          );
+        }
+      }
+      // a search that ran out gives nothing; the routes of earlier side choices stand (D23)
+      if (stopped) continue;
+      enters.forEach((t, ti) => {
+        // the direct case: both gutter points lie on one free lattice edge
+        const direct =
+          a.horizontal === t.horizontal &&
+          a.lane === t.lane &&
+          a.interval === t.interval &&
+          a.nodes[0]!.dist > 0 &&
+          t.nodes[0]!.dist > 0;
+        const cands: { cost: number; path: number[]; node: number }[] = [];
+        if (direct) {
+          const same = a.gutter[0] === t.gutter[0] && a.gutter[1] === t.gutter[1];
+          const gap = Math.abs(a.gutter[0] - t.gutter[0]) + Math.abs(a.gutter[1] - t.gutter[1]);
+          const bends = same ? (a.side === inDir(t) ? 0 : 1) : 2;
+          cands.push({ cost: a.stub + gap + t.stub + bends * BEND, path: [], node: -1 });
+        }
+        for (let ni = 0; ni < t.nodes.length; ni++) {
+          const n = t.nodes[ni]!;
+          for (let d = 0; d < 4; d++) {
+            const e = (n.dir + 2) & 3; // travelling from the junction to the gutter point
+            if (e === ((d + 2) & 3)) continue; // a U-turn
+            const tail =
+              n.dist + t.stub + (d === e ? this.pass(occ, n.j, d) : this.turn(occ, n.j)) + BEND;
+            for (let layer = 0; layer < L; layer++) {
+              if (limited && layer + 1 + (d === e ? 0 : 1) > MAX_RUNS) continue;
+              const s = (n.j * 4 + d) * L + layer;
+              if (dist[s] === Infinity) continue;
+              const path: number[] = [];
+              for (let k = s; k >= 0; k = prev[k]!) path.push(Math.floor(k / L));
+              path.reverse();
+              cands.push({ cost: dist[s]! + tail, path, node: ni });
+            }
+          }
+        }
+        for (const cd of cands) {
+          const topo = this.build(a, t, cd.path, cd.node);
+          const descs = describeRuns(
+            topo,
+            this.grid.xs,
+            this.grid.ys,
+            ports.from(a.side),
+            ports.to(t.side),
+          );
+          const total =
+            cd.cost +
+            CROSS * occ.extra(descs) +
+            (topo.runs.length > MAX_RUNS ? WRONG_TURN * (topo.runs.length - MAX_RUNS) : 0);
+          const key = [
+            total,
+            ti,
+            xs,
+            cd.node,
+            cd.path.length > 0 ? cd.path[cd.path.length - 1]! : -1,
+          ];
+          if (best !== undefined) {
+            let better = false;
+            for (let i = 0; i < key.length; i++) {
+              if (key[i]! !== best.key[i]!) {
+                better = key[i]! < best.key[i]!;
+                break;
+              }
+            }
+            if (!better) continue;
+          }
+          best = { key, topo };
+        }
+      });
+      if (best !== undefined) firstAt ??= visits;
+    }
+    return { topo: best?.topo, visits, ...(firstAt === undefined ? {} : { firstAt }) };
+  }
+
+  /** The runs of a path of lattice states (the junctions and the direction each was reached in) between two attach points. */
+  private build(a: Attach, t: Attach, states: number[], node: number): Topo {
+    if (states.length === 0)
+      return {
+        exit: a.side,
+        enter: t.side,
+        runs: [{ axis: a.horizontal ? 0 : 1, lane: a.lane, a: START, b: END }],
+      };
+    // pieces between neighbours: [direction, from junction or START, to junction or END]
+    const pieces: [number, number, number][] = [];
+    pieces.push([states[0]! & 3, START, states[0]! >> 2]);
+    for (let i = 1; i < states.length; i++)
+      pieces.push([states[i]! & 3, states[i - 1]! >> 2, states[i]! >> 2]);
+    pieces.push([(t.nodes[node]!.dir + 2) & 3, states[states.length - 1]! >> 2, END]);
+    const raw: { d: number; from: number; to: number; ref: number }[] = [];
+    for (const [d, from, to] of pieces) {
+      const ref = to !== END ? to : from;
+      const last = raw[raw.length - 1];
+      if (last !== undefined && last.d === d) last.to = to;
+      else raw.push({ d, from, to, ref });
+    }
+    const along = (axis: 0 | 1, j: number): number =>
+      j < 0 ? j : axis === 0 ? j % this.cols : Math.floor(j / this.cols);
+    const runs = raw.map((r): Run => {
+      const axis: 0 | 1 = r.d === 1 || r.d === 3 ? 0 : 1;
+      const lane = axis === 0 ? Math.floor(r.ref / this.cols) : r.ref % this.cols;
+      return { axis, lane, a: along(axis, r.from), b: along(axis, r.to) };
     });
-    return bestPath === undefined ? undefined : simplify(bestPath);
+    return { exit: a.side, enter: t.side, runs };
   }
 }
 

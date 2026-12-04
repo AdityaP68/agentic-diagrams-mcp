@@ -51,6 +51,10 @@ const ADDED_NAMES = new Set([
   // authoring canvas (docs/plans/authoring-canvas.md): exactly these new goldens, by name
   'test/golden/canvas.base.light.svg',
   'test/golden/canvas.base.dark.svg',
+  // canvas routing: the two brief pictures
+  'test/golden/canvas.dispute.light.svg',
+  'test/golden/canvas.dispute.dark.svg',
+  'test/golden/canvas.transfer-states.light.svg',
 ]);
 
 describe('existing goldens', () => {

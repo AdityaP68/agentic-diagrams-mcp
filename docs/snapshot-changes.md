@@ -29,3 +29,5 @@
 - 2026-12-02T17:04:50.182Z lifecycle kind: timeout edge kind and one merged label bracket in the order lifecycle pictures
 - 2026-12-03T08:33:20.212Z canvas kind: the base canvas picture, light and dark
 - 2026-12-03T09:08:13.037Z canvas kind: the base canvas picture, light and dark, after the shape text fit
+- 2026-12-03T14:51:12.048Z canvas routing: gutters widen for labels on direct arrows (D15), tracks and ports
+- 2026-12-03T17:12:59.116Z canvas routing: picture covers labels and routes (D30); title, legend and headers are obstacles for labels and routes (D31)

@@ -1,6 +1,6 @@
 # Authoring canvas (build plan)
 
-Status: 30a canvas-core done (2026-12-03, tag `canvas-core`); 30b canvas-routing open. Planned 2026-12-03, queue item 30. Branch `authoring-canvas`, cut after `lifecycle-kind` is committed (it brings `src/checks/engine.ts` and the lowered-kind registration this plan reuses). Contract for tests: `docs/knowledge/spec/authoring-canvas.md`. Sources: `work/excalidraw-trial/COMPARISON.md` gaps 1 and 2, `BRIEF.md` (briefs 04 and 10), `authored-diagrams.md` B5 and C4, C8, `phase6-design-review.md` X5. Quality bar (owner, 2026-12-02): Excalidraw's picture quality (lanes, time columns, colour by meaning, a real legend, side notes, routed arrows), not its file format. Queue estimate 250k: split in two sub-items below (about 145k + 110k), stop and report at 1.4x of each.
+Status: done. 30a canvas-core (2026-12-03, tag `canvas-core`); 30b canvas-routing (2026-12-04, tag `canvas-routing`; spec section 11, follow-ups in section 10 below). Planned 2026-12-03, queue item 30. Branch `authoring-canvas`, cut after `lifecycle-kind` is committed (it brings `src/checks/engine.ts` and the lowered-kind registration this plan reuses). Contract for tests: `docs/knowledge/spec/authoring-canvas.md`. Sources: `work/excalidraw-trial/COMPARISON.md` gaps 1 and 2, `BRIEF.md` (briefs 04 and 10), `authored-diagrams.md` B5 and C4, C8, `phase6-design-review.md` X5. Quality bar (owner, 2026-12-02): Excalidraw's picture quality (lanes, time columns, colour by meaning, a real legend, side notes, routed arrows), not its file format. Queue estimate 250k: split in two sub-items below (about 145k + 110k), stop and report at 1.4x of each.
 
 Acceptance (row 30, split across 30a and 30b): briefs 04 (dispute swimlanes) and 10 (transfer states) drawn with lanes, colour and a legend in one `render_diagram` call each; every live check code with positive and negative fixtures; byte-identical output; hostile-label tests; patch by id equal to a full send; tool definitions at most 9,400 tokens.
 
@@ -30,7 +30,7 @@ Acceptance (row 30, split across 30a and 30b): briefs 04 (dispute swimlanes) and
 ## 3. Scope
 
 In (30a): `src/diagrams/canvas.ts` (schema, raw pre-check, palette), `canvas-patch.ts` (ops), `canvas-checks.ts` (rules); `src/render/canvas/{layout,route,paint}.ts`; `src/tools/canvas-render.ts` (base read, patch, checks, result); `KIND_IDS` entry and the `render_diagram` / `validate_diagram` branches; engine `cap` option; catalog row `canvas` (category `flow`), `SUPPORT` entry, syntax note `docs/knowledge/syntax/canvas.md` (at most 1,500 tokens, one valid example plus one patch example); one line per decision in `docs/decisions.md`.
-In (30b): track assignment, port spreading, crossing-aware costs, label placement, `canvas-label-overlap`; brief fixtures `test/fixtures/canvas/dispute.json` (04) and `transfer-states.json` (10); their goldens; adversarial benchmark.
+In (30b): track assignment, port spreading, crossing-aware costs, label placement, `canvas-label-overlap`; brief specs `dispute()` (04) and `transferStates()` (10) in `test/helpers/canvas.ts` (spec D10); their goldens; adversarial benchmark.
 Out: Excalidraw or any file-format import/export; pixel coordinates; free text notes outside boxes (a note is a box with `shape: "note"`); audience views; a new tool or tool input; `render_graph` on canvas sources; the `process` semantic layer (row 27).
 
 ## 4. Sub-items, tasks and estimates (`npm run check:changed` after each; full `npm run check` once before each commit)
@@ -52,14 +52,14 @@ Checkpoint after task 3: at 110k or more, stop and report.
 
 ### 30b `canvas-routing` (about 110k; depends on 30a)
 
-| #   | task                                                                                                                                                                    | src lines | tokens | model                     |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ | ------------------------- |
-| 0   | test-writer: spec rows marked 30b (routing invariants R5-R8, label-overlap, track separation), failing first                                                            | 0         | 16k    | Sonnet helper             |
-| 1   | Benchmark first: adversarial spec (section 7) timed with the 30a router; then tracks per gutter segment, port spreading, crossing-aware cost; caps confirmed by numbers | ~220      | 30k    | Sonnet                    |
-| 2   | Label placement (candidates along the route, spatial index), `canvas-label-overlap`; `canvas-route-fallback` and the `maxVisits` seam option (spec F7)                  | ~120      | 16k    | Sonnet                    |
-| 3   | Brief fixtures 04 and 10 written from `BRIEF.md` and the Excalidraw pictures (content only, invented data); goldens; lead eye check against `out-clean/`                | 0         | 20k    | Sonnet helper + Opus lead |
-| 4   | Opus review of routing and placement determinism and bounds; findings as regression tests; fixes                                                                        | ~40       | 20k    | Opus `reviewer` + Sonnet  |
-| 5   | Full check, commit, tag `canvas-routing`, `STATE.md`                                                                                                                    | 0         | 3k     | Sonnet                    |
+| #   | task                                                                                                                                                                                                             | src lines | tokens | model                     |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ | ------------------------- |
+| 0   | test-writer: spec rows marked 30b (routing invariants R5-R8, label-overlap, track separation), failing first                                                                                                     | 0         | 16k    | Sonnet helper             |
+| 1   | Benchmark first: adversarial spec (section 7) timed with the 30a router; then tracks per gutter segment, port spreading with `canvas-port-crowded`, crossing-aware cost (spec D2, D7); caps confirmed by numbers | ~220      | 30k    | Sonnet                    |
+| 2   | Label placement (candidates along the route, spatial index), `canvas-label-overlap`; `canvas-route-fallback` and the `maxVisits` seam option (spec F7)                                                           | ~120      | 16k    | Sonnet                    |
+| 3   | Brief specs 04 and 10 (in `test/helpers/canvas.ts`) tuned from `BRIEF.md` and the Excalidraw pictures (content only, invented data); goldens; lead eye check against `out-clean/`                                | 0         | 20k    | Sonnet helper + Opus lead |
+| 4   | Opus review of routing and placement determinism and bounds; findings as regression tests; fixes                                                                                                                 | ~40       | 20k    | Opus `reviewer` + Sonnet  |
+| 5   | Full check, commit, tag `canvas-routing`, `STATE.md`                                                                                                                                                             | 0         | 3k     | Sonnet                    |
 
 Order: 30a, 30b, then `sequence-frames` (31) as queued. 30b's label placement and crossing counter are pure modules that `routing-and-labels` (34) may reuse for ELK edges; decide in 34's plan.
 
@@ -94,3 +94,11 @@ Order: 30a, 30b, then `sequence-frames` (31) as queued. 30b's label placement an
 - OK3 Stateless patch through `spec.base` and `spec.ops`, no server memory (K4): **yes**.
 - OK4 Hex colours allowed for box fills and edge colours, theme-fixed (K6): **yes**. Alternative: named colours only (then `canvas-contrast` and `canvas-line-contrast` can never fire and are dropped).
 - OK5 Canvas sources are not re-renderable by `render_graph` (K3): **yes**.
+
+## 10. Picture follow-ups for `routing-and-labels` (34), from the 30b picture check
+
+- Arrows run on top of lane and column lines (tracks sit at the gutter midpoint, where the lane line is drawn).
+- Long parallel dashed tracks 6 px apart are hard to follow in the top gutter of the transfer-states brief.
+- A red dashed arrow and a grey arrow share one diamond stub, so its colour is mixed.
+- The transfer-states picture is very wide (about 5.8:1); the box placement in the test helper could be more compact.
+- "confirmed hit" and "analyst rejects" sit about 2 px above a box border; which dashed track each belongs to is hard to tell.

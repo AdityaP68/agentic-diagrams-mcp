@@ -93,7 +93,17 @@ describe('the shape of the layout', () => {
     });
     const { layout } = await layoutOf(s);
     expect(Object.keys(layout).sort()).toEqual(
-      ['boxes', 'columns', 'crossings', 'edges', 'height', 'rows', 'width', 'zones'].sort(),
+      [
+        'boxes',
+        'columns',
+        'crossings',
+        'edges',
+        'furniture', // D31: title, takeaway, legend and header rects
+        'height',
+        'rows',
+        'width',
+        'zones',
+      ].sort(),
     );
     expect(layout.rows.map((r: any) => r.id)).toEqual(['cust', 'agent']);
     expect(layout.columns.map((c: any) => c.id)).toEqual(['d0', 'd1', 'end']);
