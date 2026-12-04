@@ -32,3 +32,4 @@
 - 2026-12-03T14:51:12.048Z canvas routing: gutters widen for labels on direct arrows (D15), tracks and ports
 - 2026-12-03T17:12:59.116Z canvas routing: picture covers labels and routes (D30); title, legend and headers are obstacles for labels and routes (D31)
 - 2026-12-04T05:57:33.521Z sequence frames: new frames and card-authorization goldens, with the review fixes (C13-C16)
+- 2026-12-04T11:10:22.569Z matrix styling: new comparison-matrix.styled (light, dark) and access-map goldens; no existing golden moves

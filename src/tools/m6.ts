@@ -1,7 +1,9 @@
 // Tools owned by milestone M6: render_diagram (the custom SVG kit). See docs/knowledge/spec/render_diagram.md.
 import { z } from 'zod';
 import { CANVAS_ID } from '../diagrams/canvas.ts';
+import type { Matrix } from '../diagrams/comparison-matrix.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
+import { matrixSummary } from '../diagrams/matrix-checks.ts';
 import { sequenceSummary } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
@@ -93,14 +95,13 @@ export function register(ctx: ToolContext): void {
         sandbox,
       );
       const s = r.stats as M6Stats;
+      const remaining = config.limits.timeoutMs - (Date.now() - t0);
       const checks =
         args.kind === 'sequence'
-          ? sequenceSummary(
-              v.spec as Sequence,
-              RENDER_ITEMS,
-              config.limits.timeoutMs - (Date.now() - t0),
-            )
-          : undefined;
+          ? sequenceSummary(v.spec as Sequence, RENDER_ITEMS, remaining)
+          : args.kind === 'comparison-matrix'
+            ? matrixSummary(v.spec as Matrix, RENDER_ITEMS, remaining)
+            : undefined;
       const warnings: string[] = [];
       if (s.truncatedLabels > 0)
         warnings.push(

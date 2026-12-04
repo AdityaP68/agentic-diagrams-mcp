@@ -58,7 +58,11 @@ Drawing: participant boxes at the top and again at the bottom, dashed lifelines,
 
 ### `comparison-matrix`
 
-`{ title?, corner?, columns: string[] (1..12, 1..60 chars), rows: [{ label, cells: string[] }] (1..60) }`: `label` 1..80, every row has exactly one cell per column, cell text 0..160 chars (may be empty), `corner` 1..60 is the heading of the criteria column. Column widths follow content (90..220 px), cells wrap to at most 4 lines. `drawn` = rows x columns.
+`{ title?, corner?, takeaway?, columns: string[] (1..12, 1..60 chars), rows: [{ label, cells: string[], group? }] (1..60), values?, columnGroups?, pairs? }`: `label` 1..80, every row has exactly one cell per column, cell text 0..160 chars (may be empty), `corner` 1..60 is the heading of the criteria column. Column widths follow content (90..220 px), cells wrap to at most 4 lines. `drawn` = rows x columns, plus the distinct row pairs in the pair panel.
+
+Optional styling (full contract: `matrix-styling.md`): `takeaway` 1..200; `values` (1..16) of `{ key, label, color, symbol? }`, where a cell whose first word is a `key` takes that colour and symbol; `rows[].group` 1..60 (band over each run of rows); `columnGroups` (1..12) of `{ label, columns }` over adjacent columns; `pairs` = `{ title?, list: [{ rows: [label, label], value }] (1..200) }`, drawn as a row-by-row panel. A legend is drawn from `values`. A spec without any of these draws exactly as before; a column widened for a long value code may pass 220 px.
+
+The result of this kind also has `checks: { counts, items (first 10), total }` (codes `matrix-value-unused`, `matrix-values-alike`, `matrix-group-split`, `matrix-pair-duplicate`, `matrix-cell-near-code`, `matrix-cell-uncoded`, `checks-incomplete`); `validate_diagram` returns `{ valid, kind, checks }` (first 100 items). Items hold fixed text and index paths only.
 
 ### `pyramid`
 

@@ -59,6 +59,10 @@ const ADDED_NAMES = new Set([
   'test/golden/sequence.frames.light.svg',
   'test/golden/sequence.frames.dark.svg',
   'test/golden/sequence.card-authorization.light.svg',
+  // matrix styling (docs/plans/matrix-styling.md section 5): exactly these new goldens, by name
+  'test/golden/comparison-matrix.styled.light.svg',
+  'test/golden/comparison-matrix.styled.dark.svg',
+  'test/golden/comparison-matrix.access-map.light.svg',
 ]);
 
 describe('existing goldens', () => {

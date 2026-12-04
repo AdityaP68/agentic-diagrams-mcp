@@ -1,0 +1,211 @@
+{
+  "title": "Access and separation of duties: Larkfield Pay (invented)",
+  "corner": "Role",
+  "takeaway": "Whoever makes a change never approves it; blank means no access.",
+  "columns": [
+    "Profiles",
+    "ID files",
+    "Limits",
+    "Ledger",
+    "Payments",
+    "Reconcile",
+    "AML cases",
+    "Loan desk",
+    "Deploys",
+    "Prod data",
+    "Access grants",
+    "Audit logs"
+  ],
+  "rows": [
+    {
+      "label": "Support agent",
+      "group": "Support",
+      "cells": ["M", "", "M", "", "M D2", "", "X", "", "", "", "", ""]
+    },
+    {
+      "label": "Support lead",
+      "group": "Support",
+      "cells": ["C", "V", "C", "", "C D2", "", "X", "", "", "", "", ""]
+    },
+    {
+      "label": "Payments analyst",
+      "group": "Finance",
+      "cells": ["V", "", "", "M D1", "M D2", "M D4", "", "", "", "X", "", ""]
+    },
+    {
+      "label": "Finance controller",
+      "group": "Finance",
+      "cells": ["V", "", "", "C D1", "C D2", "C D4", "", "", "", "", "", "V"]
+    },
+    {
+      "label": "AML analyst",
+      "group": "Compliance",
+      "cells": ["V", "V", "M", "", "", "", "M D6", "", "", "", "", ""]
+    },
+    {
+      "label": "Compliance officer",
+      "group": "Compliance",
+      "cells": ["V", "V", "C", "", "", "", "C D6", "", "", "", "", "V"]
+    },
+    {
+      "label": "Loan underwriter",
+      "group": "Lending",
+      "cells": ["V", "V", "", "", "", "", "", "M D7", "", "", "", ""]
+    },
+    {
+      "label": "Credit approver",
+      "group": "Lending",
+      "cells": ["V", "", "", "", "", "", "", "C D7", "", "", "", "V"]
+    },
+    {
+      "label": "Developer",
+      "group": "Engineering",
+      "cells": ["", "", "", "X", "X", "", "", "", "M D3", "J D5", "", ""]
+    },
+    {
+      "label": "Release approver",
+      "group": "Engineering",
+      "cells": ["", "", "", "", "", "", "", "", "C D3", "", "", "V"]
+    },
+    {
+      "label": "Platform engineer",
+      "group": "Engineering",
+      "cells": ["", "", "", "X", "X", "", "", "", "M D3", "J D5", "", "V"]
+    },
+    {
+      "label": "Database admin",
+      "group": "Engineering",
+      "cells": ["", "", "", "X", "X", "", "", "", "", "J D5", "", "X"]
+    },
+    {
+      "label": "Access admin",
+      "group": "Security",
+      "cells": ["", "", "", "X", "X", "", "", "", "", "", "M D8", "V"]
+    },
+    {
+      "label": "Security officer",
+      "group": "Security",
+      "cells": ["", "", "", "X", "", "", "", "", "", "", "C D8", "C"]
+    },
+    {
+      "label": "Internal auditor",
+      "group": "Audit",
+      "cells": ["V", "V", "", "V", "V", "", "V", "", "", "", "V", "V"]
+    }
+  ],
+  "values": [
+    {
+      "key": "V",
+      "label": "view only",
+      "color": "blue"
+    },
+    {
+      "key": "M",
+      "label": "make or change",
+      "color": "yellow"
+    },
+    {
+      "key": "C",
+      "label": "check or approve",
+      "color": "green",
+      "symbol": "check"
+    },
+    {
+      "key": "J",
+      "label": "just in time, with a ticket",
+      "color": "orange",
+      "symbol": "half"
+    },
+    {
+      "key": "X",
+      "label": "forbidden, no exception",
+      "color": "red",
+      "symbol": "cross"
+    },
+    {
+      "key": "S",
+      "label": "both roles only with safeguards",
+      "color": "purple",
+      "symbol": "warn"
+    }
+  ],
+  "columnGroups": [
+    {
+      "label": "Customer",
+      "columns": ["Profiles", "ID files", "Limits"]
+    },
+    {
+      "label": "Money",
+      "columns": ["Ledger", "Payments", "Reconcile"]
+    },
+    {
+      "label": "Risk and credit",
+      "columns": ["AML cases", "Loan desk"]
+    },
+    {
+      "label": "Platform and control",
+      "columns": ["Deploys", "Prod data", "Access grants", "Audit logs"]
+    }
+  ],
+  "pairs": {
+    "title": "May one person hold both roles?",
+    "list": [
+      {
+        "rows": ["Support lead", "Support agent"],
+        "value": "X"
+      },
+      {
+        "rows": ["Finance controller", "Payments analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Compliance officer", "AML analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Credit approver", "Loan underwriter"],
+        "value": "X"
+      },
+      {
+        "rows": ["Release approver", "Developer"],
+        "value": "S"
+      },
+      {
+        "rows": ["Platform engineer", "Developer"],
+        "value": "S"
+      },
+      {
+        "rows": ["Developer", "Payments analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Developer", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Database admin", "Developer"],
+        "value": "X"
+      },
+      {
+        "rows": ["Access admin", "Database admin"],
+        "value": "X"
+      },
+      {
+        "rows": ["Security officer", "Access admin"],
+        "value": "X"
+      },
+      {
+        "rows": ["Platform engineer", "Release approver"],
+        "value": "S"
+      },
+      {
+        "rows": ["Internal auditor", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Access admin"],
+        "value": "X"
+      }
+    ]
+  }
+}

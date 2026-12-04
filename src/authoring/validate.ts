@@ -3,9 +3,11 @@
 import type { Config } from '../config.ts';
 import { canvasChecks, canvasStats, canvasSummary } from '../diagrams/canvas-checks.ts';
 import { CANVAS_ID, type CanvasSpec } from '../diagrams/canvas.ts';
+import type { Matrix } from '../diagrams/comparison-matrix.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
 import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
+import { matrixSummary } from '../diagrams/matrix-checks.ts';
 import { sequenceSummary } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { buildStructure } from '../ds/build/index.ts';
@@ -93,6 +95,10 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
     }
     if (kind === 'sequence') {
       const checks = sequenceSummary(v.spec as Sequence, VALIDATE_ITEMS, config.limits.timeoutMs);
+      return { valid: checks.counts.error === 0, kind, checks };
+    }
+    if (kind === 'comparison-matrix') {
+      const checks = matrixSummary(v.spec as Matrix, VALIDATE_ITEMS, config.limits.timeoutMs);
       return { valid: checks.counts.error === 0, kind, checks };
     }
     return { valid: true, kind };
