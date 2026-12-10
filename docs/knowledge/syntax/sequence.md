@@ -1,6 +1,6 @@
 # Syntax note: `sequence`
 
-Tool: `render_diagram` with `kind: "sequence"`; `validate_diagram` runs the same checks without drawing. Who talks to whom, in order. Use it for request flows, protocols and call traces.
+Tool: `render_diagram` with `kind: "sequence"`; `validate_diagram` with the same `kind` and the spec as `source` runs the same checks without drawing. Who talks to whom, in order. Use it for request flows, protocols and call traces.
 
 ```json
 {
@@ -64,7 +64,7 @@ Tool: `render_diagram` with `kind: "sequence"`; `validate_diagram` runs the same
 - Activation bars: `activate: true` opens a bar on the target, `deactivate: true` closes the sender's latest bar. Each `else` branch of `alt`/`critical` starts again from the state at the frame's start, so end every branch the same way.
 - `numbered` numbers the messages; `takeaway` is one line under the title.
 - Colours: `blue`, `yellow`, `green`, `red`, `orange`, `purple`, `teal`, `grey` (no hex).
-- `legend?` (0..12): `{ label, color?, kind?, strong?: true }`, at least one of the three. Say what each colour or emphasis means.
+- `legend?` (0..12): `{ label, color?, kind?, strong?: true }`, at least one of the three. Say what each colour or emphasis means. An entry draws only the fields it has: give `kind` and `color` too when the arrows have them.
 - Keep text short; long text is wrapped and then shortened (`stats.truncatedLabels`).
 
 ## Checks

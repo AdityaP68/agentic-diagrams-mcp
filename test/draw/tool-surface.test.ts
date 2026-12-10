@@ -38,6 +38,7 @@ describe('JSON Schema export', () => {
     expect(graphDraw.additionalProperties).toBe(false);
     expect(Object.keys(graphDraw.properties).sort()).toEqual([
       'legend',
+      'legendLabels', // authored-kind-fixes spec L5
       'notes',
       'takeaway',
       'title',

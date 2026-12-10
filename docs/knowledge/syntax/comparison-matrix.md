@@ -1,6 +1,6 @@
 # Syntax note: `comparison-matrix`
 
-Tool: `render_diagram` with `kind: "comparison-matrix"`. Options or systems as columns, criteria or roles as rows, a short text in every cell. Optional value codes colour the cells (access maps, RACI, scorecards).
+Tool: `render_diagram` with `kind: "comparison-matrix"` (and `validate_diagram` with the same `kind` and the spec as `source`). Options or systems as columns, criteria or roles as rows, a short text in every cell. Optional value codes colour the cells (access maps, RACI, scorecards).
 
 ```json
 {
@@ -37,6 +37,6 @@ Optional fields (plain tables need none of them):
 - `takeaway` (1..200): up to 3 lines under the title.
 - `rows[].group` (1..60): consecutive rows with the same group get a band; keep a group's rows together.
 - `columnGroups` (1..12): `{ label, columns }`, naming adjacent columns in their `columns` order, each column in at most one group.
-- `pairs`: `{ title?, list }`, `list` 1..200 of `{ rows: [label, label], value: key }`. A row-by-row panel beside the grid shows which two rows may not (or only with safeguards) be combined. Use it instead of extra rows.
+- `pairs`: `{ title?, list }`, `list` 1..200 of `{ rows: [label, label], value: key }`. A row-by-row panel beside the grid shows which two rows may not (or only with safeguards) be combined. Use it instead of extra rows. The panel runs from the first row to the last row any pair names; put rows that pair with nothing after it.
 
 The result has `checks` (counts and items with a code, path and hint): unused or look-alike values, a split group, a repeated pair, cells that nearly match a code or match none.

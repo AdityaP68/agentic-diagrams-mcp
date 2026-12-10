@@ -186,6 +186,8 @@ interface Panel {
   /** `row:column` to the value index drawn there (the first entry of a pair wins). */
   drawn: Map<string, number>;
   columnW: number;
+  /** The rows the panel covers: 1 + the largest row index any pair names. */
+  extent: number;
   w: number;
   title: Wrapped | undefined;
   headH: number;
@@ -196,11 +198,15 @@ function panelMeasures(spec: Matrix): Panel | undefined {
   if (!pairs) return undefined;
   const keys = valueKeys(spec);
   const drawn = new Map<string, number>();
-  let widest = tw(String(spec.rows.length), SMALL) + 6;
   const positions = pairPositions(spec);
+  let extent = 0;
   pairs.list.forEach((p, k) => {
-    if (!drawn.has(positions[k]!)) drawn.set(positions[k]!, keys.get(p.value)!);
+    const position = positions[k]!;
+    // the larger index comes first in a position
+    extent = Math.max(extent, Number(position.slice(0, position.indexOf(':'))) + 1);
+    if (!drawn.has(position)) drawn.set(position, keys.get(p.value)!);
   });
+  let widest = tw(String(spec.rows.length), SMALL) + 6;
   // only the drawn values: a duplicate entry is never painted and must not widen the columns
   for (const value of drawn.values()) {
     const v = spec.values![value]!;
@@ -208,9 +214,9 @@ function panelMeasures(spec: Matrix): Panel | undefined {
   }
   const columnW = Math.max(24, Math.ceil(widest));
   const titleW = pairs.title ? Math.min(220, Math.ceil(tw(pairs.title, FONT, true))) : 0;
-  const w = Math.max(spec.rows.length * columnW, titleW);
+  const w = Math.max(extent * columnW, titleW);
   const title = pairs.title ? wrap(pairs.title, FONT, w, 3, true) : undefined;
-  return { drawn, columnW, w, title, headH: (title ? title.height + 4 : 0) + NUMBER_H };
+  return { drawn, columnW, extent, w, title, headH: (title ? title.height + 4 : 0) + NUMBER_H };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -366,7 +372,7 @@ export function paintMatrix(
       const within = { x: panelX, y: top, w: panel.w, h: panel.title.height };
       c.block(panel.title, panelX, top, { within });
     }
-    spec.rows.forEach((_, k) => {
+    for (let k = 0; k < panel.extent; k++) {
       const box = { x: panelX + k * panel.columnW, y: numbersY, w: panel.columnW, h: NUMBER_H };
       c.text(String(k + 1), box.x + box.w / 2, numbersY + 3 + baseline(SMALL), {
         anchor: 'middle',
@@ -374,10 +380,11 @@ export function paintMatrix(
         fill: t.mutedText,
         within: box,
       });
-    });
+    }
   }
 
   let y = headY + headH;
+  let panelBottom = y;
   let previous: string | undefined;
   spec.rows.forEach((row, i) => {
     if (row.group !== undefined && row.group !== previous) {
@@ -406,7 +413,8 @@ export function paintMatrix(
     const h = Math.max(rowLabel.height, ...heights) + 2 * PADY;
 
     if (panel) {
-      const number = wrap(String(i + 1), SMALL, GUTTER, 1);
+      // rows after the panel keep the gutter cell, without a number
+      const number = i < panel.extent ? wrap(String(i + 1), SMALL, GUTTER, 1) : undefined;
       cell(`num:${i}`, { x: 0, y, w: GUTTER, h }, t.clusterFill, number, true);
     }
     cell(`row:${i}`, { x: left, y, w: w0, h }, t.clusterFill, rowLabel);
@@ -436,7 +444,7 @@ export function paintMatrix(
         });
     });
 
-    if (panel)
+    if (panel && i < panel.extent) {
       for (let k = 0; k <= i; k++) {
         const box = { x: panelX + k * panel.columnW, y, w: panel.columnW, h };
         const value = k < i ? panel.drawn.get(pairPosition(i, k)) : undefined;
@@ -453,10 +461,18 @@ export function paintMatrix(
         if (v && colour) mark(c, v, box, colour.text);
         panelCells.push({ row: i, column: k, kind, value: value ?? null, ...box });
       }
+      panelBottom = y + h;
+    }
     y += h;
   });
   if (panel)
-    layout.pairs = { x: panelX, y: gridTop, w: panel.w, h: y - gridTop, cells: panelCells };
+    layout.pairs = {
+      x: panelX,
+      y: gridTop,
+      w: panel.w,
+      h: panelBottom - gridTop,
+      cells: panelCells,
+    };
 
   c.drawn = spec.rows.length * spec.columns.length + (panel?.drawn.size ?? 0);
   const { dx, dy } = c.offset();

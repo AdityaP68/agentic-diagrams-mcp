@@ -1,6 +1,6 @@
 # Syntax note: `canvas`
 
-Tool: `render_diagram` with `kind: "canvas"` (and `validate_diagram`, full specs only). You place boxes into the cells of a grid of named rows and named columns; the server measures the text, sizes the grid, routes the arrows through the gutters between cells and reports problems. Labelled rows read as lanes, labelled columns as time steps. For who-does-what flows from code use `bpmn`/`swimlane`; for node-and-edge graphs without a grid use `render_graph`.
+Tool: `render_diagram` with `kind: "canvas"` (and `validate_diagram` with the same `kind` and the spec as `source`, full specs only). You place boxes into the cells of a grid of named rows and named columns; the server measures the text, sizes the grid, routes the arrows through the gutters between cells and reports problems. Labelled rows read as lanes, labelled columns as time steps. For who-does-what flows from code use `bpmn`/`swimlane`; for node-and-edge graphs without a grid use `render_graph`.
 
 ```json
 {

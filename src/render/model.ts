@@ -2,9 +2,10 @@
 import type { EndName, RoleName, ShapeName, ToneName } from '../ir/draw.ts';
 import { inDrawMode, inShapeMode } from '../ir/draw-mode.ts';
 import type { Graph } from '../ir/schema.ts';
-import { buildLegend, capLegend, type LegendEntry } from './draw/legend.ts';
+import { buildLegend, capLegend, labelLegend, type LegendEntry } from './draw/legend.ts';
 import { layoutCompartments, type Compartments } from './draw/compartments.ts';
 import { effectiveShape, roleFill, roleShape, toneFill, toneText } from './draw/marks.ts';
+import { contrastRatio } from './styles/contrast.ts';
 import { shapeBox } from './draw/shapes.ts';
 import { cutCodePoints, layoutDraw } from './draw/text.ts';
 import { BADGE_FONT, BADGE_MAX_WIDTH } from './draw/tokens.ts';
@@ -60,6 +61,8 @@ export interface MNode {
   hlStroke?: string;
   /** Name colour when it differs from the theme's text (muted nodes). */
   textFill?: string;
+  /** Subtitle and description colour when the muted text would read too faintly on the node's level fill. */
+  subFill?: string;
 }
 export interface MEdge {
   index: number;
@@ -314,7 +317,12 @@ function drawNode(
         : d0?.role !== undefined
           ? paint(roleFill(theme.tokens, d0.role))
           : stableKindFill(theme, n.kind);
-    if (d0?.tone?.startsWith('level-')) out.textFill = toneText(theme.tokens, d0.tone);
+    if (d0?.tone?.startsWith('level-')) {
+      out.textFill = toneText(theme.tokens, d0.tone);
+      // secondary lines are muted by default; on a dark level fill they take the name's colour (AA text contrast)
+      if (contrastRatio(theme.mutedText, toneFill(theme.tokens, d0.tone)) < 4.5)
+        out.subFill = out.textFill;
+    }
   }
   if (shapeMode) {
     if (n.draw?.role !== undefined) out.role = n.draw.role;
@@ -441,7 +449,7 @@ function drawOf(g: Graph, m: Model): MDraw {
     if (!e) return undefined;
     return `${nodeLabel.get(e.source) ?? e.source} ${arrow} ${nodeLabel.get(e.target) ?? e.target}`;
   };
-  const legend = capLegend(buildLegend(m, d?.legend === 'none'));
+  const legend = capLegend(labelLegend(buildLegend(m, d?.legend === 'none'), d?.legendLabels));
   return {
     ...(d?.title !== undefined ? { title: d.title } : {}),
     ...(d?.takeaway !== undefined ? { takeaway: d.takeaway } : {}),

@@ -455,7 +455,13 @@ export function layoutProblems(spec: any, l: any, theme: Theme): string[] {
     inPage('pair panel', p);
     panel.push(...p.cells);
     if (!near(p.x - gridRight, 24, 1)) say(`panel starts ${p.x - gridRight} right of the grid`);
-    if (p.cells.length !== (n * (n + 1)) / 2) say(`${p.cells.length} panel cells`);
+    // the panel covers rows 0..L-1, L = 1 + the largest row index any pair names (authored kind fixes M1-M3)
+    const rowOf = new Map<string, number>(spec.rows.map((r: any, i: number) => [r.label, i]));
+    let L = 0;
+    for (const e of spec.pairs.list)
+      for (const name of e.rows) L = Math.max(L, (rowOf.get(name) ?? -1) + 1);
+    if (p.cells.length !== (L * (L + 1)) / 2)
+      say(`${p.cells.length} panel cells, wanted ${(L * (L + 1)) / 2}`);
     const first = new Map<string, string>();
     for (const e of spec.pairs.list) {
       const k = pairKey(e.rows);
@@ -468,7 +474,7 @@ export function layoutProblems(spec: any, l: any, theme: Theme): string[] {
       inPage(who, c);
       if (done.has(`${c.row},${c.column}`)) say(`${who} twice`);
       done.add(`${c.row},${c.column}`);
-      if (c.column > c.row || c.column < 0 || c.row >= n) {
+      if (c.column > c.row || c.column < 0 || c.row >= L) {
         say(`${who} must not be drawn`);
         continue;
       }

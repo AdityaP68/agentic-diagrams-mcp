@@ -41,6 +41,8 @@ export interface LegendEntry {
   sample: LegendSample;
   /** Raw text; cleaned and wrapped when drawn. */
   label: string;
+  /** The author's words (`draw.legendLabels`): drawn up to the text width, like `vis`, not cut at the short cap. */
+  authored?: true;
 }
 
 const byUnit = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -191,6 +193,20 @@ export function buildLegend(
       }),
     );
   return out;
+}
+
+/** The author's words (`draw.legendLabels`) in place of the generated ones, by entry key; order and samples kept. */
+export function labelLegend(
+  all: LegendEntry[],
+  labels: readonly { key: string; label: string }[] | undefined,
+): LegendEntry[] {
+  if (!labels?.length) return all;
+  const byKey = new Map<string, string>();
+  for (const l of labels) if (!byKey.has(l.key)) byKey.set(l.key, l.label);
+  return all.map((e) => {
+    const label = byKey.get(e.key);
+    return label === undefined ? e : { ...e, label, authored: true as const };
+  });
 }
 
 /** The first `LEGEND_CAP` entries, then one "+N more" element for the rest (`unresolved` comes first, so it stays). */

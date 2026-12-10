@@ -2,6 +2,7 @@
 // before zod walks it, and the cross-reference rules. The spec is lowered to a Graph IR (`lifecycle-lower.ts`) and drawn
 // by the graph pipeline; it never draws here. Contract: docs/knowledge/spec/lifecycle.md. Pure and worker-safe.
 import { z } from 'zod';
+import { TONE_NAMES } from '../ir/draw.ts';
 import {
   addIssue,
   issuesFromZod,
@@ -16,6 +17,8 @@ import {
 export const LIFECYCLE_ID = 'lifecycle';
 export const MAX_STATES = 60;
 export const MAX_TRANSITIONS = 240;
+export const MAX_NOTES = 30;
+export const MAX_LEGEND = 12;
 
 export const AUDIENCE_IDS = ['engineer', 'business', 'external'] as const;
 export type LifecycleAudience = (typeof AUDIENCE_IDS)[number];
@@ -29,6 +32,7 @@ const State = z.strictObject({
   type: z.enum(['normal', 'final', 'choice']).optional(),
   description: label(160).optional(),
   internalName: label(60).optional(),
+  tone: z.enum(TONE_NAMES).optional(),
 });
 
 const Transition = z.strictObject({
@@ -39,7 +43,14 @@ const Transition = z.strictObject({
   action: label(80).optional(),
   by: label(40).optional(),
   after: label(40).optional(),
+  happy: z.literal(true).optional(),
 });
+
+const Note = z.strictObject({ on: Id.optional(), text: label(200) });
+
+/** What a legend item names: a state tone, the happy path, timeouts, or plain transitions. */
+export const LEGEND_OF = [...TONE_NAMES, 'happy', 'timeout', 'transition'] as const;
+const LegendItem = z.strictObject({ of: z.enum(LEGEND_OF), label: label(60) });
 
 export const LifecycleSchema = z
   .strictObject({
@@ -51,6 +62,8 @@ export const LifecycleSchema = z
     states: list(State, MAX_STATES, 1),
     transitions: list(Transition, MAX_TRANSITIONS),
     noFinalReason: label(120).optional(),
+    notes: list(Note, MAX_NOTES, 1).optional(),
+    legend: list(LegendItem, MAX_LEGEND, 1).optional(),
   })
   .superRefine((spec, ctx) => {
     const ids = uniqueIds(
@@ -85,6 +98,15 @@ export const LifecycleSchema = z
           'a transition needs an event (only a choice state may leave without one)',
         );
     });
+    spec.notes?.forEach((n, i) => {
+      if (n.on !== undefined && ID_RE.test(n.on) && !ids.has(n.on))
+        addIssue(ctx, ['notes', i, 'on'], 'must be the id of a state');
+    });
+    const named = new Set<string>();
+    spec.legend?.forEach((l, i) => {
+      if (named.has(l.of)) addIssue(ctx, ['legend', i, 'of'], `"${l.of}" is already in the legend`);
+      named.add(l.of);
+    });
   });
 
 export type LifecycleSpec = z.infer<typeof LifecycleSchema>;
@@ -98,6 +120,8 @@ function preCheck(input: unknown): Issue | undefined {
   const caps: [string, number][] = [
     ['states', MAX_STATES],
     ['transitions', MAX_TRANSITIONS],
+    ['notes', MAX_NOTES],
+    ['legend', MAX_LEGEND],
   ];
   for (const [key, max] of caps) {
     if (!Object.hasOwn(input, key)) continue;

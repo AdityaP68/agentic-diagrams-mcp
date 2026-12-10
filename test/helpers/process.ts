@@ -553,6 +553,14 @@ export function oracle(spec: any): Finding[] {
   nodes.forEach((n, i) => {
     if (isBoundary(n)) link(index.get(n.attachedTo)!, i);
   });
+  // authored kind fixes P1: the end-reachable rule also walks one link per message flow
+  const adjR: number[][] = adj.map((out) => [...out]);
+  const radjR: number[][] = radj.map((into) => [...into]);
+  for (const f of flows)
+    if ((f.kind ?? 'sequence') === 'message') {
+      adjR[index.get(f.from)!]!.push(index.get(f.to)!);
+      radjR[index.get(f.to)!]!.push(index.get(f.from)!);
+    }
   const reach = (from: number[], graph: number[][]): Set<number> => {
     const seen = new Set<number>(from);
     const queue = [...from];
@@ -568,8 +576,8 @@ export function oracle(spec: any): Finding[] {
   const ends = nodes.map((_, i) => i).filter((i) => isEnd(nodes[i]));
   if (!starts.length || !ends.length) add('process-has-start-end', 'nodes');
   else {
-    const fwd = reach(starts, adj);
-    const bwd = reach(ends, radj);
+    const fwd = reach(starts, adjR);
+    const bwd = reach(ends, radjR);
     nodes.forEach((_, i) => {
       if (!fwd.has(i) || !bwd.has(i)) add('process-end-reachable', `nodes[${i}]`);
     });

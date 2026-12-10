@@ -48,6 +48,13 @@ const MOVED: ReadonlySet<string> = new Set([
   'test/golden/style-spec-hashes.json',
 ]);
 
+// later items add new goldens by name; they are not moves of this item (authored kind fixes, 2026-12-11)
+const ADDED_LATER: ReadonlySet<string> = new Set([
+  'test/golden/comparison-matrix.access-rules.light.svg',
+  'test/golden/lifecycle.transfer.light.svg',
+  'test/golden/lifecycle.transfer.ir.json',
+]);
+
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const baseExists = (): boolean => {
@@ -91,7 +98,7 @@ describe('goldens move only as named', () => {
       .split('\n')
       .filter(Boolean);
     expect(
-      [...changed, ...untracked].filter((f) => !MOVED.has(f)),
+      [...changed, ...untracked].filter((f) => !MOVED.has(f) && !ADDED_LATER.has(f)),
       'goldens change only through snapshots:update, and only those named in MOVED',
     ).toEqual([]);
   });

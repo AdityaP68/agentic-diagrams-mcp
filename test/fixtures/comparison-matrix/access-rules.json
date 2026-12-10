@@ -1,0 +1,460 @@
+{
+  "title": "14. Quillon Money: access and segregation-of-duties map (auditors)",
+  "takeaway": "State at end of Q3, staff console and production only (invented). Every grant: request, line manager, system owner, automatic pair check, IAM grant. 3 open findings: F-1, F-2, F-3.",
+  "corner": "Role (team)",
+  "columns": [
+    "Customer profile, ID documents",
+    "Limits, freeze, card controls",
+    "Ledger entry, reconcile fix",
+    "Payment release, refund",
+    "Loan decisions",
+    "Fraud rules, models",
+    "AML cases, reports",
+    "Source code, prod deploy",
+    "Prod databases",
+    "Access grants (IAM)",
+    "Audit logs",
+    "Warehouse, BI"
+  ],
+  "columnGroups": [
+    {
+      "label": "Customers",
+      "columns": ["Customer profile, ID documents", "Limits, freeze, card controls"]
+    },
+    {
+      "label": "Money",
+      "columns": ["Ledger entry, reconcile fix", "Payment release, refund"]
+    },
+    {
+      "label": "Credit, risk, compliance",
+      "columns": ["Loan decisions", "Fraud rules, models", "AML cases, reports"]
+    },
+    {
+      "label": "Engineering",
+      "columns": ["Source code, prod deploy", "Prod databases"]
+    },
+    {
+      "label": "Access, audit, data",
+      "columns": ["Access grants (IAM)", "Audit logs", "Warehouse, BI"]
+    }
+  ],
+  "values": [
+    {
+      "key": "V",
+      "label": "view (masked)",
+      "color": "blue"
+    },
+    {
+      "key": "M",
+      "label": "make or change",
+      "color": "yellow"
+    },
+    {
+      "key": "C",
+      "label": "check or approve",
+      "color": "green",
+      "symbol": "check"
+    },
+    {
+      "key": "J",
+      "label": "just-in-time only (break glass)",
+      "color": "orange"
+    },
+    {
+      "key": "X",
+      "label": "forbidden, no exception",
+      "color": "red",
+      "symbol": "cross"
+    },
+    {
+      "key": "S",
+      "label": "both only with safeguards (sign-off, monthly review)",
+      "color": "purple"
+    },
+    {
+      "key": "P",
+      "label": "duty rule control passed Q3 test",
+      "color": "teal",
+      "symbol": "dot"
+    },
+    {
+      "key": "F",
+      "label": "open audit finding",
+      "color": "orange",
+      "symbol": "warn"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Support agent",
+      "group": "Support",
+      "cells": [
+        "M D9 profile only",
+        "M",
+        "",
+        "M D2 refund up to 50",
+        "",
+        "",
+        "X",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "label": "Support supervisor",
+      "group": "Support",
+      "cells": ["C D9; V ID docs", "C", "", "C D2", "", "", "X", "", "", "", "", "V"]
+    },
+    {
+      "label": "Finance Ops analyst",
+      "group": "Finance Operations",
+      "cells": ["V", "", "M D1, D11", "M D2", "", "", "", "", "X", "", "", ""]
+    },
+    {
+      "label": "Finance controller",
+      "group": "Finance Operations",
+      "cells": ["V", "", "C D1, D11", "C D2", "", "", "", "", "", "", "V", "V"]
+    },
+    {
+      "label": "AML analyst",
+      "group": "Compliance",
+      "cells": ["V incl. ID docs", "M", "", "", "", "", "M D6", "", "", "", "", "V"]
+    },
+    {
+      "label": "MLRO",
+      "group": "Compliance",
+      "cells": ["V incl. ID docs", "C", "", "", "", "", "C D6 files report", "", "", "", "V", "V"]
+    },
+    {
+      "label": "Risk analyst",
+      "group": "Risk",
+      "cells": ["V", "M limits", "", "M D2", "", "M D7; C others' rules", "", "", "", "", "", "V"]
+    },
+    {
+      "label": "Loan underwriter",
+      "group": "Lending",
+      "cells": ["V incl. ID docs", "", "", "", "M D8", "", "", "", "", "", "", "V"]
+    },
+    {
+      "label": "Credit officer",
+      "group": "Lending",
+      "cells": ["V", "", "", "", "C D8", "", "", "", "", "", "V", "V"]
+    },
+    {
+      "label": "Developer",
+      "group": "Engineering",
+      "cells": ["", "", "X", "X", "", "", "", "M D3 code; V deploy", "J D4", "", "", ""]
+    },
+    {
+      "label": "Release approver",
+      "group": "Engineering",
+      "cells": ["", "", "", "", "", "", "", "C D3 code and deploy", "", "", "V", ""]
+    },
+    {
+      "label": "Platform / SRE",
+      "group": "Engineering",
+      "cells": ["", "", "X", "X", "", "", "", "M D3 deploy; V code", "J D4", "", "V", ""]
+    },
+    {
+      "label": "Database admin",
+      "group": "Engineering",
+      "cells": ["", "", "X", "X", "", "", "", "", "J D4", "", "X D10", ""]
+    },
+    {
+      "label": "IAM administrator",
+      "group": "Security",
+      "cells": ["", "", "X", "X", "", "", "", "", "", "M D5", "V", ""]
+    },
+    {
+      "label": "Security officer",
+      "group": "Security",
+      "cells": ["", "", "X", "", "", "", "", "", "", "C D5", "C D10", ""]
+    },
+    {
+      "label": "Data analyst",
+      "group": "Data",
+      "cells": ["X ID docs", "", "", "", "", "", "", "", "X", "", "", "M models, reports"]
+    },
+    {
+      "label": "Internal auditor",
+      "group": "Audit",
+      "cells": ["V", "", "V", "V", "", "V", "V", "", "", "V", "V", "V"]
+    },
+    {
+      "label": "Rule (D1-D11)",
+      "group": "Duty rules: one person never does both",
+      "cells": [
+        "D9 change contact details and reset sign-in within 24 h",
+        "",
+        "D1 create and approve the same manual entry; D11 post a reconcile fix and sign it off",
+        "D2 raise and release money over 50 (support) or 10,000",
+        "D8 recommend and approve the same loan override",
+        "D7 write and approve the same fraud rule or model",
+        "D6 draft and file the same suspicious activity report",
+        "D3 write a change and approve or deploy it",
+        "D4 request and approve own database access",
+        "D5 grant access to yourself",
+        "D10 edit or delete audit logs (anyone, admins too)",
+        ""
+      ]
+    },
+    {
+      "label": "Control and Q3 test",
+      "group": "Duty rules: one person never does both",
+      "cells": [
+        "F F-1: web console blocks it, support API does not. Support, due 30 days",
+        "",
+        "P approver = creator rejected; poster cannot sign off",
+        "P two-person workflow, limit per role",
+        "P credit officer approval required",
+        "P second analyst; Risk lead for models",
+        "P case tool blocks the drafter",
+        "F F-2: 2 emergency deploys self-approved. Platform, due 60 days",
+        "F F-3: 1 standing database account left. Security, due 14 days",
+        "P IAM refuses self-grant",
+        "P object lock, no delete permission",
+        ""
+      ]
+    },
+    {
+      "label": "Audit evidence",
+      "group": "Duty rules: one person never does both",
+      "cells": [
+        "support timeline",
+        "",
+        "entry holds both ids; sign-off record",
+        "release log, limit table",
+        "decision log",
+        "rule version history",
+        "case history",
+        "merge and deploy records",
+        "session recording",
+        "grant log",
+        "lock policy, hash chain",
+        ""
+      ]
+    },
+    {
+      "label": "Owner approves (after line manager)",
+      "group": "How access is approved (nobody approves own request)",
+      "cells": [
+        "Support head",
+        "Support head",
+        "Finance controller",
+        "Finance controller",
+        "Credit head",
+        "Risk lead",
+        "MLRO",
+        "Engineering lead",
+        "SRE or DBA lead",
+        "Security officer",
+        "Security officer",
+        "Data owner"
+      ]
+    },
+    {
+      "label": "Break glass (J): on-call engineer + incident ticket",
+      "group": "How access is approved (nobody approves own request)",
+      "cells": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "J SRE/DBA lead agrees; 60 min recorded session; auto-removed; Security review next day",
+        "",
+        "session logs kept 7 years, object lock",
+        ""
+      ]
+    },
+    {
+      "label": "Expiry and recertification",
+      "group": "How access is approved (nobody approves own request)",
+      "cells": [
+        "12 months; privileged 90 days; quarterly owner review; leaver 24 h, mover 5 days",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "pairs": {
+    "title": "One person may hold both roles? (blank = allowed)",
+    "list": [
+      {
+        "rows": ["Support supervisor", "Support agent"],
+        "value": "X"
+      },
+      {
+        "rows": ["Finance Ops analyst", "Support agent"],
+        "value": "X"
+      },
+      {
+        "rows": ["Finance controller", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["AML analyst", "Support agent"],
+        "value": "X"
+      },
+      {
+        "rows": ["MLRO", "AML analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Credit officer", "Loan underwriter"],
+        "value": "X"
+      },
+      {
+        "rows": ["Developer", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Developer", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Platform / SRE", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Platform / SRE", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Database admin", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Database admin", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Database admin", "Developer"],
+        "value": "X"
+      },
+      {
+        "rows": ["IAM administrator", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["IAM administrator", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["IAM administrator", "Developer"],
+        "value": "X"
+      },
+      {
+        "rows": ["IAM administrator", "Database admin"],
+        "value": "X"
+      },
+      {
+        "rows": ["Security officer", "IAM administrator"],
+        "value": "X"
+      },
+      {
+        "rows": ["Risk analyst", "Finance Ops analyst"],
+        "value": "S"
+      },
+      {
+        "rows": ["Developer", "Risk analyst"],
+        "value": "S"
+      },
+      {
+        "rows": ["Release approver", "Developer"],
+        "value": "S"
+      },
+      {
+        "rows": ["Platform / SRE", "Developer"],
+        "value": "S"
+      },
+      {
+        "rows": ["Platform / SRE", "Release approver"],
+        "value": "S"
+      },
+      {
+        "rows": ["Database admin", "Platform / SRE"],
+        "value": "S"
+      },
+      {
+        "rows": ["Internal auditor", "Support agent"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Support supervisor"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Finance Ops analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Finance controller"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "AML analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "MLRO"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Risk analyst"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Loan underwriter"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Credit officer"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Developer"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Release approver"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Platform / SRE"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Database admin"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "IAM administrator"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Security officer"],
+        "value": "X"
+      },
+      {
+        "rows": ["Internal auditor", "Data analyst"],
+        "value": "X"
+      }
+    ]
+  }
+}

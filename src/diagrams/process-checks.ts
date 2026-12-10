@@ -19,6 +19,10 @@ interface ProcessInput extends CheckInput {
   graph: readonly (readonly number[])[];
   /** The same graph with every link turned round. */
   reverse: readonly (readonly number[])[];
+  /** `graph` plus one link per message flow: walked only by `process-end-reachable`. */
+  reachGraph: readonly (readonly number[])[];
+  /** `reachGraph` with every link turned round. */
+  reachReverse: readonly (readonly number[])[];
   /** Per node index: the indexes of its outgoing sequence and rework flows, in flow order. */
   leaving: readonly (readonly number[])[];
   /** Per node index: the number of incoming sequence and rework flows. */
@@ -32,6 +36,7 @@ function prepare(spec: ProcessSpec): ProcessInput {
   spec.nodes.forEach((n, i) => index.set(n.id, i));
   const graph: number[][] = spec.nodes.map(() => []);
   const reverse: number[][] = spec.nodes.map(() => []);
+  const messages: [number, number][] = [];
   const leaving: number[][] = spec.nodes.map(() => []);
   const arriving = spec.nodes.map(() => 0);
   const timed = new Set<number>();
@@ -40,9 +45,12 @@ function prepare(spec: ProcessSpec): ProcessInput {
     reverse[b]!.push(a);
   };
   spec.flows.forEach((f, j) => {
-    if (f.kind === 'message') return;
     const from = index.get(f.from)!;
     const to = index.get(f.to)!;
+    if (f.kind === 'message') {
+      messages.push([from, to]);
+      return;
+    }
     link(from, to);
     leaving[from]!.push(j);
     arriving[to]!++;
@@ -53,7 +61,24 @@ function prepare(spec: ProcessSpec): ProcessInput {
     link(host, i);
     if (n.type === 'timer') timed.add(host);
   });
-  return { spec, audience: spec.audience, graph, reverse, leaving, arriving, timed };
+  // a message is how work reaches another lane: it counts for reachability only (spec P1)
+  const reachGraph = graph.map((out) => [...out]);
+  const reachReverse = reverse.map((into) => [...into]);
+  for (const [from, to] of messages) {
+    reachGraph[from]!.push(to);
+    reachReverse[to]!.push(from);
+  }
+  return {
+    spec,
+    audience: spec.audience,
+    graph,
+    reverse,
+    reachGraph,
+    reachReverse,
+    leaving,
+    arriving,
+    timed,
+  };
 }
 
 /** Every node reached from `from` (those included) by one breadth-first pass. */
@@ -113,8 +138,8 @@ const PROCESS_RULES: readonly Rule<ProcessInput>[] = [
     run(input, emit, tick) {
       const { starts, ends } = terminals(input.spec);
       if (starts.length === 0 || ends.length === 0) return;
-      const fromStart = reach(starts, input.graph, tick);
-      const toEnd = reach(ends, input.reverse, tick);
+      const fromStart = reach(starts, input.reachGraph, tick);
+      const toEnd = reach(ends, input.reachReverse, tick);
       for (let i = 0; i < input.spec.nodes.length; i++) {
         if (tick()) return;
         if (!fromStart.has(i) || !toEnd.has(i)) emit(`nodes[${i}]`);

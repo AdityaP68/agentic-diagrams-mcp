@@ -1,6 +1,6 @@
 # Syntax note: `process`
 
-Tool: `render_diagram` with `kind: "process"` (and `validate_diagram`). A business process in lanes (roles or systems): events, tasks, gateways, boundary events and queues, joined by flows. You give no positions: each lane is a row and a node's column is its step along the longest path. Not BPMN XML (that is `analyze_bpmn`). For a free grid use `canvas`; for the statuses of one object use `lifecycle`.
+Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the same `kind` and the spec as `source`). A business process in lanes (roles or systems): events, tasks, gateways, boundary events and queues, joined by flows. You give no positions: each lane is a row and a node's column is its step along the longest path. Not BPMN XML (that is `analyze_bpmn`). For a free grid use `canvas`; for the statuses of one object use `lifecycle`.
 
 ```json
 {
@@ -48,7 +48,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram`). A busine
 - Node: `id`, `lane`, `type` (`start`, `end`, `task`, `user-task`, `system-task`, `subprocess`, `xor`, `and`, `timer`, `message`, `error`, `queue`), `label` (1..60; none on `and`).
 - By type only: `sla` (1..40, the four task types), `question` (1..80, `xor`), `outcome` (`success`, `failure`, `neutral`; `end`), `after` (1..24, `timer`). An `error` that is not attached is an error end.
 - Boundary event: a `timer`, `message` or `error` with `attachedTo` (a task or subprocess in the same lane); `interrupting: false` means the task goes on. Its label is at most 36 characters. It has no incoming flow and exactly one outgoing flow, without `label`; its `kind`, if given, must be `sequence`.
-- Flow: `from`, `to` (node ids), optional `label` (1..60), `kind` (`sequence` default, `rework` for going back, `message`). Nothing flows into a `start` or out of an `end`.
+- Flow: `from`, `to` (node ids), optional `label` (1..60), `kind` (`sequence` default, `rework` for going back, `message`; a message counts only for whether a node lies on a path from a start to an end). Nothing flows into a `start` or out of an `end`.
 - At most 24 columns: for a longer process, put a part in a `subprocess`.
 - Write tasks as verb plus object ("Approve request"). Give an `xor` a `question` and each way out its own label. Join each `and` split with an `and`.
 - Checks come back as `checks` (`counts`, `items`, `total`; 10 items in render, 100 in validate). Errors: `process-has-start-end`, `process-end-reachable`, `process-timer-catching` (a timer nothing leads to). Warnings: `process-gateway-labelled`, `process-parallel-joined`, `process-step-verb-object`, `process-wait-has-sla` (`ops`: a user task with no `sla` and no timer). `render_diagram` adds the layout findings of the drawn picture (`canvas-text-clipped`, `canvas-crossings` and others). Items hold a code, a fixed hint and a path such as `nodes[3]`, never your text. The picture is drawn even with errors.

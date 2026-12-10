@@ -158,7 +158,7 @@ describe('cross references', () => {
 });
 
 describe('keys and values', () => {
-  for (const key of ['audiences', 'views', 'notes', 'regions', 'composite', 'extra'] as const)
+  for (const key of ['audiences', 'views', 'regions', 'composite', 'extra'] as const)
     it(`unknown top-level key ${key}: at that key`, async () => {
       const s = base();
       s[key] = [];
@@ -331,7 +331,7 @@ describe('over-cap input is refused before zod walks it', () => {
 
   it('more than 20,000 values: one issue at (root), before anything else is looked at', async () => {
     const s: any = base();
-    s.notes = Array.from({ length: 20_001 }, (_, i) => i);
+    s.views = Array.from({ length: 20_001 }, (_, i) => i);
     const v = await lc.validate(s);
     expect(v.isError).toBe(true);
     expect(errorOf(v).code).toBe('INVALID_INPUT');
@@ -347,7 +347,7 @@ describe('over-cap input is refused before zod walks it', () => {
     let deep: any = 1;
     for (let i = 0; i < 40; i++) deep = { a: deep };
     const s: any = base();
-    s.notes = deep;
+    s.views = deep;
     const v = await lc.validate(s);
     expect(v.isError).toBe(true);
     expect(errorOf(v).code).toBe('INVALID_INPUT');

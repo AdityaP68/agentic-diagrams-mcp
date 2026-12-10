@@ -247,6 +247,10 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       g.draw.takeaway ?? null,
       g.draw.legend ?? 'auto',
       (g.draw.notes ?? []).map((x) => [x.text, x.on ?? null, x.edge ?? null]),
+      // only when given, so the names of every older graph stay as they were
+      ...(g.draw.legendLabels !== undefined
+        ? [g.draw.legendLabels.map((x) => [x.key, x.label])]
+        : []),
     ]);
   return createHash('sha256')
     .update(JSON.stringify([engineFingerprint(), drawn, engine, req.theme, req.rankdir]))

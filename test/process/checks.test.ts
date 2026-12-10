@@ -168,11 +168,11 @@ describe('process-end-reachable', () => {
       ['nodes[12]', 'nodes[13]'],
     );
   });
-  it('a message flow is not a path', async () => {
+  it('a message in with no way on is not a path to an end', async () => {
     await expectCode(
       extra(
         [{ id: 'trap', lane: 'fin', type: 'task', label: 'Hold request' }],
-        [flow('review', 'trap', { kind: 'message' }), flow('trap', 'order', { kind: 'message' })],
+        [flow('review', 'trap', { kind: 'message' })],
       ),
       CODE,
       ['nodes[12]'],

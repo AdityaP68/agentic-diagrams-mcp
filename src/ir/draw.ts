@@ -85,11 +85,33 @@ export const NoteSchema = z.strictObject({
   edge: NoteId.optional(),
 });
 
+/** The generated legend entries whose words `legendLabels` may replace (`unresolved`, `kind:<i>`, `more` may not). */
+export const LEGEND_LABEL_KEYS = [
+  'style:solid',
+  'style:dashed',
+  'style:dotted',
+  'style:thick',
+  'emphasis:highlight',
+  'emphasis:muted',
+  'step',
+  ...TONE_NAMES.map((t) => `tone:${t}` as const),
+  ...ROLE_NAMES.map((r) => `role:${r}` as const),
+  ...END_NAMES.map((e) => `end:${e}` as const),
+  'vis',
+] as const;
+
+export const LegendLabelSchema = z.strictObject({
+  key: z.enum(LEGEND_LABEL_KEYS),
+  label: Text(60),
+});
+
 export const GraphDrawSchema = z.strictObject({
   title: Text(120).optional(),
   takeaway: Text(200).optional(),
   legend: z.enum(['auto', 'none']).optional(),
   notes: z.array(NoteSchema).max(30).optional(),
+  /** Words for generated legend entries, by entry key (spec: authored-kind-fixes.md section 3). */
+  legendLabels: z.array(LegendLabelSchema).min(1).max(24).optional(),
 });
 
 export const VIS_NAMES = ['public', 'private', 'protected', 'package'] as const;
@@ -183,6 +205,14 @@ export function checkDraw(
       c.items++;
       sum(n.text);
     }
+    const seen = new Set<string>();
+    g.draw.legendLabels?.forEach((l, i) => {
+      c.items++;
+      sum(l.label);
+      if (seen.has(l.key))
+        add(['draw', 'legendLabels', i, 'key'], `legend key "${l.key}" repeated`);
+      seen.add(l.key);
+    });
   }
   g.nodes.forEach((n, i) => {
     if (!n.draw) return;

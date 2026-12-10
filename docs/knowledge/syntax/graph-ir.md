@@ -83,7 +83,7 @@ Node shapes: `draw.shape` is `box`, `rounded`, `pill`, `circle`, `circle-thick`,
 }
 ```
 
-Limits: title 120, takeaway 200, note 200 (30 notes, one of `on` node or group id, `edge` edge id), subtitle 80, description 160, badge 8; `style` solid, dashed, dotted, thick; `step` 1 to 99; `emphasis` highlight or muted.
+Limits: title 120, takeaway 200, note 200 (30 notes, one of `on` node or group id, `edge` edge id), subtitle 80, description 160, badge 8; `style` solid, dashed, dotted, thick; `step` 1 to 99; `emphasis` highlight or muted. `emphasis: "highlight"` is the alert colour (red in the classic style, as for import cycles): a main path should use `style: "thick"` instead. Graph `draw.legendLabels` (1..24, `{ key, label }`, label up to 60, each key once) replaces the generated words of the legend entry with that key: `style:solid|dashed|dotted|thick`, `emphasis:highlight|muted`, `step`, `tone:<tone>`, `role:<role>` (the first role of an entry), `end:<end>`, `vis`; a key with no entry has no effect.
 
 - Ids are unique across nodes and groups; edge endpoints must be nodes; a node's `group` and a group's `parent` must exist. Labels are plain text (wrapped, never executed). `attrs` holds flat scalars. Anything you cannot resolve: `"unresolved": true` plus a `reason` (drawn dashed).
 - `render_graph` options: `engine` (`auto`, `graphviz`, `elk`; auto picks ELK for grouped graphs up to 200 nodes), `format`, `theme`, `rankdir` (`TB`, `LR`, `BT`, `RL`), `name`. Caps: 1,000 nodes and 2,000 edges (Graphviz), 200 and 500 (ELK). Many graphs in one call: `render_graph` with `items`.

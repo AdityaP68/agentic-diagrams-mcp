@@ -1,0 +1,562 @@
+{
+  "title": "Quillon Money: transfer state machine",
+  "subject": "transfer",
+  "initial": "created",
+  "audience": "engineer",
+  "takeaway": "Each step is idempotent, one DB transaction; a stale version is re-read. After partner acceptance only recall or return undoes a transfer.",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "internalName": "CREATED",
+      "description": "asks GlobeFX/ClearPath for a quote, 5 s x3",
+      "tone": "level-0"
+    },
+    {
+      "id": "awaiting_auth",
+      "label": "Awaiting confirmation",
+      "internalName": "AWAITING_AUTH",
+      "description": "quote locked 30 min; customer timer 10 min",
+      "tone": "level-0"
+    },
+    {
+      "id": "scheduled",
+      "label": "Scheduled",
+      "internalName": "SCHEDULED",
+      "description": "waits for the run date; no money held",
+      "tone": "level-0"
+    },
+    {
+      "id": "screening",
+      "label": "Screening",
+      "internalName": "SCREENING",
+      "description": "sanctions (SanctionList) + fraud score, 10 s",
+      "tone": "level-0"
+    },
+    {
+      "id": "in_review",
+      "label": "In manual review",
+      "internalName": "IN_REVIEW",
+      "description": "case open for Risk, max 24 h",
+      "tone": "level-0"
+    },
+    {
+      "id": "reserving",
+      "label": "Reserving funds",
+      "internalName": "RESERVING",
+      "description": "ledger hold, 2 s x5 tries",
+      "tone": "level-1"
+    },
+    {
+      "id": "converting",
+      "label": "Converting currency",
+      "internalName": "CONVERTING",
+      "description": "GlobeFX trade, 10 s",
+      "tone": "level-1"
+    },
+    {
+      "id": "debiting",
+      "label": "Debiting",
+      "internalName": "DEBITING",
+      "description": "capture hold, post double entry",
+      "tone": "level-2"
+    },
+    {
+      "id": "submitted",
+      "label": "Submitted to rail",
+      "internalName": "SUBMITTED",
+      "description": "sent to ClearPath or GlobeFX, 30 s (instant 10 s)",
+      "tone": "level-2"
+    },
+    {
+      "id": "unknown",
+      "label": "Outcome unknown",
+      "internalName": "UNKNOWN",
+      "description": "inquire at 1, 5, 15 min, then hourly; never resend",
+      "tone": "warn"
+    },
+    {
+      "id": "in_transit",
+      "label": "In transit",
+      "internalName": "IN_TRANSIT",
+      "description": "partner accepted: point of no return",
+      "tone": "level-2"
+    },
+    {
+      "id": "completed",
+      "label": "Completed",
+      "internalName": "COMPLETED",
+      "description": "credited; recall or return still possible",
+      "tone": "good"
+    },
+    {
+      "id": "recall_requested",
+      "label": "Recall requested",
+      "internalName": "RECALL_REQUESTED",
+      "description": "partner asked to return the money; no guarantee",
+      "tone": "level-2"
+    },
+    {
+      "id": "returning",
+      "label": "Returning funds",
+      "internalName": "RETURNING",
+      "description": "post to suspense, trade FX back, reversing entry, refund fee",
+      "tone": "warn"
+    },
+    {
+      "id": "reversing",
+      "label": "Reversing",
+      "internalName": "REVERSING",
+      "description": "undo in reverse order only what was done: debit, FX, hold; idempotent, backoff",
+      "tone": "warn"
+    },
+    {
+      "id": "stuck",
+      "label": "Stuck, needs ops",
+      "internalName": "STUCK",
+      "description": "pages on-call, opens case; never times out",
+      "tone": "bad"
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "internalName": "REJECTED",
+      "description": "no money was held",
+      "type": "final"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "internalName": "CANCELLED",
+      "description": "no money was held",
+      "type": "final"
+    },
+    {
+      "id": "expired",
+      "label": "Expired",
+      "internalName": "EXPIRED",
+      "description": "no money was held",
+      "type": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Failed, money back",
+      "internalName": "FAILED",
+      "description": "every undo confirmed",
+      "type": "final"
+    },
+    {
+      "id": "returned",
+      "label": "Returned, refunded",
+      "internalName": "RETURNED",
+      "description": "customer refunded incl. fee",
+      "type": "final"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "internalName": "CLOSED",
+      "description": "recall window over",
+      "type": "final",
+      "tone": "good"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "awaiting_auth",
+      "event": "quote received",
+      "guard": "valid, within limits",
+      "action": "lock rate 30 min",
+      "by": "system",
+      "happy": true
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "quote refused",
+      "guard": "invalid or over limit",
+      "by": "system"
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "no quote",
+      "after": "3 tries x 5 s",
+      "by": "system"
+    },
+    {
+      "from": "awaiting_auth",
+      "to": "screening",
+      "event": "customer confirms",
+      "guard": "passkey or code ok, date = today",
+      "by": "customer",
+      "happy": true
+    },
+    {
+      "from": "awaiting_auth",
+      "to": "scheduled",
+      "event": "customer confirms",
+      "guard": "passkey or code ok, date in future",
+      "by": "customer"
+    },
+    {
+      "from": "awaiting_auth",
+      "to": "cancelled",
+      "event": "customer cancels",
+      "by": "customer"
+    },
+    {
+      "from": "awaiting_auth",
+      "to": "expired",
+      "event": "not confirmed",
+      "after": "10 min",
+      "by": "system"
+    },
+    {
+      "from": "scheduled",
+      "to": "screening",
+      "event": "run date reached",
+      "action": "re-quote",
+      "by": "scheduler"
+    },
+    {
+      "from": "scheduled",
+      "to": "cancelled",
+      "event": "customer cancels",
+      "by": "customer"
+    },
+    {
+      "from": "scheduled",
+      "to": "rejected",
+      "event": "re-quote fails",
+      "guard": "3 tries",
+      "by": "system"
+    },
+    {
+      "from": "screening",
+      "to": "reserving",
+      "event": "screening cleared",
+      "guard": "no hit, score below review band",
+      "action": "request hold",
+      "happy": true
+    },
+    {
+      "from": "screening",
+      "to": "in_review",
+      "event": "possible match",
+      "guard": "score in review band",
+      "action": "open case"
+    },
+    {
+      "from": "screening",
+      "to": "in_review",
+      "event": "no screening reply",
+      "after": "10 s",
+      "action": "open case"
+    },
+    {
+      "from": "screening",
+      "to": "rejected",
+      "event": "confirmed hit",
+      "guard": "sanctions hit or fraud block"
+    },
+    {
+      "from": "in_review",
+      "to": "reserving",
+      "event": "analyst clears",
+      "guard": "quote still valid",
+      "by": "analyst"
+    },
+    {
+      "from": "in_review",
+      "to": "awaiting_auth",
+      "event": "analyst clears",
+      "guard": "quote expired",
+      "action": "re-quote, ask again",
+      "by": "analyst"
+    },
+    {
+      "from": "in_review",
+      "to": "rejected",
+      "event": "analyst rejects",
+      "by": "analyst"
+    },
+    {
+      "from": "in_review",
+      "to": "expired",
+      "event": "no decision",
+      "after": "24 h"
+    },
+    {
+      "from": "reserving",
+      "to": "converting",
+      "event": "hold placed",
+      "guard": "currencies differ",
+      "happy": true
+    },
+    {
+      "from": "reserving",
+      "to": "debiting",
+      "event": "hold placed",
+      "guard": "same currency",
+      "happy": true
+    },
+    {
+      "from": "reserving",
+      "to": "rejected",
+      "event": "hold refused",
+      "guard": "insufficient funds"
+    },
+    {
+      "from": "reserving",
+      "to": "reversing",
+      "event": "hold result unknown",
+      "after": "5 tries x 2 s"
+    },
+    {
+      "from": "converting",
+      "to": "debiting",
+      "event": "trade booked",
+      "action": "store FX ref",
+      "happy": true
+    },
+    {
+      "from": "converting",
+      "to": "reversing",
+      "event": "trade fails"
+    },
+    {
+      "from": "converting",
+      "to": "reversing",
+      "event": "no trade reply",
+      "after": "10 s"
+    },
+    {
+      "from": "debiting",
+      "to": "submitted",
+      "event": "debit posted",
+      "action": "send to ClearPath or GlobeFX",
+      "happy": true
+    },
+    {
+      "from": "debiting",
+      "to": "reversing",
+      "event": "debit rejected",
+      "guard": "or unknown after 5 tries"
+    },
+    {
+      "from": "submitted",
+      "to": "in_transit",
+      "event": "partner accepts",
+      "action": "store partner ref",
+      "happy": true
+    },
+    {
+      "from": "submitted",
+      "to": "reversing",
+      "event": "partner rejects"
+    },
+    {
+      "from": "submitted",
+      "to": "unknown",
+      "event": "no partner reply",
+      "after": "30 s (instant 10 s)",
+      "action": "start inquiry"
+    },
+    {
+      "from": "unknown",
+      "to": "in_transit",
+      "event": "inquiry: accepted"
+    },
+    {
+      "from": "unknown",
+      "to": "reversing",
+      "event": "inquiry: rejected or unseen"
+    },
+    {
+      "from": "unknown",
+      "to": "stuck",
+      "event": "no inquiry answer",
+      "after": "24 h",
+      "action": "page on-call"
+    },
+    {
+      "from": "in_transit",
+      "to": "completed",
+      "event": "credit confirmed",
+      "guard": "amount and ref match",
+      "action": "notify customer",
+      "happy": true
+    },
+    {
+      "from": "in_transit",
+      "to": "stuck",
+      "event": "no credit confirmation",
+      "after": "2 business days",
+      "action": "open case"
+    },
+    {
+      "from": "in_transit",
+      "to": "returning",
+      "event": "return received"
+    },
+    {
+      "from": "in_transit",
+      "to": "recall_requested",
+      "event": "customer asks recall",
+      "by": "customer"
+    },
+    {
+      "from": "completed",
+      "to": "recall_requested",
+      "event": "customer asks recall",
+      "guard": "within 10 days",
+      "by": "customer"
+    },
+    {
+      "from": "completed",
+      "to": "returning",
+      "event": "late return",
+      "guard": "funds received"
+    },
+    {
+      "from": "completed",
+      "to": "closed",
+      "event": "no recall or return",
+      "after": "10 business days",
+      "happy": true
+    },
+    {
+      "from": "recall_requested",
+      "to": "returning",
+      "event": "partner returns funds"
+    },
+    {
+      "from": "recall_requested",
+      "to": "in_transit",
+      "event": "recall refused",
+      "guard": "not yet credited"
+    },
+    {
+      "from": "recall_requested",
+      "to": "completed",
+      "event": "recall refused",
+      "guard": "already credited"
+    },
+    {
+      "from": "recall_requested",
+      "to": "completed",
+      "event": "no recall answer",
+      "after": "10 business days"
+    },
+    {
+      "from": "returning",
+      "to": "returned",
+      "event": "refund posted",
+      "action": "reversing entry, refund fee"
+    },
+    {
+      "from": "returning",
+      "to": "stuck",
+      "event": "return posting dead-lettered",
+      "action": "page on-call"
+    },
+    {
+      "from": "reversing",
+      "to": "failed",
+      "event": "every undo confirmed",
+      "action": "notify customer"
+    },
+    {
+      "from": "reversing",
+      "to": "stuck",
+      "event": "undo dead-lettered",
+      "action": "page on-call"
+    },
+    {
+      "from": "stuck",
+      "to": "reversing",
+      "event": "ops fixed, replay",
+      "guard": "two people checked"
+    },
+    {
+      "from": "stuck",
+      "to": "returning",
+      "event": "ops fixed, replay return",
+      "guard": "two people checked"
+    },
+    {
+      "from": "stuck",
+      "to": "failed",
+      "event": "ops confirm money back",
+      "guard": "two people checked"
+    },
+    {
+      "from": "stuck",
+      "to": "completed",
+      "event": "ops confirm credited",
+      "guard": "two people checked"
+    }
+  ],
+  "notes": [
+    {
+      "on": "created",
+      "text": "Fill = where the money is: pale no money held, light funds held in ledger, darker debited or with partner; amber outcome unknown or undo running; red needs people; green done."
+    },
+    {
+      "on": "created",
+      "text": "An event not drawn from the current state is logged and ignored; a repeated message_id changes nothing."
+    },
+    {
+      "on": "reserving",
+      "text": "Each transition is one DB transaction (state, version, outbox); a stale version is rejected and re-read. Timer and reply race: the first commit wins."
+    },
+    {
+      "on": "awaiting_auth",
+      "text": "Customer cancel works only in AWAITING_AUTH and SCHEDULED; after partner acceptance only a recall."
+    },
+    {
+      "on": "unknown",
+      "text": "SUBMITTED and UNKNOWN never reverse on a timeout alone, only on a definite partner answer."
+    },
+    {
+      "on": "reversing",
+      "text": "A late success reply for a step already being undone is recorded; its undo still runs."
+    },
+    {
+      "on": "rejected",
+      "text": "REJECTED, CANCELLED, EXPIRED: no money was ever held. Thick arrows = happy path; dashed = timeout."
+    }
+  ],
+  "legend": [
+    {
+      "of": "level-0",
+      "label": "no money held"
+    },
+    {
+      "of": "level-1",
+      "label": "funds held in ledger"
+    },
+    {
+      "of": "level-2",
+      "label": "debited or with partner"
+    },
+    {
+      "of": "warn",
+      "label": "outcome unknown or undo running"
+    },
+    {
+      "of": "bad",
+      "label": "needs people"
+    },
+    {
+      "of": "good",
+      "label": "done"
+    },
+    {
+      "of": "happy",
+      "label": "happy path"
+    }
+  ]
+}

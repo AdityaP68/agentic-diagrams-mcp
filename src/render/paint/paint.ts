@@ -189,7 +189,7 @@ export function drawSvg(m: Model, laid: Laid): string {
     const text = rows
       .map(
         (r, li) =>
-          `<text x="${n(x + inner.x + inner.w / 2)}" y="${n(top + li * lineH + r.size)}" text-anchor="middle" font-size="${r.size}"${nodeFont} fill="${li < nd.label.lines.length ? (nd.textFill ?? t.text) : t.mutedText}">${esc(r.ln)}</text>`,
+          `<text x="${n(x + inner.x + inner.w / 2)}" y="${n(top + li * lineH + r.size)}" text-anchor="middle" font-size="${r.size}"${nodeFont} fill="${li < nd.label.lines.length ? (nd.textFill ?? t.text) : (nd.subFill ?? t.mutedText)}">${esc(r.ln)}</text>`,
       )
       .join('');
     const dash = nd.unresolved ? ` stroke-dasharray="${k.stroke.unresolvedDash}"` : '';

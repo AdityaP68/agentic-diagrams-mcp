@@ -496,6 +496,69 @@
             ],
             "additionalProperties": false
           }
+        },
+        "legendLabels": {
+          "minItems": 1,
+          "maxItems": 24,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "style:solid",
+                  "style:dashed",
+                  "style:dotted",
+                  "style:thick",
+                  "emphasis:highlight",
+                  "emphasis:muted",
+                  "step",
+                  "tone:good",
+                  "tone:warn",
+                  "tone:bad",
+                  "tone:neutral",
+                  "tone:level-0",
+                  "tone:level-1",
+                  "tone:level-2",
+                  "tone:level-3",
+                  "tone:level-4",
+                  "role:person",
+                  "role:frontend",
+                  "role:edge",
+                  "role:service",
+                  "role:workflow",
+                  "role:messaging",
+                  "role:store",
+                  "role:external",
+                  "role:system",
+                  "role:neutral",
+                  "end:none",
+                  "end:arrow",
+                  "end:open",
+                  "end:triangle-hollow",
+                  "end:diamond",
+                  "end:diamond-filled",
+                  "end:circle",
+                  "end:crow-one",
+                  "end:crow-zero-one",
+                  "end:crow-one-many",
+                  "end:crow-zero-many",
+                  "vis"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false
