@@ -13,6 +13,7 @@ import { FISHBONE } from './fishbone.ts';
 import { GANTT } from './gantt.ts';
 import { MATRIX } from './comparison-matrix.ts';
 import { LAYER_STACK } from './layer-stack.ts';
+import { PROCESS_ID, parseProcess } from './process.ts';
 import { PYRAMID } from './pyramid.ts';
 import { RAILROAD } from './railroad.ts';
 import { SEQUENCE } from './sequence.ts';
@@ -67,6 +68,7 @@ export const KIND_IDS = [
   'chord',
   LIFECYCLE_ID,
   CANVAS_ID,
+  PROCESS_ID,
 ] as const;
 export type KindId = (typeof KIND_IDS)[number];
 
@@ -103,10 +105,11 @@ const KINDS = new Map<string, KindDef<never>>(
   ].map((k) => [k.id, k as unknown as KindDef<never>]),
 );
 
-/** Kinds with their own parse and their own render tool (lowered to a Graph IR, or drawn by their own worker): not drawn by the kit. */
+/** Kinds with their own parse and their own render tool (lowered to a Graph IR or a canvas spec, or drawn by their own worker): not drawn by the kit. */
 const LOWERED = new Map<string, (spec: unknown) => Parsed<unknown>>([
   [LIFECYCLE_ID, parseLifecycle],
   [CANVAS_ID, parseCanvas],
+  [PROCESS_ID, parseProcess],
 ]);
 
 export type Validation =

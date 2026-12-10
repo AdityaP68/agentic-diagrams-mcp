@@ -233,6 +233,12 @@ export const SUPPORT: Record<string, Support> = {
     evidence: ['test/golden/canvas.base.light.svg'],
     note: 'authored grid of lanes and time columns with boxes, arrows, zones and a legend; live checks; edit a saved picture with a patch {base, ops}',
   },
+  process: {
+    tools: ['render_diagram', 'validate_diagram'],
+    guide: 'process',
+    evidence: ['test/golden/process.purchase.light.svg'],
+    note: 'business process in lanes with BPMN-style events, tasks, gateways, boundary events and queues, placed for you; live checks; not BPMN XML',
+  },
   cycle: custom('cycle'),
   gantt: custom('gantt'),
   // Mermaid text only

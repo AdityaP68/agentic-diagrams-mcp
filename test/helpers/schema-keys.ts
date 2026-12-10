@@ -82,7 +82,7 @@ const diagrams = resolve(import.meta.dirname, '../../src/diagrams');
 export const load = async (file: string): Promise<Record<string, any>> =>
   (await import(/* @vite-ignore */ pathToFileURL(file).href)) as Record<string, any>;
 
-/** kind id to schema: each kit kind's `def.schema`, plus the exported lifecycle and canvas schemas. */
+/** kind id to schema: each kit kind's `def.schema`, plus the exported lifecycle, canvas and process schemas. */
 export async function kindSchemas(): Promise<Map<string, any>> {
   const out = new Map<string, any>();
   for (const f of readdirSync(diagrams).sort()) {
@@ -92,6 +92,7 @@ export async function kindSchemas(): Promise<Map<string, any>> {
       if (typeof v?.id === 'string' && v?.schema?._zod) out.set(v.id, v.schema);
     if (ns.LifecycleSchema?._zod) out.set('lifecycle', ns.LifecycleSchema);
     if (ns.CanvasSchema?._zod) out.set('canvas', ns.CanvasSchema);
+    if (ns.ProcessSchema?._zod) out.set('process', ns.ProcessSchema);
   }
   return out;
 }

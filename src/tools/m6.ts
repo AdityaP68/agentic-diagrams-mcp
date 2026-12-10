@@ -7,12 +7,14 @@ import { matrixSummary } from '../diagrams/matrix-checks.ts';
 import { sequenceSummary } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
+import { PROCESS_ID, type ProcessSpec } from '../diagrams/process.ts';
 import { ok } from '../errors.ts';
 import type { M6Stats } from '../render/custom/m6.ts';
 import { renderCustom } from '../render/custom.ts';
 import { addPreview, safe, type ToolContext } from './context.ts';
 import { renderCanvas } from './canvas-render.ts';
 import { renderLifecycle } from './lifecycle-render.ts';
+import { renderProcess } from './process-render.ts';
 import { invalidSpec } from './spec-errors.ts';
 
 export { invalidSpec };
@@ -72,6 +74,20 @@ export function register(ctx: ToolContext): void {
         return renderLifecycle(
           {
             spec: v.spec as LifecycleSpec,
+            theme: args.theme,
+            format: args.format,
+            name: args.name,
+            preview: args.preview,
+          },
+          config,
+          sandbox,
+          t0,
+        );
+      // the process kind is lowered to a canvas spec and drawn by the canvas worker
+      if (args.kind === PROCESS_ID)
+        return renderProcess(
+          {
+            spec: v.spec as ProcessSpec,
             theme: args.theme,
             format: args.format,
             name: args.name,

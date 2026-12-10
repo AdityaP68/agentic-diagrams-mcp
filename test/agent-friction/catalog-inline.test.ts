@@ -53,6 +53,7 @@ const BASELINE: [string, string][] = [
   ['render_diagram,export_mermaid|gantt', 'gantt'],
   ['render_diagram,validate_diagram|lifecycle', 'lifecycle'],
   ['render_diagram,validate_diagram|canvas', 'canvas'],
+  ['render_diagram,validate_diagram|process', 'process'],
   ['export_mermaid|mermaid-roadmap', 'roadmap'],
   ['export_mermaid|mermaid-kanban', 'kanban'],
   ['export_mermaid|mermaid-quadrant-chart', 'quadrant-chart'],

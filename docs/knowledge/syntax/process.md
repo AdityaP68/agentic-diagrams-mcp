@@ -1,0 +1,55 @@
+# Syntax note: `process`
+
+Tool: `render_diagram` with `kind: "process"` (and `validate_diagram`). A business process in lanes (roles or systems): events, tasks, gateways, boundary events and queues, joined by flows. You give no positions: each lane is a row and a node's column is its step along the longest path. Not BPMN XML (that is `analyze_bpmn`). For a free grid use `canvas`; for the statuses of one object use `lifecycle`.
+
+```json
+{
+  "title": "Expense claim",
+  "lanes": [
+    { "id": "emp", "label": "Employee" },
+    { "id": "mgr", "label": "Manager" },
+    { "id": "pay", "label": "Payroll system", "kind": "system" }
+  ],
+  "nodes": [
+    { "id": "start", "lane": "emp", "type": "start", "label": "Money spent" },
+    { "id": "file", "lane": "emp", "type": "user-task", "label": "File claim", "sla": "7 days" },
+    { "id": "check", "lane": "mgr", "type": "user-task", "label": "Check claim" },
+    {
+      "id": "late",
+      "lane": "mgr",
+      "type": "timer",
+      "attachedTo": "check",
+      "label": "No answer",
+      "after": "3 days",
+      "interrupting": false
+    },
+    { "id": "nudge", "lane": "pay", "type": "system-task", "label": "Send reminder" },
+    { "id": "ok", "lane": "mgr", "type": "xor", "label": "Decision", "question": "Claim valid?" },
+    { "id": "refund", "lane": "pay", "type": "system-task", "label": "Pay claim" },
+    { "id": "paid", "lane": "pay", "type": "end", "label": "Claim paid", "outcome": "success" },
+    { "id": "no", "lane": "emp", "type": "end", "label": "Claim refused", "outcome": "failure" }
+  ],
+  "flows": [
+    { "from": "start", "to": "file" },
+    { "from": "file", "to": "check" },
+    { "from": "check", "to": "ok" },
+    { "from": "ok", "to": "refund", "label": "yes" },
+    { "from": "ok", "to": "no", "label": "no" },
+    { "from": "late", "to": "nudge" },
+    { "from": "nudge", "to": "check", "kind": "rework" },
+    { "from": "refund", "to": "paid" }
+  ]
+}
+```
+
+- Top level: `title` (1..120), `lanes` (1..12), `nodes` (1..60), `flows` (0..120); optional `takeaway` (1..160) and `audience` (`business` default, `engineer`, `ops`). Unknown keys are refused.
+- Ids: `A-Z a-z 0-9 _ -`, up to 56, unique across lanes and nodes.
+- Lane: `id`, `label` (1..40), optional `kind` (`role`, `system`).
+- Node: `id`, `lane`, `type` (`start`, `end`, `task`, `user-task`, `system-task`, `subprocess`, `xor`, `and`, `timer`, `message`, `error`, `queue`), `label` (1..60; none on `and`).
+- By type only: `sla` (1..40, the four task types), `question` (1..80, `xor`), `outcome` (`success`, `failure`, `neutral`; `end`), `after` (1..24, `timer`). An `error` that is not attached is an error end.
+- Boundary event: a `timer`, `message` or `error` with `attachedTo` (a task or subprocess in the same lane); `interrupting: false` means the task goes on. Its label is at most 36 characters. It has no incoming flow and exactly one outgoing flow, without `label`; its `kind`, if given, must be `sequence`.
+- Flow: `from`, `to` (node ids), optional `label` (1..60), `kind` (`sequence` default, `rework` for going back, `message`). Nothing flows into a `start` or out of an `end`.
+- At most 24 columns: for a longer process, put a part in a `subprocess`.
+- Write tasks as verb plus object ("Approve request"). Give an `xor` a `question` and each way out its own label. Join each `and` split with an `and`.
+- Checks come back as `checks` (`counts`, `items`, `total`; 10 items in render, 100 in validate). Errors: `process-has-start-end`, `process-end-reachable`, `process-timer-catching` (a timer nothing leads to). Warnings: `process-gateway-labelled`, `process-parallel-joined`, `process-step-verb-object`, `process-wait-has-sla` (`ops`: a user task with no `sla` and no timer). `render_diagram` adds the layout findings of the drawn picture (`canvas-text-clipped`, `canvas-crossings` and others). Items hold a code, a fixed hint and a path such as `nodes[3]`, never your text. The picture is drawn even with errors.
+- The legend is made for you. The saved `.json` is `{ "diagram": "process", "spec": ... }`; to change a picture, send the full spec again.

@@ -11,6 +11,7 @@ import { SUPPORTED_IDS as m7a } from './m7a.ts';
 import { SUPPORTED_IDS as m7b } from './m7b.ts';
 import { SUPPORTED_IDS as m8 } from './m8.ts';
 import { SUPPORTED_IDS as m9 } from './m9.ts';
+import { SUPPORTED_IDS as processKind } from './process.ts';
 
 export const SUPPORTED: ReadonlySet<string> = new Set([
   ...m3,
@@ -25,4 +26,5 @@ export const SUPPORTED: ReadonlySet<string> = new Set([
   ...layerStack,
   ...lifecycle,
   ...canvas,
+  ...processKind,
 ]);

@@ -55,6 +55,9 @@ const ADDED_NAMES = new Set([
   'test/golden/comparison-matrix.styled.light.svg',
   'test/golden/comparison-matrix.styled.dark.svg',
   'test/golden/comparison-matrix.access-map.light.svg',
+  // process kind (docs/plans/process-kind.md): exactly these new goldens, by name
+  'test/golden/process.purchase.light.svg',
+  'test/golden/process.purchase.dark.svg',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

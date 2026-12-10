@@ -8,6 +8,8 @@ import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
 import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { matrixSummary } from '../diagrams/matrix-checks.ts';
+import { processStats, processSummary } from '../diagrams/process-checks.ts';
+import { PROCESS_ID, type ProcessSpec } from '../diagrams/process.ts';
 import { sequenceSummary } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { buildStructure } from '../ds/build/index.ts';
@@ -92,6 +94,12 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
       // spec phase only, contrast against the light theme (a patch form was refused by the parse, at `base`)
       const checks = canvasSummary(canvasChecks(spec, 'light'), VALIDATE_ITEMS);
       return { valid: checks.counts.error === 0, kind, stats: canvasStats(spec), checks };
+    }
+    if (kind === PROCESS_ID) {
+      const spec = v.spec as ProcessSpec;
+      // process rules only: the canvas layout findings need a drawing
+      const checks = processSummary(spec, VALIDATE_ITEMS, config.limits.timeoutMs);
+      return { valid: checks.counts.error === 0, kind, stats: processStats(spec), checks };
     }
     if (kind === 'sequence') {
       const checks = sequenceSummary(v.spec as Sequence, VALIDATE_ITEMS, config.limits.timeoutMs);

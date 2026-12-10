@@ -1,0 +1,73 @@
+{
+  "title": "Purchase approval",
+  "lanes": [
+    { "id": "req", "label": "Requester" },
+    { "id": "mgr", "label": "Manager" },
+    { "id": "fin", "label": "Finance system", "kind": "system" }
+  ],
+  "nodes": [
+    { "id": "start", "lane": "req", "type": "start", "label": "Need to buy something" },
+    {
+      "id": "submit",
+      "lane": "req",
+      "type": "user-task",
+      "label": "Submit purchase request",
+      "sla": "1 day"
+    },
+    {
+      "id": "review",
+      "lane": "mgr",
+      "type": "user-task",
+      "label": "Review request",
+      "sla": "2 days"
+    },
+    {
+      "id": "esc",
+      "lane": "mgr",
+      "type": "timer",
+      "attachedTo": "review",
+      "label": "No answer",
+      "after": "2 days",
+      "interrupting": false
+    },
+    { "id": "remind", "lane": "fin", "type": "system-task", "label": "Send reminder to manager" },
+    {
+      "id": "ok",
+      "lane": "mgr",
+      "type": "xor",
+      "label": "Approved",
+      "question": "Approve the purchase?"
+    },
+    { "id": "fix", "lane": "req", "type": "user-task", "label": "Revise request", "sla": "3 days" },
+    { "id": "order", "lane": "fin", "type": "system-task", "label": "Place order" },
+    {
+      "id": "refused",
+      "lane": "fin",
+      "type": "error",
+      "attachedTo": "order",
+      "label": "Supplier refuses"
+    },
+    { "id": "done", "lane": "fin", "type": "end", "label": "Order placed", "outcome": "success" },
+    {
+      "id": "rejected",
+      "lane": "req",
+      "type": "end",
+      "label": "Request rejected",
+      "outcome": "failure"
+    },
+    { "id": "failed", "lane": "req", "type": "end", "label": "Order failed", "outcome": "failure" }
+  ],
+  "flows": [
+    { "from": "start", "to": "submit" },
+    { "from": "submit", "to": "review" },
+    { "from": "review", "to": "ok" },
+    { "from": "ok", "to": "order", "label": "yes" },
+    { "from": "ok", "to": "fix", "label": "needs changes" },
+    { "from": "ok", "to": "rejected", "label": "no" },
+    { "from": "fix", "to": "review", "kind": "rework" },
+    { "from": "esc", "to": "remind" },
+    { "from": "remind", "to": "review", "kind": "rework" },
+    { "from": "order", "to": "done" },
+    { "from": "refused", "to": "failed" }
+  ]
+}

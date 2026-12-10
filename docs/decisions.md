@@ -73,3 +73,8 @@ One entry per decision that is not obvious from the code: what, why, what it rep
 - 2026-12-04 Matrix styling: specs without the new fields go through the untouched `renderMatrix`, so their bytes and file names cannot move; rich specs are placed and painted in one pass (`matrix-layout.ts`), which records the seam in finished-SVG coordinates.
 - 2026-12-04 Matrix styling: a legend swatch without a symbol grows past 22 px when its key (up to 6 characters) needs it, and a column grows (past 220 px if needed) so a coded cell's mark is never cut.
 - 2026-12-04 Matrix styling: `checks` is on every comparison-matrix result, old specs included (all counts 0).
+- 2026-12-04 Process kind: a thin layer that lowers to a canvas spec (no layout code of its own); lane = row, column = longest path with a bump on a taken cell, back edges cut by a spec-order search, no column hints. Plan `docs/plans/process-kind.md`, contract `docs/knowledge/spec/process.md`.
+- 2026-12-04 Process kind: a boundary event is not a box; its one flow leaves the host's lower border as a thick arrow with a circle tail, labelled with the event.
+- 2026-12-04 Process kind: the legend is generated from the features used, and there is one canvas edge per flow at the same index, so layout findings map back to process paths without a table.
+- 2026-12-04 Process kind: the saved source is the process spec, not the lowered canvas, so a process picture cannot be patched; send the full spec again.
+- 2026-12-04 Process kind: `audience` exists only to run the SLA check for `ops`; `swimlane` keeps its inline route to `canvas` until the retest.
