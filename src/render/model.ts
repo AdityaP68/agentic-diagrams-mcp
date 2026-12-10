@@ -132,6 +132,9 @@ const isHighlighted = (attrs: Record<string, unknown>): boolean =>
   attrs.highlight === true || (typeof attrs.highlight === 'string' && attrs.highlight !== '');
 
 export const GROUP_FONT_SIZE = 12;
+/** Edge label lines at 160 px: a graph in draw mode shows up to four (R4), an analyzer graph without `draw` two. */
+const DRAW_EDGE_LINES = 4;
+const PLAIN_EDGE_LINES = 2;
 
 /** Round a size up (to the style's grid, `layout.grid`, or to whole pixels when it has none). */
 const snap = (v: number, grid: number): number =>
@@ -219,7 +222,12 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       source: idx.get(e.source)!,
       target: idx.get(e.target)!,
       label: e.label
-        ? layoutLabel(e.label, { fontSize: edgeFontSize, maxWidth: 160, maxLines: 2, mono })
+        ? layoutLabel(e.label, {
+            fontSize: edgeFontSize,
+            maxWidth: 160,
+            maxLines: hasDraw ? DRAW_EDGE_LINES : PLAIN_EDGE_LINES,
+            mono,
+          })
         : undefined,
       unresolved: e.unresolved === true,
       highlight: isHighlighted(e.attrs),

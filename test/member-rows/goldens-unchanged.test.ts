@@ -27,6 +27,13 @@ const MOVED = new Set([
   'test/golden/types.java-tree.readable.svg', // rows, stereotypes, UML ends (9 boxes)
   'test/golden/m7a.schema.er.txt', // sourceCard / targetCard on the fk edges
   'test/golden/m7b.types.ts.ir.txt', // targetCard on association edges (its fixture has a nullable field)
+  // routing and labels (docs/plans/routing-and-labels.md, spec section 6): crow ends 12/7, ELK thoroughness for labelled
+  // draw graphs; the full list of that item's moves is pinned in test/routing-and-labels/goldens-moved.test.ts
+  'test/golden/ends-sheet.elk.classic-dark.svg',
+  'test/golden/ends-sheet.elk.classic-light.svg',
+  'test/golden/ends-sheet.elk.line-dark.svg',
+  'test/golden/ends-sheet.elk.line-light.svg',
+  'test/golden/ends-sheet.graphviz.classic-light.svg',
 ]);
 // four readable goldens already differed from the base commit when this work started (stable kind fills, snapshot-changes.md):
 // they are pinned by content, so a member rows change cannot hide inside that difference

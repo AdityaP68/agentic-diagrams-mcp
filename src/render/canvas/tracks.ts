@@ -1,6 +1,6 @@
 // Ports, tracks and the final points of auto routes (spec R5, R6, D1-D3). The search (route.ts) leaves every route as runs along
 // gutter lines. Here the ends of the routes are spread over the sides of their boxes (D2, D3), the runs of one gutter line are
-// put on separate tracks 6 px apart (R5), the gutters are widened to hold them, and the runs become points.
+// put on separate tracks 8 px apart (R5, A3), the gutters are widened to hold them, and the runs become points.
 import {
   START,
   describeRuns,
@@ -24,8 +24,22 @@ export interface Plan {
   topo?: Topo;
 }
 
-export const TRACK_GAP = 6;
+/** Distance between the tracks of one gutter line (A3: side-by-side runs are at least 8 px apart). */
+export const TRACK_GAP = 8;
+/** Distance between the ports of one box side (D2) and the reach of the stub order rule. */
+export const PORT_GAP = 6;
 export const MIN_GUTTER = 24;
+/** C20: segments of different edges on one line that do not overlap leave at least this much between their nearest ends. */
+export const END_GAP = 24;
+/** How far a track keeps from a drawn lane or band line (A1, A2): no run lies within this distance of it. */
+export const KEEP_OUT = 4;
+
+/**
+ * Where the tracks of a gutter line sit (R9): `center` spreads them over the line (no band or lane line is drawn there);
+ * `avoid` keeps every track at least KEEP_OUT from the line (slots at plus and minus 4, 12, ...); `start` and `end` are the
+ * outer lines of a banded picture, whose tracks all lie inside the bands (on the side of larger, or smaller, coordinates).
+ */
+export type LaneStyle = 'center' | 'avoid' | 'start' | 'end';
 
 const FIXED_SHAPES = new Set(['diamond', 'circle', 'bullseye']);
 export const keepsMidpoints = (shape: string): boolean => FIXED_SHAPES.has(shape);
@@ -88,7 +102,7 @@ export function assignPorts(
     const r = rects[box]!;
     const len = side === 1 || side === 3 ? r.h : r.w;
     const fixed = keepsMidpoints(r.shape);
-    if (!fixed && list.length > Math.floor(len / TRACK_GAP) - 1) crowded[box] = true;
+    if (!fixed && list.length > Math.floor(len / PORT_GAP) - 1) crowded[box] = true;
     list.forEach((e, i) => {
       let pt: Pt;
       if (fixed) {
@@ -202,7 +216,14 @@ export function assignTracks(
         const row = tracks[t];
         if (row === undefined) break;
         let free = true;
-        for (const o of row) if (o.d.s <= it.d.e && it.d.s <= o.d.e) free = false;
+        // C20: runs of different edges on one track also keep END_GAP between their ends (end to end they read as one)
+        for (const o of row)
+          if (
+            o.k === it.k
+              ? o.d.s <= it.d.e && it.d.s <= o.d.e
+              : o.d.s - END_GAP < it.d.e && it.d.s - END_GAP < o.d.e
+          )
+            free = false;
         if (free) break;
       }
       (tracks[t] ??= []).push(it);
@@ -229,7 +250,30 @@ export function assignTracks(
 const MAX_REORDER = 700;
 const MAX_REORDER_PASSES = 40;
 const SWEEPS = 12;
-const HARD = 1_000_000;
+const HARD = 1_000_000_000;
+/** Weight of one crossing in the reorder cost; a crossing at a shared corner adds 1 (a tie-break among equal crossings). */
+const CROSS = 64;
+
+const inside = (v: number, r: RunDesc): boolean => r.s < v && v < r.e;
+/**
+ * The crossings of swapCosts (same terms, same order) that happen at a corner both runs turn round the same way: their ends
+ * meet at one junction (same coordinate before the tracks) and turn to the same side. [r below q, q below r].
+ */
+function cornerCosts(r: RunDesc, q: RunDesc, rd: RunDesc, qd: RunDesc): [number, number] {
+  const sameS = rd.s === qd.s && r.lo === q.lo;
+  const sameE = rd.e === qd.e && r.hi === q.hi;
+  const lowerR =
+    (sameE && r.hi === 1 && inside(r.e, q) ? 1 : 0) +
+    (sameS && r.lo === 1 && inside(r.s, q) ? 1 : 0) +
+    (sameS && q.lo === -1 && inside(q.s, r) ? 1 : 0) +
+    (sameE && q.hi === -1 && inside(q.e, r) ? 1 : 0);
+  const lowerQ =
+    (sameE && q.hi === 1 && inside(q.e, r) ? 1 : 0) +
+    (sameS && q.lo === 1 && inside(q.s, r) ? 1 : 0) +
+    (sameS && r.lo === -1 && inside(r.s, q) ? 1 : 0) +
+    (sameE && r.hi === -1 && inside(r.e, q) ? 1 : 0);
+  return [lowerR, lowerQ];
+}
 /** Scale of a coordinate against the track of the neighbouring line at a corner (a corner of a lower track lies at a lower coordinate). */
 const CORNER = 65536;
 
@@ -265,9 +309,13 @@ function reorderTracks(
       const x = ext[i]!;
       const y = ext[j]!;
       const need = stubOrder(a.d, b.d);
-      const [xy, yx] = Math.min(x.e, y.e) > Math.max(x.s, y.s) ? swapCosts(x, y) : [0, 0];
-      M[a.track * T + b.track]! += need > 0 ? HARD : xy;
-      M[b.track * T + a.track]! += need < 0 ? HARD : yx;
+      const meet = Math.min(x.e, y.e) > Math.max(x.s, y.s);
+      const [xy, yx] = meet ? swapCosts(x, y) : [0, 0];
+      // among orders with as many crossings, the one whose crossings are not at a corner both runs turn round the same way
+      // (nested runs that swap sides there read as one line): consistent nesting
+      const [cxy, cyx] = meet ? cornerCosts(x, y, a.d, b.d) : [0, 0];
+      M[a.track * T + b.track]! += need > 0 ? HARD : CROSS * xy + cxy;
+      M[b.track * T + a.track]! += need < 0 ? HARD : CROSS * yx + cyx;
     }
   const perm = Array.from({ length: T }, (_, i) => i); // perm[position] = track
   const cost = (x: number, y: number): number => M[x * T + y]!;
@@ -328,17 +376,31 @@ function stubOrder(a: RunDesc, b: RunDesc): number {
   };
   for (const [ca, sa] of stubs(a))
     for (const [cb, sb] of stubs(b))
-      if (sa !== sb && Math.abs(ca - cb) < TRACK_GAP) return sa === -1 ? -1 : 1;
+      if (sa !== sb && Math.abs(ca - cb) < PORT_GAP) return sa === -1 ? -1 : 1;
   return 0;
 }
 
-/** D2: the width of a gutter that holds `tracks` tracks. */
-export const gutterWidth = (tracks: number): number =>
-  Math.max(MIN_GUTTER, TRACK_GAP * (tracks + 1));
+/** D2, A3: the width of a gutter that holds `tracks` tracks; an outer line of a banded picture needs room on one side only. */
+export const gutterWidth = (tracks: number, style: LaneStyle = 'center'): number =>
+  style === 'start' || style === 'end'
+    ? Math.max(MIN_GUTTER, 2 * TRACK_GAP * tracks)
+    : Math.max(MIN_GUTTER, TRACK_GAP * (tracks + 1));
 
-/** The coordinate of track `t` of `n` on a line centred at `c`. */
-export const trackAt = (c: number, t: number, n: number): number =>
-  c + TRACK_GAP * t - Math.floor((TRACK_GAP * (n - 1)) / 2);
+/** The coordinate of track `t` of `n` on a line centred at `c` (see `LaneStyle`). */
+export const trackAt = (c: number, t: number, n: number, style: LaneStyle = 'center'): number => {
+  switch (style) {
+    case 'avoid': {
+      const slots = n + (n & 1);
+      return c + TRACK_GAP * t - (TRACK_GAP * (slots - 1)) / 2;
+    }
+    case 'start':
+      return c + KEEP_OUT + TRACK_GAP * t;
+    case 'end':
+      return c - KEEP_OUT - TRACK_GAP * (n - 1 - t);
+    default:
+      return c + TRACK_GAP * t - Math.floor((TRACK_GAP * (n - 1)) / 2);
+  }
+};
 
 /** The points of a route on the lattice (or a loop) once ports, tracks and gutters are fixed. */
 export function routePoints(
@@ -350,12 +412,14 @@ export function routePoints(
   ys: readonly number[],
   rowCount: readonly number[],
   colCount: readonly number[],
+  rowStyle: readonly LaneStyle[] = [],
+  colStyle: readonly LaneStyle[] = [],
 ): Pt[] {
   const m = topo.runs.length;
   const c = topo.runs.map((r, i) =>
     r.axis === 1
-      ? trackAt(xs[r.lane]!, tracks[i]!, colCount[r.lane]!)
-      : trackAt(ys[r.lane]!, tracks[i]!, rowCount[r.lane]!),
+      ? trackAt(xs[r.lane]!, tracks[i]!, colCount[r.lane]!, colStyle[r.lane])
+      : trackAt(ys[r.lane]!, tracks[i]!, rowCount[r.lane]!, rowStyle[r.lane]),
   );
   const first = topo.runs[0]!;
   const last = topo.runs[m - 1]!;

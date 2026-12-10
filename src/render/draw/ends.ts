@@ -25,6 +25,9 @@ interface Glyph {
 const STROKE = 1.4;
 /** Marker size per view box unit: the legacy arrowhead is 7 px for a 10-unit box. */
 const SCALE = 0.7;
+/** The crow's-foot ends are drawn larger (R7): 14.4 x 12 px markers, so the foot and the bar can be told apart. */
+const CROW_SCALE = 1.2;
+const scaleOf = (end: EndName): number => (end.startsWith('crow-') ? CROW_SCALE : SCALE);
 const FOOT = (x: number): string => `M${x} 5L11 1M${x} 5L11 5M${x} 5L11 9`;
 
 function glyphOf(end: EndName): Glyph | undefined {
@@ -135,7 +138,7 @@ export function endMarkers(): EndMarkers {
         const line = paint[key];
         out +=
           `<marker id="${id}" viewBox="0 0 ${g.w} 10" refX="${g.ref}" refY="5" ` +
-          `markerWidth="${n(g.w * SCALE)}" markerHeight="${n(10 * SCALE)}" orient="auto-start-reverse">` +
+          `markerWidth="${n(g.w * scaleOf(end))}" markerHeight="${n(10 * scaleOf(end))}" orient="auto-start-reverse">` +
           `${g.parts.map((p) => partSvg(p, line, page)).join('')}</marker>`;
       }
       return out;
@@ -157,7 +160,7 @@ export function endGlyph(
 ): string {
   const g = glyphOf(end);
   if (!g) return '';
-  const s = SCALE * width;
+  const s = scaleOf(end) * width;
   return (
     `<g transform="translate(${n(tipX - g.ref * s)} ${n(cy - 5 * s)}) scale(${n(s)})">` +
     `${g.parts.map((p) => partSvg(p, line, page)).join('')}</g>`

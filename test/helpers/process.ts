@@ -127,6 +127,8 @@ export const LAYOUT_CODES = [
   'canvas-route-fallback',
   'canvas-port-crowded',
   'canvas-arrow-through-box',
+  // routing-and-labels C15/C20: a lowered picture can hold two flows on one line that no port could separate
+  'canvas-route-overlap',
 ];
 /** Every path of a check item is built from field names and numeric indexes only. */
 export const PATH_SHAPE =

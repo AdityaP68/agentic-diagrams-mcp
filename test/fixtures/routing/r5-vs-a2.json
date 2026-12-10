@@ -1,0 +1,25 @@
+{
+  "title": "Generated",
+  "rows": [
+    { "id": "r0", "label": "Row 0" },
+    { "id": "r1", "label": "Row 1" },
+    { "id": "r2", "label": "Row 2" }
+  ],
+  "columns": [{ "id": "c0" }, { "id": "c1" }],
+  "boxes": [
+    { "id": "b0", "row": "r0", "col": "c1", "label": "Pay back", "shape": "note" },
+    { "id": "b1", "row": "r1", "col": "c0", "label": "A", "shape": "pill" },
+    { "id": "b2", "row": "r1", "col": "c1", "label": "Order eligible?", "shape": "pill" },
+    { "id": "b3", "row": "r2", "col": "c0", "label": "Pay back", "shape": "rounded" },
+    { "id": "b4", "row": "r2", "col": "c1", "label": "Told the result", "shape": "pill" }
+  ],
+  "edges": [
+    { "id": "e0", "from": "b2", "to": "b3" },
+    { "id": "e1", "from": "b1", "to": "b2" },
+    { "id": "e2", "from": "b1", "to": "b2", "label": "no" },
+    { "id": "e3", "from": "b1", "to": "b3" },
+    { "id": "e4", "from": "b1", "to": "b4", "label": "ok" },
+    { "id": "e5", "from": "b4", "to": "b0", "label": "no" },
+    { "id": "e6", "from": "b0", "to": "b2", "label": "WWWW WWWW WWWW WWWW" }
+  ]
+}

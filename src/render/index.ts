@@ -52,6 +52,8 @@ export interface RenderResult {
     unresolved: number;
     /** Labels cut with an ellipsis to fit their boxes (their full text is in the saved source). */
     truncatedLabels: number;
+    /** Draw-mode ELK graphs only, present when above 0: edge labels with no place clear of the other lines. */
+    unattachedLabels?: number;
     pngWidth?: number;
     pngHeight?: number;
     durationMs: number;
@@ -351,6 +353,7 @@ export async function renderGraph(
     return {
       ...finished,
       truncatedLabels: svgRes.truncatedLabels ?? 0,
+      unattachedLabels: svgRes.unattachedLabels ?? 0,
       size: svgSize(svgRes.svg),
     };
   });
@@ -365,6 +368,7 @@ export async function renderGraph(
       unresolved:
         g.nodes.filter((n) => n.unresolved).length + g.edges.filter((e) => e.unresolved).length,
       truncatedLabels: fin.truncatedLabels,
+      ...(fin.unattachedLabels > 0 ? { unattachedLabels: fin.unattachedLabels } : {}),
       ...(fin.pngWidth ? { pngWidth: fin.pngWidth, pngHeight: fin.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },

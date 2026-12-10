@@ -37,3 +37,5 @@
 - 2026-12-09T05:33:01.497Z process kind: new process.purchase light and dark goldens; no existing golden moves (rerun after the lid-closed run was stopped)
 - 2026-12-09T09:09:13.424Z process kind: new process.purchase light and dark goldens; no existing golden moves (third run)
 - 2026-12-10T13:42:13.309Z process kind: new process.purchase light and dark goldens; no existing golden moves
+- 2026-12-10T19:35:42.068Z routing and labels: canvas, process purchase, member-rows sheet, ends sheet and schema.shop.rows goldens move (lane keep-out, 8 px gaps, label rule, crow ends 12/7, ELK thoroughness for labelled draw graphs); no other golden moves
+- 2026-12-10T20:13:16.104Z routing and labels: end-to-end collinear rule (C20) and corner nesting move canvas.dispute, canvas.transfer-states and process.purchase again; no other golden moves

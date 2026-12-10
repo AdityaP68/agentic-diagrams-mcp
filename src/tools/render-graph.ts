@@ -143,10 +143,19 @@ export function register(ctx: ToolContext): void {
         engine: r.engine,
         files: r.files,
         stats: r.stats,
-        ...(r.stats.truncatedLabels > 0
+        ...(r.stats.truncatedLabels > 0 || (r.stats.unattachedLabels ?? 0) > 0
           ? {
               warnings: [
-                `${r.stats.truncatedLabels} label(s) were shortened with an ellipsis to fit their boxes; the full text is in the Graph IR you gave`,
+                ...(r.stats.truncatedLabels > 0
+                  ? [
+                      `${r.stats.truncatedLabels} label(s) were shortened with an ellipsis to fit their boxes; the full text is in the Graph IR you gave`,
+                    ]
+                  : []),
+                ...((r.stats.unattachedLabels ?? 0) > 0
+                  ? [
+                      `${r.stats.unattachedLabels} edge label(s) found no place clear of the other lines and are drawn nearest their own arrow`,
+                    ]
+                  : []),
               ],
             }
           : {}),

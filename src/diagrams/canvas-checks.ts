@@ -14,6 +14,7 @@ export interface CheckLayout {
     label?: { clipped: boolean; overlap?: boolean };
     through: readonly number[];
     fallback?: boolean;
+    points?: readonly (readonly [number, number])[];
   }[];
   rows: readonly { clipped: boolean }[];
   columns: readonly { clipped: boolean }[];
@@ -302,6 +303,91 @@ const LAYOUT_RULES: readonly Rule<CanvasInput>[] = [
         if (tick()) return;
         if (e.fallback === true) emit(`edges[${i}]`);
       });
+    },
+  },
+  {
+    code: 'canvas-route-overlap',
+    severity: 'warn',
+    hint: 'Two arrows run along the same line; give one of them another exit or entry side, or move a box.',
+    run(input, emit, tick) {
+      const edges = input.layout?.edges;
+      if (edges === undefined) return;
+      // C15: no two segments of different edges collinear over more than 1 px (stubs at one port of a diamond, circle or
+      // bullseye are shared on purpose, D1)
+      const shapeOf = new Map<string, string | undefined>();
+      for (const b of input.spec.boxes) if (!shapeOf.has(b.id)) shapeOf.set(b.id, b.shape);
+      const onePort = (id: string): boolean => {
+        const shape = shapeOf.get(id) ?? 'rounded';
+        return shape === 'diamond' || shape === 'circle' || shape === 'bullseye';
+      };
+      const shared = new Set<string>();
+      (input.spec.edges ?? []).forEach((e, i) => {
+        const pts = edges[i]?.points;
+        const a = pts?.[0];
+        const z = pts?.[pts.length - 1];
+        if (a !== undefined && onePort(e.from)) shared.add(`${a[0]},${a[1]}`);
+        if (z !== undefined && onePort(e.to)) shared.add(`${z[0]},${z[1]}`);
+      });
+      interface S {
+        k: number;
+        stub: boolean;
+        axis: 0 | 1;
+        at: number;
+        lo: number;
+        hi: number;
+        a: string;
+        b: string;
+      }
+      const segs: S[] = [];
+      edges.forEach((e, k) => {
+        const pts = e.points;
+        if (pts === undefined) return;
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const p = pts[i]!;
+          const q = pts[i + 1]!;
+          const h = p[1] === q[1] && p[0] !== q[0];
+          const v = p[0] === q[0] && p[1] !== q[1];
+          if (!h && !v) continue;
+          const ax = h ? 0 : 1;
+          const s: S = {
+            k,
+            stub: i === 0 || i === pts.length - 2,
+            axis: ax,
+            at: h ? p[1] : p[0],
+            lo: Math.min(p[ax], q[ax]),
+            hi: Math.max(p[ax], q[ax]),
+            a: `${p[0]},${p[1]}`,
+            b: `${q[0]},${q[1]}`,
+          };
+          segs.push(s);
+        }
+      });
+      // C20: segments less than 8 px apart that do not overlap and leave less than 24 px between their ends read as one
+      // line too (end to end), so each segment is compared with those on lines less than 8 px away
+      segs.sort((x, y) => x.axis - y.axis || x.at - y.at || x.k - y.k || x.lo - y.lo);
+      const done = new Set<number>();
+      for (let i = 0; i < segs.length; i++)
+        for (let j = i + 1; j < segs.length; j++) {
+          const a = segs[i]!;
+          const b = segs[j]!;
+          if (b.axis !== a.axis || b.at - a.at >= 8) break;
+          if (tick()) return;
+          const ov = Math.min(a.hi, b.hi) - Math.max(a.lo, b.lo);
+          const same = a.at === b.at && ov > 1;
+          const endToEnd = ov <= 1 && ov > -24;
+          if (a.k === b.k || (!same && !endToEnd)) continue;
+          if (
+            a.stub &&
+            b.stub &&
+            ((shared.has(a.a) && (b.a === a.a || b.b === a.a)) ||
+              (shared.has(a.b) && (b.a === a.b || b.b === a.b)))
+          )
+            continue;
+          const hi = Math.max(a.k, b.k);
+          if (done.has(hi)) continue;
+          done.add(hi);
+          emit(`edges[${hi}]`, [`edges[${Math.min(a.k, b.k)}]`]);
+        }
     },
   },
   {

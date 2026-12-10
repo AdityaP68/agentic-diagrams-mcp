@@ -16,6 +16,14 @@ import {
   routingProblems,
   seamChecks,
 } from '../helpers/canvas.ts';
+import {
+  unreportedEndToEnd,
+  innerKeepOutProblems,
+  noOverlapProblems,
+  outerKeepOutProblems,
+  rectsMeet,
+  unattachedEdges,
+} from '../helpers/routing-and-labels.ts';
 
 const labels = [undefined, undefined, 'ok', 'yes', 'no', 'refund refused', 'WWWW WWWW WWWW WWWW'];
 const shapes = ['rounded', 'box', 'note', 'pill'];
@@ -76,10 +84,16 @@ describe('routing rules on generated canvases', () => {
         const { spec, layout } = await layoutOfSpec(raw);
         expect(layoutProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
         expect(routingProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
+        // routing-and-labels C16: A1, A2 and the own-track rule on every generated spec
+        expect(innerKeepOutProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
+        expect(outerKeepOutProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
+        expect(noOverlapProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
+        // C20: two edges end to end on one line within 24 px are separated, or reported when no port can move
+        expect(await unreportedEndToEnd(spec, layout), JSON.stringify(raw)).toEqual([]);
         const again = await layoutOfSpec(reordered(clone(raw)));
         expect(JSON.stringify(again.layout), JSON.stringify(raw)).toBe(JSON.stringify(layout));
       }),
-      { numRuns: 60 },
+      { numRuns: 60, seed: 20261212 },
     );
   }, 120_000);
 
@@ -92,13 +106,28 @@ describe('routing rules on generated canvases', () => {
           .filter((f: any) => f.code === 'canvas-label-overlap')
           .map((f: any) => f.path)
           .sort();
-        const want = labelViolations(spec, layout)
+        // routing-and-labels spec A4 and C7: a label that is not attached (section 1) also raises the finding
+        // (a label on a row or column header, the title or the legend is also not attached: furniture is a solid)
+        const solids: any[] = Object.values(layout.furniture ?? {}).flat();
+        const onFurniture = (spec.edges ?? [])
+          .map((_e: any, k: number) => k)
+          .filter((k: number) => {
+            const l = layout.edges[k]?.label;
+            return l !== undefined && solids.some((r) => rectsMeet(l, r));
+          });
+        const want = [
+          ...new Set([
+            ...labelViolations(spec, layout),
+            ...unattachedEdges(spec, layout),
+            ...onFurniture,
+          ]),
+        ]
           .map((k) => `edges[${k}].label`)
           .sort();
         expect(found, JSON.stringify(raw)).toEqual(want);
         expect(labelDistanceProblems(spec, layout), JSON.stringify(raw)).toEqual([]);
       }),
-      { numRuns: 60 },
+      { numRuns: 60, seed: 20261213 },
     );
   }, 120_000);
 });

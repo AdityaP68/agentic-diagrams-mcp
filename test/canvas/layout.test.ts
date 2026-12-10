@@ -94,6 +94,7 @@ describe('the shape of the layout', () => {
     const { layout } = await layoutOf(s);
     expect(Object.keys(layout).sort()).toEqual(
       [
+        'bands', // routing-and-labels spec, seam addition: one rect per painted row band
         'boxes',
         'columns',
         'crossings',

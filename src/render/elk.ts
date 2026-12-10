@@ -3,6 +3,7 @@ import ELKModule from 'elkjs/lib/elk.bundled.js';
 import { isLarge, type Model, type Rankdir } from './model.ts';
 import { components, mayPack, shelfPack, tooElongated } from './pack.ts';
 import type { Laid } from './paint/laid.ts';
+import { placeLabels } from './canvas/labels.ts';
 import { drawSvg } from './paint/paint.ts';
 import { FONT_SIZE } from './theme.ts';
 
@@ -42,6 +43,17 @@ const DIRECTION: Record<Rankdir, string> = { TB: 'DOWN', LR: 'RIGHT', BT: 'UP', 
 /** ELK applies a compound node's minimum size in layout space, i.e. transposed for vertical directions. */
 function minSize(w: number, h: number, rankdir: Rankdir): string {
   return rankdir === 'TB' || rankdir === 'BT' ? `(${h},${w})` : `(${w},${h})`;
+}
+
+/** C17: draw mode, and at least one edge with a label or a crow's-foot end. */
+function thorough(m: Model): boolean {
+  if (m.draw === undefined) return false;
+  return m.edges.some(
+    (e) =>
+      e.label !== undefined ||
+      (e.head ?? '').startsWith('crow-') ||
+      (e.tail ?? '').startsWith('crow-'),
+  );
 }
 
 /** The ELK input graph (also saved next to the render as the engine source). */
@@ -91,7 +103,9 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
       // across levels and turns forward edges into feedback edges (an acyclic grouped graph drew right to left).
       ...(m.groups.length === 0 ? { 'elk.layered.cycleBreaking.strategy': 'MODEL_ORDER' } : {}),
       'elk.edgeRouting': isLarge(m) ? 'POLYLINE' : 'ORTHOGONAL',
-      'elk.layered.thoroughness': isLarge(m) ? '1' : '7',
+      // draw mode with labelled or crow-ended edges: more crossing-minimisation restarts (R6: LEDGER 6 crossings at 7, 1 at
+      // 30; no other sheet changes). C17: every other graph keeps 7 (1 when large), so unlabelled analyzer pictures keep bytes.
+      'elk.layered.thoroughness': isLarge(m) ? '1' : thorough(m) ? '30' : '7',
     },
     children: kids.get(undefined) ?? [],
     edges: m.edges.map((e) => ({
@@ -116,16 +130,80 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
 export async function layoutElk(
   m: Model,
   rankdir: Rankdir,
-): Promise<{ svg: string; source: string }> {
+): Promise<{ svg: string; source: string; unattachedLabels: number }> {
+  const r = await layoutElkLaid(m, rankdir);
+  return { svg: drawSvg(m, r.laid), source: r.source, unattachedLabels: r.unattachedLabels };
+}
+
+/** The layout alone: the engine-neutral tree the painter reads (also the seam of `geometry.ts`). */
+export async function layoutElkLaid(
+  m: Model,
+  rankdir: Rankdir,
+): Promise<{ laid: Laid; source: string; unattachedLabels: number }> {
   const input = buildElkGraph(m, rankdir);
   const source = JSON.stringify(input, null, 2) + '\n';
   const elk = new ELK();
   const laid = (await elk.layout(JSON.parse(source))) as ElkNode;
+  const done = (l: Laid): { laid: Laid; unattachedLabels: number } =>
+    m.draw !== undefined ? reattachLabels(m, l) : { laid: l, unattachedLabels: 0 };
   if (!mayPack(m, 'elk') || !tooElongated(laid.width ?? 0, laid.height ?? 0))
-    return { svg: drawSvg(m, toLaid(laid)), source };
+    return { ...done(toLaid(laid)), source };
   const parts = components(m);
-  if (parts.length < 2) return { svg: drawSvg(m, toLaid(laid)), source };
-  return packElk(m, input, parts, elk);
+  if (parts.length < 2) return { ...done(toLaid(laid)), source };
+  const packed = await packElk(input, parts, elk);
+  return { ...done(packed.laid), source: packed.source };
+}
+
+/**
+ * R5, draw mode only: an edge label that is not attached to its own route (12 px of it, 3 px clear of every other route,
+ * nearer its own route than any other, 4 px clear of every node, off every other label) moves to the first free place along
+ * its route; a label that already is attached keeps ELK's place, so those bytes do not change.
+ */
+/** The most candidate places the pass may try in all (steps, not time: the same picture on every run). */
+const REATTACH_BUDGET = 30_000;
+
+function reattachLabels(m: Model, laid: Laid): { laid: Laid; unattachedLabels: number } {
+  const labelled = laid.edges.filter((e) => e.label !== undefined).length;
+  if (labelled === 0) return { laid, unattachedLabels: 0 };
+  const byIndex = new Map(laid.edges.map((e, i) => [e.index, i] as const));
+  const edges = m.edges.map((_, k) => laid.edges[byIndex.get(k) ?? -1]);
+  const labelOf = (k: number) => edges[k]?.label;
+  const placed = placeLabels({
+    width: laid.width,
+    height: laid.height,
+    margin: 0,
+    boxes: [],
+    solids: laid.nodes,
+    edges: edges.map((e) => ({
+      points: (e?.pts ?? []).map((p): [number, number] => [p.x, p.y]),
+      head: false,
+      tail: false,
+    })),
+    sizes: edges.map((e, k) => {
+      const l = labelOf(k);
+      return e && l ? { w: l.width, h: l.height } : undefined;
+    }),
+    keep: edges.map((e, k) => {
+      const l = labelOf(k);
+      return e && l ? { x: l.x, y: l.y, w: l.width, h: l.height } : undefined;
+    }),
+    rowLines: [],
+    colLines: [],
+    laneRows: [],
+    laneCols: [],
+    clamp: true,
+    budget: REATTACH_BUDGET,
+  });
+  return {
+    laid: {
+      ...laid,
+      edges: laid.edges.map((e) => {
+        const p = placed[e.index];
+        return e.label && p ? { ...e, label: { ...e.label, x: p.x, y: p.y } } : e;
+      }),
+    },
+    unattachedLabels: placed.filter((p) => p?.overlap === true).length,
+  };
 }
 
 /**
@@ -133,11 +211,10 @@ export async function layoutElk(
  * so the SVG writer draws the combined root as usual. The source is the list of component graphs.
  */
 async function packElk(
-  m: Model,
   input: ElkNode,
   parts: string[][],
   elk: ElkEngine,
-): Promise<{ svg: string; source: string }> {
+): Promise<{ laid: Laid; source: string }> {
   const partOf = new Map<string, number>();
   parts.forEach((units, pi) => units.forEach((u) => partOf.set(u, pi)));
   // the unit (top-level child) of every node, to send each edge to its component
@@ -207,7 +284,7 @@ async function packElk(
   });
   // drawSvg writes edges in model order, as in the single layout
   root.edges!.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
-  return { svg: drawSvg(m, toLaid(root)), source };
+  return { laid: toLaid(root), source };
 }
 
 /** The engine-neutral tree of a laid-out ELK graph: absolute boxes, routes and label boxes (same arithmetic as before). */

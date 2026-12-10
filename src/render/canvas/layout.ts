@@ -6,6 +6,7 @@ import type { CanvasSpec } from '../../diagrams/canvas.ts';
 import { DiagramError } from '../../errors.ts';
 import { measureText } from '../font.ts';
 import { placeLabels } from './labels.ts';
+import { separateStubs } from './stubs.ts';
 import {
   Lattice,
   Occupancy,
@@ -29,6 +30,8 @@ import {
   gutterWidth,
   keepsMidpoints,
   routePoints,
+  slot,
+  type LaneStyle,
   type Plan,
 } from './tracks.ts';
 
@@ -154,6 +157,8 @@ export interface CanvasLayout {
     rowHeaders: { x: number; y: number; w: number; h: number }[];
   };
   rows: { id: string; y: number; h: number; clipped: boolean }[];
+  /** The row bands exactly as painted (a row with a label or a colour), in row order; empty when no band is drawn. */
+  bands: { row: number; x: number; y: number; w: number; h: number }[];
   columns: { id: string; x: number; w: number; clipped: boolean }[];
   boxes: {
     id: string;
@@ -221,6 +226,8 @@ export interface LayoutOptions {
    * instead (so 0 forces the fallback for every edge that needs a search). Everything else keeps its place.
    */
   maxVisits?: number;
+  /** The most rounds that widen gutters for labels without a place (default 2; 0 gives the first layout). */
+  maxRepairRounds?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -302,6 +309,9 @@ function fitBox(shape: string, label: string, body: string | undefined, boxW: nu
 
 // ---------------------------------------------------------------------------------------------------------
 
+/** A4: the repair tries are extras: a layout that is complete stands when the time slice ends inside them. */
+const isTimeout = (e: unknown): boolean => e instanceof DiagramError && e.code === 'TIMEOUT';
+
 const clampN = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
 // Order keys for the search: a port is nudged by a hair towards the other end, so the cost sees the order the final ports have.
@@ -310,14 +320,18 @@ const MAX_LABEL_GUTTER = 400;
 const LEGEND_SAMPLE = 36;
 /** The arrowhead area at a route end (D4): a label between two boxes also clears one at each end. */
 const HEAD_ZONE = 10;
+/** A4: the repair tries (labels first, wider gutters) are for a few unplaced labels; a crowded picture is left as placed. */
+const MAX_REPAIR = 16;
 const NUDGE = 1e-3;
 const NUDGE_INDEX = 1e-6;
 
 export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   const deadline = opts.deadline;
   const now = opts.now ?? Date.now;
+  // set when the time slice ends inside the repair tries: what is left (the final assembly) is short and runs to the end
+  let relaxed = false;
   const check = (): void => {
-    if (deadline !== undefined && now() > deadline)
+    if (!relaxed && deadline !== undefined && now() > deadline)
       throw new DiagramError('TIMEOUT', 'canvas layout exceeded its time slice');
   };
   // D24: every stage looks at the clock once in 1,024 steps (the time only stops the layout, it never changes it)
@@ -365,6 +379,31 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   );
   let headerW = 0;
   for (const l of rowLabels) if (l !== undefined) headerW = Math.max(headerW, l.width + 2 * PAD_X);
+
+  // R9: the rows that are drawn as bands, and where the tracks of each gutter line sit so that no flow runs along a band edge,
+  // a lane line or (with every row banded) the outer lane border
+  const banded = spec.rows.map((r, i) => rowLabels[i] !== undefined || r.color !== undefined);
+  const allBanded = R > 0 && banded.every(Boolean);
+  const anyColLabel = colLabels.some((c) => c !== undefined);
+  const rowStyle: LaneStyle[] = [];
+  for (let i = 0; i <= R; i++) {
+    const above = i > 0 && banded[i - 1] === true;
+    const below = i < R && banded[i] === true;
+    rowStyle.push(
+      !above && !below
+        ? 'center'
+        : allBanded && i === 0
+          ? 'start'
+          : allBanded && i === R
+            ? 'end'
+            : 'avoid',
+    );
+  }
+  const colStyle: LaneStyle[] = [];
+  for (let i = 0; i <= C; i++)
+    colStyle.push(
+      allBanded && i === C ? 'end' : anyColLabel && i > 0 && i < C ? 'avoid' : 'center',
+    );
 
   // box texts and row heights (the width of a spanning box is measured with the minimum gutters)
   const unionW = (k: { c0: number; c1: number }): number => {
@@ -512,7 +551,11 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   const g1r = new Array<number>(R + 1).fill(GUTTER);
   const P1 = place(g1c, g1r);
   const rects1 = P1.rects;
-  const lattice = new Lattice({ xs: P1.xs, ys: P1.ys, boxes: rects1 });
+  const lattice = new Lattice({
+    xs: P1.xs,
+    ys: P1.ys,
+    boxes: rects1,
+  });
   const occ = new Occupancy(P1.xs, P1.ys);
   const plans: (Plan | undefined)[] = edges.map(() => undefined);
   /** The edge is drawn straight: no route was found, or the seam forced it. */
@@ -606,13 +649,17 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
     const e = edges[k]!;
     const ai = boxIndex.get(e.from)!;
     const bi = boxIndex.get(e.to)!;
+    const ports = {
+      from: (s: number) => nudged(ai, s, bi, k),
+      to: (s: number) => nudged(bi, s, ai, k),
+    };
     const res = lattice.route(
       rects1[ai]!,
       rects1[bi]!,
       e.exit,
       e.enter,
       occ,
-      { from: (s) => nudged(ai, s, bi, k), to: (s) => nudged(bi, s, ai, k) },
+      ports,
       visitsLeft,
       tick,
     );
@@ -651,10 +698,17 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
       if (p === undefined || rel === undefined) return undefined;
       const a = rects[p.from]!;
       const b = rects[p.to]!;
-      return [
-        [a.x + rel[0][0], a.y + rel[0][1]],
-        [b.x + rel[1][0], b.y + rel[1][1]],
-      ];
+      // a box that spans rows or columns grows when an inner gutter widens: a port on its far border follows that border
+      const a1 = rects1[p.from]!;
+      const b1 = rects1[p.to]!;
+      // (a diamond, circle or bullseye keeps its port on the tip: the middle of the grown side)
+      const follow = (r: RouteBox, r1: RouteBox, q: Pt): Pt => {
+        const fixed = keepsMidpoints(r.shape);
+        const axis = (v: number, size1: number, size: number): number =>
+          v === size1 ? size : fixed && v === slot(size1, 1, 1) ? slot(size, 1, 1) : v;
+        return [r.x + axis(q[0], r1.w, r.w), r.y + axis(q[1], r1.h, r.h)];
+      };
+      return [follow(a, a1, rel[0]), follow(b, b1, rel[1])];
     });
   check();
   // a straight arrow whose two ports do not line up makes one jog in the gutter between its boxes (D17): from here on it is a
@@ -684,7 +738,6 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   // boxes, and in one half of the gutter when a lane line runs down the middle of it (D4, D5)
   const needC = new Array<number>(C + 1).fill(0);
   const needR = new Array<number>(R + 1).fill(0);
-  const anyColLabel = colLabels.some((c) => c !== undefined);
   plans.forEach((p, k) => {
     // D15: a label on an arrow straight across between neighbours (with or without its jog)
     const blk = edgeLabels[k];
@@ -708,132 +761,236 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
       needR[g] = Math.max(needR[g]!, (lane ? 2 * h : h) + 2 * HEAD_ZONE + 2 - 2 * INSET);
     }
   });
-  const widen = (n: number, need: number): number =>
-    Math.ceil(Math.max(gutterWidth(n), Math.min(MAX_LABEL_GUTTER, need)) / 2) * 2;
-  const g2c = tracks.colCount.map((n, i) => widen(n, needC[i]!));
-  const g2r = tracks.rowCount.map((n, i) => widen(n, needR[i]!));
-  const same = g2c.every((v, i) => v === g1c[i]) && g2r.every((v, i) => v === g1r[i]);
-  const P: Placed = same ? P1 : place(g2c, g2r);
-  const { rects, xs, ys, colX, rowY, pageW, pageH } = P;
-  const portPts = absPorts(rects);
-
-  // ---- routes, second pass: the points
-  const straightPts = (ai: number, bi: number): Pt[] => {
-    const a = rects[ai]!;
-    const b = rects[bi]!;
-    const acx = a.x + Math.floor(a.w / 2);
-    const bcx = b.x + Math.floor(b.w / 2);
-    const acy = a.y + Math.floor(a.h / 2);
-    const bcy = b.y + Math.floor(b.h / 2);
-    return [shapeExit(a.shape, a, bcx, bcy), shapeExit(b.shape, b, acx, acy)];
-  };
-  const routes: Pt[][] = edges.map((e, k) => {
-    check();
-    const ai = boxIndex.get(e.from)!;
-    const bi = boxIndex.get(e.to)!;
-    const p = plans[k];
-    const pp = portPts[k];
-    if (p === undefined || pp === undefined) return straightPts(ai, bi);
-    if (p.kind === 'direct') return [pp[0], pp[1]];
-    const pts = routePoints(
-      p.topo!,
-      tracks.of[k]!,
-      pp[0],
-      pp[1],
-      xs,
-      ys,
-      tracks.rowCount,
-      tracks.colCount,
+  const widen = (n: number, need: number, style: LaneStyle): number =>
+    Math.ceil(Math.max(gutterWidth(n, style), Math.min(MAX_LABEL_GUTTER, need)) / 2) * 2;
+  const edgeFrom = edges.map((e) => boxIndex.get(e.from)!);
+  const edgeTo = edges.map((e) => boxIndex.get(e.to)!);
+  /** Everything that depends on the gutter widths: positions, the points of the routes, the label places. */
+  const stage = (extraC: readonly number[], extraR: readonly number[]) => {
+    const g2c = tracks.colCount.map((n, i) =>
+      widen(n, Math.max(needC[i]!, extraC[i]!), colStyle[i]!),
     );
-    if (forced[k] && pts.length > 2) {
-      fallback[k] = true;
-      return straightPts(ai, bi);
-    }
-    return pts;
-  });
+    const g2r = tracks.rowCount.map((n, i) =>
+      widen(n, Math.max(needR[i]!, extraR[i]!), rowStyle[i]!),
+    );
+    const same = g2c.every((v, i) => v === g1c[i]) && g2r.every((v, i) => v === g1r[i]);
+    const P: Placed = same ? P1 : place(g2c, g2r);
+    const { rects, xs, ys, colX, rowY, pageW, pageH } = P;
+    const portPts = absPorts(rects);
 
-  // the boxes whose interior a segment meets (the edge's own two boxes excepted)
-  check();
-  const through = routes.map((pts, k) => {
-    const e = edges[k]!;
-    const own1 = boxIndex.get(e.from)!;
-    const own2 = boxIndex.get(e.to)!;
-    const hit: number[] = [];
-    rects.forEach((r, bi) => {
-      tick();
-      if (bi === own1 || bi === own2) return;
-      for (let i = 0; i + 1 < pts.length; i++)
-        if (meetsInterior(pts[i]!, pts[i + 1]!, r)) {
-          hit.push(bi);
-          return;
-        }
+    // ---- routes, second pass: the points
+    const straightPts = (ai: number, bi: number): Pt[] => {
+      const a = rects[ai]!;
+      const b = rects[bi]!;
+      const acx = a.x + Math.floor(a.w / 2);
+      const bcx = b.x + Math.floor(b.w / 2);
+      const acy = a.y + Math.floor(a.h / 2);
+      const bcy = b.y + Math.floor(b.h / 2);
+      return [shapeExit(a.shape, a, bcx, bcy), shapeExit(b.shape, b, acx, acy)];
+    };
+    const routes: Pt[][] = edges.map((e, k) => {
+      check();
+      const ai = boxIndex.get(e.from)!;
+      const bi = boxIndex.get(e.to)!;
+      const p = plans[k];
+      const pp = portPts[k];
+      if (p === undefined || pp === undefined) return straightPts(ai, bi);
+      if (p.kind === 'direct') return [pp[0], pp[1]];
+      const pts = routePoints(
+        p.topo!,
+        tracks.of[k]!,
+        pp[0],
+        pp[1],
+        xs,
+        ys,
+        tracks.rowCount,
+        tracks.colCount,
+        rowStyle,
+        colStyle,
+      );
+      if (forced[k] && pts.length > 2) {
+        fallback[k] = true;
+        return straightPts(ai, bi);
+      }
+      return pts;
     });
-    return hit;
-  });
 
-  // ---- edge labels
-  const rowLines: number[] = [];
-  for (let i = 0; i + 1 < R; i++)
-    if (rowLabels[i] !== undefined || rowLabels[i + 1] !== undefined) rowLines.push(ys[i + 1]!);
-  const colLines: { x: number; y1: number; y2: number }[] = [];
-  if (colLabels.some((c) => c !== undefined))
-    for (let i = 1; i < xs.length - 1; i++)
-      colLines.push({ x: xs[i]!, y1: ys[0]!, y2: ys[ys.length - 1]! });
-  // D5 proper: between two consecutive labelled rows (columns)
-  const laneRows: number[] = [];
-  for (let i = 0; i + 1 < R; i++)
-    if (rowLabels[i] !== undefined && rowLabels[i + 1] !== undefined) laneRows.push(ys[i + 1]!);
-  const laneCols: number[] = [];
-  for (let i = 1; i < C; i++)
-    if (colLabels[i - 1] !== undefined && colLabels[i] !== undefined) laneCols.push(xs[i]!);
-  check();
-  // D31: what the page says around the grid is in the way of labels like a box is
-  const textRect = (x: number, y: number, block: Block, extra = 0) => ({
-    x,
-    y,
-    w: Math.ceil(block.width) + extra,
-    h: block.lines.length * block.lh,
-  });
-  const furniture: CanvasLayout['furniture'] = {
-    title: textRect(MARGIN, P.titleY, P.title),
-    ...(P.takeaway === undefined ? {} : { takeaway: textRect(MARGIN, P.takeawayY, P.takeaway) }),
-    legend: P.legend.map((e) => {
-      const r = textRect(e.x, e.y, e.block, LEGEND_SAMPLE);
-      return { ...r, h: Math.max(20, r.h) };
-    }),
-    columnHeaders: colLabels.flatMap((blk, i) =>
-      blk === undefined ? [] : [{ x: colX[i]!, y: P.colHeaderTop, w: colW[i]!, h: colHeaderH - 4 }],
-    ),
-    rowHeaders: rowLabels.flatMap((blk, i) =>
-      blk === undefined ? [] : [{ x: MARGIN, y: ys[i]!, w: headerW, h: ys[i + 1]! - ys[i]! }],
-    ),
+    // C15: two stubs on one line across a gutter (ports at one height on neighbouring boxes) cannot both be on their own track
+    separateStubs({
+      routes,
+      from: edgeFrom,
+      to: edgeTo,
+      movable: routes.map((r, k) => plans[k]?.kind === 'lattice' && !fallback[k] && r.length >= 3),
+      rects,
+      tick,
+    });
+
+    // the boxes whose interior a segment meets (the edge's own two boxes excepted)
+    check();
+    const through = routes.map((pts, k) => {
+      const e = edges[k]!;
+      const own1 = boxIndex.get(e.from)!;
+      const own2 = boxIndex.get(e.to)!;
+      const hit: number[] = [];
+      rects.forEach((r, bi) => {
+        tick();
+        if (bi === own1 || bi === own2) return;
+        for (let i = 0; i + 1 < pts.length; i++)
+          if (meetsInterior(pts[i]!, pts[i + 1]!, r)) {
+            hit.push(bi);
+            return;
+          }
+      });
+      return hit;
+    });
+
+    // ---- edge labels
+    const rowLines: number[] = [];
+    for (let i = 0; i + 1 < R; i++)
+      if (rowLabels[i] !== undefined || rowLabels[i + 1] !== undefined) rowLines.push(ys[i + 1]!);
+    const colLines: { x: number; y1: number; y2: number }[] = [];
+    if (colLabels.some((c) => c !== undefined))
+      for (let i = 1; i < xs.length - 1; i++)
+        colLines.push({ x: xs[i]!, y1: ys[0]!, y2: ys[ys.length - 1]! });
+    // D5 proper: between two consecutive labelled rows (columns)
+    const laneRows: number[] = [];
+    for (let i = 0; i + 1 < R; i++)
+      if (rowLabels[i] !== undefined && rowLabels[i + 1] !== undefined) laneRows.push(ys[i + 1]!);
+    const laneCols: number[] = [];
+    for (let i = 1; i < C; i++)
+      if (colLabels[i - 1] !== undefined && colLabels[i] !== undefined) laneCols.push(xs[i]!);
+    check();
+    // D31: what the page says around the grid is in the way of labels like a box is
+    const textRect = (x: number, y: number, block: Block, extra = 0) => ({
+      x,
+      y,
+      w: Math.ceil(block.width) + extra,
+      h: block.lines.length * block.lh,
+    });
+    const furniture: CanvasLayout['furniture'] = {
+      title: textRect(MARGIN, P.titleY, P.title),
+      ...(P.takeaway === undefined ? {} : { takeaway: textRect(MARGIN, P.takeawayY, P.takeaway) }),
+      legend: P.legend.map((e) => {
+        const r = textRect(e.x, e.y, e.block, LEGEND_SAMPLE);
+        return { ...r, h: Math.max(20, r.h) };
+      }),
+      columnHeaders: colLabels.flatMap((blk, i) =>
+        blk === undefined
+          ? []
+          : [{ x: colX[i]!, y: P.colHeaderTop, w: colW[i]!, h: colHeaderH - 4 }],
+      ),
+      rowHeaders: rowLabels.flatMap((blk, i) =>
+        blk === undefined ? [] : [{ x: MARGIN, y: ys[i]!, w: headerW, h: ys[i + 1]! - ys[i]! }],
+      ),
+    };
+    const placeIn = (order: readonly number[]) =>
+      placeLabels({
+        order,
+        tick,
+        width: pageW,
+        height: pageH,
+        margin: MARGIN,
+        solids: rects,
+        boxes: [
+          furniture.title,
+          ...(furniture.takeaway ? [furniture.takeaway] : []),
+          ...furniture.legend,
+          ...furniture.columnHeaders,
+          ...furniture.rowHeaders,
+        ],
+        edges: edges.map((e, k) => ({
+          points: routes[k]!,
+          head: (e.head ?? 'arrow') !== 'none',
+          tail: (e.tail ?? 'none') !== 'none',
+        })),
+        sizes: edgeLabels.map((blk) =>
+          blk === undefined ? undefined : { w: blk.width + 8, h: blk.lines.length * blk.lh + 4 },
+        ),
+        rowLines,
+        colLines,
+        laneRows,
+        laneCols,
+      });
+    // a label that finds no place goes first in the next try: the others make room for it (at most three more tries)
+    const count = (l: ReturnType<typeof placeIn>): number =>
+      l.reduce((n, x) => n + (x?.overlap === true ? 1 : 0), 0);
+    let order = edges.map((_, k) => k);
+    let labelRects = placeIn(order);
+    for (let t = 0; t < 3 && count(labelRects) > 0 && count(labelRects) <= MAX_REPAIR; t++) {
+      order = [
+        ...order.filter((k) => labelRects[k]?.overlap === true),
+        ...order.filter((k) => labelRects[k]?.overlap !== true),
+      ];
+      let again: ReturnType<typeof placeIn>;
+      try {
+        again = placeIn(order);
+      } catch (e) {
+        if (isTimeout(e)) {
+          relaxed = true;
+          break; // the first placement is a complete one: keep it
+        }
+        throw e;
+      }
+      if (count(again) >= count(labelRects)) break;
+      labelRects = again;
+    }
+    return { P, rects, xs, ys, colX, rowY, pageW, pageH, routes, through, furniture, labelRects };
   };
-  const labelRects = placeLabels({
-    tick,
-    width: pageW,
-    height: pageH,
-    margin: MARGIN,
-    boxes: [
-      ...rects,
-      furniture.title,
-      ...(furniture.takeaway ? [furniture.takeaway] : []),
-      ...furniture.legend,
-      ...furniture.columnHeaders,
-      ...furniture.rowHeaders,
-    ],
-    edges: edges.map((e, k) => ({
-      points: routes[k]!,
-      head: (e.head ?? 'arrow') !== 'none',
-      tail: (e.tail ?? 'none') !== 'none',
-    })),
-    sizes: edgeLabels.map((blk) =>
-      blk === undefined ? undefined : { w: blk.width + 8, h: blk.lines.length * blk.lh + 4 },
-    ),
-    rowLines,
-    colLines,
-    laneRows,
-    laneCols,
-  });
+  // A4: a label that finds no place beside its arrow gets room: the gutters at the two ends of its arrow open up (like D15 for
+  // a label on a straight arrow), at most twice, and the layout with fewer unplaced labels stands
+  const noZero = (n: number): number[] => new Array<number>(n).fill(0);
+  let st = stage(noZero(C + 1), noZero(R + 1));
+  let unplaced = st.labelRects.reduce((n, l) => n + (l?.overlap === true ? 1 : 0), 0);
+  for (
+    let round = 0;
+    // once a stage ran out of time (relaxed), no repair round starts: the layout so far stands
+    !relaxed && round < (opts.maxRepairRounds ?? 2) && unplaced > 0 && unplaced <= MAX_REPAIR;
+    round++
+  ) {
+    const extraC = noZero(C + 1);
+    const extraR = noZero(R + 1);
+    st.labelRects.forEach((l, k) => {
+      const blk = edgeLabels[k];
+      const p = plans[k];
+      if (l?.overlap !== true || blk === undefined || p?.kind !== 'lattice') return;
+      const w = blk.width + 8;
+      const h = blk.lines.length * blk.lh + 4;
+      for (const [bi, side] of [
+        [p.from, p.exit],
+        [p.to, p.enter],
+      ] as const) {
+        const b = rects1[bi]!;
+        if (side === 1 || side === 3) {
+          const g = side === 1 ? b.c1 + 1 : b.c0;
+          const gap = anyColLabel && g >= 1 && g <= C - 1 ? 2 * w : w;
+          extraC[g] = Math.max(extraC[g]!, gap + 2 * HEAD_ZONE + 2 - 2 * INSET);
+        } else {
+          const g = side === 2 ? b.r1 + 1 : b.r0;
+          const lane =
+            g >= 1 && g <= R - 1 && (rowLabels[g - 1] !== undefined || rowLabels[g] !== undefined);
+          extraR[g] = Math.max(extraR[g]!, (lane ? 2 * h : h) + 2 * HEAD_ZONE + 2 - 2 * INSET);
+        }
+      }
+    });
+    let next: ReturnType<typeof stage>;
+    try {
+      next = stage(extraC, extraR);
+    } catch (e) {
+      if (isTimeout(e)) {
+        relaxed = true;
+        break; // the layout so far is complete and valid: keep it
+      }
+      throw e;
+    }
+    const left = next.labelRects.reduce((n, l) => n + (l?.overlap === true ? 1 : 0), 0);
+    if (left >= unplaced) break;
+    st = next;
+    unplaced = left;
+  }
+  // the layout is complete: the assembly below is bounded by the caps only, never by the clock (a TIMEOUT here would
+  // throw away a finished picture)
+  relaxed = true;
+  const { P, rects, xs, ys, colX, rowY, pageW, pageH, routes, through, furniture, labelRects } = st;
 
   const zoneRects = zones.map((z) => {
     const r0 = rowIndex.get(z.rows[0]) ?? 0;
@@ -881,6 +1038,11 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
       w: colW[i]!,
       clipped: colLabels[i]?.clipped === true,
     })),
+    bands: spec.rows.flatMap((_, i) =>
+      banded[i]!
+        ? [{ row: i, x: MARGIN, y: ys[i]!, w: xs[C]! - MARGIN, h: ys[i + 1]! - ys[i]! }]
+        : [],
+    ),
     boxes: spec.boxes.map((b, i) => {
       const r = rects[i]!;
       const f = fits[i]!;

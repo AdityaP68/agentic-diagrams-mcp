@@ -81,7 +81,7 @@ const sign = (v: number): number => (v > 0 ? 1 : v < 0 ? -1 : 0);
 const orient = (a: Pt, b: Pt, c: Pt): number =>
   sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
 /** Two segments meet at a single point interior to both. */
-const properCross = (a: Pt, b: Pt, c: Pt, d: Pt): boolean => {
+export const properCross = (a: Pt, b: Pt, c: Pt, d: Pt): boolean => {
   const o1 = orient(a, b, c);
   const o2 = orient(a, b, d);
   const o3 = orient(c, d, a);
@@ -792,6 +792,8 @@ export function simplify(points: readonly Pt[]): Pt[] {
     while (res.length >= 2) {
       const a = res[res.length - 2]!;
       const b = res[res.length - 1]!;
+      // a route out and straight back (two ports at one point) keeps its turn: it must not collapse to a point
+      if (a[0] === p[0] && a[1] === p[1]) break;
       if ((a[0] === b[0] && b[0] === p[0]) || (a[1] === b[1] && b[1] === p[1])) res.pop();
       else break;
     }

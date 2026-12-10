@@ -949,12 +949,16 @@ export const HINTS_30B: Record<string, string> = {
   'canvas-route-fallback': 'No route around the boxes was found; this arrow is drawn straight.',
   'canvas-port-crowded':
     'Too many arrows meet one side of this box; spread them over other sides or boxes.',
+  // routing-and-labels C15/C20: two arrows on one line, overlapping or end to end
+  'canvas-route-overlap':
+    'Two arrows run along the same line; give one of them another exit or entry side, or move a box.',
 };
 export const SEVERITY_30B: Record<string, 'error' | 'warn' | 'info'> = {
   ...SEVERITY,
   'canvas-label-overlap': 'warn',
   'canvas-route-fallback': 'info',
   'canvas-port-crowded': 'info',
+  'canvas-route-overlap': 'warn',
 };
 
 /** wellFormedChecks with the two routing codes known. */
@@ -1657,33 +1661,34 @@ export const dispute = (): any => ({
 export const transferStates = (): any => ({
   title: '10. Transfer state machine',
   takeaway: 'Labels read: trigger [guard] / action.',
-  rows: [
-    { id: 'top', label: 'Ends before money moves' },
-    { id: 'main', label: 'Main path' },
-    { id: 'low', label: 'Reversal, return, unknown' },
+  // placed tall, one column per outcome group, so the picture stays within 2,000 px and 3:1 (routing-and-labels R1)
+  rows: Array.from({ length: 10 }, (_, i) => ({ id: `s${i + 1}` })),
+  columns: [
+    { id: 'k1', label: 'Ends before money moves' },
+    { id: 'k2', label: 'Main path' },
+    { id: 'k3', label: 'Reversal, return, unknown' },
   ],
-  columns: Array.from({ length: 10 }, (_, i) => ({ id: `k${i + 1}` })),
   boxes: [
-    bx('created', 'main', 'k1', 'CREATED', { color: 'blue', body: 'asks for quote' }),
-    bx('auth', 'main', 'k2', 'AWAITING_AUTH', { color: 'blue', body: 'timer: 10 min' }),
-    bx('screen', 'main', 'k3', 'SCREENING', { color: 'blue', body: 'sanctions + fraud' }),
-    bx('reserve', 'main', 'k4', 'RESERVING', { color: 'yellow', body: 'ledger hold' }),
-    bx('convert', 'main', 'k5', 'CONVERTING', { color: 'yellow', body: 'FX trade' }),
-    bx('debit', 'main', 'k6', 'DEBITING', { color: 'orange', body: 'capture hold' }),
-    bx('submit', 'main', 'k7', 'SUBMITTED', { color: 'orange', body: 'sent to rail' }),
-    bx('transit', 'main', 'k8', 'IN_TRANSIT', { color: 'orange', body: '2 business days' }),
-    bx('done', 'main', 'k9', 'COMPLETED', { color: 'green', body: 'final' }),
-    bx('rejected', 'top', 'k1', 'REJECTED', { color: 'red' }),
-    bx('cancelled', 'top', 'k2', 'CANCELLED', { color: 'red' }),
-    bx('review', 'top', 'k3', 'IN_REVIEW', { color: 'teal', body: 'case open, 24 h' }),
-    bx('expired', 'top', 'k4', 'EXPIRED', { color: 'red' }),
-    bx('failed', 'low', 'k4', 'FAILED', { color: 'red', body: 'money back' }),
-    bx('reversing', 'low', 'k5', 'REVERSING', { color: 'purple', body: 'undo in reverse order' }),
-    bx('stuck', 'low', 'k6', 'STUCK', { color: 'teal', body: 'page on-call' }),
-    bx('unknown', 'low', 'k7', 'UNKNOWN', { color: 'grey', body: 'inquire, no resend' }),
-    bx('recall', 'low', 'k8', 'RECALL_REQUESTED', { color: 'grey' }),
-    bx('returning', 'low', 'k9', 'RETURNING', { color: 'purple' }),
-    bx('returned', 'low', 'k10', 'RETURNED', { color: 'red', body: 'refunded' }),
+    bx('created', 's1', 'k2', 'CREATED', { color: 'blue', body: 'asks for quote' }),
+    bx('auth', 's2', 'k2', 'AWAITING_AUTH', { color: 'blue', body: 'timer: 10 min' }),
+    bx('screen', 's3', 'k2', 'SCREENING', { color: 'blue', body: 'sanctions + fraud' }),
+    bx('reserve', 's4', 'k2', 'RESERVING', { color: 'yellow', body: 'ledger hold' }),
+    bx('convert', 's5', 'k2', 'CONVERTING', { color: 'yellow', body: 'FX trade' }),
+    bx('debit', 's6', 'k2', 'DEBITING', { color: 'orange', body: 'capture hold' }),
+    bx('submit', 's7', 'k2', 'SUBMITTED', { color: 'orange', body: 'sent to rail' }),
+    bx('transit', 's8', 'k2', 'IN_TRANSIT', { color: 'orange', body: '2 business days' }),
+    bx('done', 's9', 'k2', 'COMPLETED', { color: 'green', body: 'final' }),
+    bx('rejected', 's1', 'k1', 'REJECTED', { color: 'red' }),
+    bx('cancelled', 's2', 'k1', 'CANCELLED', { color: 'red' }),
+    bx('review', 's4', 'k1', 'IN_REVIEW', { color: 'teal', body: 'case open, 24 h' }),
+    bx('expired', 's3', 'k1', 'EXPIRED', { color: 'red' }),
+    bx('failed', 's3', 'k3', 'FAILED', { color: 'red', body: 'money back' }),
+    bx('reversing', 's5', 'k3', 'REVERSING', { color: 'purple', body: 'undo in reverse order' }),
+    bx('stuck', 's4', 'k3', 'STUCK', { color: 'teal', body: 'page on-call' }),
+    bx('unknown', 's6', 'k3', 'UNKNOWN', { color: 'grey', body: 'inquire, no resend' }),
+    bx('recall', 's8', 'k3', 'RECALL_REQUESTED', { color: 'grey' }),
+    bx('returning', 's9', 'k3', 'RETURNING', { color: 'purple' }),
+    bx('returned', 's10', 'k3', 'RETURNED', { color: 'red', body: 'refunded' }),
   ],
   edges: [
     ed('t1', 'created', 'auth', 'quote received', { style: 'thick' }),

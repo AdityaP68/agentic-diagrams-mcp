@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "customers",
+      "label": "customers",
+      "kind": "table",
+      "group": "people",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "legal_name",
+                "type": "text"
+              },
+              {
+                "name": "country",
+                "type": "char(2)"
+              },
+              {
+                "name": "status",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "accounts",
+      "label": "accounts",
+      "kind": "table",
+      "group": "people",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "customer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "currency",
+                "type": "char(3)"
+              },
+              {
+                "name": "opened_at",
+                "type": "timestamp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beneficiaries",
+      "label": "beneficiaries",
+      "kind": "table",
+      "group": "people",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "customer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "iban",
+                "type": "text"
+              },
+              {
+                "name": "name",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "journals",
+      "label": "journals",
+      "kind": "table",
+      "group": "ledger",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "posted_at",
+                "type": "timestamp"
+              },
+              {
+                "name": "kind",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ledger_entries",
+      "label": "ledger_entries",
+      "kind": "table",
+      "group": "ledger",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "bigint",
+                "key": "pk"
+              },
+              {
+                "name": "journal_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "amount",
+                "type": "numeric"
+              },
+              {
+                "name": "side",
+                "type": "char(1)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "balances",
+      "label": "balances",
+      "kind": "table",
+      "group": "ledger",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "key": "pk-fk"
+              },
+              {
+                "name": "available",
+                "type": "numeric"
+              },
+              {
+                "name": "held",
+                "type": "numeric"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "holds",
+      "label": "holds",
+      "kind": "table",
+      "group": "ledger",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "account_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "amount",
+                "type": "numeric"
+              },
+              {
+                "name": "released_at",
+                "type": "timestamp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfers",
+      "label": "transfers",
+      "kind": "table",
+      "group": "payments",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "source_account_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "beneficiary_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "quote_id",
+                "type": "uuid",
+                "key": "uq-fk"
+              },
+              {
+                "name": "state",
+                "type": "text"
+              },
+              {
+                "name": "created_at",
+                "type": "timestamp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer_events",
+      "label": "transfer_events",
+      "kind": "table",
+      "group": "payments",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "bigint",
+                "key": "pk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "from_state",
+                "type": "text"
+              },
+              {
+                "name": "to_state",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "quotes",
+      "label": "quotes",
+      "kind": "table",
+      "group": "payments",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "customer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "rate",
+                "type": "numeric"
+              },
+              {
+                "name": "expires_at",
+                "type": "timestamp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fx_trades",
+      "label": "fx_trades",
+      "kind": "table",
+      "group": "payments",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "quote_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "journal_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "partner_ref",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "partner_submissions",
+      "label": "partner_submissions",
+      "kind": "table",
+      "group": "payments",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "sent_at",
+                "type": "timestamp"
+              },
+              {
+                "name": "reply",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "screenings",
+      "label": "screenings",
+      "kind": "table",
+      "group": "controls",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "customer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "outcome",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cases",
+      "label": "cases",
+      "kind": "table",
+      "group": "controls",
+      "draw": {
+        "compartments": [
+          {
+            "rows": [
+              {
+                "name": "id",
+                "type": "uuid",
+                "key": "pk"
+              },
+              {
+                "name": "screening_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "transfer_id",
+                "type": "uuid",
+                "key": "fk"
+              },
+              {
+                "name": "analyst",
+                "type": "text"
+              },
+              {
+                "name": "decision",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "fk1",
+      "source": "accounts",
+      "target": "customers",
+      "kind": "fk",
+      "label": "customer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk2",
+      "source": "beneficiaries",
+      "target": "customers",
+      "kind": "fk",
+      "label": "customer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk3",
+      "source": "ledger_entries",
+      "target": "accounts",
+      "kind": "fk",
+      "label": "account_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk4",
+      "source": "ledger_entries",
+      "target": "journals",
+      "kind": "fk",
+      "label": "journal_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk5",
+      "source": "balances",
+      "target": "accounts",
+      "kind": "fk",
+      "label": "account_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk6",
+      "source": "holds",
+      "target": "accounts",
+      "kind": "fk",
+      "label": "account_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk7",
+      "source": "holds",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk8",
+      "source": "journals",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk9",
+      "source": "transfers",
+      "target": "accounts",
+      "kind": "fk",
+      "label": "source_account_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk10",
+      "source": "transfers",
+      "target": "beneficiaries",
+      "kind": "fk",
+      "label": "beneficiary_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk11",
+      "source": "transfers",
+      "target": "quotes",
+      "kind": "fk",
+      "label": "quote_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk12",
+      "source": "transfer_events",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk13",
+      "source": "quotes",
+      "target": "customers",
+      "kind": "fk",
+      "label": "customer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk14",
+      "source": "fx_trades",
+      "target": "quotes",
+      "kind": "fk",
+      "label": "quote_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk15",
+      "source": "fx_trades",
+      "target": "journals",
+      "kind": "fk",
+      "label": "journal_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk16",
+      "source": "partner_submissions",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk17",
+      "source": "screenings",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk18",
+      "source": "screenings",
+      "target": "customers",
+      "kind": "fk",
+      "label": "customer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk19",
+      "source": "cases",
+      "target": "screenings",
+      "kind": "fk",
+      "label": "screening_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "fk20",
+      "source": "cases",
+      "target": "transfers",
+      "kind": "fk",
+      "label": "transfer_id",
+      "draw": {
+        "head": "crow-one",
+        "tail": "crow-zero-many"
+      }
+    },
+    {
+      "id": "l1",
+      "source": "balances",
+      "target": "ledger_entries",
+      "kind": "derived",
+      "label": "sum of entries",
+      "draw": {
+        "style": "dashed",
+        "head": "open"
+      }
+    },
+    {
+      "id": "l2",
+      "source": "transfer_events",
+      "target": "journals",
+      "kind": "derived",
+      "label": "posts on completion",
+      "draw": {
+        "style": "dashed",
+        "head": "open"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "people",
+      "label": "People"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger"
+    },
+    {
+      "id": "payments",
+      "label": "Payments"
+    },
+    {
+      "id": "controls",
+      "label": "Controls"
+    }
+  ],
+  "meta": {},
+  "provenance": {
+    "analyzer": "fixture",
+    "version": "1"
+  },
+  "draw": {
+    "title": "Ledger and money data model",
+    "takeaway": "Every transfer owns its journals, holds, events and checks."
+  }
+}

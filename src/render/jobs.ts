@@ -45,6 +45,8 @@ export interface SvgResult {
   source: string;
   /** Labels cut with an ellipsis to fit their boxes (graph renders). */
   truncatedLabels?: number;
+  /** Draw-mode ELK graphs: edge labels left without a place clear of the other lines (drawn nearest their own arrow). */
+  unattachedLabels?: number;
   /** Renderer-specific numbers (filesystem renders). */
   stats?: { drawn: number; width: number; height: number };
 }
@@ -144,10 +146,15 @@ function renderDot(viz: Viz, dot: string): SvgResult {
 
 async function elk(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
-  const r = await layoutElk(m, opts.rankdir);
+  const { unattachedLabels, ...r } = await layoutElk(m, opts.rankdir);
   if (!m.draw) return { ...r, truncatedLabels: countTruncated(m) };
   const framed = frameSvg(r.svg, m);
-  return { ...r, svg: framed.svg, truncatedLabels: countTruncated(m) + framed.cuts };
+  return {
+    ...r,
+    svg: framed.svg,
+    truncatedLabels: countTruncated(m) + framed.cuts,
+    ...(unattachedLabels > 0 ? { unattachedLabels } : {}),
+  };
 }
 
 function initResvg(): Promise<void> {

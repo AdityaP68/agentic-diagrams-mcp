@@ -39,9 +39,11 @@ const BEFORE: Record<string, Summary> = {
     collapsedToDepth: undefined,
     hasReadable: false,
   },
+  // routing-and-labels C18: this svgSha256 moves legitimately (crow's feet at 1.2, and C17 when the edges are labelled); the
+  // implementer regenerates the hash when src is final. No other pin in this file may change.
   analyze_schema: {
     names: ['graph-5ca82fd16cdc.json', 'graph-5ca82fd16cdc.svg'],
-    svgSha256: 'c8e17839261b4c5a4aaf77a9b772425e8f1e7149bb945f860f190b87043aaea3',
+    svgSha256: 'a3a1305c3ae53a4692f4485d6dcdb4376dceffb4d76e66ecb28945b09515d8bb',
     keys: ['engine', 'files', 'rows'],
     collapsedToDepth: undefined,
     hasReadable: false,
