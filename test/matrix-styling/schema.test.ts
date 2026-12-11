@@ -361,7 +361,7 @@ describe('strict objects', () => {
       const listed = hint.slice('unknown field; allowed here: '.length).split(', ');
       const want = keys.length
         ? keys
-        : 'title corner takeaway columns rows values columnGroups pairs'.split(' ');
+        : 'title corner takeaway columns rows values columnGroups pairs panels'.split(' ');
       expect(listed.sort()).toEqual([...want].sort());
     },
   );

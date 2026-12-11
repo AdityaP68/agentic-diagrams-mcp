@@ -7,12 +7,16 @@ import type { Finding } from '../../checks/engine.ts';
 import type { SvgResult } from '../jobs.ts';
 import { layoutParts } from '../canvas/layout.ts';
 import { paintCanvas } from '../canvas/paint.ts';
+import { parsePanels } from '../../diagrams/panels.ts';
+import { attachPanels } from '../draw/panels.ts';
 
 export interface CanvasPayload {
   spec: unknown;
   theme: 'light' | 'dark';
   /** Absolute time (ms) by which layout must be done. */
   budgetEnd: number;
+  /** Side panels drawn beside the picture (the process kind; parsed again here). */
+  panels?: unknown;
 }
 /** SvgResult.stats plus what the canvas tool reads back. */
 export interface CanvasStats {
@@ -21,6 +25,9 @@ export interface CanvasStats {
   height: number;
   crossings: number;
   findings: Finding[];
+  /** Side panels drawn and their text cuts (present only when panels were drawn). */
+  panels?: number;
+  panelCuts?: number;
 }
 
 export async function run(payload: unknown): Promise<SvgResult> {
@@ -47,5 +54,18 @@ export async function run(payload: unknown): Promise<SvgResult> {
     crossings: built.layout.crossings,
     findings,
   };
-  return { svg: painted.svg, source: '', stats };
+  if (p.panels === undefined) return { svg: painted.svg, source: '', stats };
+  const panels = parsePanels(p.panels);
+  if (!panels) throw new Error('panels failed validation in the worker');
+  if (panels.length === 0) return { svg: painted.svg, source: '', stats };
+  // the canvas picture is finished: the panels go beside it, the layout checks above stay as they are
+  const withPanels = attachPanels(painted.svg, panels, theme);
+  const framed: CanvasStats = {
+    ...stats,
+    width: withPanels.width,
+    height: withPanels.height,
+    panels: withPanels.panels,
+    panelCuts: withPanels.cuts,
+  };
+  return { svg: withPanels.svg, source: '', stats: framed };
 }

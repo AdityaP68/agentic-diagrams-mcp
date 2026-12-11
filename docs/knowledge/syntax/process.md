@@ -42,7 +42,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 }
 ```
 
-- Top level: `title` (1..120), `lanes` (1..12), `nodes` (1..60), `flows` (0..120); optional `takeaway` (1..160) and `audience` (`business` default, `engineer`, `ops`). Unknown keys are refused.
+- Top level: `title` (1..120), `lanes` (1..12), `nodes` (1..60), `flows` (0..120); optional `takeaway` (1..160), `audience` (`business` default, `engineer`, `ops`) and `panels` (see Panels). Unknown keys are refused.
 - Ids: `A-Z a-z 0-9 _ -`, up to 56, unique across lanes and nodes.
 - Lane: `id`, `label` (1..40), optional `kind` (`role`, `system`).
 - Node: `id`, `lane`, `type` (`start`, `end`, `task`, `user-task`, `system-task`, `subprocess`, `xor`, `and`, `timer`, `message`, `error`, `queue`), `label` (1..60; none on `and`).
@@ -53,3 +53,22 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 - Write tasks as verb plus object ("Approve request"). Give an `xor` a `question` and each way out its own label. Join each `and` split with an `and`.
 - Checks come back as `checks` (`counts`, `items`, `total`; 10 items in render, 100 in validate). Errors: `process-has-start-end`, `process-end-reachable`, `process-timer-catching` (a timer nothing leads to). Warnings: `process-gateway-labelled`, `process-parallel-joined`, `process-step-verb-object`, `process-wait-has-sla` (`ops`: a user task with no `sla` and no timer). `render_diagram` adds the layout findings of the drawn picture (`canvas-text-clipped`, `canvas-crossings` and others). Items hold a code, a fixed hint and a path such as `nodes[3]`, never your text. The picture is drawn even with errors.
 - The legend is made for you. The saved `.json` is `{ "diagram": "process", "spec": ... }`; to change a picture, send the full spec again.
+
+## Panels
+
+`panels` (optional, 0..6) draws boxed side panels beside the picture: notes, key-value lists, small tables, checklists and legend boxes. They never change the picture itself.
+
+- Every panel: `kind` (`notes`, `keyvalue`, `table`, `checklist`, `legend`), optional `title` (1..60), optional `side` (`right` or `bottom`; omitted = one side for all: `bottom` when the picture is more than twice as wide as tall, else `right`).
+- `notes`: `items` 1..12 texts (1..200), `numbered?` (default false: bullets).
+- `keyvalue`: `items` 1..16 of `{ key (1..40), value (1..120), color? }`; a coloured key sits on a chip.
+- `table`: `columns` 1..6 (1..40), `rows` 1..24 with **exactly one cell per column** (0..80; `""` is blank), `align?` one `left` or `right` per column.
+- `checklist`: `items` 1..16 of `{ text (1..120), state? }`, state `done`, `open` (default) or `na`.
+- `legend`: `items` 1..12 of `{ label (1..60), color?, line? }` with `color` or `line` (`solid`, `dashed`, `dotted`, `thick`) or both.
+- Colours: `blue yellow green red orange purple teal grey`. In all: at most 80 items (a table counts its header plus its rows) and 16,384 bytes of text. Long text is cut with an ellipsis (`stats.truncatedLabels`); `stats.panels` counts the panels drawn.
+
+```json
+"panels": [
+  { "kind": "checklist", "title": "Evidence", "items": [{ "text": "Receipt", "state": "done" }, { "text": "Courier proof" }] },
+  { "kind": "notes", "title": "Rules", "numbered": true, "items": ["Never two holds for one dispute."] }
+]
+```

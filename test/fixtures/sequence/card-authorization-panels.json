@@ -1,0 +1,437 @@
+{
+  "title": "07. Card payment authorization (Quillon Money)",
+  "takeaway": "For backend developers: one idempotency key per network request makes retries replay the first decision; 300 ms budget end to end",
+  "numbered": true,
+  "participants": [
+    {
+      "id": "pos",
+      "label": "Merchant / acquirer"
+    },
+    {
+      "id": "net",
+      "label": "CardNet (network)"
+    },
+    {
+      "id": "auth",
+      "label": "Card authorization"
+    },
+    {
+      "id": "idem",
+      "label": "Idempotency store"
+    },
+    {
+      "id": "card",
+      "label": "Card issuing"
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud scoring"
+    },
+    {
+      "id": "rules",
+      "label": "Rules engine"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger"
+    },
+    {
+      "id": "notify",
+      "label": "Notification"
+    }
+  ],
+  "messages": [
+    {
+      "from": "pos",
+      "to": "net",
+      "text": "card present, 42.50 EUR"
+    },
+    {
+      "from": "net",
+      "to": "auth",
+      "text": "auth request (network id + STAN)",
+      "activate": true,
+      "time": "budget 300 ms"
+    },
+    {
+      "note": "idempotency key = network id + STAN + amount",
+      "over": ["auth", "idem"],
+      "color": "purple"
+    },
+    {
+      "from": "auth",
+      "to": "idem",
+      "text": "reserve key (pending)",
+      "time": "5 ms"
+    },
+    {
+      "frame": "alt",
+      "guard": "key already stored (network retry)",
+      "messages": [
+        {
+          "from": "idem",
+          "to": "auth",
+          "text": "stored decision",
+          "kind": "reply",
+          "color": "purple"
+        },
+        {
+          "from": "auth",
+          "to": "net",
+          "text": "replay same response, no new hold",
+          "kind": "reply",
+          "color": "purple",
+          "deactivate": true
+        }
+      ],
+      "else": [
+        {
+          "guard": "new key",
+          "messages": [
+            {
+              "from": "idem",
+              "to": "auth",
+              "text": "reserved",
+              "kind": "reply"
+            },
+            {
+              "from": "auth",
+              "to": "card",
+              "text": "card status, limits",
+              "time": "15 ms"
+            },
+            {
+              "from": "card",
+              "to": "auth",
+              "text": "active, daily limit left",
+              "kind": "reply"
+            },
+            {
+              "from": "auth",
+              "to": "fraud",
+              "text": "score(txn)",
+              "time": "60 ms max"
+            },
+            {
+              "frame": "alt",
+              "guard": "score within 60 ms",
+              "messages": [
+                {
+                  "from": "fraud",
+                  "to": "auth",
+                  "text": "risk score",
+                  "kind": "reply"
+                }
+              ],
+              "else": [
+                {
+                  "guard": "fraud timeout",
+                  "messages": [
+                    {
+                      "from": "auth",
+                      "to": "rules",
+                      "text": "fallback static rules",
+                      "color": "orange",
+                      "time": "10 ms"
+                    },
+                    {
+                      "from": "rules",
+                      "to": "auth",
+                      "text": "allow / deny",
+                      "kind": "reply",
+                      "color": "orange"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "frame": "alt",
+              "guard": "approve",
+              "messages": [
+                {
+                  "from": "auth",
+                  "to": "ledger",
+                  "text": "place hold (pending entry, key)",
+                  "time": "40 ms"
+                },
+                {
+                  "from": "ledger",
+                  "to": "auth",
+                  "text": "hold id",
+                  "kind": "reply"
+                },
+                {
+                  "from": "auth",
+                  "to": "idem",
+                  "text": "store APPROVED"
+                },
+                {
+                  "from": "auth",
+                  "to": "net",
+                  "text": "approved (00), auth code",
+                  "kind": "reply",
+                  "color": "green",
+                  "strong": true,
+                  "deactivate": true
+                },
+                {
+                  "from": "auth",
+                  "to": "notify",
+                  "text": "push: card used",
+                  "kind": "async"
+                }
+              ],
+              "else": [
+                {
+                  "guard": "decline: funds, limit, fraud or frozen card",
+                  "messages": [
+                    {
+                      "from": "auth",
+                      "to": "idem",
+                      "text": "store DECLINED + reason"
+                    },
+                    {
+                      "from": "auth",
+                      "to": "net",
+                      "text": "declined (51 / 59 / 62)",
+                      "kind": "reply",
+                      "color": "red",
+                      "strong": true,
+                      "deactivate": true
+                    },
+                    {
+                      "from": "auth",
+                      "to": "notify",
+                      "text": "push: declined",
+                      "kind": "async"
+                    }
+                  ]
+                },
+                {
+                  "guard": "ledger no reply in 150 ms",
+                  "messages": [
+                    {
+                      "from": "auth",
+                      "to": "ledger",
+                      "text": "place hold",
+                      "color": "orange"
+                    },
+                    {
+                      "note": "no reply; key stays pending, a late hold is released by the reversal below",
+                      "over": "ledger",
+                      "color": "orange"
+                    },
+                    {
+                      "from": "auth",
+                      "to": "net",
+                      "text": "issuer unavailable (91)",
+                      "kind": "reply",
+                      "color": "orange",
+                      "deactivate": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame": "loop",
+      "guard": "network retry, same key, max 2, 1 s apart",
+      "over": ["net", "idem"],
+      "messages": [
+        {
+          "from": "net",
+          "to": "auth",
+          "text": "auth request (same STAN)",
+          "color": "purple",
+          "activate": true
+        },
+        {
+          "from": "auth",
+          "to": "idem",
+          "text": "look up key",
+          "color": "purple"
+        },
+        {
+          "from": "idem",
+          "to": "auth",
+          "text": "final decision or pending",
+          "kind": "reply",
+          "color": "purple"
+        },
+        {
+          "from": "auth",
+          "to": "net",
+          "text": "replay decision; pending -> 91",
+          "kind": "reply",
+          "color": "purple",
+          "deactivate": true
+        }
+      ]
+    },
+    {
+      "frame": "opt",
+      "guard": "response late at CardNet (timeout)",
+      "messages": [
+        {
+          "from": "net",
+          "to": "auth",
+          "text": "reversal (same key)",
+          "color": "red",
+          "activate": true
+        },
+        {
+          "from": "auth",
+          "to": "ledger",
+          "text": "release hold if any",
+          "color": "red"
+        },
+        {
+          "from": "auth",
+          "to": "idem",
+          "text": "mark REVERSED",
+          "color": "red"
+        },
+        {
+          "from": "auth",
+          "to": "net",
+          "text": "reversal ack",
+          "kind": "reply",
+          "color": "red",
+          "deactivate": true
+        }
+      ]
+    },
+    {
+      "from": "net",
+      "to": "pos",
+      "text": "final answer at terminal",
+      "kind": "reply"
+    }
+  ],
+  "legend": [
+    {
+      "label": "Approved",
+      "color": "green"
+    },
+    {
+      "label": "Declined or reversed",
+      "color": "red"
+    },
+    {
+      "label": "Timeout / fallback path",
+      "color": "orange"
+    },
+    {
+      "label": "Idempotent retry (same key)",
+      "color": "purple"
+    },
+    {
+      "label": "Final decision to CardNet",
+      "strong": true
+    }
+  ],
+  "panels": [
+    {
+      "kind": "table",
+      "title": "Latency budget (under 300 ms)",
+      "columns": ["#", "Step", "ms"],
+      "align": ["left", "left", "right"],
+      "rows": [
+        ["1", "network to authorization", "15"],
+        ["2", "reserve idempotency key", "5"],
+        ["3", "card status and limits", "40"],
+        ["4", "fraud score", "90"],
+        ["5", "rules engine", "30"],
+        ["6", "ledger hold", "40"],
+        ["7", "answer to the network", "20"],
+        ["8", "slack for one retry", "50"],
+        ["", "total", "290"]
+      ]
+    },
+    {
+      "kind": "keyvalue",
+      "title": "Response codes",
+      "items": [
+        {
+          "key": "00",
+          "value": "approved",
+          "color": "green"
+        },
+        {
+          "key": "05",
+          "value": "do not honour",
+          "color": "red"
+        },
+        {
+          "key": "14",
+          "value": "invalid card number",
+          "color": "red"
+        },
+        {
+          "key": "51",
+          "value": "insufficient funds",
+          "color": "red"
+        },
+        {
+          "key": "54",
+          "value": "expired card",
+          "color": "red"
+        },
+        {
+          "key": "59",
+          "value": "suspected fraud",
+          "color": "red"
+        },
+        {
+          "key": "91",
+          "value": "issuer unavailable (timeout, stand-in rules)",
+          "color": "orange"
+        },
+        {
+          "key": "96",
+          "value": "system error, retry with the same key",
+          "color": "orange"
+        }
+      ]
+    },
+    {
+      "kind": "legend",
+      "title": "Legend",
+      "items": [
+        {
+          "label": "request",
+          "line": "solid"
+        },
+        {
+          "label": "reply",
+          "line": "dashed"
+        },
+        {
+          "label": "approve path",
+          "color": "green",
+          "line": "thick"
+        },
+        {
+          "label": "decline",
+          "color": "red",
+          "line": "solid"
+        },
+        {
+          "label": "timeout",
+          "color": "orange",
+          "line": "dashed"
+        },
+        {
+          "label": "idempotent retry",
+          "color": "purple",
+          "line": "solid"
+        }
+      ]
+    }
+  ]
+}

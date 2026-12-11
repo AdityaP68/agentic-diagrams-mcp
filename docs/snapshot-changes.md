@@ -41,3 +41,5 @@
 - 2026-12-10T20:13:16.104Z routing and labels: end-to-end collinear rule (C20) and corner nesting move canvas.dispute, canvas.transfer-states and process.purchase again; no other golden moves
 - 2026-12-10T21:42:39.005Z authored kind fixes: new access-rules matrix and transfer lifecycle goldens (pairs panel range, lifecycle tones, notes, happy path, legend labels)
 - 2026-12-10T22:00:37.622Z authored kind fixes: subtitle and description lines take the name colour on dark level fills (transfer lifecycle golden)
+- 2026-12-11T00:52:03.608Z side panels: three new pictures with notes, key-value, table, checklist and legend panels (card authorization, access rules, dispute process)
+- 2026-12-11T01:08:38.800Z side panels: legend and duty table match host

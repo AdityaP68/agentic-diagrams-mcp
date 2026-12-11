@@ -38,7 +38,12 @@ export async function renderProcess(
   const r = await renderCustom(
     {
       name: 'canvas',
-      payload: { spec: lowered.canvas, theme: args.theme, budgetEnd: t0 + timeoutMs },
+      payload: {
+        spec: lowered.canvas,
+        theme: args.theme,
+        budgetEnd: t0 + timeoutMs,
+        ...(spec.panels?.length ? { panels: spec.panels } : {}),
+      },
       stem: args.name ? `${args.name}-${PROCESS_ID}` : PROCESS_ID,
       hashParts: [PROCESS_ID, args.theme, spec],
       sourceText: JSON.stringify({ diagram: PROCESS_ID, spec }, null, 2) + '\n',
@@ -62,6 +67,8 @@ export async function renderProcess(
   const checks = summarize([...own, ...drawn], RENDER_ITEMS);
   let truncatedLabels = 0;
   for (const f of drawn) if (f.code === 'canvas-text-clipped') truncatedLabels++;
+  // side panel cuts add no finding: they are counted here only
+  truncatedLabels += s.panelCuts ?? 0;
   const warnings: string[] = [];
   if (checks.counts.error > 0) warnings.push(`${checks.counts.error} check error(s): see checks`);
   if (truncatedLabels > 0)
@@ -77,6 +84,7 @@ export async function renderProcess(
       height: s.height,
       crossings: s.crossings,
       truncatedLabels,
+      ...(s.panels ? { panels: s.panels } : {}),
       ...(r.pngWidth ? { pngWidth: r.pngWidth, pngHeight: r.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },

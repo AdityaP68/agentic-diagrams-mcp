@@ -20,6 +20,7 @@ import {
 } from './common.ts';
 import { MATRIX_SYMBOLS } from './matrix-cells.ts';
 import { paintMatrix } from './matrix-layout.ts';
+import { PanelsSchema } from './panels.ts';
 
 const Row = z.strictObject({
   label: label(80),
@@ -117,6 +118,7 @@ export const MatrixSchema = z
     values: list(Value, 16, 1).optional(),
     columnGroups: list(ColumnGroup, 12, 1).optional(),
     pairs: Pairs.optional(),
+    panels: PanelsSchema.optional(),
   })
   .superRefine((m, ctx) => {
     m.rows.forEach((r, i) => {

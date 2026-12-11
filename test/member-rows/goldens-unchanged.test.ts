@@ -77,6 +77,10 @@ const ADDED_NAMES = new Set([
   'test/golden/comparison-matrix.access-rules.light.svg',
   'test/golden/lifecycle.transfer.light.svg',
   'test/golden/lifecycle.transfer.ir.json',
+  // side panels (docs/plans/side-panels.md section 5): exactly these new goldens, by name
+  'test/golden/sequence.card-authorization-panels.light.svg',
+  'test/golden/comparison-matrix.access-rules-panels.light.svg',
+  'test/golden/process.dispute-panels.light.svg',
 ]);
 
 describe('existing goldens', () => {

@@ -133,6 +133,7 @@ export function register(ctx: ToolContext): void {
           width: s.width,
           height: s.height,
           truncatedLabels: s.truncatedLabels,
+          ...(s.panels ? { panels: s.panels } : {}),
           ...(r.pngWidth ? { pngWidth: r.pngWidth, pngHeight: r.pngHeight } : {}),
           durationMs: Date.now() - t0,
         },

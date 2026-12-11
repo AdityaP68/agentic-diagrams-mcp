@@ -14,6 +14,7 @@ import {
   type Issue,
   type Parsed,
 } from './common.ts';
+import { PanelsSchema } from './panels.ts';
 import { MAX_PROCESS_COLUMNS, placeProcess } from './process-lower.ts';
 
 export const PROCESS_ID = 'process';
@@ -98,6 +99,7 @@ export const ProcessSchema = z
     lanes: list(Lane, MAX_LANES, 1),
     nodes: list(Node, MAX_NODES, 1),
     flows: list(Flow, MAX_FLOWS),
+    panels: PanelsSchema.optional(),
   })
   .superRefine((spec, ctx) => {
     // one id namespace over lanes (first) and nodes: the later element of a clash is reported

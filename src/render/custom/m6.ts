@@ -15,6 +15,8 @@ export interface M6Stats {
   width: number;
   height: number;
   truncatedLabels: number;
+  /** Side panels drawn (present only when some were drawn). */
+  panels?: number;
 }
 
 export async function run(payload: unknown): Promise<SvgResult> {
@@ -25,6 +27,7 @@ export async function run(payload: unknown): Promise<SvgResult> {
     width: d.width,
     height: d.height,
     truncatedLabels: d.truncatedLabels,
+    ...(d.panels ? { panels: d.panels } : {}),
   };
   return { svg: d.svg, source: '', stats };
 }

@@ -273,10 +273,15 @@ export function scanForkSource(file: string, text: string): ForkHit[] {
       n.argumentExpression.text === 'line'
     )
       hit(n, 'reads a line flag');
-    // const { line } = theme
+    // const { line } = theme, and the same pattern in a parameter: function f({ line }: Theme)
     if (ts.isBindingElement(n) && ts.isObjectBindingPattern(n.parent)) {
       const key = n.propertyName ?? n.name;
-      if (ts.isIdentifier(key) && key.text === 'line' && ts.isVariableDeclaration(n.parent.parent))
+      const holder = n.parent.parent;
+      if (
+        ts.isIdentifier(key) &&
+        key.text === 'line' &&
+        (ts.isVariableDeclaration(holder) || ts.isParameter(holder))
+      )
         hit(n, 'destructures a line flag');
     }
     // the flag declared on the theme type or in a theme table
@@ -344,6 +349,32 @@ export function forkFiles(root = repo): string[] {
   };
   for (const d of FORK_DIRS) walk(join(root, d));
   return out.filter((f) => !FORK_EXEMPT(f)).sort();
+}
+
+/**
+ * Reads of a property named `line` that are not a style flag, by file and exact text: each is listed with what it is.
+ * Keep it narrow: a new entry needs a reason, and an entry that no longer matches anything is stale.
+ */
+export const LINE_READS_ALLOWED: readonly { file: string; text: string; reason: string }[] = [
+  {
+    file: 'src/diagrams/panels.ts',
+    text: 'l.line',
+    reason:
+      'side-panel legend item: its `line` field (solid, dashed, dotted, thick) is the sample dash',
+  },
+  {
+    file: 'src/render/draw/panels.ts',
+    text: 'item.line',
+    reason: 'side-panel legend item: the painter reads the sample dash of the item',
+  },
+];
+const lineReadAllowed = (h: ForkHit): boolean =>
+  h.why === 'reads a line flag' &&
+  LINE_READS_ALLOWED.some((a) => a.file === h.file && a.text === h.text);
+
+/** Every hit of the real tree minus the listed legend-item reads. */
+export function scanForkFilesUnlisted(root = repo): ForkHit[] {
+  return scanForkFiles(root).filter((h) => !lineReadAllowed(h));
 }
 
 export function scanForkFiles(root = repo): ForkHit[] {

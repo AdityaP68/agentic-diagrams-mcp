@@ -8,8 +8,10 @@ import {
   FORK_DIRS,
   FORK_EXEMPT,
   forkFiles,
+  LINE_READS_ALLOWED,
   SHAPE_COMPARES_ALLOWED,
   scanForkFiles,
+  scanForkFilesUnlisted,
   scanForkSource,
   scanShapeCompares,
   scanShapeFiles,
@@ -26,6 +28,8 @@ describe('scanner positive controls: what must be found', () => {
     ['reads theme["line"]', "const l = theme['line'];"],
     ['destructures line', 'const { line } = theme;'],
     ['destructures line with a rename', 'const { line: isLine } = theme;'],
+    ['destructures line in a parameter', 'function f({ line }: Theme) { return line; }'],
+    ['destructures line in an arrow parameter', 'const f = ({ line: l }: Theme) => l;'],
     ['style === "line"', "if (style === 'line') f();"],
     ['"line" === style', "if ('line' === style) f();"],
     ['getRenderStyle() !== "line"', "if (getRenderStyle() !== 'line') return;"],
@@ -124,8 +128,15 @@ describe('what is scanned', () => {
 });
 
 describe('the real tree', () => {
+  it('every LINE_READS_ALLOWED entry has a reason and still matches a read (no stale entry)', () => {
+    const found = scanForkFiles().map((h) => `${h.file}: ${h.text}`);
+    for (const a of LINE_READS_ALLOWED) {
+      expect(a.reason.length, a.text).toBeGreaterThan(10);
+      expect(found, 'stale entry in LINE_READS_ALLOWED').toContain(`${a.file}: ${a.text}`);
+    }
+  });
   it('has no read of a line flag and no comparison with a style or theme name outside the registry', () => {
-    const hits = scanForkFiles();
+    const hits = scanForkFilesUnlisted();
     expect(
       hits.map((h) => `${h.file}:${h.line} ${h.why}: ${h.text}`),
       'every painter reads tokens, none asks which style it is',

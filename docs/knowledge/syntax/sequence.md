@@ -72,3 +72,23 @@ Tool: `render_diagram` with `kind: "sequence"`; `validate_diagram` with the same
 Results carry `checks` (code, severity, path, hint). The picture is drawn even with errors. Codes: `sequence-activation-unbalanced` (error), `-activation-branch`, `-activation-open`, `-frame-empty`, `-alt-single`, `-guard-missing` (alt, opt, loop, break, alt `else`), `-frame-span`, `-legend-missing`, `-colour-unexplained`, `-legend-unused`.
 
 Errors name the exact path, e.g. `spec.messages[2].else[0].messages[1].to`. Not supported: creating or destroying lifelines, other participant shapes, `ref` frames, patching. Mermaid export takes only flat messages and its own note field (`afterMessage`).
+
+## Panels
+
+`panels` (optional, 0..6) draws boxed side panels beside the picture: notes, key-value lists, small tables, checklists and legend boxes. They never change the picture itself.
+
+- Every panel: `kind` (`notes`, `keyvalue`, `table`, `checklist`, `legend`), optional `title` (1..60), optional `side` (`right` or `bottom`; omitted = one side for all: `bottom` when the picture is more than twice as wide as tall, else `right`).
+- `notes`: `items` 1..12 texts (1..200), `numbered?` (default false: bullets).
+- `keyvalue`: `items` 1..16 of `{ key (1..40), value (1..120), color? }`; a coloured key sits on a chip.
+- `table`: `columns` 1..6 (1..40), `rows` 1..24 with **exactly one cell per column** (0..80; `""` is blank), `align?` one `left` or `right` per column.
+- `checklist`: `items` 1..16 of `{ text (1..120), state? }`, state `done`, `open` (default) or `na`.
+- `legend`: `items` 1..12 of `{ label (1..60), color?, line? }` with `color` or `line` (`solid`, `dashed`, `dotted`, `thick`) or both.
+- Colours: `blue yellow green red orange purple teal grey`. In all: at most 80 items (a table counts its header plus its rows) and 16,384 bytes of text. Long text is cut with an ellipsis (`stats.truncatedLabels`); `stats.panels` counts the panels drawn.
+
+```json
+"panels": [
+  { "kind": "table", "title": "Latency budget", "columns": ["Step", "ms"], "align": ["left", "right"],
+    "rows": [["fraud score", "90"], ["total", "290"]] },
+  { "kind": "keyvalue", "title": "Response codes", "items": [{ "key": "00", "value": "approved", "color": "green" }] }
+]
+```

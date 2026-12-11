@@ -107,7 +107,7 @@ const SEQUENCE_ROWS: [string, unknown, string, string, unknown, string][] = [
     'subtitle',
     'subtitle',
     'x',
-    PREFIX + 'title, takeaway, numbered, participants, messages, notes, legend',
+    PREFIX + 'title, takeaway, numbered, participants, messages, notes, legend, panels',
   ],
   [
     'legend entry (refined object)',

@@ -15,6 +15,9 @@ interface Def {
   element?: unknown;
   innerType?: unknown;
   in?: unknown;
+  options?: unknown[];
+  discriminator?: string;
+  values?: unknown[];
 }
 
 const WRAPPERS: ReadonlySet<string> = new Set(['optional', 'nullable', 'default', 'readonly']);
@@ -34,6 +37,40 @@ function unwrap(schema: unknown): Def | undefined {
 
 const memo = new WeakMap<Def, string>();
 
+/** Discriminated unions whose branch the hint may pick by the input's discriminator value (opt-in, see `keyedUnion`). */
+const KEYED = new WeakSet<object>();
+const MAX_OPTIONS = 32;
+
+/**
+ * Mark a discriminated union so that an unknown key inside one of its branches lists that branch's keys: the branch is
+ * the one whose literal discriminator equals the input's own value there (compared with `===`, never echoed). Other
+ * unions keep the fixed fallback.
+ */
+export function keyedUnion<T>(schema: T): T {
+  const def = defOf(schema);
+  if (def?.type === 'union' && typeof def.discriminator === 'string') KEYED.add(def);
+  return schema;
+}
+
+const isObj = (v: unknown): v is object => typeof v === 'object' && v !== null;
+
+/** The branch of a keyed union named by the input value `cur`, or undefined. */
+function branch(def: Def, cur: unknown): Def | undefined {
+  const key = def.discriminator!;
+  if (!isObj(cur) || !Object.hasOwn(cur, key)) return undefined;
+  const value = (cur as Record<string, unknown>)[key];
+  const options = def.options ?? [];
+  for (let i = 0; i < options.length && i < MAX_OPTIONS; i++) {
+    const o = unwrap(options[i]);
+    if (o?.type !== 'object' || !Object.hasOwn(o.shape!, key)) continue;
+    const lit = unwrap(o.shape![key]);
+    if (lit?.type === 'literal' && (lit.values ?? []).some((v) => v === value)) return o;
+  }
+  return undefined;
+}
+const resolve = (def: Def | undefined, cur: unknown): Def | undefined =>
+  def && def.type === 'union' && KEYED.has(def) ? branch(def, cur) : def;
+
 function listOf(def: Def): string {
   let hint = memo.get(def);
   if (hint === undefined) {
@@ -49,16 +86,27 @@ function listOf(def: Def): string {
 
 /**
  * `path` is the path of the object that holds the unknown key. When the schema alone cannot say which object that is
- * (union, record, lazy, unknown, a path over 32 segments, anything unexpected) the fixed fallback is returned.
+ * (union, record, lazy, unknown, a path over 32 segments, anything unexpected) the fixed fallback is returned; a union
+ * marked with `keyedUnion` is resolved by the discriminator value found at that place in `input`.
  */
-export function unknownFieldHint(schema: unknown, path: ReadonlyArray<PropertyKey>): string {
+export function unknownFieldHint(
+  schema: unknown,
+  path: ReadonlyArray<PropertyKey>,
+  input?: unknown,
+): string {
   if (path.length > MAX_SEGMENTS) return UNKNOWN_FIELD_FALLBACK;
   try {
-    let def = unwrap(schema);
+    let cur = input;
+    let def = resolve(unwrap(schema), cur);
     for (const seg of path) {
+      cur =
+        isObj(cur) && Object.hasOwn(cur, seg)
+          ? (cur as Record<PropertyKey, unknown>)[seg]
+          : undefined;
       if (def?.type === 'object' && typeof seg === 'string' && Object.hasOwn(def.shape!, seg))
-        def = unwrap(def.shape![seg]);
-      else if (def?.type === 'array' && typeof seg === 'number') def = unwrap(def.element);
+        def = resolve(unwrap(def.shape![seg]), cur);
+      else if (def?.type === 'array' && typeof seg === 'number')
+        def = resolve(unwrap(def.element), cur);
       else return UNKNOWN_FIELD_FALLBACK;
     }
     return def?.type === 'object' ? listOf(def) : UNKNOWN_FIELD_FALLBACK;

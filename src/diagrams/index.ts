@@ -25,6 +25,8 @@ import { noteFixup } from '../request-context.ts';
 import { CANVAS_ID, parseCanvas } from './canvas.ts';
 import { LIFECYCLE_ID, parseLifecycle } from './lifecycle.ts';
 import { normalizeSpec } from './spec-aliases.ts';
+import { panelsRawIssue, type Panel } from './panels.ts';
+import { attachPanels } from '../render/draw/panels.ts';
 import {
   parseSpec,
   type DiagramSvg,
@@ -112,6 +114,9 @@ const LOWERED = new Map<string, (spec: unknown) => Parsed<unknown>>([
   [PROCESS_ID, parseProcess],
 ]);
 
+/** The kinds whose spec takes side panels (docs/knowledge/spec/side-panels.md S1). */
+const PANEL_HOSTS: ReadonlySet<string> = new Set(['sequence', 'comparison-matrix', PROCESS_ID]);
+
 export type Validation =
   { valid: true; kind: KindId; spec: unknown } | { valid: false; kind: string; issues: Issue[] };
 
@@ -120,6 +125,10 @@ export type Validation =
  * unknown references), size limits, and layout-dependent limits. Issues carry path/expected/got.
  */
 export function validateCustomDiagram(kind: string, spec: unknown): Validation {
+  if (typeof kind === 'string' && PANEL_HOSTS.has(kind)) {
+    const raw = panelsRawIssue(spec);
+    if (raw) return { valid: false, kind, issues: [raw] };
+  }
   const lowered = typeof kind === 'string' ? LOWERED.get(kind) : undefined;
   if (lowered) {
     const p = lowered(spec);
@@ -164,5 +173,24 @@ export function drawDiagram(kind: string, spec: unknown, theme: ThemeName): Diag
   if (!v.valid)
     throw new Error(`invalid ${kind} spec: ${v.issues[0]?.path}: ${v.issues[0]?.expected}`);
   const def = KINDS.get(kind) as KindDef<unknown>;
-  return def.render(v.spec, theme);
+  const drawn = def.render(v.spec, theme);
+  const panels = panelsOf(v.spec);
+  if (!panels) return drawn;
+  // side panels go beside the finished picture; the host drawing and its records stay as they are
+  const p = attachPanels(drawn.svg, panels, theme);
+  return {
+    ...drawn,
+    svg: p.svg,
+    width: p.width,
+    height: p.height,
+    truncatedLabels: drawn.truncatedLabels + p.cuts,
+    panels: p.panels,
+  };
+}
+
+/** The non-empty `panels` of a parsed spec (sequence, comparison-matrix, process), else undefined. */
+export function panelsOf(spec: unknown): Panel[] | undefined {
+  if (typeof spec !== 'object' || spec === null || !Object.hasOwn(spec, 'panels')) return undefined;
+  const panels = (spec as { panels?: Panel[] }).panels;
+  return Array.isArray(panels) && panels.length > 0 ? panels : undefined;
 }

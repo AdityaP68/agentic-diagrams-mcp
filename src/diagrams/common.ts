@@ -57,7 +57,7 @@ export const isCleanText = (s: string): boolean => {
   for (const ch of s) if (isBadCode(ch.codePointAt(0)!)) return false;
   return true;
 };
-const CLEAN_MSG =
+export const CLEAN_MSG =
   'must not contain control, bidi, invisible or zero-width characters, non-characters or lone surrogates';
 
 /** Non-blank text without hostile characters. */
@@ -122,7 +122,9 @@ export function issuesFromZod(err: z.ZodError, input: unknown, schema?: z.ZodTyp
       got: safeGot(valueAt(input, path)),
       // the walk takes zod's path: the object, before the unknown key was appended
       hint:
-        schema && i.code === 'unrecognized_keys' ? unknownFieldHint(schema, i.path) : issue.message,
+        schema && i.code === 'unrecognized_keys'
+          ? unknownFieldHint(schema, i.path, input)
+          : issue.message,
     };
   });
 }
@@ -228,6 +230,8 @@ export interface DiagramSvg {
   boxes: PlacedBox[];
   /** Labels shortened with an ellipsis to fit their box (full text stays in a tooltip). */
   truncatedLabels: number;
+  /** Side panels drawn beside the picture (present only when some were drawn). */
+  panels?: number;
 }
 
 export interface Wrapped {

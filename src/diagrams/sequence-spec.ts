@@ -4,6 +4,7 @@
 // Pure and worker-safe. No default is added: the parsed spec of an old spec equals the input (file names are hashes).
 import { z } from 'zod';
 import { NAMED_COLOURS, type NamedColour } from './canvas.ts';
+import { PanelsSchema } from './panels.ts';
 import {
   idStr,
   issuesFromZod,
@@ -85,6 +86,7 @@ const Top = z.strictObject({
   messages: Items,
   notes: list(Note, MAX_NOTES).optional(),
   legend: list(LegendEntry, MAX_LEGEND).optional(),
+  panels: PanelsSchema.optional(),
 });
 
 /** The shapes `parseSequence` reads, for the guide consistency test. */
