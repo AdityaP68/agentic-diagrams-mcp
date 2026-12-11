@@ -105,6 +105,28 @@ export const LegendLabelSchema = z.strictObject({
   label: Text(60),
 });
 
+const DRESS_KEYS = new Set(['numbers', 'domains']);
+/**
+ * Opt-in dress of an analyzer IR given to a render (spec: schema-to-dressed-er.md section 1): member rows and line ends
+ * from the facts, plus cardinality numbers and domain fills. Booleans only, no defaults filled in. An unknown key is
+ * reported at its own path (`draw.dress.<key>`), checked on the raw input so an own `__proto__` key is seen too.
+ */
+export const DressSchema = z.preprocess(
+  (v, ctx) => {
+    if (isObj(v))
+      for (const k of Object.keys(v))
+        if (!DRESS_KEYS.has(k))
+          ctx.issues.push({
+            code: 'custom',
+            message: 'unknown key; allowed: numbers, domains',
+            input: v,
+            path: [k],
+          });
+    return v;
+  },
+  z.strictObject({ numbers: z.boolean().optional(), domains: z.boolean().optional() }),
+);
+
 export const GraphDrawSchema = z.strictObject({
   title: Text(120).optional(),
   takeaway: Text(200).optional(),
@@ -112,6 +134,8 @@ export const GraphDrawSchema = z.strictObject({
   notes: z.array(NoteSchema).max(30).optional(),
   /** Words for generated legend entries, by entry key (spec: authored-kind-fixes.md section 3). */
   legendLabels: z.array(LegendLabelSchema).min(1).max(24).optional(),
+  /** Dress the IR from its analyzer facts when rendered (counts no draw item and no draw text byte). */
+  dress: DressSchema.optional(),
 });
 
 export const VIS_NAMES = ['public', 'private', 'protected', 'package'] as const;

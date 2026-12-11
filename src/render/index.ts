@@ -263,6 +263,10 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       ...(g.draw.legendLabels !== undefined
         ? [g.draw.legendLabels.map((x) => [x.key, x.label])]
         : []),
+      // the raw dress value (schema-to-dressed-er.md D4, K2): every value gets its own name
+      ...(g.draw.dress !== undefined
+        ? [['dress', g.draw.dress.numbers ?? null, g.draw.dress.domains ?? null]]
+        : []),
     ]);
   return createHash('sha256')
     .update(JSON.stringify([engineFingerprint(), drawn, engine, req.theme, req.rankdir]))

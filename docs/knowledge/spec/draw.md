@@ -14,7 +14,7 @@ edge.draw?   { style?: "solid"|"dashed"|"dotted"|"thick", step?: integer 1..99, 
 - `Text<=N`: a string of 1 to N code points (an emoji is one). Any characters are accepted; they are cleaned when drawn (see Rendering). `Id`: as node ids (1 to 512, no C0, DEL, U+2028/9).
 - `legend` absent means `"auto"`. Parsed output equals the input (no defaults are filled in).
 - `on` names a node or a group (they share one namespace); `edge` names an edge `id`. At most one of the two; none means a note about the whole picture.
-- Groups have no `draw`. Nodes also take `shape`, `role` and `tone`, edges `head` and `tail`: see `shapes-and-ends.md`. Nodes also take `compartments` (member rows), edges `endLabels`: see `member-rows.md`. There are no `audience`, `frame` or `flow` fields.
+- Groups have no `draw`. Nodes also take `shape`, `role` and `tone`, edges `head` and `tail`: see `shapes-and-ends.md`. Nodes also take `compartments` (member rows), edges `endLabels`: see `member-rows.md`. `graph.draw.dress?: { numbers?: boolean, domains?: boolean }` asks a render of an analyzer IR to build those rows and ends from the analyzer facts (plus cardinality numbers and one fill per top-level group): see `schema-to-dressed-er.md`. There are no `audience`, `frame` or `flow` fields.
 - Every `draw` object is strict: an unknown key, including `__proto__`, `constructor`, `prototype`, is rejected.
 
 ## Validation and errors

@@ -37,6 +37,7 @@ describe('JSON Schema export', () => {
     expect(graphDraw.type).toBe('object');
     expect(graphDraw.additionalProperties).toBe(false);
     expect(Object.keys(graphDraw.properties).sort()).toEqual([
+      'dress', // schema-to-dressed-er spec D3
       'legend',
       'legendLabels', // authored-kind-fixes spec L5
       'notes',

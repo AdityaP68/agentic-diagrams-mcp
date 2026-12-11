@@ -3,7 +3,13 @@
 // Pure, IR in and IR out: reads fixed attr positions only and builds every text from identifier-derived member names,
 // cleaned type references, DDL column names and types, grammar-checked port numbers, fixed words and integers. The input
 // graph is never changed; the saved IR is written before this runs.
-import { checkDraw, type EdgeDraw, type NodeDraw } from '../ir/draw.ts';
+import {
+  checkDraw,
+  type EdgeDraw,
+  type GraphDraw,
+  type NodeDraw,
+  type RoleName,
+} from '../ir/draw.ts';
 import type { Graph, GraphEdge, GraphNode } from '../ir/schema.ts';
 
 export type MembersAnalyzer = 'types' | 'schema' | 'infra';
@@ -13,6 +19,11 @@ export interface DressMembersOptions {
   threshold: number;
   /** Rows drawn per box over all its compartments; the rest is counted in `more`. */
   rowsPerNode: number;
+  /**
+   * The IR render path (`graph.draw.dress`, spec schema-to-dressed-er.md): the author's `draw` keys win per key, plus
+   * cardinality numbers on schema fk edges and one role fill per top-level group. Absent on the analyzer path.
+   */
+  author?: { numbers: boolean; domains: boolean };
 }
 
 /** `render.rows`: numbers, booleans and fixed words only. */
@@ -29,7 +40,11 @@ export interface RowsInfo {
   unknownCards?: number;
   /** True when the corner-numbers note could not be added because the graph already has 30 notes. */
   noteDropped?: true;
-  reason?: 'collapsed' | 'over-40' | 'draw-cap';
+  /** Domains (top-level groups) past the sixth that hold a node to fill: drawn without a fill. */
+  domainsUnfilled?: number;
+  /** Domain legend words not added because the legend words list would pass 24 items. */
+  domainLabelsDropped?: number;
+  reason?: 'collapsed' | 'over-40' | 'draw-cap' | 'no-facts';
 }
 
 type Compartment = NonNullable<NodeDraw['compartments']>[number];
@@ -259,6 +274,7 @@ function edgeDress(
   e: GraphEdge,
   analyzer: MembersAnalyzer,
   c: EdgeCounts,
+  numbers = false,
 ): Partial<EdgeDraw> | undefined {
   const card = (name: string): string | undefined => {
     const v = own(e.attrs, name);
@@ -289,9 +305,19 @@ function edgeDress(
   if (analyzer === 'schema' && e.kind === 'fk') {
     const source = card('sourceCard');
     const target = card('targetCard');
+    // the cards as words next to the crow ends (IR render path, `dress.numbers`): vocabulary values only
+    const words = numbers && (source !== undefined || target !== undefined);
     return {
       tail: (source !== undefined ? TAIL_END.get(source) : undefined) ?? 'none',
       head: (target !== undefined ? HEAD_END.get(target) : undefined) ?? 'none',
+      ...(words
+        ? {
+            endLabels: {
+              ...(target !== undefined ? { head: target } : {}),
+              ...(source !== undefined ? { tail: source } : {}),
+            },
+          }
+        : {}),
     };
   }
   return undefined;
@@ -307,25 +333,166 @@ export function collapsedRows(): RowsInfo {
 
 type Mode = 'rows' | 'badges';
 
+/** Role slots 1..6 of shapes-and-ends.md, one per domain in group order (schema-to-dressed-er.md F3). */
+const DOMAIN_ROLES: readonly RoleName[] = [
+  'person',
+  'frontend',
+  'service',
+  'workflow',
+  'messaging',
+  'store',
+];
+const MAX_LEGEND_LABELS = 24;
+const MAX_LEGEND_LABEL = 60;
+
+type LegendLabels = NonNullable<GraphDraw['legendLabels']>;
+
+interface Domains {
+  /** Node index to its domain role. */
+  fill: Map<number, RoleName>;
+  /** The legend words list with the domain items added (undefined when nothing was added). */
+  legendLabels: LegendLabels | undefined;
+  unfilled: number;
+  dropped: number;
+  /** Group labels cut to 60 code points for the legend. */
+  cut: number;
+}
+
+const authorColour = (n: GraphNode): boolean =>
+  n.draw !== undefined && (n.draw.role !== undefined || n.draw.tone !== undefined);
+
+/**
+ * One role fill per top-level group holding a dressed node, when there are at least two such groups (F1-F6). Domains are
+ * numbered in `graph.groups` order; a node keeps an author role or tone (F4) but its domain still takes its slot (K4).
+ */
+function domainsOf(graph: Graph, dressed: number[]): Domains | undefined {
+  const parentOf = new Map<string, string | undefined>();
+  for (const g of graph.groups) parentOf.set(g.id, g.parent);
+  // top-level ancestor of each group, memoized; every walk is bounded by the group count (the IR has no cycles)
+  const topOf = new Map<string, string>();
+  const top = (id: string): string => {
+    const known = topOf.get(id);
+    if (known !== undefined) return known;
+    let cur = id;
+    for (let steps = 0; steps <= graph.groups.length; steps++) {
+      const p = parentOf.get(cur);
+      if (p === undefined || !parentOf.has(p)) break;
+      cur = p;
+    }
+    topOf.set(id, cur);
+    return cur;
+  };
+  const members = new Map<string, number[]>();
+  for (const i of dressed) {
+    const n = graph.nodes[i]!;
+    if (n.group === undefined || !parentOf.has(n.group)) continue;
+    const t = top(n.group);
+    const list = members.get(t);
+    if (list) list.push(i);
+    else members.set(t, [i]);
+  }
+  const order = graph.groups.filter((g) => g.parent === undefined && members.has(g.id));
+  if (order.length < 2) return undefined;
+
+  const fill = new Map<number, RoleName>();
+  const author = graph.draw?.legendLabels ?? [];
+  const authorKeys = new Set<string>(author.map((l) => l.key));
+  const labels: LegendLabels = author.slice();
+  let unfilled = 0;
+  let dropped = 0;
+  let cut = 0;
+  order.forEach((g, slot) => {
+    const nodes = members.get(g.id)!;
+    const role = DOMAIN_ROLES[slot];
+    if (role === undefined) {
+      if (nodes.some((i) => !authorColour(graph.nodes[i]!))) unfilled++;
+      return;
+    }
+    for (const i of nodes) if (!authorColour(graph.nodes[i]!)) fill.set(i, role);
+    const key = `role:${role}` as const;
+    if (authorKeys.has(key)) return;
+    if (labels.length >= MAX_LEGEND_LABELS) {
+      dropped++;
+      return;
+    }
+    const name = g.label !== undefined && g.label !== '' ? g.label : g.id;
+    const points = Array.from(name);
+    if (points.length > MAX_LEGEND_LABEL) cut++;
+    labels.push({
+      key,
+      label: points.length > MAX_LEGEND_LABEL ? points.slice(0, MAX_LEGEND_LABEL).join('') : name,
+    });
+  });
+  return {
+    fill,
+    legendLabels: labels.length > author.length ? labels : undefined,
+    unfilled,
+    dropped,
+    cut,
+  };
+}
+
+/** Rows and `more` of the author's own compartments (M2: counted as drawn, never re-capped). */
+function authorCounts(n: GraphNode): { drawn: number; more: number } | undefined {
+  const comps = n.draw?.compartments;
+  if (comps === undefined) return undefined;
+  let drawn = 0;
+  let more = 0;
+  for (const k of comps) {
+    drawn += k.rows.length;
+    more += k.more ?? 0;
+  }
+  return { drawn, more: clampMore(more) };
+}
+
 export function dressMembers(
   graph: Graph,
   analyzer: MembersAnalyzer,
   opts: DressMembersOptions,
-): { graph: Graph; rows: RowsInfo } {
+): { graph: Graph; rows: RowsInfo; labelsCut?: number } {
+  const author = opts.author;
   const plans = new Map<number, Plan>();
   let skipped = 0;
   let rejectedPorts = 0;
   graph.nodes.forEach((n, i) => {
     const p = planOf(n, analyzer, opts.rowsPerNode);
     if (!p) return;
-    plans.set(i, p);
+    // M2: a node with its own compartments keeps them; its rows count as drawn
+    const own = author ? authorCounts(n) : undefined;
+    plans.set(i, own ? { ...p, drawn: own.drawn, more: own.more } : p);
+    // the author's rows replace the facts: what the facts skipped or rejected is not drawn either way
+    if (own) return;
     skipped += p.skipped;
     rejectedPorts += p.rejectedPorts;
   });
 
   const counts: EdgeCounts = { unknownCards: 0 };
-  const edgePatch = graph.edges.map((e) => edgeDress(e, analyzer, counts));
+  const numbers = author?.numbers === true;
+  const edgePatch = graph.edges.map((e) => edgeDress(e, analyzer, counts, numbers));
   const edgesDressed = edgePatch.some((p) => p !== undefined);
+
+  const domains = author?.domains === true ? domainsOf(graph, Array.from(plans.keys())) : undefined;
+  const baseDraw: GraphDraw | undefined =
+    domains?.legendLabels !== undefined
+      ? { ...graph.draw, legendLabels: domains.legendLabels }
+      : graph.draw;
+
+  /** The author's keys win per key on the IR render path; the analyzer path keeps its dressed-wins merge. */
+  const nodeDraw = (n: GraphNode, patch: NodeDraw): NodeDraw =>
+    author ? { ...patch, ...n.draw } : { ...n.draw, ...patch };
+  const edgeDraw = (e: GraphEdge, patch: Partial<EdgeDraw>): EdgeDraw => {
+    if (!author) return { ...e.draw, ...patch };
+    const a = e.draw;
+    const ends =
+      patch.endLabels !== undefined || a?.endLabels !== undefined
+        ? { ...patch.endLabels, ...a?.endLabels }
+        : undefined;
+    return {
+      ...patch,
+      ...a,
+      ...(ends !== undefined ? { endLabels: ends } : {}),
+    };
+  };
 
   let noteDropped = false;
   const build = (mode: Mode, withEdges: boolean): Graph => {
@@ -335,30 +502,43 @@ export function dressMembers(
     const nodes = graph.nodes.map((n, i) => {
       const p = plans.get(i);
       if (!p) return n;
-      let draw: NodeDraw;
+      const role = domains?.fill.get(i);
+      const fill: NodeDraw = role !== undefined ? { role, shape: 'box' } : {};
+      let patch: NodeDraw;
       if (mode === 'rows') {
-        // nothing to draw (a compose service without ports): the node stays as it is, no draw key
-        if (p.subtitle === undefined && p.compartments.length === 0) return n;
-        draw = {
-          ...n.draw,
+        patch = {
           ...(p.subtitle !== undefined ? { subtitle: p.subtitle } : {}),
           ...(p.compartments.length > 0 ? { compartments: p.compartments } : {}),
+          ...fill,
         };
+        // nothing to draw (a compose service without ports): the node stays as it is, no draw key
+        if (p.subtitle === undefined && p.compartments.length === 0 && role === undefined) return n;
       } else {
-        const members = p.drawn + p.more;
-        if (members === 0) return n;
-        draw = { ...n.draw, badge: badgeOf(members) };
-        badged++;
+        // K11: a node whose rows come from the author shows them, so it gets no corner number
+        const ownRows = author !== undefined && n.draw?.compartments !== undefined;
+        const members = ownRows ? 0 : p.drawn + p.more;
+        if (members === 0 && role === undefined) return n;
+        const hasBadge = author !== undefined && n.draw?.badge !== undefined;
+        patch = {
+          ...(members > 0 ? { badge: badgeOf(members) } : {}),
+          ...fill,
+        };
+        if (members > 0 && !hasBadge) badged++;
       }
-      return { ...n, draw };
+      return { ...n, draw: nodeDraw(n, patch) };
     });
     const edges = withEdges
       ? graph.edges.map((e, i) => {
           const patch = edgePatch[i];
-          return patch ? { ...e, draw: { ...e.draw, ...patch } } : e;
+          return patch ? { ...e, draw: edgeDraw(e, patch) } : e;
         })
       : graph.edges;
-    let out: Graph = { ...graph, nodes, edges };
+    let out: Graph = {
+      ...graph,
+      nodes,
+      edges,
+      ...(baseDraw !== undefined ? { draw: baseDraw } : {}),
+    };
     if (badged > 0) {
       const notes = graph.draw?.notes ?? [];
       if (notes.length >= 30) noteDropped = true;
@@ -366,7 +546,7 @@ export function dressMembers(
         out = {
           ...out,
           draw: {
-            ...graph.draw,
+            ...baseDraw,
             notes: [
               ...notes,
               {
@@ -391,6 +571,7 @@ export function dressMembers(
     reason: RowsInfo['reason'] | undefined,
     withRows: boolean,
     dropped = false,
+    withDomains = true,
   ): RowsInfo => {
     let rows = 0;
     let more = 0;
@@ -408,16 +589,23 @@ export function dressMembers(
       ...(rejectedPorts > 0 ? { rejectedPorts } : {}),
       ...(counts.unknownCards > 0 ? { unknownCards: counts.unknownCards } : {}),
       ...(dropped ? { noteDropped: true as const } : {}),
+      ...(withDomains && domains && domains.unfilled > 0
+        ? { domainsUnfilled: domains.unfilled }
+        : {}),
+      ...(withDomains && domains && domains.dropped > 0
+        ? { domainLabelsDropped: domains.dropped }
+        : {}),
       ...(reason ? { reason } : {}),
     };
   };
+  const cut = domains && domains.cut > 0 ? { labelsCut: domains.cut } : {};
 
   if (plans.size === 0) return { graph: build('rows', true), rows: info(false, undefined, false) };
   let over40 = false;
   if (graph.nodes.length > opts.threshold) over40 = true;
   else {
     const shown = build('rows', true);
-    if (!overCap(shown)) return { graph: shown, rows: info(true, undefined, true) };
+    if (!overCap(shown)) return { graph: shown, rows: info(true, undefined, true), ...cut };
   }
   // corner numbers for every node (over the threshold, or when the rows would break a draw cap); if that breaks a draw
   // cap too (a user graph near the caps), no edge ends either, and if even that does, the graph as it came
@@ -426,12 +614,51 @@ export function dressMembers(
     return {
       graph: badges,
       rows: info(false, over40 ? 'over-40' : 'draw-cap', false, noteDropped),
+      ...cut,
     };
   }
   const bare = build('badges', false);
   const fits = !overCap(bare);
   return {
     graph: fits ? bare : graph,
-    rows: info(false, 'draw-cap', false, fits && noteDropped),
+    // the graph as it came has no domain fills: their counts are not reported (nor is the label cut)
+    rows: info(false, 'draw-cap', false, fits && noteDropped, fits),
+    ...(fits ? cut : {}),
   };
+}
+
+const FACT_ANALYZERS = new Map<string, MembersAnalyzer>([
+  ['schema', 'schema'],
+  ['infra', 'infra'],
+  ['types', 'types'],
+]);
+
+/**
+ * The IR render path (`render_graph`, `transform_graph` with a render): dress a graph that asks for it with
+ * `graph.draw.dress`, reading the analyzer from `provenance.analyzer` (schema-to-dressed-er.md W1). Without `dress` the
+ * graph is returned as it is and no `rows` are reported; another analyzer, or none, reports `no-facts`.
+ */
+export function dressRequested(graph: Graph): {
+  graph: Graph;
+  rows?: RowsInfo;
+  labelsCut: number;
+} {
+  const dress = graph.draw?.dress;
+  if (dress === undefined) return { graph, labelsCut: 0 };
+  const analyzer = FACT_ANALYZERS.get(graph.provenance?.analyzer ?? '');
+  if (analyzer === undefined)
+    return {
+      graph,
+      rows: { shown: false, nodes: 0, rows: 0, more: 0, reason: 'no-facts' },
+      labelsCut: 0,
+    };
+  const r = dressMembers(graph, analyzer, {
+    threshold: 40,
+    rowsPerNode: 40,
+    author: {
+      numbers: dress.numbers === true,
+      domains: dress.domains !== false,
+    },
+  });
+  return { graph: r.graph, rows: r.rows, labelsCut: r.labelsCut ?? 0 };
 }

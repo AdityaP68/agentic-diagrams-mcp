@@ -9,6 +9,7 @@ import {
   renderGraph,
   type EngineChoice,
   type Format,
+  type RenderRequest,
   type RenderResult,
 } from '../render/index.ts';
 import type { Rankdir } from '../render/model.ts';
@@ -17,7 +18,7 @@ import type { Sandbox } from '../sandbox.ts';
 import { stronglyConnected } from './scc.ts';
 import { inDrawMode } from '../ir/draw-mode.ts';
 import { dress, isTypeOnly, readableSummary, type CodeTool } from './dress.ts';
-import type { RowsInfo } from './dress-members.ts';
+import { dressRequested, type RowsInfo } from './dress-members.ts';
 import {
   MAX_ATTEMPT_DEPTH,
   READABLE_NODES,
@@ -68,9 +69,31 @@ export interface RenderOutcome {
   shown: { nodes: number; edges: number };
   /** Only for `detail: "readable"`. */
   readable?: ReadableResult;
-  /** Member rows of a types picture (`detail: "readable"` only): see dress-members.ts. */
+  /** Member rows of a types picture (`detail: "readable"` only), or of a graph with `draw.dress`: see dress-members.ts. */
   rows?: RowsInfo;
   result?: RenderResult;
+}
+
+/**
+ * Render a graph, dressed first when it asks for it with `draw.dress` (schema-to-dressed-er.md W1, W5). The dress step
+ * spends the same budget as the render: the render gets what is left before `endAt`, and none left is a TIMEOUT.
+ */
+export async function renderDressed(
+  g: Graph,
+  req: Omit<RenderRequest, 'timeoutMs'>,
+  endAt: number,
+  sandbox: Sandbox,
+): Promise<{ result: RenderResult; rows: RowsInfo | undefined }> {
+  const d = dressRequested(g);
+  const timeoutMs = endAt - Date.now();
+  if (timeoutMs <= 0)
+    throw new DiagramError('TIMEOUT', 'the time budget is spent before the render', {
+      hint: 'send a smaller graph or raise limits.timeoutMs',
+    });
+  const result = await renderGraph(d.graph, { ...req, timeoutMs }, sandbox);
+  // legend words cut from group labels count with the labels the painter cut
+  if (d.labelsCut > 0) result.stats.truncatedLabels += d.labelsCut;
+  return { result, rows: d.rows };
 }
 
 const fits = (g: Graph): boolean =>
@@ -393,8 +416,10 @@ export async function renderGraphWithCycles(
       .slice(0, 8);
     name = `${(o.name ?? 'imports').slice(0, 32)}-hl${h}`;
   }
+  // a graph that asks for it with `draw.dress` is dressed as drawn, after the steps above (schema-to-dressed-er.md W4)
+  const endAt = Date.now() + o.timeoutMs;
   try {
-    const result = await renderGraph(
+    const { result, rows } = await renderDressed(
       hl.graph,
       {
         engine: o.engine,
@@ -403,11 +428,11 @@ export async function renderGraphWithCycles(
         rankdir: o.rankdir,
         ...(name ? { name } : {}),
         preview: o.preview,
-        timeoutMs: o.timeoutMs,
       },
+      endAt,
       sandbox,
     );
-    return { status: 'rendered', result, ...base };
+    return { status: 'rendered', result, ...base, ...(rows ? { rows } : {}) };
   } catch (e) {
     if (e instanceof DiagramError && (e.code === 'TIMEOUT' || e.code === 'LIMIT_EXCEEDED'))
       return {

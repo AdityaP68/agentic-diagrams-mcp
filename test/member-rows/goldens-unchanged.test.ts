@@ -87,6 +87,8 @@ const ADDED_NAMES = new Set([
   // state machine readability (docs/plans/state-machine-readability.md): exactly these new goldens, by name
   'test/golden/lifecycle.transfer.readable.light.svg',
   'test/golden/lifecycle.transfer.readable.ir.json',
+  // schema to dressed ER (docs/plans/schema-to-dressed-er.md): exactly this new golden, by name
+  'test/golden/schema.ledger.dressed.svg',
 ]);
 
 describe('existing goldens', () => {

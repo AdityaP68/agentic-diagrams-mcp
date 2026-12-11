@@ -563,6 +563,18 @@
             ],
             "additionalProperties": false
           }
+        },
+        "dress": {
+          "type": "object",
+          "properties": {
+            "numbers": {
+              "type": "boolean"
+            },
+            "domains": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

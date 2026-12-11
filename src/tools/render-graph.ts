@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { loadGraph } from '../graph/io.ts';
+import { renderDressed } from '../graph/render.ts';
 import { DiagramError, ok, toToolResult } from '../errors.ts';
 import { throwIfCancelled } from '../request-context.ts';
 import type { Graph } from '../ir/schema.ts';
-import { renderGraph, type RenderResult } from '../render/index.ts';
 import { assertGraphLimits, safe, parseGraph, type ToolContext } from './context.ts';
 
 const MAX_ITEMS = 12;
@@ -104,10 +104,9 @@ export function register(ctx: ToolContext): void {
                 expected: 'exactly one of graph, graphFile',
               });
             const g = load(it);
-            // the budget left AFTER parsing and validating this item
-            const remaining = total - (Date.now() - t0);
             const itemName = it.name ?? name;
-            const r = await renderGraph(
+            // the render gets the batch budget left AFTER parsing, validating and dressing this item
+            const { result: r, rows } = await renderDressed(
               g,
               {
                 engine: it.engine ?? engine,
@@ -116,11 +115,18 @@ export function register(ctx: ToolContext): void {
                 rankdir: it.rankdir ?? rankdir,
                 ...(itemName ? { name: itemName } : {}),
                 preview: false,
-                timeoutMs: remaining,
               },
+              t0 + total,
               sandbox,
             );
-            results.push({ index: i, ok: true, engine: r.engine, files: r.files, stats: r.stats });
+            results.push({
+              index: i,
+              ok: true,
+              engine: r.engine,
+              files: r.files,
+              stats: r.stats,
+              ...(rows ? { rows } : {}),
+            });
           } catch (e) {
             results.push({ index: i, ok: false, error: toToolResult(e).structuredContent?.error });
           }
@@ -134,15 +140,18 @@ export function register(ctx: ToolContext): void {
       }
 
       const g = load({ graph, graphFile });
-      const r: RenderResult = await renderGraph(
+      // the dress step spends the render's budget (the render gets what is left)
+      const { result: r, rows } = await renderDressed(
         g,
-        { engine, format, theme, rankdir, name, preview, timeoutMs: config.limits.timeoutMs },
+        { engine, format, theme, rankdir, ...(name ? { name } : {}), preview },
+        Date.now() + config.limits.timeoutMs,
         sandbox,
       );
       const structured = {
         engine: r.engine,
         files: r.files,
         stats: r.stats,
+        ...(rows ? { rows } : {}),
         ...(r.stats.truncatedLabels > 0 || (r.stats.unattachedLabels ?? 0) > 0
           ? {
               warnings: [

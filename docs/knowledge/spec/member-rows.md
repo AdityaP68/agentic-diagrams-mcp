@@ -118,7 +118,7 @@ N = number of nodes in the graph being drawn (types: after hiding and the readab
 - `analyze_types` render with `detail: "readable"` (default): readable pass, readable dress, then `dressMembers`. `detail: "full"`: byte-identical to today (no rows, no ends). `render.rows` present only under `readable`.
 - `analyze_schema` and `analyze_infra` renders: always dressed (owner decision O2: analyzer renders may change by default). `render.rows` present when the analyzer is `schema` or `infra`. The dependency view and infra graphs without compose services get `rows: { shown: false, nodes: 0, rows: 0, more: 0 }` and are otherwise unchanged in bytes when nothing was selected and no edge was dressed (no draw key is added).
 - Render summaries of these three tools gain `truncatedLabels` when above 0.
-- `render_graph`, `transform_graph`, `analyze_imports`, `analyze_calls`, the other pipeline tools: no dress; bytes unchanged. A user IR with `compartments` or `endLabels` is drawn as given (no 40-node threshold; caps only).
+- `render_graph`, `transform_graph`, `analyze_imports`, `analyze_calls`, the other pipeline tools: no dress; bytes unchanged. Exception: `render_graph` and `transform_graph` (with a render) dress a graph that asks for it with `graph.draw.dress` (author keys win; `schema-to-dressed-er.md`). A user IR with `compartments` or `endLabels` is drawn as given (no 40-node threshold; caps only).
 - No new tool input.
 
 ## 8. Determinism and hostile input
