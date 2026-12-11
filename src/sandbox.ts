@@ -1,7 +1,8 @@
 // Sandbox: the only way analyzers/renderers touch the filesystem. Deny by default.
 //  - reads: only inside configured roots, after symlink resolution; secret files are never readable.
 //    Use readFile()/listDir(): they re-check every entry and open with O_NOFOLLOW (no path-string handoff).
-//  - writes: a plain filename inside the single output dir (writeOutFile refuses symlinks and hard links)
+//  - writes: a plain filename inside the single output dir, written to a temp file and renamed into place
+//    (writeOutFile/publishOut refuse symlinks, hard links, non-regular and read-only targets)
 import {
   closeSync,
   constants,
@@ -13,12 +14,13 @@ import {
   readSync,
   readdirSync,
   realpathSync,
+  renameSync,
   statSync,
   writeSync,
-  ftruncateSync,
   unlinkSync,
 } from 'node:fs';
-import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { threadId } from 'node:worker_threads';
 import type { Config } from './config.ts';
 import { DiagramError, safeGot } from './errors.ts';
 import { createHash } from 'node:crypto';
@@ -51,6 +53,38 @@ const SECRET_PATHS = [
 
 const OUT_EXT = new Set(['.svg', '.png', '.pdf', '.dot', '.mmd', '.d2', '.json', '.md']);
 const OUT_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
+/** Temp name attempts per file before the write is refused (an entry planted at every predicted name). */
+const MAX_TEMP_TRIES = 64;
+/** Temp name counter of this module instance: +1 per creation attempt, across every Sandbox (no randomness). */
+let tempSeq = 0;
+/** Rename errors that mean the target or its folder is not what was checked: refused, not internal. */
+// EPERM/EACCES: an immutable or protected target (the open of the old in-place write failed the same way)
+const RENAME_DENIED = new Set([
+  'EISDIR',
+  'ENOTDIR',
+  'ENOENT',
+  'ENOTEMPTY',
+  'EEXIST',
+  'EPERM',
+  'EACCES',
+]);
+
+type FileId = { dev: number; ino: number };
+/** A target that passed the checks: its folder, path, and the folder's expected real path. */
+interface OutTarget {
+  file: string;
+  day: string;
+  dir: string;
+  target: string;
+  /** What `realpath(dir)` must be: the output directory fixed at start, plus the day folder. */
+  want: string;
+}
+/** A file written completely to its temp, not yet renamed over its target. */
+interface Staged extends OutTarget {
+  temp: string;
+  id: FileId;
+  record: RecordedFile;
+}
 
 const denied = (message: string, hint?: string) =>
   new DiagramError('PATH_DENIED', message, { hint });
@@ -531,17 +565,23 @@ export class Sandbox {
     }
   }
 
-  /** Write an output file: no symlink following, no hard-linked targets, atomic enough for deterministic content. */
-  writeOutFile(
-    name: string,
-    data: string | Uint8Array,
-    onCreate?: (id: { dev: number; ino: number }) => void,
-  ): string {
-    return this.writeOut(name, data, onCreate);
+  /**
+   * Write an output file atomically: the bytes go to a fresh temp file in the same folder, which is then renamed over
+   * the name, so a reader (in any process) sees the complete old bytes or the complete new bytes, never a prefix.
+   * The target must be absent or a regular file with one link and the owner-write bit; a symlink, hard link,
+   * directory, FIFO or other entry there is refused (PATH_DENIED) and left as it was. Every success replaces the
+   * inode (mode 0o644 & ~umask). Write errors (e.g. ENOSPC) propagate raw after the temp is removed; no temp is left.
+   */
+  writeOutFile(name: string, data: string | Uint8Array, onCreate?: (id: FileId) => void): string {
+    const t = this.checkOut(name);
+    return this.commitOut(
+      this.stageOut(t, () => data),
+      onCreate,
+    );
   }
 
   /** Remove `path` only if it is still the very file (device and inode) this call created: never a namesake elsewhere. */
-  private unlinkIfSame(path: string, id: { dev: number; ino: number }): void {
+  private unlinkIfSame(path: string, id: FileId): void {
     try {
       const now = lstatSync(path);
       if (now.dev === id.dev && now.ino === id.ino) unlinkSync(path);
@@ -550,53 +590,146 @@ export class Sandbox {
     }
   }
 
-  private writeOut(
-    name: string,
-    data: string | Uint8Array,
-    onCreate?: (id: { dev: number; ino: number }) => void,
-  ): string {
-    const target = this.resolveOutPath(name);
+  /** Whether the folder still resolves to the real one it was checked to be (no ancestor swapped for a symlink). */
+  private folderReal(t: OutTarget): boolean {
+    try {
+      return realpathSync(t.dir) === t.want;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Check a target before anything is written: a valid name in an unchanged folder, and nothing there except a
+   * regular file with one link that its owner may write. Reads only (lstat); creates nothing.
+   */
+  private checkOut(name: unknown): OutTarget {
+    const file = this.validOutName(name);
+    const day = this.day();
+    const dir = this.outBase(day);
+    const target = join(dir, file);
+    let st;
+    try {
+      st = lstatSync(target);
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code !== 'ENOENT' && code !== 'ENOTDIR') throw denied('output target cannot be checked');
+    }
+    if (st) {
+      if (st.isSymbolicLink()) throw denied('output target is a symlink');
+      if (!st.isFile()) throw denied('output target is not a regular file');
+      if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
+      if ((st.mode & 0o200) === 0) throw denied('output target is read-only');
+      // a rename would replace a file the old in-place write could not open (another owner's file in a shared folder)
+      if (typeof process.getuid === 'function' && st.uid !== process.getuid())
+        throw denied('output target belongs to another user');
+    }
+    return { file, day, dir, target, want: join(this.outCanon, day) };
+  }
+
+  /**
+   * Write a checked target's bytes to a new temp `.<name>.<pid>.<threadId>.<seq>.tmp` in its folder. `data` is read
+   * first (it may throw: propagated as is). Created exclusively, never through a symlink; on any error the temp is
+   * removed again before the error propagates.
+   */
+  private stageOut(t: OutTarget, data: () => string | Uint8Array): Staged {
+    const d = data();
+    const buf = typeof d === 'string' ? Buffer.from(d) : d;
+    this.outBase(t.day); // the folder is re-checked after the data source ran (it may have swapped an ancestor)
+    mkdirSync(t.dir, { recursive: true });
+    let fd: number | undefined;
+    let temp = '';
+    for (let tries = 0; fd === undefined; tries++) {
+      if (tries === MAX_TEMP_TRIES) throw denied('no free temp name for the output file');
+      temp = join(t.dir, `.${t.file}.${process.pid}.${threadId}.${tempSeq++}.tmp`);
+      try {
+        // O_EXCL + O_NOFOLLOW: never an existing entry, never through a symlink; O_NONBLOCK: never hang on a FIFO
+        fd = openSync(
+          temp,
+          constants.O_WRONLY |
+            constants.O_CREAT |
+            constants.O_EXCL |
+            constants.O_NOFOLLOW |
+            constants.O_NONBLOCK,
+          0o644,
+        );
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST')
+          throw denied('output temp file cannot be created');
+      }
+    }
+    let id: FileId | undefined;
+    let open = true;
+    try {
+      let st;
+      try {
+        st = fstatSync(fd);
+      } catch {
+        st = lstatSync(temp); // just created exclusively: the identity is still needed to remove it on error
+      }
+      id = { dev: st.dev, ino: st.ino };
+      if (!st.isFile() || st.nlink !== 1)
+        throw denied('output temp file is not a new regular file');
+      // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
+      if (!this.folderReal(t)) throw denied('output folder changed during the write');
+      for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
+      open = false; // a failed close is not retried (the descriptor state is unspecified), only reported
+      closeSync(fd);
+    } catch (e) {
+      if (open)
+        try {
+          closeSync(fd);
+        } catch {
+          // the original error is the one that matters
+        }
+      if (id) this.unlinkIfSame(temp, id);
+      throw e;
+    }
+    const record = {
+      name: t.file,
+      bytes: buf.length,
+      sha256: createHash('sha256').update(buf).digest('hex'),
+    };
+    return { ...t, temp, id, record };
+  }
+
+  /** Remove a staged temp that will not be renamed (identity-checked: never a namesake elsewhere). */
+  private discardOut(s: Staged): void {
+    this.unlinkIfSame(s.temp, s.id);
+  }
+
+  /**
+   * Rename a staged temp over its target. The folder is checked before and after the rename; after it only the
+   * folder (another identical writer may have renamed its own complete file over the name since: still a success).
+   * `onCreate` gets the file's identity when the name did not exist just before the rename. Every error removes the
+   * temp (and a target this call created, when the folder changed after the rename).
+   */
+  private commitOut(s: Staged, onCreate?: (id: FileId) => void): string {
+    if (!this.folderReal(s)) {
+      this.discardOut(s);
+      throw denied('output folder changed during the write');
+    }
     let existed = true;
     try {
-      lstatSync(target);
+      lstatSync(s.target);
     } catch {
       existed = false;
     }
-    mkdirSync(dirname(target), { recursive: true });
-    let fd: number;
+    if (!existed) onCreate?.(s.id);
     try {
-      // O_NONBLOCK: opening a FIFO for writing must fail fast instead of blocking the whole server
-      fd = openSync(
-        target,
-        constants.O_WRONLY | constants.O_CREAT | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-        0o644,
-      );
-    } catch {
-      throw denied('output target cannot be opened (not a regular file, or a symlink)');
+      renameSync(s.temp, s.target);
+    } catch (e) {
+      this.discardOut(s);
+      if (RENAME_DENIED.has(String((e as NodeJS.ErrnoException).code)))
+        throw denied('output target cannot be replaced (not a regular file)');
+      throw e;
     }
-    try {
-      const st = fstatSync(fd);
-      if (!st.isFile()) throw denied('output target is not a regular file');
-      if (st.nlink > 1) throw denied('output target is hard-linked elsewhere');
-      const id = { dev: st.dev, ino: st.ino };
-      if (!existed) onCreate?.(id);
-      // O_NOFOLLOW covers the last component only: the folder must still be the real one it was checked to be
-      if (realpathSync(dirname(target)) !== join(this.outCanon, this.day())) {
-        if (!existed) this.unlinkIfSame(target, id);
-        throw denied('output folder changed during the write');
-      }
-      ftruncateSync(fd, 0);
-      const buf = typeof data === 'string' ? Buffer.from(data) : data;
-      for (let off = 0; off < buf.length;) off += writeSync(fd, buf, off);
-      noteFile({
-        name: basename(target),
-        bytes: buf.length,
-        sha256: createHash('sha256').update(buf).digest('hex'),
-      });
-    } finally {
-      closeSync(fd);
+    if (!this.folderReal(s)) {
+      if (!existed) this.unlinkIfSame(s.target, s.id);
+      throw denied('output folder changed during the write');
     }
-    return target;
+    noteFile(s.record);
+    return s.target;
   }
   /**
    * Append one line to the day's index.jsonl (daily layout only). Best effort: a record that cannot be written is
@@ -650,47 +783,39 @@ export class Sandbox {
   }
 
   /**
-   * Write a set of output files as one unit: every name is validated before the first byte is written, and when a
-   * write fails the files THIS call created are removed again (files that existed before are kept, even if they
-   * were overwritten). All-or-nothing on error; it is not crash-atomic.
+   * Write a set of output files as one unit, each atomically (see writeOutFile). Three phases: every target is
+   * checked before anything is created (one refusal: nothing in the set is touched); then every file is written to
+   * its temp in input order (file k's data is read after files 1..k-1 are staged); then the temps are renamed in
+   * order. An error while staging removes every temp: the targets are untouched. An error while renaming (a
+   * directory planted at a target, a swapped folder) removes the remaining temps and the targets this call created;
+   * targets that existed and were already renamed hold the complete new bytes. The request's recorded files are
+   * restored on any error. Not crash-atomic across the set.
    */
   publishOut(files: { name: string; data: string | Uint8Array }[]): string[] {
-    const targets = files.map((f) => this.resolveOutPath(f.name));
-    // path -> identity of the file this call created (null until known)
-    const created = new Map<string, { dev: number; ino: number } | null>();
-    const paths: string[] = [];
-    const noted = requestStore() ? [...requestStore()!.files] : undefined;
-    try {
-      files.forEach((f, i) => {
-        let existed = true;
-        try {
-          lstatSync(targets[i]!);
-        } catch {
-          existed = false;
-        }
-        // registered before the write: a failure after the file was created (disk full) must remove it too
-        if (!existed) created.set(targets[i]!, null);
-        paths.push(
-          this.writeOutFile(f.name, f.data, (id) => {
-            if (!existed) created.set(targets[i]!, id);
-          }),
-        );
-      });
-    } catch (e) {
-      const st = requestStore();
+    const checked = files.map((f) => this.checkOut(f.name));
+    const st = requestStore();
+    const noted = st ? [...st.files] : undefined;
+    const restore = () => {
       if (st && noted) st.files.splice(0, st.files.length, ...noted);
-      for (const [path, id] of created) {
-        if (id) this.unlinkIfSame(path, id);
-        else {
-          // identity unknown (the write failed before it was taken): remove only while the output folder is intact
-          try {
-            this.outRoot();
-            unlinkSync(path);
-          } catch {
-            // gone already, or the folder changed: leave it
-          }
-        }
-      }
+    };
+    const staged: Staged[] = [];
+    try {
+      checked.forEach((t, i) => staged.push(this.stageOut(t, () => files[i]!.data)));
+    } catch (e) {
+      for (const s of staged) this.discardOut(s);
+      restore();
+      throw e;
+    }
+    const created: [string, FileId][] = [];
+    const paths: string[] = [];
+    let k = 0;
+    try {
+      for (; k < staged.length; k++)
+        paths.push(this.commitOut(staged[k]!, (id) => created.push([staged[k]!.target, id])));
+    } catch (e) {
+      for (let j = k + 1; j < staged.length; j++) this.discardOut(staged[j]!);
+      restore();
+      for (const [path, id] of created) this.unlinkIfSame(path, id);
       throw e;
     }
     return paths;

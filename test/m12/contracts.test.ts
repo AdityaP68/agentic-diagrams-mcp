@@ -19,6 +19,7 @@ import { currentSignal } from '../../src/request-context.ts';
 import { safe, assertGraphLimits } from '../../src/tools/context.ts';
 import { loadConfig } from '../../src/config.ts';
 import { Sandbox } from '../../src/sandbox.ts';
+import { withDiskFull } from '../helpers/atomic-output-writes.ts';
 import {
   queryCycles,
   queryFan,
@@ -359,33 +360,20 @@ describe('publication', () => {
 
   it('a write that fails AFTER creating its file (disk full) leaves no partial file either', () => {
     const { out, sandbox } = setup();
-    class Full extends Sandbox {
-      override writeOutFile(name: string, data: string | Uint8Array): string {
-        if (!name.endsWith('.png')) return super.writeOutFile(name, data);
-        writeFileSync(join(out, name), 'PARTIAL'); // the file exists, then the write fails
-        throw new Error('ENOSPC');
-      }
-    }
-    mkdirSync(out, { recursive: true });
-    const full = new Full(
-      loadConfig({
-        cwd: out,
-        env: {
-          DIAGRAM_MCP_READ_ROOTS: out,
-          DIAGRAM_MCP_OUT_DIR: out,
-          DIAGRAM_MCP_OUT_LAYOUT: 'flat',
-        },
-      }),
-    );
+    // writeSync fails only for the PNG's bytes (the 1-byte buffer): the SVG and JSON were written by then
+    const onlyPng = (buffer: unknown) => buffer instanceof Uint8Array && buffer.byteLength === 1;
     expect(() =>
-      full.publishOut([
-        { name: 'g-1.svg', data: '<svg/>' },
-        { name: 'g-1.json', data: '{}' },
-        { name: 'g-1.png', data: new Uint8Array([1]) },
-      ]),
+      withDiskFull(
+        () =>
+          sandbox.publishOut([
+            { name: 'g-1.svg', data: '<svg/>' },
+            { name: 'g-1.json', data: '{}' },
+            { name: 'g-1.png', data: new Uint8Array([1]) },
+          ]),
+        onlyPng,
+      ),
     ).toThrow(/ENOSPC/);
     expect(readdirSync(out)).toEqual([]);
-    void sandbox;
   });
 
   it('validates every name before the first byte is written', () => {

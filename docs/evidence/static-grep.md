@@ -6,7 +6,7 @@ Pattern scan (not a proof) of JavaScript in the production dependency tree and i
 
 - **child_process**: 1 file(s); first: `src/gitlog/exec.ts`
 
-- **worker_threads**: 6 file(s); first: `src/m7a/pool.ts`, `src/m7a/worker.ts`, `src/parse/pool.ts`
+- **worker_threads**: 7 file(s); first: `src/m7a/pool.ts`, `src/m7a/worker.ts`, `src/parse/pool.ts`
 
 ## Production packages (110 scanned)
 
