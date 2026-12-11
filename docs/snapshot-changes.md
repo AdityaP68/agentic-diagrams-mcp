@@ -44,3 +44,4 @@
 - 2026-12-11T00:52:03.608Z side panels: three new pictures with notes, key-value, table, checklist and legend panels (card authorization, access rules, dispute process)
 - 2026-12-11T01:08:38.800Z side panels: legend and duty table match host
 - 2026-12-11T02:10:40.379Z png scale: process wrap (dispute in bands, dispute with panels in bands)
+- 2026-12-11T06:02:59.762Z state machine readability: transfer lifecycle with spine and repeated finals

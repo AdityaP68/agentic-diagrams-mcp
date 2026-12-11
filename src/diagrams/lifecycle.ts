@@ -44,6 +44,14 @@ const Transition = z.strictObject({
   by: label(40).optional(),
   after: label(40).optional(),
   happy: z.literal(true).optional(),
+  /** Drawn to a small copy of the target beside the source (state-machine-readability R6). */
+  jump: z.literal(true).optional(),
+});
+
+/** Opt-in layout aids (state-machine-readability sections 2 and 3); `false` and absent mean off. */
+const Layout = z.strictObject({
+  spine: z.boolean().optional(),
+  repeatFinals: z.boolean().optional(),
 });
 
 const Note = z.strictObject({ on: Id.optional(), text: label(200) });
@@ -64,6 +72,7 @@ export const LifecycleSchema = z
     noFinalReason: label(120).optional(),
     notes: list(Note, MAX_NOTES, 1).optional(),
     legend: list(LegendItem, MAX_LEGEND, 1).optional(),
+    layout: Layout.optional(),
   })
   .superRefine((spec, ctx) => {
     const ids = uniqueIds(
@@ -81,8 +90,20 @@ export const LifecycleSchema = z
       const fromKnown = ids.has(t.from);
       if (!fromKnown && ID_RE.test(t.from))
         addIssue(ctx, ['transitions', i, 'from'], 'must be the id of a state');
-      if (!ids.has(t.to) && ID_RE.test(t.to))
+      const toKnown = ids.has(t.to);
+      if (!toKnown && ID_RE.test(t.to))
         addIssue(ctx, ['transitions', i, 'to'], 'must be the id of a state');
+      // R2-R4 (C3): one issue per bad jump, only between known states; a self-jump wins over a happy jump
+      if (t.jump === true && fromKnown && toKnown) {
+        if (t.from === t.to)
+          addIssue(
+            ctx,
+            ['transitions', i, 'jump'],
+            'a jump needs a target other than its own state',
+          );
+        else if (t.happy === true)
+          addIssue(ctx, ['transitions', i, 'jump'], 'a happy-path transition cannot be a jump');
+      }
       if (!fromKnown) return;
       if (choice.has(t.from)) {
         if (t.guard === undefined)

@@ -3,6 +3,7 @@
 // reachability is one breadth-first pass. A rule reports only a path and related paths built from numeric indexes;
 // no value of the spec reaches a finding.
 import { runChecks, summarize, type Rule, type Summary } from '../checks/engine.ts';
+import { planLifecycle, type LifecyclePlan } from './lifecycle-layout.ts';
 import type { LifecycleAudience, LifecycleSpec } from './lifecycle.ts';
 
 /** The parsed spec plus the indexes every rule shares, built once. */
@@ -11,6 +12,8 @@ export type LifecycleInput = LifecycleSpec & {
   stateIndex: ReadonlyMap<string, number>;
   /** per state index: the target indexes of its outgoing transitions */
   out: readonly (readonly number[])[];
+  /** spine, copies and fallbacks of the lowering (state-machine-readability sections 2 and 3) */
+  plan: LifecyclePlan;
 };
 
 const SEP = String.fromCodePoint(0);
@@ -37,7 +40,7 @@ export function prepare(spec: LifecycleSpec): LifecycleInput {
     const to = stateIndex.get(t.to);
     if (from !== undefined && to !== undefined) out[from]!.push(to);
   }
-  return { ...spec, stateIndex, out };
+  return { ...spec, stateIndex, out, plan: planLifecycle(spec) };
 }
 
 /** The leading run of ASCII letters of a label, lowercased ('' when it starts with anything else). */
@@ -193,6 +196,23 @@ export const LIFECYCLE_RULES: readonly Rule<LifecycleInput>[] = [
         if (tick()) return;
         if (VERBS.has(firstWord(input.states[i]!.label))) emit(`states[${i}].label`);
       }
+    },
+  },
+  {
+    code: 'lifecycle-spine-empty',
+    severity: 'warn',
+    hint: 'No happy-path transition leaves the initial state, so nothing is lined up; mark the main path with happy: true.',
+    run(input, emit) {
+      if (input.layout?.spine === true && input.plan.spine.length === 0) emit('layout.spine');
+    },
+  },
+  {
+    code: 'lifecycle-jump-fallback',
+    severity: 'info',
+    hint: 'Every way into this state is a jump; this one is drawn as a normal arrow so the state stays connected.',
+    run(input, emit) {
+      for (const i of input.plan.fallbacks)
+        if (input.transitions[i]!.jump === true) emit(`transitions[${i}].jump`);
     },
   },
 ];

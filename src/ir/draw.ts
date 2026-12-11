@@ -148,6 +148,8 @@ export const EdgeDrawSchema = z.strictObject({
   head: z.enum(END_NAMES).optional(),
   tail: z.enum(END_NAMES).optional(),
   endLabels: z.strictObject({ head: Text(24).optional(), tail: Text(24).optional() }).optional(),
+  /** A happy-path spine edge: ELK keeps it straight and its ends in one column (presentation only; no text). */
+  spine: z.literal(true).optional(),
 });
 
 export type Row = z.infer<typeof RowSchema>;

@@ -69,6 +69,9 @@ const ADDED_NAMES = new Set([
   // png scale (docs/plans/png-scale.md section 5): exactly these new goldens, by name
   'test/golden/process.dispute-wrap.light.svg',
   'test/golden/process.dispute-panels-wrap.light.svg',
+  // state machine readability (docs/plans/state-machine-readability.md): exactly these new goldens, by name
+  'test/golden/lifecycle.transfer.readable.light.svg',
+  'test/golden/lifecycle.transfer.readable.ir.json',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

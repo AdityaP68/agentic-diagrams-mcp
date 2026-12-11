@@ -2,6 +2,7 @@
 // bottom), save the lowered IR as the source. The result carries the spec counts and the live check findings; a check
 // error never stops the picture. Contract: docs/knowledge/spec/lifecycle.md sections 2 and 3.
 import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
+import { planLifecycle } from '../diagrams/lifecycle-layout.ts';
 import { lowerLifecycle } from '../diagrams/lifecycle-lower.ts';
 import type { LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { ok } from '../errors.ts';
@@ -30,6 +31,10 @@ export async function renderLifecycle(
   const timeoutMs = config.limits.timeoutMs;
   const checks = lifecycleChecks(args.spec, RENDER_ITEMS, timeoutMs - (Date.now() - t0));
   const lowered = lowerLifecycle(args.spec);
+  // R21: copy nodes, and spine states (one per spine edge: the `@start` edge stands for the initial state)
+  const plan = planLifecycle(args.spec);
+  const jumps = plan.copies.length;
+  const spine = plan.spine.length > 0 ? plan.spine.length + 1 : 0;
   const graph = parseGraph(lowered, config);
   const r = await renderGraph(
     graph,
@@ -53,6 +58,8 @@ export async function renderLifecycle(
     files: r.files,
     stats: {
       ...lifecycleStats(args.spec),
+      ...(jumps > 0 ? { jumps } : {}),
+      ...(spine > 0 ? { spine } : {}),
       width: r.size.width,
       height: r.size.height,
       truncatedLabels: r.stats.truncatedLabels,

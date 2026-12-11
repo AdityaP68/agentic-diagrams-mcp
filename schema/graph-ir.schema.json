@@ -344,6 +344,10 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "spine": {
+                "type": "boolean",
+                "const": true
               }
             },
             "additionalProperties": false

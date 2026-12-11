@@ -62,6 +62,7 @@ describe('JSON Schema export', () => {
       'emphasis',
       'endLabels',
       'head',
+      'spine',
       'step',
       'style',
       'tail',

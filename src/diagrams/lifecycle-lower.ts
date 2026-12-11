@@ -1,7 +1,9 @@
 // Lowering of a lifecycle spec to a Graph IR with `draw` (docs/knowledge/spec/lifecycle.md section 2). Pure: spec in,
-// plain IR out. Ids are the user's state ids (which cannot contain `@`) plus the one fixed node `@start`; text from the
-// spec reaches only labels and draw text, and is never used to build an id.
+// plain IR out. Ids are the user's state ids (which cannot contain `@`), the one fixed node `@start` and the copy nodes
+// `@jump:<from>:<to>` (state-machine-readability.md section 2); text from the spec reaches only labels and draw text,
+// and is never used to build an id.
 import type { ToneName } from '../ir/draw.ts';
+import { planLifecycle } from './lifecycle-layout.ts';
 import type { LifecycleSpec } from './lifecycle.ts';
 
 export const START_ID = '@start';
@@ -23,7 +25,7 @@ export interface LoweredEdge {
   target: string;
   kind: string;
   label?: string;
-  draw?: { style: 'dashed' | 'thick' };
+  draw?: { style: 'dashed' | 'thick'; spine?: true };
 }
 export interface LoweredGraph {
   version: 1;
@@ -72,8 +74,13 @@ function edgeLabel(t: Transition, engineer: boolean): string {
   return label;
 }
 
+/** A spine edge (state-machine-readability R15): thick, then `spine`, in that key order. */
+const SPINE_DRAW = (): { style: 'thick'; spine: true } => ({ style: 'thick', spine: true });
+
 export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
   const engineer = spec.audience === 'engineer';
+  const plan = planLifecycle(spec);
+  const onSpine = new Set<number>(plan.spine);
   const nodes: LoweredNode[] = [
     { id: START_ID, label: '', kind: 'start', draw: { shape: 'circle' } },
   ];
@@ -92,32 +99,59 @@ export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
       },
     });
   }
+  // R7-R9: copy nodes after the states, in order of their first transition; ids unique or an internal error
+  const ids = new Set<string>();
+  for (const n of nodes) ids.add(n.id);
+  const stateOf = new Map<string, LifecycleSpec['states'][number]>();
+  for (const s of spec.states) stateOf.set(s.id, s);
+  for (const c of plan.copies) {
+    const s = stateOf.get(c.to);
+    if (s === undefined || ids.has(c.id)) throw new Error('lifecycle: copy node id is not unique');
+    ids.add(c.id);
+    const tone = s.tone !== undefined ? { tone: s.tone } : {};
+    nodes.push(
+      s.type === 'final'
+        ? {
+            id: c.id,
+            label: s.label,
+            kind: 'state',
+            draw: { shape: 'bullseye', badge: 'final', ...tone },
+          }
+        : { id: c.id, label: `to ${s.label}`, kind: 'state', draw: { shape: 'pill', ...tone } },
+    );
+  }
   const happy = spec.transitions.some((t) => t.happy === true);
   const edges: LoweredEdge[] = [
     happy
-      ? { source: START_ID, target: spec.initial, kind: HAPPY_KIND, draw: { style: 'thick' } }
+      ? {
+          source: START_ID,
+          target: spec.initial,
+          kind: HAPPY_KIND,
+          draw: plan.spine.length > 0 ? SPINE_DRAW() : { style: 'thick' },
+        }
       : { source: START_ID, target: spec.initial, kind: 'transition' },
   ];
-  for (const t of spec.transitions) {
+  spec.transitions.forEach((t, i) => {
     const label = edgeLabel(t, engineer);
+    const target = plan.targets[i]!;
     if (t.happy === true) {
       edges.push({
         source: t.from,
-        target: t.to,
+        target,
         kind: HAPPY_KIND,
         label,
-        draw: { style: 'thick' },
+        draw: onSpine.has(i) ? SPINE_DRAW() : { style: 'thick' },
       });
-      continue;
+      return;
     }
     edges.push({
       source: t.from,
-      target: t.to,
+      target,
       kind: t.after !== undefined ? 'timeout' : 'transition',
       label,
       ...(t.after !== undefined ? { draw: { style: 'dashed' as const } } : {}),
     });
-  }
+  });
   return {
     version: 1,
     directed: true,

@@ -15,7 +15,9 @@ export const PACK_GAP = 16;
  */
 export const PACK_MAX_ITEMS = { graphviz: 1_500, elk: 400 } as const;
 export const mayPack = (m: Pick<Model, 'nodes' | 'edges'>, engine: 'graphviz' | 'elk'): boolean =>
-  m.nodes.length + m.edges.length <= PACK_MAX_ITEMS[engine];
+  m.nodes.length + m.edges.length <= PACK_MAX_ITEMS[engine] &&
+  // a spine (`draw.spine`) is laid out whole in ELK: packing would split its column (Graphviz ignores spine)
+  !(engine === 'elk' && m.edges.some((e) => e.spine === true));
 
 export const tooElongated = (w: number, h: number): boolean =>
   w > 0 && h > 0 && (w > MAX_ASPECT * h || h > MAX_ASPECT * w);

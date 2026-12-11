@@ -24,11 +24,21 @@ interface ElkNode {
   edges?: ElkEdge[];
   labels?: { text: string; width: number; height: number; x?: number; y?: number }[];
   layoutOptions?: Record<string, string>;
+  ports?: ElkPort[];
+}
+interface ElkPort {
+  id: string;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+  layoutOptions: Record<string, string>;
 }
 interface ElkEdge {
   id: string;
   sources: string[];
   targets: string[];
+  layoutOptions?: Record<string, string>;
   labels?: { text: string; width: number; height: number; x?: number; y?: number }[];
   sections?: {
     startPoint: { x: number; y: number };
@@ -56,6 +66,104 @@ function thorough(m: Model): boolean {
   );
 }
 
+/** The side an edge leaves (out) and enters (in) a node for each direction (R24: TB is SOUTH and NORTH). */
+const PORT_SIDES: Record<Rankdir, { out: Side; in: Side }> = {
+  TB: { out: 'SOUTH', in: 'NORTH' },
+  BT: { out: 'NORTH', in: 'SOUTH' },
+  LR: { out: 'EAST', in: 'WEST' },
+  RL: { out: 'WEST', in: 'EAST' },
+};
+type Side = 'NORTH' | 'SOUTH' | 'EAST' | 'WEST';
+
+/**
+ * Spine ports (docs/knowledge/spec/state-machine-readability.md R24): on every node at either end of a spine edge,
+ * one 0x0 port per edge end, outgoing ends on the out side and incoming ends on the in side. The first spine end of
+ * a side sits at its centre; the other ends are split into the first half (the other endpoint has outgoing edges, self-loops
+ * included) and the second half (the other endpoint is a sink), each ordered by the other endpoint's node index, then
+ * edge index, and spread with equal gaps. Port ids (`n<i>.e<k>.s|t`) exist only in the ELK input. Linear in the edges
+ * plus a sort per side.
+ */
+function spinePorts(
+  m: Model,
+  rankdir: Rankdir,
+): { ports: Map<number, ElkPort[]>; ends: Map<number, { source?: string; target?: string }> } {
+  const ports = new Map<number, ElkPort[]>();
+  const ends = new Map<number, { source?: string; target?: string }>();
+  const spineNodes = new Set<number>();
+  const hasOut = new Uint8Array(m.nodes.length);
+  for (const e of m.edges) {
+    hasOut[e.source] = 1;
+    if (e.spine === true) {
+      spineNodes.add(e.source);
+      spineNodes.add(e.target);
+    }
+  }
+  type End = { k: number; other: number; spine: boolean; end: 'source' | 'target' };
+  // per spine node and side ('o' out, 'i' in): the ends, in edge order
+  const sides = new Map<string, End[]>();
+  const add = (node: number, side: 'o' | 'i', end: End) => {
+    const key = `${node}${side}`;
+    const list = sides.get(key);
+    if (list) list.push(end);
+    else sides.set(key, [end]);
+  };
+  for (const e of m.edges) {
+    const spine = e.spine === true;
+    if (spineNodes.has(e.source))
+      add(e.source, 'o', { k: e.index, other: e.target, spine, end: 'source' });
+    if (spineNodes.has(e.target))
+      add(e.target, 'i', { k: e.index, other: e.source, spine, end: 'target' });
+  }
+  const dir = PORT_SIDES[rankdir];
+  const vertical = rankdir === 'TB' || rankdir === 'BT';
+  const byOther = (a: End, b: End) => a.other - b.other || a.k - b.k;
+  for (const [key, list] of sides) {
+    const node = Number(key.slice(0, -1));
+    const outSide = key.endsWith('o');
+    const side = outSide ? dir.out : dir.in;
+    const nd = m.nodes[node]!;
+    const len = vertical ? nd.width : nd.height;
+    const mid = len / 2;
+    const at = (along: number): { x: number; y: number } => {
+      if (vertical) return { x: along, y: side === 'SOUTH' ? nd.height : 0 };
+      return { x: side === 'EAST' ? nd.width : 0, y: along };
+    };
+    const place = (end: End, along: number) => {
+      const id = `n${node}.e${end.k}.${end.end === 'source' ? 's' : 't'}`;
+      const list = ports.get(node);
+      const port: ElkPort = {
+        id,
+        width: 0,
+        height: 0,
+        ...at(along),
+        layoutOptions: { 'elk.port.side': side },
+      };
+      if (list) list.push(port);
+      else ports.set(node, [port]);
+      const known = ends.get(end.k);
+      if (known) known[end.end] = id;
+      else ends.set(end.k, { [end.end]: id });
+    };
+    const first: End[] = [];
+    const second: End[] = [];
+    // only the first spine end of a side (edge order) takes the centre; any further one (parallel or branching
+    // spine edges in a render_graph input) is placed in a half like any other end, so no two ports coincide
+    let centred = false;
+    for (const end of list) {
+      if (end.spine && !centred) {
+        centred = true;
+        place(end, mid);
+      } else if (hasOut[end.other] === 1) first.push(end);
+      else second.push(end);
+    }
+    first.sort(byOther);
+    second.sort(byOther);
+    first.forEach((end, j) => place(end, ((j + 1) * mid) / (first.length + 1)));
+    second.forEach((end, j) => place(end, mid + ((j + 1) * mid) / (second.length + 1)));
+  }
+  return { ports, ends };
+}
+
 /** The ELK input graph (also saved next to the render as the engine source). */
 export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
   const k = m.theme.tokens;
@@ -67,7 +175,17 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
     if (list) list.push(node);
     else kids.set(parent, [node]);
   };
-  m.nodes.forEach((nd, i) => push(nd.group, { id: `n${i}`, width: nd.width, height: nd.height }));
+  // R23: every spine option is added only when a spine edge exists, so other graphs keep their ELK bytes
+  const spine = m.edges.some((e) => e.spine === true) ? spinePorts(m, rankdir) : undefined;
+  m.nodes.forEach((nd, i) => {
+    const ports = spine?.ports.get(i);
+    push(nd.group, {
+      id: `n${i}`,
+      width: nd.width,
+      height: nd.height,
+      ...(ports ? { layoutOptions: { 'elk.portConstraints': 'FIXED_POS' }, ports } : {}),
+    });
+  });
   const groupNodes = new Map<string, ElkNode>();
   m.groups.forEach((gr, i) => {
     const node: ElkNode = {
@@ -106,12 +224,16 @@ export function buildElkGraph(m: Model, rankdir: Rankdir): ElkNode {
       // draw mode with labelled or crow-ended edges: more crossing-minimisation restarts (R6: LEDGER 6 crossings at 7, 1 at
       // 30; no other sheet changes). C17: every other graph keeps 7 (1 when large), so unlabelled analyzer pictures keep bytes.
       'elk.layered.thoroughness': isLarge(m) ? '1' : thorough(m) ? '30' : '7',
+      ...(spine ? { 'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX' } : {}),
     },
     children: kids.get(undefined) ?? [],
     edges: m.edges.map((e) => ({
       id: `e${e.index}`,
-      sources: [`n${e.source}`],
-      targets: [`n${e.target}`],
+      sources: [spine?.ends.get(e.index)?.source ?? `n${e.source}`],
+      targets: [spine?.ends.get(e.index)?.target ?? `n${e.target}`],
+      ...(e.spine === true
+        ? { layoutOptions: { 'elk.layered.priority.straightness': '100' } }
+        : {}),
       ...(e.label
         ? {
             labels: [

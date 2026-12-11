@@ -83,6 +83,8 @@ export interface MEdge {
   /** Shape mode only (`draw.endLabels`): cleaned texts (nothing for a label empty after cleaning) and the cuts. */
   endLabels?: { head?: string; tail?: string };
   endLabelCuts?: number;
+  /** `draw.spine`: a spine edge (ELK only: straightness, node placement and fixed ports). */
+  spine?: true;
 }
 export interface MGroup {
   id: string;
@@ -247,6 +249,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ...(e.draw?.head !== undefined ? { head: e.draw.head } : {}),
       ...(e.draw?.tail !== undefined ? { tail: e.draw.tail } : {}),
       ...(shapeMode ? endLabelsOf(e.draw?.endLabels) : {}),
+      ...(e.draw?.spine === true ? { spine: true as const } : {}),
     };
   });
   const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));

@@ -28,6 +28,11 @@ export const HINTS: Record<string, string> = {
     'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience).',
   'lifecycle-state-names': 'Name states as nouns or adjectives ("Paid"), not commands.',
   'checks-incomplete': 'Checks stopped at the time limit; the picture is complete.',
+  // state-machine-readability spec section 5
+  'lifecycle-spine-empty':
+    'No happy-path transition leaves the initial state, so nothing is lined up; mark the main path with happy: true.',
+  'lifecycle-jump-fallback':
+    'Every way into this state is a jump; this one is drawn as a normal arrow so the state stays connected.',
 };
 export const SEVERITY: Record<string, 'error' | 'warn' | 'info'> = {
   'lifecycle-reachable': 'error',
@@ -39,6 +44,8 @@ export const SEVERITY: Record<string, 'error' | 'warn' | 'info'> = {
   'lifecycle-density': 'warn',
   'lifecycle-state-names': 'info',
   'checks-incomplete': 'info',
+  'lifecycle-spine-empty': 'warn',
+  'lifecycle-jump-fallback': 'info',
 };
 export const CAPS: Record<Audience, { states: number; transitions: number }> = {
   business: { states: 12, transitions: 16 },
@@ -52,7 +59,7 @@ export const VERBS = new Set(
 );
 /** Every path of a check item is built from field names and numeric indexes only. */
 export const PATH_SHAPE =
-  /^(?:\(root\)|states|transitions|states\[\d+\]|states\[\d+\]\.label|transitions\[\d+\]|transitions\[\d+\]\.by)$/;
+  /^(?:\(root\)|states|transitions|states\[\d+\]|states\[\d+\]\.label|transitions\[\d+\]|transitions\[\d+\]\.by|layout\.spine|transitions\[\d+\]\.jump)$/;
 export const RELATED_SHAPE = /^transitions\[\d+\]$/;
 
 // ---------- fixtures ---------------------------------------------------------------------------------------------

@@ -497,6 +497,7 @@ describe('JSON Schema and docs', () => {
       'emphasis',
       'endLabels',
       'head',
+      'spine',
       'step',
       'style',
       'tail',
