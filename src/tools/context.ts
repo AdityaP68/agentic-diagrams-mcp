@@ -6,6 +6,7 @@ import { applyEdgeAliases } from '../graph/aliases.ts';
 import { assertDrawBudget } from '../graph/draw-budget.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import { noteFixup, withRequestSignal } from '../request-context.ts';
+import { setPngScale } from '../render/png-scale.ts';
 import { setRenderStyle } from '../render/style.ts';
 import { DEFAULT_STYLE_ID } from '../render/styles/registry.ts';
 import { withRecording } from './recording.ts';
@@ -82,6 +83,7 @@ export function addPreview(result: ToolResult, png: Uint8Array | undefined): Too
 
 export function createContext(server: McpServer, config: Config): ToolContext {
   setRenderStyle(config.style ?? DEFAULT_STYLE_ID);
+  setPngScale(config.pngScale ?? 1);
   const sandbox = new Sandbox({
     ...config,
     maxFileBytes: config.limits.maxFileBytes,

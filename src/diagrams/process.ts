@@ -88,6 +88,11 @@ const GATED: readonly [keyof RawNode, (t: NodeType) => boolean, string][] = [
   ['question', (t) => t === 'xor', 'only an xor gateway'],
 ];
 
+/** Wrap into bands of lanes until the estimated width:height is at most `maxAspect` (png-scale contract 3). */
+const Layout = z.strictObject({
+  maxAspect: z.number().finite().min(1).max(6),
+});
+
 const isBoundaryEvent = (n: RawNode): boolean =>
   n.attachedTo !== undefined && EVENT_TYPES.has(n.type);
 
@@ -100,6 +105,7 @@ export const ProcessSchema = z
     nodes: list(Node, MAX_NODES, 1),
     flows: list(Flow, MAX_FLOWS),
     panels: PanelsSchema.optional(),
+    layout: Layout.optional(),
   })
   .superRefine((spec, ctx) => {
     // one id namespace over lanes (first) and nodes: the later element of a clash is reported

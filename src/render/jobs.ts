@@ -31,13 +31,15 @@ export interface PngVariant {
   maxWidth: number;
   maxHeight: number;
   maxBytes: number;
+  /** Pixels per SVG unit before the caps (absent = 1, so the variants of scale 1 hash as before). */
+  scale?: number;
 }
 export type Job =
   | { kind: 'custom'; name: CustomName; payload: unknown }
   | { kind: 'fs'; tree: FsNode; fsKind: FsKind; opts: FsRenderOpts }
   | { kind: 'graphviz'; graph: Graph; opts: RenderOptions }
   | { kind: 'elk'; graph: Graph; opts: RenderOptions }
-  | { kind: 'png'; svg: string; variants: PngVariant[] };
+  | { kind: 'png'; svg: string; variants: PngVariant[]; endAt?: number };
 
 export interface SvgResult {
   svg: string;
@@ -54,8 +56,24 @@ export interface PngResult {
   png: Uint8Array;
   width: number;
   height: number;
-  /** True when the variant's byte cap could not be met even at the minimum size. */
+  /** True when the variant's byte cap could not be met even at the minimum size (or before the deadline). */
   overCap: boolean;
+  /** True when the byte-cap retries stopped at the job's deadline (`overCap` is then true too). */
+  timedOut?: boolean;
+}
+
+/** The smallest retry width is 120 px. */
+const MIN_RETRY_WIDTH = 120;
+
+/**
+ * The next width of the byte-cap retry: 0.8x (floor). Above scale 1 (`scale1Width` given), a step never skips the
+ * width scale 1 would use: when it would fall below it, that width is tried once, then the 0.8x steps go on.
+ */
+export function nextPngWidth(width: number, scale1Width?: number): number {
+  const next = Math.floor(width * 0.8);
+  return scale1Width !== undefined && width > scale1Width && next < scale1Width
+    ? scale1Width
+    : next;
 }
 
 let vizPromise: Promise<Viz> | undefined;
@@ -178,7 +196,11 @@ export function pngFontOptions(svg: string) {
   };
 }
 
-async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
+/**
+ * The PNG variants of an SVG. Each variant renders once at least; its byte-cap retries stop at `endAt` (epoch ms) with
+ * `timedOut`, so a slow retry chain ends with a TIMEOUT report instead of the worker's hard timeout.
+ */
+async function png(svg: string, variants: PngVariant[], endAt?: number): Promise<PngResult[]> {
   await initResvg();
   const font = pngFontOptions(svg);
   // PNG always uses the bundled font so output is identical on every machine
@@ -191,9 +213,22 @@ async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
   const natural = { w: probe.width, h: probe.height };
   probe.free();
   return variants.map((v) => {
+    const scale = v.scale ?? 1;
+    // at scale 2 the byte-cap retry does not skip the width scale 1 would use (the caps of scale 1 = caps / scale)
+    const scale1Width =
+      scale > 1
+        ? Math.max(
+            1,
+            Math.min(
+              natural.w,
+              Math.floor(v.maxWidth / scale),
+              Math.floor(((v.maxHeight / scale) * natural.w) / natural.h),
+            ),
+          )
+        : undefined;
     let width = Math.max(
       1,
-      Math.min(natural.w, v.maxWidth, Math.floor((v.maxHeight * natural.w) / natural.h)),
+      Math.min(natural.w * scale, v.maxWidth, Math.floor((v.maxHeight * natural.w) / natural.h)),
     );
     for (;;) {
       const r = new Resvg(forPng, { font, fitTo: { mode: 'width', value: width } });
@@ -203,8 +238,10 @@ async function png(svg: string, variants: PngVariant[]): Promise<PngResult[]> {
       img.free();
       r.free();
       if (bytes.length <= v.maxBytes) return { ...out, overCap: false };
-      const next = Math.floor(width * 0.8);
-      if (next < 120) return { ...out, overCap: true };
+      const next = nextPngWidth(width, scale1Width);
+      if (next < MIN_RETRY_WIDTH) return { ...out, overCap: true };
+      if (endAt !== undefined && Date.now() >= endAt)
+        return { ...out, overCap: true, timedOut: true };
       width = next;
     }
   });
@@ -230,6 +267,6 @@ export async function runJob(job: Job): Promise<SvgResult | PngResult[]> {
     case 'elk':
       return elk(job.graph, job.opts);
     case 'png':
-      return png(job.svg, job.variants);
+      return png(job.svg, job.variants, job.endAt);
   }
 }

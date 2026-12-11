@@ -9,6 +9,7 @@ import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
 import { matrixSummary } from '../diagrams/matrix-checks.ts';
 import { processStats, processSummary } from '../diagrams/process-checks.ts';
+import { chooseBands } from '../diagrams/process-lower.ts';
 import { PROCESS_ID, type ProcessSpec } from '../diagrams/process.ts';
 import { sequenceSummary } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
@@ -99,7 +100,15 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
       const spec = v.spec as ProcessSpec;
       // process rules only: the canvas layout findings need a drawing
       const checks = processSummary(spec, VALIDATE_ITEMS, config.limits.timeoutMs);
-      return { valid: checks.counts.error === 0, kind, stats: processStats(spec), checks };
+      const stats = processStats(spec);
+      // with `layout`, the band count of the estimate (no drawing, so no link count)
+      const wrap =
+        spec.layout === undefined
+          ? {}
+          : {
+              bands: chooseBands(stats.columns, stats.lanes, spec.layout.maxAspect).bands,
+            };
+      return { valid: checks.counts.error === 0, kind, stats: { ...stats, ...wrap }, checks };
     }
     if (kind === 'sequence') {
       const checks = sequenceSummary(v.spec as Sequence, VALIDATE_ITEMS, config.limits.timeoutMs);

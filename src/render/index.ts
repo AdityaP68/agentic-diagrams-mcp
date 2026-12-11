@@ -10,6 +10,7 @@ import { assertWithin, type Sandbox } from '../sandbox.ts';
 import { fontBytes, monoFontBytes } from './font.ts';
 import type { PngVariant } from './jobs.ts';
 import type { Rankdir } from './model.ts';
+import { getPngScale } from './png-scale.ts';
 import { runInWorker, withRenderSlot } from './pool.ts';
 import { getRenderStyle } from './style.ts';
 import { DEFAULT_STYLE_ID, getStyle, isBuiltIn, specHash } from './styles/registry.ts';
@@ -65,6 +66,9 @@ export interface RenderResult {
 
 const FULL_PNG: PngVariant = { maxWidth: 2400, maxHeight: 4000, maxBytes: 5_000_000 };
 const PREVIEW_PNG: PngVariant = { maxWidth: 800, maxHeight: 1000, maxBytes: 150_000 };
+/** The full PNG at `pngScale` 2: twice the pixels under doubled caps, same byte cap. A separate constant so that
+ * FULL_PNG (hashed into every file name) stays the same object at scale 1. */
+const FULL_PNG_2X: PngVariant = { maxWidth: 4800, maxHeight: 8000, maxBytes: 5_000_000, scale: 2 };
 
 /**
  * Per-engine render caps, from M1 measurements on adversarial seeded random cyclic graphs (worst case; sparse
@@ -139,6 +143,13 @@ let fingerprint: string | undefined;
 let monoHash: string | undefined;
 /** Everything outside the IR that changes output bytes: engine versions, bundled font, PNG policy, our render version. */
 export function engineFingerprint(): string {
+  // the PNG scale changes the full PNG: at 2 every file name changes too (svg and source keep their bytes)
+  const styled = styledFingerprint();
+  return getPngScale() === 2 ? `${styled}-png2` : styled;
+}
+
+/** The fingerprint of the engines and the configured style (the scale-1 name part). */
+function styledFingerprint(): string {
   fingerprint ??= createHash('sha256')
     .update(
       JSON.stringify([
@@ -282,7 +293,7 @@ export interface Finished {
 export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Finished> {
   const wantPng = f.format !== 'svg';
   const variants: PngVariant[] = [];
-  if (wantPng) variants.push(FULL_PNG);
+  if (wantPng) variants.push(getPngScale() === 2 ? FULL_PNG_2X : FULL_PNG);
   if (f.preview) variants.push(PREVIEW_PNG);
   const remaining = f.budgetEnd - Date.now();
   if (variants.length && remaining <= 0)
@@ -290,8 +301,18 @@ export async function finishRender(f: FinishInput, sandbox: Sandbox): Promise<Fi
       expected: `<= ${f.timeoutMs} ms`,
     });
   const pngs = variants.length
-    ? await runInWorker({ kind: 'png', svg: f.svg, variants }, f.timeoutMs, f.budgetEnd)
+    ? await runInWorker(
+        { kind: 'png', svg: f.svg, variants, endAt: f.budgetEnd },
+        f.timeoutMs,
+        f.budgetEnd,
+      )
     : [];
+  // the byte-cap retries stopped at the call's deadline: the same report as a worker timeout
+  if (pngs.some((p) => p.timedOut))
+    throw new DiagramError('TIMEOUT', `render exceeded ${f.timeoutMs} ms`, {
+      expected: `<= ${f.timeoutMs} ms`,
+      hint: 'use format "svg", a smaller input, or raise limits.timeoutMs',
+    });
   const full = wantPng ? pngs[0] : undefined;
   const prev = f.preview ? pngs[wantPng ? 1 : 0] : undefined;
   if (full?.overCap)

@@ -36,11 +36,18 @@ const UNTRUSTED_FLOORS = {
   timeoutMs: 1_000,
 } as const;
 
+/** The PNG scale: 1 (default) or 2 (the full PNG at twice the pixels; the preview never changes). */
+const PngScale = z.union([z.literal(1), z.literal(2)]);
+const PNG_SCALE_ENV = /^[12]$/;
+const PNG_SCALE_WARNING =
+  'pngScale 2 from a config file in the working directory is ignored; name the file with DIAGRAM_MCP_CONFIG or set DIAGRAM_MCP_PNG_SCALE';
+
 const FileConfigSchema = z.strictObject({
   readRoots: z.array(z.string().min(1)).min(1).max(32).optional(),
   outDir: z.string().min(1).optional(),
   outLayout: z.enum(['daily', 'flat']).optional(),
   style: StyleId.optional(),
+  pngScale: PngScale.optional(),
   limits: LimitsSchema.optional(),
 });
 
@@ -53,6 +60,8 @@ export interface Config {
   outLayout?: 'daily' | 'flat';
   /** A style id of the registry (`classic` by default; `line` is the monochrome line-art style). */
   style?: string;
+  /** The full PNG's pixels per SVG unit: 1 (default; also when absent) or 2. loadConfig always sets it. */
+  pngScale?: 1 | 2;
   limits: z.infer<typeof LimitsSchema>;
   /**
    * Set when the roots came from a config file found in the working directory: secret paths are judged from this
@@ -229,11 +238,27 @@ export function loadConfig(opts: LoadOptions = {}): Config {
   const style = StyleId.safeParse(rawStyle);
   if (!style.success) throw invalidInput(style.error, rawStyle, 'DIAGRAM_MCP_STYLE');
 
+  // env wins; empty = unset. A config file found in the working directory cannot raise the scale (4x the pixels)
+  let pngScale: 1 | 2 = 1;
+  const rawScale = env.DIAGRAM_MCP_PNG_SCALE;
+  if (rawScale) {
+    const p = PngScale.safeParse(PNG_SCALE_ENV.test(rawScale) ? Number(rawScale) : NaN);
+    if (!p.success)
+      throw invalidInput(
+        p.error,
+        Array.from(rawScale).slice(0, 40).join(''),
+        'DIAGRAM_MCP_PNG_SCALE',
+      );
+    pngScale = p.data;
+  } else if (file.pngScale === 2 && !fileIsTrusted) warnings.push(PNG_SCALE_WARNING);
+  else if (file.pngScale !== undefined) pngScale = file.pngScale;
+
   return {
     readRoots,
     outDir,
     outLayout: layout.data,
     style: style.data,
+    pngScale,
     limits,
     secretAnchor: containment,
     warnings,

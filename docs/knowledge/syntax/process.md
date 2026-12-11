@@ -42,7 +42,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 }
 ```
 
-- Top level: `title` (1..120), `lanes` (1..12), `nodes` (1..60), `flows` (0..120); optional `takeaway` (1..160), `audience` (`business` default, `engineer`, `ops`) and `panels` (see Panels). Unknown keys are refused.
+- Top level: `title` (1..120), `lanes` (1..12), `nodes` (1..60), `flows` (0..120); optional `takeaway` (1..160), `audience` (`business` default, `engineer`, `ops`), `panels` (see Panels) and `layout` (see Layout). Unknown keys are refused.
 - Ids: `A-Z a-z 0-9 _ -`, up to 56, unique across lanes and nodes.
 - Lane: `id`, `label` (1..40), optional `kind` (`role`, `system`).
 - Node: `id`, `lane`, `type` (`start`, `end`, `task`, `user-task`, `system-task`, `subprocess`, `xor`, `and`, `timer`, `message`, `error`, `queue`), `label` (1..60; none on `and`).
@@ -53,6 +53,10 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 - Write tasks as verb plus object ("Approve request"). Give an `xor` a `question` and each way out its own label. Join each `and` split with an `and`.
 - Checks come back as `checks` (`counts`, `items`, `total`; 10 items in render, 100 in validate). Errors: `process-has-start-end`, `process-end-reachable`, `process-timer-catching` (a timer nothing leads to). Warnings: `process-gateway-labelled`, `process-parallel-joined`, `process-step-verb-object`, `process-wait-has-sla` (`ops`: a user task with no `sla` and no timer). `render_diagram` adds the layout findings of the drawn picture (`canvas-text-clipped`, `canvas-crossings` and others). Items hold a code, a fixed hint and a path such as `nodes[3]`, never your text. The picture is drawn even with errors.
 - The legend is made for you. The saved `.json` is `{ "diagram": "process", "spec": ... }`; to change a picture, send the full spec again.
+
+## Layout
+
+`layout: { "maxAspect": 2.5 }` (1..6, optional) wraps a long, wide process into bands of lanes, stacked top to bottom, until the estimated width is at most `maxAspect` times the height (at most 8 bands). The lanes repeat in each band. A flow from one band to another is drawn as a pair of numbered circles: it leaves at circle `1` on the right of its band and goes on at circle `1` on the left of the other band. `stats` gains `bands` and `links`; when even the most bands that fit stay too wide, a warning says so. Without `layout` the picture is one band.
 
 ## Panels
 

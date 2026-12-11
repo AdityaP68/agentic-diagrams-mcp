@@ -70,6 +70,11 @@ export async function renderProcess(
   // side panel cuts add no finding: they are counted here only
   truncatedLabels += s.panelCuts ?? 0;
   const warnings: string[] = [];
+  const wrap = lowered.wrap;
+  if (wrap && !wrap.met)
+    warnings.push(
+      `layout.maxAspect is not met by the estimate: ${wrap.bands} band(s) is the most that fits`,
+    );
   if (checks.counts.error > 0) warnings.push(`${checks.counts.error} check error(s): see checks`);
   if (truncatedLabels > 0)
     warnings.push(
@@ -85,6 +90,7 @@ export async function renderProcess(
       crossings: s.crossings,
       truncatedLabels,
       ...(s.panels ? { panels: s.panels } : {}),
+      ...(wrap ? { bands: wrap.bands, links: wrap.links } : {}),
       ...(r.pngWidth ? { pngWidth: r.pngWidth, pngHeight: r.pngHeight } : {}),
       durationMs: Date.now() - t0,
     },

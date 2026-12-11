@@ -1,0 +1,510 @@
+{
+  "title": "04. Card dispute and chargeback process (Quillon Money)",
+  "audience": "ops",
+  "takeaway": "Credit within 10 business days; file with CardNet by day 120; merchant has 30 days; give 5 business days notice before any reversal.",
+  "lanes": [
+    {
+      "id": "cust",
+      "label": "Customer",
+      "kind": "role"
+    },
+    {
+      "id": "agent",
+      "label": "Support agent",
+      "kind": "role"
+    },
+    {
+      "id": "disp",
+      "label": "Disputes service",
+      "kind": "system"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger",
+      "kind": "system"
+    },
+    {
+      "id": "net",
+      "label": "CardNet (card network)",
+      "kind": "system"
+    },
+    {
+      "id": "merch",
+      "label": "Merchant and its bank",
+      "kind": "role"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "cust",
+      "type": "start",
+      "label": "Spots a wrong or unknown charge"
+    },
+    {
+      "id": "report",
+      "lane": "cust",
+      "type": "user-task",
+      "label": "Report dispute in app or by phone",
+      "sla": "any time"
+    },
+    {
+      "id": "verify",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Verify identity and transaction",
+      "sla": "during the contact"
+    },
+    {
+      "id": "window",
+      "lane": "agent",
+      "type": "xor",
+      "label": "Time window",
+      "question": "Reported in time?"
+    },
+    {
+      "id": "tooLate",
+      "lane": "cust",
+      "type": "end",
+      "label": "Refused: outside 120 days",
+      "outcome": "failure"
+    },
+    {
+      "id": "dtype",
+      "lane": "agent",
+      "type": "xor",
+      "label": "Dispute type",
+      "question": "Which kind of dispute?"
+    },
+    {
+      "id": "block",
+      "lane": "disp",
+      "type": "system-task",
+      "label": "Block card, record fraud declaration",
+      "sla": "immediately"
+    },
+    {
+      "id": "upload",
+      "lane": "cust",
+      "type": "user-task",
+      "label": "Upload receipts and merchant messages",
+      "sla": "10 days"
+    },
+    {
+      "id": "noEvid",
+      "lane": "cust",
+      "type": "timer",
+      "attachedTo": "upload",
+      "label": "No evidence received",
+      "after": "10 days",
+      "interrupting": true
+    },
+    {
+      "id": "closedNoEvid",
+      "lane": "cust",
+      "type": "end",
+      "label": "Closed: no evidence",
+      "outcome": "failure"
+    },
+    {
+      "id": "openCase",
+      "lane": "disp",
+      "type": "system-task",
+      "label": "Open case and set reason code",
+      "sla": "same day"
+    },
+    {
+      "id": "pcElig",
+      "lane": "disp",
+      "type": "xor",
+      "label": "Provisional credit",
+      "question": "Account 30+ days, no flags?"
+    },
+    {
+      "id": "postPc",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Post provisional credit",
+      "sla": "within 10 business days"
+    },
+    {
+      "id": "fileCb",
+      "lane": "disp",
+      "type": "system-task",
+      "label": "File chargeback with evidence",
+      "sla": "by day 120"
+    },
+    {
+      "id": "route",
+      "lane": "net",
+      "type": "system-task",
+      "label": "Route chargeback, debit merchant bank",
+      "sla": "1 business day"
+    },
+    {
+      "id": "mReview",
+      "lane": "merch",
+      "type": "user-task",
+      "label": "Review chargeback",
+      "sla": "30 days"
+    },
+    {
+      "id": "mSilent",
+      "lane": "merch",
+      "type": "timer",
+      "attachedTo": "mReview",
+      "label": "No merchant answer",
+      "after": "30 days",
+      "interrupting": true
+    },
+    {
+      "id": "mDecide",
+      "lane": "merch",
+      "type": "xor",
+      "label": "Merchant decision",
+      "question": "Accept or fight?"
+    },
+    {
+      "id": "repr",
+      "lane": "merch",
+      "type": "user-task",
+      "label": "Send representment with proof",
+      "sla": "inside the 30 days"
+    },
+    {
+      "id": "fwd",
+      "lane": "net",
+      "type": "system-task",
+      "label": "Forward representment to Quillon",
+      "sla": "1 business day"
+    },
+    {
+      "id": "aReview",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Review merchant evidence",
+      "sla": "10 days"
+    },
+    {
+      "id": "overdue",
+      "lane": "agent",
+      "type": "timer",
+      "attachedTo": "aReview",
+      "label": "Review overdue: lead takes over",
+      "after": "10 days",
+      "interrupting": true
+    },
+    {
+      "id": "escalate",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Team lead decides on the evidence",
+      "sla": "same day"
+    },
+    {
+      "id": "valid",
+      "lane": "agent",
+      "type": "xor",
+      "label": "Evidence check",
+      "question": "Merchant proof valid?"
+    },
+    {
+      "id": "arb",
+      "lane": "net",
+      "type": "subprocess",
+      "label": "Pre-arbitration, then CardNet arbitration",
+      "sla": "45 days"
+    },
+    {
+      "id": "arbOut",
+      "lane": "net",
+      "type": "xor",
+      "label": "Ruling",
+      "question": "Who wins the ruling?"
+    },
+    {
+      "id": "notice",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Send reversal notice to customer",
+      "sla": "5 business days ahead"
+    },
+    {
+      "id": "more",
+      "lane": "cust",
+      "type": "xor",
+      "label": "Customer reply",
+      "question": "New evidence within 5 days?"
+    },
+    {
+      "id": "reverse",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Reverse provisional credit",
+      "sla": "after notice period"
+    },
+    {
+      "id": "lost",
+      "lane": "cust",
+      "type": "end",
+      "label": "Dispute lost: charge stands",
+      "outcome": "failure"
+    },
+    {
+      "id": "wonEarly",
+      "lane": "disp",
+      "type": "system-task",
+      "label": "Close case as won",
+      "sla": "same day"
+    },
+    {
+      "id": "finalEarly",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Make credit final or post it now",
+      "sla": "same day"
+    },
+    {
+      "id": "keptEarly",
+      "lane": "ledger",
+      "type": "end",
+      "label": "Refund kept: merchant gave up",
+      "outcome": "success"
+    },
+    {
+      "id": "won",
+      "lane": "disp",
+      "type": "system-task",
+      "label": "Close case as won after ruling",
+      "sla": "same day"
+    },
+    {
+      "id": "final",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Make credit final or post it now",
+      "sla": "same day"
+    },
+    {
+      "id": "refunded",
+      "lane": "cust",
+      "type": "end",
+      "label": "Refund kept: ruling won",
+      "outcome": "success"
+    }
+  ],
+  "flows": [
+    {
+      "from": "start",
+      "to": "report"
+    },
+    {
+      "from": "report",
+      "to": "verify"
+    },
+    {
+      "from": "verify",
+      "to": "window"
+    },
+    {
+      "from": "window",
+      "to": "tooLate",
+      "label": "no: over 120 days"
+    },
+    {
+      "from": "window",
+      "to": "dtype",
+      "label": "yes: within 120 days"
+    },
+    {
+      "from": "dtype",
+      "to": "block",
+      "label": "fraud"
+    },
+    {
+      "from": "dtype",
+      "to": "upload",
+      "label": "merchant problem"
+    },
+    {
+      "from": "noEvid",
+      "to": "closedNoEvid"
+    },
+    {
+      "from": "upload",
+      "to": "openCase"
+    },
+    {
+      "from": "openCase",
+      "to": "pcElig"
+    },
+    {
+      "from": "pcElig",
+      "to": "postPc",
+      "label": "yes"
+    },
+    {
+      "from": "postPc",
+      "to": "fileCb"
+    },
+    {
+      "from": "pcElig",
+      "to": "fileCb",
+      "label": "no: no credit yet"
+    },
+    {
+      "from": "fileCb",
+      "to": "route"
+    },
+    {
+      "from": "route",
+      "to": "mReview"
+    },
+    {
+      "from": "mSilent",
+      "to": "wonEarly"
+    },
+    {
+      "from": "mReview",
+      "to": "mDecide"
+    },
+    {
+      "from": "mDecide",
+      "to": "wonEarly",
+      "label": "accept"
+    },
+    {
+      "from": "mDecide",
+      "to": "repr",
+      "label": "fight"
+    },
+    {
+      "from": "repr",
+      "to": "fwd"
+    },
+    {
+      "from": "fwd",
+      "to": "aReview"
+    },
+    {
+      "from": "overdue",
+      "to": "escalate"
+    },
+    {
+      "from": "escalate",
+      "to": "valid"
+    },
+    {
+      "from": "aReview",
+      "to": "valid"
+    },
+    {
+      "from": "valid",
+      "to": "arb",
+      "label": "no: challenge"
+    },
+    {
+      "from": "valid",
+      "to": "notice",
+      "label": "yes"
+    },
+    {
+      "from": "arb",
+      "to": "arbOut"
+    },
+    {
+      "from": "arbOut",
+      "to": "won",
+      "label": "customer"
+    },
+    {
+      "from": "arbOut",
+      "to": "notice",
+      "label": "merchant"
+    },
+    {
+      "from": "notice",
+      "to": "more"
+    },
+    {
+      "from": "more",
+      "to": "aReview",
+      "label": "yes",
+      "kind": "rework"
+    },
+    {
+      "from": "more",
+      "to": "reverse",
+      "label": "no"
+    },
+    {
+      "from": "reverse",
+      "to": "lost"
+    },
+    {
+      "from": "won",
+      "to": "final"
+    },
+    {
+      "from": "final",
+      "to": "refunded"
+    },
+    {
+      "from": "block",
+      "to": "openCase"
+    },
+    {
+      "from": "wonEarly",
+      "to": "finalEarly"
+    },
+    {
+      "from": "finalEarly",
+      "to": "keptEarly"
+    }
+  ],
+  "panels": [
+    {
+      "kind": "checklist",
+      "title": "Evidence",
+      "items": [
+        {
+          "text": "Customer statement of the dispute",
+          "state": "done"
+        },
+        {
+          "text": "Receipt or order confirmation",
+          "state": "done"
+        },
+        {
+          "text": "Merchant reply within 10 days"
+        },
+        {
+          "text": "Courier proof of delivery",
+          "state": "open"
+        },
+        {
+          "text": "Card-present terminal log",
+          "state": "na"
+        },
+        {
+          "text": "Ledger hold reference",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "kind": "notes",
+      "title": "Rules",
+      "numbered": true,
+      "items": [
+        "Never two holds for one dispute.",
+        "Provisional credit within 5 business days.",
+        "Answer the network before its deadline, even without evidence.",
+        "A second dispute on the same payment joins the first case."
+      ]
+    }
+  ],
+  "layout": {
+    "maxAspect": 1.5
+  }
+}

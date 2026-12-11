@@ -81,6 +81,9 @@ const ADDED_NAMES = new Set([
   'test/golden/sequence.card-authorization-panels.light.svg',
   'test/golden/comparison-matrix.access-rules-panels.light.svg',
   'test/golden/process.dispute-panels.light.svg',
+  // png scale (docs/plans/png-scale.md section 5): exactly these new goldens, by name
+  'test/golden/process.dispute-wrap.light.svg',
+  'test/golden/process.dispute-panels-wrap.light.svg',
 ]);
 
 describe('existing goldens', () => {
