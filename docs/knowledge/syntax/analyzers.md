@@ -14,6 +14,8 @@ These diagrams are computed from files, never typed by hand: point the tool at a
 | `bpmn`, `swimlane`                                                                | `analyze_bpmn { path }` on a `.bpmn` file                                                                                                        |
 | `git-graph`                                                                       | `analyze_git { path, maxCommits, authors: "name" or "hash" or "none" }` (history; emails are never shown, `none` omits them)                     |
 
+Dressing a saved IR: to add a title, notes, member rows, key marks, crow's-foot ends, domain colours or `1` / `0..*` numbers to a saved `analyze_schema` (`er-diagram`), `analyze_infra` or `analyze_types` IR, put `"draw": { "dress": {} }` in it and draw it with `render_graph`. The format is the paragraph "Dressing a saved analyzer IR" of the Graph IR guide: call `diagram_catalog` with `type: "component-diagram"`.
+
 Reading results: tool results return the file paths, summary counts (`unresolved.byReason`, `truncated`, `skipped`) and a small PNG, never the picture inline. When `truncated` is not empty, say so to the user and offer a narrower path, a smaller `depth`, or `transform_graph` (filter, collapse by folder, focus on a node and its neighbours).
 
 Per-tool contracts: `docs/knowledge/spec/analyze_*.md`.

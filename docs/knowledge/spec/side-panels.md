@@ -92,7 +92,7 @@ All are `INVALID_INPUT` from `render_diagram` (issues with `path`, `expected`, `
 
 - T1. `render_diagram` stats: `width`/`height` are the final root size; `panels: <number drawn>` is present only when panels were drawn; `truncatedLabels` includes panel cuts (process: added to the `canvas-text-clipped` count).
 - T2. The saved source is the spec as given (panels included).
-- T3. `validate_diagram` accepts valid panels with no new findings.
+- T3. `validate_diagram` accepts valid panels with no new findings when every panel text fits (a cut text adds a `text-cut` warning, see guide-and-validate-text).
 - T4. Tool-definition cost unchanged: 9,003 (`npm run tools:cost`).
 
 ## 8. Goldens (new; light theme)

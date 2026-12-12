@@ -37,7 +37,7 @@ Optional fields (plain tables need none of them):
 - `takeaway` (1..200): up to 3 lines under the title.
 - `rows[].group` (1..60): consecutive rows with the same group get a band; keep a group's rows together.
 - `columnGroups` (1..12): `{ label, columns }`, naming adjacent columns in their `columns` order, each column in at most one group.
-- `pairs`: `{ title?, list }`, `list` 1..200 of `{ rows: [label, label], value: key }`. A row-by-row panel beside the grid shows which two rows may not (or only with safeguards) be combined. Use it instead of extra rows. The panel runs from the first row to the last row any pair names; put rows that pair with nothing after it.
+- `pairs`: `{ title?, list }`, `list` 1..200 of `{ rows: [label, label], value: key }`. A row-by-row panel beside the grid shows which two rows may not (or only with safeguards) be combined. Use it instead of extra rows. The panel runs from the first row to the last row any pair names; put rows that pair with nothing after it. `validate_diagram` also reports a cut `pairs.title` (3 lines at the pairs panel width) as `text-cut`; the page `title` and `takeaway` depend on the drawn width and are counted only in the render's `stats.truncatedLabels`.
 
 The result has `checks` (counts and items with a code, path and hint): unused or look-alike values, a split group, a repeated pair, cells that nearly match a code or match none.
 
@@ -52,6 +52,7 @@ The result has `checks` (counts and items with a code, path and hint): unused or
 - `checklist`: `items` 1..16 of `{ text (1..120), state? }`, state `done`, `open` (default) or `na`.
 - `legend`: `items` 1..12 of `{ label (1..60), color?, line? }` with `color` or `line` (`solid`, `dashed`, `dotted`, `thick`) or both.
 - Colours: `blue yellow green red orange purple teal grey`. In all: at most 80 items (a table counts its header plus its rows) and 16,384 bytes of text. Long text is cut with an ellipsis (`stats.truncatedLabels`); `stats.panels` counts the panels drawn.
+- A key-value `key` gets one line of at most 160 px (13 px text; 12 px less on a colour chip) and a panel `title` one line of the panel width (at most 420 px with padding); `validate_diagram` reports every panel text that will be cut as a `text-cut` warning at its path, such as `panels[1].items[0].key`.
 
 ```json
 "panels": [

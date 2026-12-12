@@ -111,7 +111,9 @@ describe('validate_diagram reports bands only when layout is given', () => {
   for (const [C, L, a, bands] of BAND_TABLE)
     it(`C ${C}, L ${L}, maxAspect ${a}: stats.bands ${bands}`, async () => {
       const sc = okContent(await pr.validate(withLayout(chainSpec(C, L), a)));
-      expect(Object.keys(sc.stats).sort()).toEqual([...STATS, 'bands'].sort());
+      expect(Object.keys(sc.stats).sort()).toEqual(
+        [...STATS, 'bands', 'links', 'linkFlows'].sort(),
+      );
       expect(sc.stats.bands).toBe(bands);
       expect(sc.stats.columns).toBe(C);
     });

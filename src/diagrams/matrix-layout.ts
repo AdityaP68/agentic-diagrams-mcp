@@ -219,6 +219,11 @@ function panelMeasures(spec: Matrix): Panel | undefined {
   return { drawn, columnW, extent, w, title, headH: (title ? title.height + 4 : 0) + NUMBER_H };
 }
 
+/** Whether the pairs panel title is cut with an ellipsis (decided from the spec alone, as the painter does). */
+export function pairsTitleCut(spec: Matrix): boolean {
+  return panelMeasures(spec)?.title?.truncated === true;
+}
+
 // ---------------------------------------------------------------------------------------------------------
 // Header: title, takeaway, legend
 

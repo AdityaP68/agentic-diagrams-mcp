@@ -104,6 +104,12 @@ interface Block {
 /** The ledger of one panel: cuts and the text drawing helpers. */
 class Ink {
   cuts = 0;
+  /** Validate only: the paths of the cut texts, in painter order (undefined while painting). */
+  paths: string[] | undefined = undefined;
+  /** Cuts that had a path (validate only); a difference from `cuts` is a cut no path names. */
+  named = 0;
+  /** The path of the panel being laid (`panels[i]`); a text's own path is appended to it. */
+  at = '';
   constructor(readonly t: Theme) {}
 
   /** The first `max` entries; every entry past the cap counts as one cut (never dropped silently). */
@@ -113,14 +119,27 @@ class Ink {
     return list.slice(0, max);
   }
 
-  wrap(raw: string, maxW: number, maxLines: number, size = BODY, bold = false): Block {
+  wrap(
+    raw: string,
+    maxW: number,
+    maxLines: number,
+    size = BODY,
+    bold = false,
+    path?: string,
+  ): Block {
     const full = cleanLabel(raw);
     if (full === '') return { lines: [], full, cut: false, width: 0, height: 0, size, bold };
     const k = bold ? BOLD : 1;
     const b = layoutLabel(full, { fontSize: size, maxWidth: Math.max(8, maxW / k), maxLines });
     const lines = b.lines.map(wholeCodePoints).filter((l) => l !== '');
     const cut = b.truncated === true;
-    if (cut) this.cuts++;
+    if (cut) {
+      this.cuts++;
+      if (this.paths !== undefined && path !== undefined) {
+        this.paths.push(`${this.at}.${path}`);
+        this.named++;
+      }
+    }
     const lh = size === TITLE_SIZE ? TITLE_LH : LH;
     return {
       lines,
@@ -168,7 +187,7 @@ const titleWidth = (p: Panel): number =>
 /** Lay out the title; returns its markup and the top of the body. */
 function title(ink: Ink, p: Panel, iw: number): { svg: string; top: number } {
   if (p.title === undefined) return { svg: '', top: PAD };
-  const b = ink.wrap(p.title, iw, 1, TITLE_SIZE, true);
+  const b = ink.wrap(p.title, iw, 1, TITLE_SIZE, true, 'title');
   if (!b.lines.length) return { svg: '', top: PAD };
   return { svg: ink.draw(b, PAD, PAD), top: PAD + b.height + TITLE_GAP };
 }
@@ -188,7 +207,7 @@ function notes(ink: Ink, p: NotesPanel): Laid {
   let y = head.top;
   list.forEach((it, i) => {
     if (i) y += ITEM_GAP;
-    const b = ink.wrap(it, iw - markerW, 3);
+    const b = ink.wrap(it, iw - markerW, 3, BODY, false, `items[${i}]`);
     if (numbered) parts.push(ink.draw(ink.wrap(`${i + 1}.`, markerW, 1), PAD, y));
     else
       parts.push(`<circle cx="${n(PAD + 4)}" cy="${n(midOf(y))}" r="2.5" fill="${ink.t.text}"/>`);
@@ -217,8 +236,15 @@ function keyvalue(ink: Ink, p: KeyValuePanel, variant: 'light' | 'dark'): Laid {
   list.forEach((it, i) => {
     if (i) y += ITEM_GAP;
     const sw: Swatch | undefined = swatchOf(it.color, variant);
-    const kb = ink.wrap(it.key, keyCol - (sw ? 2 * CHIP_PAD : 0), 1);
-    const vb = ink.wrap(it.value, iw - keyCol - KEY_GAP, 2);
+    const kb = ink.wrap(
+      it.key,
+      keyCol - (sw ? 2 * CHIP_PAD : 0),
+      1,
+      BODY,
+      false,
+      `items[${i}].key`,
+    );
+    const vb = ink.wrap(it.value, iw - keyCol - KEY_GAP, 2, BODY, false, `items[${i}].value`);
     if (sw) {
       parts.push(
         `<rect x="${n(PAD)}" y="${n(y - 1)}" width="${n(kb.width + 2 * CHIP_PAD)}" height="${LH + 2}" rx="4" fill="${sw.fill}" stroke="${sw.stroke}" stroke-width="1"/>`,
@@ -269,9 +295,12 @@ function table(ink: Ink, p: TablePanel): Laid {
     cells: readonly string[],
     top: number,
     bold: boolean,
+    at: string,
   ): { svg: string; h: number } => {
     const shown = ink.cap(cells, cols.length);
-    const blocks = cols.map((cw, j) => ink.wrap(shown[j] ?? '', cw - 2 * CELL_PAD, 2, BODY, bold));
+    const blocks = cols.map((cw, j) =>
+      ink.wrap(shown[j] ?? '', cw - 2 * CELL_PAD, 2, BODY, bold, `${at}[${j}]`),
+    );
     const h = Math.max(LH, ...blocks.map((b) => b.height)) + 2 * ROW_PAD;
     let x = PAD;
     const out = blocks.map((b, j) => {
@@ -285,7 +314,7 @@ function table(ink: Ink, p: TablePanel): Laid {
     return { svg: out.join(''), h };
   };
   let y = head.top;
-  const header = row(columns, y, true);
+  const header = row(columns, y, true, 'columns');
   parts.push(
     `<rect x="${n(PAD)}" y="${n(y)}" width="${n(sum)}" height="${n(header.h)}" fill="${t.clusterFill}"/>`,
   );
@@ -294,8 +323,8 @@ function table(ink: Ink, p: TablePanel): Laid {
   parts.push(
     `<line x1="${n(PAD)}" y1="${n(y)}" x2="${n(PAD + sum)}" y2="${n(y)}" stroke="${t.nodeStroke}" stroke-width="1"/>`,
   );
-  for (const r of rows) {
-    const b = row(r, y, false);
+  for (const [k, r] of rows.entries()) {
+    const b = row(r, y, false, `rows[${k}]`);
     parts.push(b.svg);
     y += b.h;
   }
@@ -330,7 +359,7 @@ function checklist(ink: Ink, p: ChecklistPanel): Laid {
       parts.push(
         `<line x1="${n(bx + 3)}" y1="${n(cy)}" x2="${n(bx + 9)}" y2="${n(cy)}" stroke="${t.mutedText}" stroke-width="1.6"/>`,
       );
-    const b = ink.wrap(it.text, iw - lead, 2);
+    const b = ink.wrap(it.text, iw - lead, 2, BODY, false, `items[${i}].text`);
     parts.push(ink.draw(b, PAD + lead, y, state === 'na' ? { fill: t.mutedText } : {}));
     y += Math.max(LH, b.height);
   });
@@ -390,7 +419,7 @@ function legend(ink: Ink, p: LegendPanel, variant: 'light' | 'dark'): Laid {
     const cy = midOf(y);
     const sw: Swatch | undefined = swatchOf(it.color, variant);
     parts.push(sample(it, sw, t.edge, cy));
-    const b = ink.wrap(it.label, iw - lead, 2);
+    const b = ink.wrap(it.label, iw - lead, 2, BODY, false, `items[${i}].label`);
     parts.push(ink.draw(b, PAD + lead, y));
     y += Math.max(LH, b.height);
   });
@@ -410,6 +439,34 @@ function layOne(ink: Ink, p: Panel, variant: 'light' | 'dark'): Laid {
     case 'legend':
       return legend(ink, p, variant);
   }
+}
+
+/**
+ * The paths of the panel texts the painter would cut (`panels[i].title`, `panels[i].items[j].key`, ...), in painter
+ * order, from a dry run of the panel layout (no host, nothing painted). `expired` (a real clock check) is polled
+ * before each panel; once true the run stops and `complete` is false. A cut that no text path names (none exists
+ * today) is reported at its panel, `panels[i]`, so a cut is never dropped silently.
+ */
+export function panelTextCuts(
+  panels: readonly Panel[],
+  expired?: () => boolean,
+): { paths: string[]; complete: boolean } {
+  const ink = new Ink(THEMES.light);
+  ink.paths = [];
+  const list = ink.cap(panels, MAX_PANELS);
+  let complete = true;
+  for (let i = 0; i < list.length; i++) {
+    if (expired?.() === true) {
+      complete = false;
+      break;
+    }
+    ink.at = `panels[${i}]`;
+    const cuts = ink.cuts;
+    const named = ink.named;
+    layOne(ink, list[i]!, 'light');
+    if (ink.cuts - cuts > ink.named - named) ink.paths.push(ink.at);
+  }
+  return { paths: ink.paths, complete };
 }
 
 function sizeOf(attrs: string, name: 'width' | 'height'): number {

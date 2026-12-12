@@ -49,6 +49,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 - By type only: `sla` (1..40, the four task types), `question` (1..80, `xor`), `outcome` (`success`, `failure`, `neutral`; `end`), `after` (1..24, `timer`). An `error` that is not attached is an error end.
 - Boundary event: a `timer`, `message` or `error` with `attachedTo` (a task or subprocess in the same lane); `interrupting: false` means the task goes on. Its label is at most 36 characters. It has no incoming flow and exactly one outgoing flow, without `label`; its `kind`, if given, must be `sequence`.
 - Flow: `from`, `to` (node ids), optional `label` (1..60), `kind` (`sequence` default, `rework` for going back, `message`; a message counts only for whether a node lies on a path from a start to an end). Nothing flows into a `start` or out of an `end`.
+- Column order comes from `sequence` flows only: a node sits one column right of the furthest node with a sequence flow into it. `message` and `rework` flows never move a node, so a node reached only by a message goes to the first free column of its lane. To put a step after another, connect them with a `sequence` flow; there is no other ordering key.
 - At most 24 columns: for a longer process, put a part in a `subprocess`.
 - Write tasks as verb plus object ("Approve request"). Give an `xor` a `question` and each way out its own label. Join each `and` split with an `and`.
 - Checks come back as `checks` (`counts`, `items`, `total`; 10 items in render, 100 in validate). Errors: `process-has-start-end`, `process-end-reachable`, `process-timer-catching` (a timer nothing leads to). Warnings: `process-gateway-labelled`, `process-parallel-joined`, `process-step-verb-object`, `process-wait-has-sla` (`ops`: a user task with no `sla` and no timer). `render_diagram` adds the layout findings of the drawn picture (`canvas-text-clipped`, `canvas-crossings` and others). Items hold a code, a fixed hint and a path such as `nodes[3]`, never your text. The picture is drawn even with errors.
@@ -56,7 +57,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 
 ## Layout
 
-`layout: { "maxAspect": 2.5 }` (1..6, optional) wraps a long, wide process into bands of lanes, stacked top to bottom, until the estimated width is at most `maxAspect` times the height (at most 8 bands). The lanes repeat in each band. A flow from one band to another is drawn as a pair of numbered circles: it leaves at circle `1` on the right of its band and goes on at circle `1` on the left of the other band. `stats` gains `bands` and `links`; when even the most bands that fit stay too wide, a warning says so. Without `layout` the picture is one band.
+`layout: { "maxAspect": 2.5 }` (1..6, optional) wraps a long, wide process into bands of lanes, stacked top to bottom, until the estimated width is at most `maxAspect` times the height (at most 8 bands). The lanes repeat in each band. A flow from one band to another is drawn as a pair of numbered circles: it leaves at circle `1` on the right of its band and goes on at circle `1` on the left of the other band. `stats` gains `bands` and `links`; when even the most bands that fit stay too wide, a warning says so. Without `layout` the picture is one band. `validate_diagram` reports `bands`, `links` and `linkFlows` (the flow index of each pair of link circles, link 1 first) without drawing; the crossing count comes only from `render_diagram`, because it needs the drawn routes.
 
 ## Panels
 
@@ -69,6 +70,7 @@ Tool: `render_diagram` with `kind: "process"` (and `validate_diagram` with the s
 - `checklist`: `items` 1..16 of `{ text (1..120), state? }`, state `done`, `open` (default) or `na`.
 - `legend`: `items` 1..12 of `{ label (1..60), color?, line? }` with `color` or `line` (`solid`, `dashed`, `dotted`, `thick`) or both.
 - Colours: `blue yellow green red orange purple teal grey`. In all: at most 80 items (a table counts its header plus its rows) and 16,384 bytes of text. Long text is cut with an ellipsis (`stats.truncatedLabels`); `stats.panels` counts the panels drawn.
+- A key-value `key` gets one line of at most 160 px (13 px text; 12 px less on a colour chip) and a panel `title` one line of the panel width (at most 420 px with padding); `validate_diagram` reports every panel text that will be cut as a `text-cut` warning at its path, such as `panels[1].items[0].key`.
 
 ```json
 "panels": [

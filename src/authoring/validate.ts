@@ -1,5 +1,15 @@
 // validate_diagram for every authoring kind: a Graph IR, a custom diagram spec, data-structure and trace
 // parameters, or a Mermaid-exportable spec. Never draws and never writes.
+import {
+  INCOMPLETE_CODE,
+  INCOMPLETE_HINT,
+  runChecks,
+  summarize,
+  type CheckInput,
+  type Finding,
+  type Rule,
+  type Summary,
+} from '../checks/engine.ts';
 import type { Config } from '../config.ts';
 import { canvasChecks, canvasStats, canvasSummary } from '../diagrams/canvas-checks.ts';
 import { CANVAS_ID, type CanvasSpec } from '../diagrams/canvas.ts';
@@ -7,11 +17,13 @@ import type { Matrix } from '../diagrams/comparison-matrix.ts';
 import { validateCustomDiagram, KIND_IDS } from '../diagrams/index.ts';
 import { lifecycleChecks, lifecycleStats } from '../diagrams/lifecycle-checks.ts';
 import { LIFECYCLE_ID, type LifecycleSpec } from '../diagrams/lifecycle.ts';
-import { matrixSummary } from '../diagrams/matrix-checks.ts';
-import { processStats, processSummary } from '../diagrams/process-checks.ts';
-import { chooseBands } from '../diagrams/process-lower.ts';
+import { matrixChecks } from '../diagrams/matrix-checks.ts';
+import { pairsTitleCut } from '../diagrams/matrix-layout.ts';
+import type { Panel } from '../diagrams/panels.ts';
+import { checkDeadline, processChecks, processStats } from '../diagrams/process-checks.ts';
+import { lowerProcess } from '../diagrams/process-lower.ts';
 import { PROCESS_ID, type ProcessSpec } from '../diagrams/process.ts';
-import { sequenceSummary } from '../diagrams/sequence-checks.ts';
+import { sequenceChecks } from '../diagrams/sequence-checks.ts';
 import type { Sequence } from '../diagrams/sequence-spec.ts';
 import { buildStructure } from '../ds/build/index.ts';
 import { ModelError } from '../ds/common.ts';
@@ -27,6 +39,7 @@ import {
 import { buildTrace } from '../ds/trace/index.ts';
 import { DiagramError } from '../errors.ts';
 import { MERMAID_TYPES, exportMermaid, type MermaidTypeId } from '../mermaid/index.ts';
+import { panelTextCuts } from '../render/draw/panels.ts';
 import { invalidSpec } from '../tools/m6.ts';
 import { parseGraph } from '../tools/context.ts';
 
@@ -42,6 +55,61 @@ export const AUTHORING_KINDS: readonly string[] = [
 const VALIDATE_ITEMS = 100;
 
 export type Verdict = Record<string, unknown> & { valid: boolean };
+
+/** What the `text-cut` rule reads: the spec's side panels and whether its pairs title is cut. */
+interface TextCutInput extends CheckInput {
+  panels: readonly Panel[];
+  pairsCut: boolean;
+  /** Absolute time (ms) after which the panel dry run stops. */
+  deadline: number;
+  /** Set by the rule when the dry run stopped at the deadline. */
+  stopped: boolean;
+}
+
+/** Most `text-cut` findings one call may emit (spec caps give at most about 300 texts). */
+const TEXT_CUT_CAP = 1000;
+
+/** One rule: every side-panel text, and the matrix pairs title, that the renderer cuts with an ellipsis. */
+const TEXT_CUT_RULES: readonly Rule<TextCutInput>[] = [
+  {
+    code: 'text-cut',
+    severity: 'warn',
+    hint: 'This text is wider than the space the renderer gives it and will be cut with an ellipsis; shorten it.',
+    run(input, emit) {
+      if (input.pairsCut) emit('pairs.title');
+      // a real clock check before each panel (the engine's own tick reads the clock only every 1,024 calls)
+      const r = panelTextCuts(input.panels, () => Date.now() >= input.deadline);
+      for (const path of r.paths) emit(path);
+      if (!r.complete) input.stopped = true;
+    },
+  },
+];
+
+/**
+ * The kind's findings plus the `text-cut` findings, summarized once (one sort, one cap), within one deadline slice.
+ * Panel texts and the pairs title are decided by the renderer's own functions; no spec text reaches a finding.
+ */
+function withTextCuts(
+  own: (deadline: number) => Finding[],
+  spec: { panels?: readonly Panel[] | undefined },
+  pairsCut: () => boolean,
+  config: Config,
+): Summary {
+  const deadline = checkDeadline(config.limits.timeoutMs);
+  const found = own(deadline);
+  const panels = spec.panels ?? [];
+  const input: TextCutInput = { panels, pairsCut: pairsCut(), deadline, stopped: false };
+  const cuts = runChecks(TEXT_CUT_RULES, input, { deadline, cap: TEXT_CUT_CAP });
+  const all = [...found, ...cuts];
+  // a stopped run reports `checks-incomplete` once, whichever part stopped
+  if (input.stopped && !all.some((f) => f.code === INCOMPLETE_CODE))
+    all.push({ code: INCOMPLETE_CODE, severity: 'info', path: '(root)', hint: INCOMPLETE_HINT });
+  const seen = all.filter((f) => f.code === INCOMPLETE_CODE);
+  return summarize(
+    seen.length > 1 ? [...all.filter((f) => f.code !== INCOMPLETE_CODE), seen[0]!] : all,
+    VALIDATE_ITEMS,
+  );
+}
 
 /** Issue paths are relative to `source`: drop the `spec.` / `params.` prefix the builders use internally. */
 function relativeToSource(e: unknown): never {
@@ -98,24 +166,40 @@ function validateUnscoped(kind: string, source: unknown, config: Config): Verdic
     }
     if (kind === PROCESS_ID) {
       const spec = v.spec as ProcessSpec;
-      // process rules only: the canvas layout findings need a drawing
-      const checks = processSummary(spec, VALIDATE_ITEMS, config.limits.timeoutMs);
+      // process rules and panel text cuts only: the canvas layout findings need a drawing
+      const checks = withTextCuts(
+        (deadline) => processChecks(spec, { deadline }),
+        spec,
+        () => false,
+        config,
+      );
       const stats = processStats(spec);
-      // with `layout`, the band count of the estimate (no drawing, so no link count)
+      // with `layout`, the bands and link pairs of the lowering (pure, no drawing, so no crossing count)
+      const wrapped = spec.layout === undefined ? undefined : lowerProcess(spec).wrap;
       const wrap =
-        spec.layout === undefined
+        wrapped === undefined
           ? {}
-          : {
-              bands: chooseBands(stats.columns, stats.lanes, spec.layout.maxAspect).bands,
-            };
+          : { bands: wrapped.bands, links: wrapped.links, linkFlows: [...wrapped.linkFlow] };
       return { valid: checks.counts.error === 0, kind, stats: { ...stats, ...wrap }, checks };
     }
     if (kind === 'sequence') {
-      const checks = sequenceSummary(v.spec as Sequence, VALIDATE_ITEMS, config.limits.timeoutMs);
+      const spec = v.spec as Sequence;
+      const checks = withTextCuts(
+        (deadline) => sequenceChecks(spec, { deadline }),
+        spec,
+        () => false,
+        config,
+      );
       return { valid: checks.counts.error === 0, kind, checks };
     }
     if (kind === 'comparison-matrix') {
-      const checks = matrixSummary(v.spec as Matrix, VALIDATE_ITEMS, config.limits.timeoutMs);
+      const spec = v.spec as Matrix;
+      const checks = withTextCuts(
+        (deadline) => matrixChecks(spec, { deadline }),
+        spec,
+        () => pairsTitleCut(spec),
+        config,
+      );
       return { valid: checks.counts.error === 0, kind, checks };
     }
     return { valid: true, kind };

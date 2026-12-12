@@ -77,7 +77,7 @@ Graph: `title`, `takeaway` copied. **Invariant (tested):** every valid process s
 - `checks`: the process codes (section 4) plus the canvas layout-phase findings of the drawn canvas, with codes unchanged and paths mapped back (section 5); engine `counts`, `items` (first 10), `total`, sort and `checks-incomplete` as lifecycle section 3. Emit cap per rule: `2 x nodes + flows + lanes + 2`.
 - `warnings`: `"<n> check error(s): see checks"`; the shortened-labels line when `truncatedLabels > 0`. Picture drawn despite errors.
 
-`validate_diagram` with `kind: "process"`: `{ valid: counts.error === 0, kind: "process", stats: { lanes, nodes, flows, boundaryEvents, columns }, checks }`, process codes only, `items` first 100.
+`validate_diagram` with `kind: "process"`: `{ valid: counts.error === 0, kind: "process", stats: { lanes, nodes, flows, boundaryEvents, columns }, checks }`, process codes (plus `text-cut` for a side-panel text the renderer would cut), `items` first 100.
 
 No id, label, question, SLA, `after` or other spec value appears in `checks`, `warnings` or `stats`.
 

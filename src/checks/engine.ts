@@ -44,7 +44,7 @@ export interface RunOptions {
 }
 
 export const INCOMPLETE_CODE = 'checks-incomplete';
-const INCOMPLETE_HINT = 'Checks stopped at the time limit; the picture is complete.';
+export const INCOMPLETE_HINT = 'Checks stopped at the time limit; the picture is complete.';
 const DEFAULT_AUDIENCE = 'engineer';
 const CLOCK_STEPS = 1024;
 const SEP = String.fromCodePoint(0);

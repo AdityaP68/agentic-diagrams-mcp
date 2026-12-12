@@ -2,14 +2,7 @@
 // over one prepared input. The adjacency is built once; every rule is linear except the parallel join, which is one
 // breadth-first pass per split. A rule reports only paths built from numeric indexes: no value of the spec reaches a
 // finding. `process-step-in-one-lane` is enforced by the schema and has no rule here.
-import {
-  runChecks,
-  summarize,
-  type CheckInput,
-  type Finding,
-  type Rule,
-  type Summary,
-} from '../checks/engine.ts';
+import { runChecks, type CheckInput, type Finding, type Rule } from '../checks/engine.ts';
 import { placeProcess } from './process-lower.ts';
 import { TASK_TYPES, type ProcessSpec } from './process.ts';
 
@@ -245,11 +238,6 @@ export function processChecks(spec: ProcessSpec, opts?: ProcessCheckOptions): Fi
 /** The deadline of one call's checks: the slice, or less when the call has less left. */
 export const checkDeadline = (remainingMs: number): number =>
   Date.now() + Math.max(0, Math.min(CHECK_SLICE_MS, remainingMs));
-
-/** Counts, the first `limit` items and the total, as `validate_diagram` reports them. */
-export function processSummary(spec: ProcessSpec, limit: number, remainingMs: number): Summary {
-  return summarize(processChecks(spec, { deadline: checkDeadline(remainingMs) }), limit);
-}
 
 /** Counts of the spec (not of the lowered canvas); `nodes` counts boundary events too. */
 export function processStats(spec: ProcessSpec): {

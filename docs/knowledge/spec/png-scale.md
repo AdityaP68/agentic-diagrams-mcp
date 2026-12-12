@@ -86,7 +86,7 @@ Today's mapping, plus: `rows[i].label` -> `lanes[rowLane[i]].label`; a link box 
 
 1. `render_diagram` `stats` gains `bands` and `links` (numbers) only when `layout` is given (also when `bands` is 1); other keys unchanged. `width`, `height` are the drawn picture.
 2. When the target is not met, `warnings` gains exactly: `layout.maxAspect is not met by the estimate: <K> band(s) is the most that fits`, `<K>` decimal.
-3. `validate_diagram` `stats` gains `bands` only when `layout` is given (same rule, no drawing). Checks and codes are unchanged; no new check code.
+3. `validate_diagram` `stats` gains `bands`, `links` and `linkFlows` (the flow index of link `n` is `linkFlows[n - 1]`) only when `layout` is given (same values as the render, from the pure lowering, no drawing and no crossing count). Process checks and codes are unchanged; `text-cut` for panel texts is added by `docs/knowledge/spec/guide-and-validate-text.md`.
 4. No lane label, node label or other spec text in ids, stats or warnings; link labels are digits only.
 5. Side panels attach to the wrapped picture with their existing auto rule (bottom when width > 2 x height, else right).
 
@@ -115,7 +115,7 @@ Today's mapping, plus: `rows[i].label` -> `lanes[rowLane[i]].label`; a link box 
 - C8 **Spacer row** is exactly `{ id: "gap-<b>" }`.
 - C9 **Mapping**: `boxes[j]` of a link, and its `.label`/`.body` -> `flows[k]`; spacer rows and any index out of range -> `(root)`; `related` entries follow the same rules; a boundary flow's first segment `edges[k].label` maps as today (`nodes[b].label`).
 - C10 **`bands = 1` with `layout`**: canvas deep-equal to the lowering without `layout`; `wrap = { bands: 1, met, links: 0, rowLane: [0..L-1], linkFlow: [] }`; `stats.links` 0.
-- C11 **`validate_diagram`** with `layout` gains `bands` only (no `links`).
+- C11 **`validate_diagram`** with `layout` gains `bands`, `links` and `linkFlows` (amended by guide-and-validate-text; it was `bands` only).
 - C12 **Config**: an invalid file `pngScale` is refused even when the env var is valid (the file is parsed first); a working-directory file with 2 and env `""` gives scale 1 + the warning; the scale warning appears once and may sit beside the limits warning.
 - C13 **Paths**: a non-identifier key under `layout` is reported at `layout.?` (existing `safeKey`); where a hint lists the top-level keys, it includes `layout`; NaN and Infinity are tested only at the `parseProcess` seam (JSON cannot carry them).
 - C14 **Thresholds kept**: columns <= 14 when bands > 1; worst-case lowering averages < 250 ms; the wrapped 04 ratio < unwrapped ratio / 1.8; the root `<svg>` width/height equal `stats.width`/`height`.
