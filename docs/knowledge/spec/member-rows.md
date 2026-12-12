@@ -51,6 +51,7 @@ Rows (`<g class="row">`, one `<text>` per cell), columns left to right, each col
 - `head` is drawn near the target end, `tail` near the source end: anchor at 18 px along the route from its end (measured on the polyline, or the flattened Bezier for Graphviz routes; on a route shorter than 40 px, at a third of its length), offset 10 px to the left of the direction of travel from source to target; text centred on the anchor; a `colour.page` halo (`paint-order: stroke`, width 3) under the text; edge font size; `colour.ink` (unresolved edges: the unresolved colour).
 - Element `<g class="end-label" data-end="head|tail">`. Cleaning, cut (24 code points never exceeded after cleaning; empty after cleaning counts 1) and escaping as for edge labels.
 - End labels never move layout; overlap with other text is accepted (Graphviz and ELK place labels independently).
+- Painted after the nodes and nudged clear of boxes and other labels: `end-label-layer.md`.
 
 ## 4. Legend (draw mode)
 

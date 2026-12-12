@@ -9,6 +9,15 @@ import { startServer, type Server } from '../helpers/draw.ts';
 import { repo } from '../helpers/guide-and-validate-text.ts';
 
 const BASE = 'authored-retest-3'; // the tag this branch was cut from (plan)
+// Moved later by `end-label-layer` (end labels painted after nodes, nudged clear of boxes); no other golden may move.
+const MOVED_LATER = new Set([
+  'test/golden/member-rows-sheet.elk.classic-dark.svg',
+  'test/golden/member-rows-sheet.elk.classic-light.svg',
+  'test/golden/member-rows-sheet.elk.line-dark.svg',
+  'test/golden/member-rows-sheet.elk.line-light.svg',
+  'test/golden/member-rows-sheet.graphviz.classic-light.svg',
+  'test/golden/schema.ledger.dressed.svg',
+]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const haveBase = (): boolean => {
@@ -54,7 +63,12 @@ describe.runIf(haveBase())(`no golden moves against ${BASE}`, () => {
   it('test/golden and fixtures/**/expected are unchanged (tracked and untracked)', () => {
     const changed = git('diff', '--name-only', BASE, '--', 'test/golden', 'fixtures')
       .split('\n')
-      .filter((p) => p !== '' && (p.startsWith('test/golden/') || /\/expected\//.test(p)));
+      .filter(
+        (p) =>
+          p !== '' &&
+          (p.startsWith('test/golden/') || /\/expected\//.test(p)) &&
+          !MOVED_LATER.has(p),
+      );
     expect(changed).toEqual([]);
     const untracked = git(
       'ls-files',
