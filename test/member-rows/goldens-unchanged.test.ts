@@ -89,6 +89,8 @@ const ADDED_NAMES = new Set([
   'test/golden/lifecycle.transfer.readable.ir.json',
   // schema to dressed ER (docs/plans/schema-to-dressed-er.md): exactly this new golden, by name
   'test/golden/schema.ledger.dressed.svg',
+  // process band polish (docs/plans/process-band-polish.md): exactly this new golden, by name
+  'test/golden/process.dispute-polish.light.svg',
 ]);
 
 describe('existing goldens', () => {

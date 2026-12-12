@@ -1,7 +1,10 @@
 # Process band polish (build plan)
 
-Status: planned 2026-12-12 (lead, while row 48 `end-label-layer` is being built). Queue row 50, estimate 70k, stop and
-report at 98k (1.4x). Branch `process-band-polish` from row 48's tag (`end-label-layer`) once it is committed.
+Status: done 2026-12-12 (tag `process-band-polish`): three rules shipped, merge-step spreading dropped after the eye
+check (on retest brief 04 the spread arrows knotted under the merge step and one ran into a diamond); two goldens moved,
+one added. One png-scale test follows C2 (link-circle radius 24 -> 20 in `wrap-render.test.ts`, spec T16 amended).
+Planned 2026-12-12 while row 48 `end-label-layer` was being built. Queue row 50, estimate 70k. Contract:
+`docs/knowledge/spec/process-band-polish.md`.
 Sources: `work/excalidraw-trial/COMPARISON-3.md` (brief 04: Merchant lane empty in band 1, link circles 70-115 px that
 look like start events, arrows bunched into "Make credit final", "Go to arbitration (f..." cut), ranked item 3;
 `docs/loop/parked/png-scale-decisions.md` (link-circle leftover). Contract for tests:
@@ -9,8 +12,7 @@ look like start events, arrows bunched into "Make credit final", "Go to arbitrat
 
 Acceptance: (1) in a wrapped process a lane with no box in a band is drawn as a thin row (28 px for a one-line label)
 and keeps its label; (2) every link circle is 40 x 40 and centred in its cell; (3) an xor question wraps to 3 lines
-before it is cut, in every process picture; (4) in a wrapped picture, arrows into a task with 3 or more incoming
-arrows enter the top or bottom side facing their source; (5) only `process.dispute-wrap.light.svg` and
+before it is cut, in every process picture; (4) dropped (merge-step spreading, D5); (5) only `process.dispute-wrap.light.svg` and
 `process.dispute-panels-wrap.light.svg` move, one golden is added, nothing else moves; (6) tools:cost 9,003, tool
 definitions byte-identical, no result field, no new dependency; (7) the lead looked at the three PNGs.
 
@@ -37,37 +39,35 @@ deadline })`; `src/tools/process-render.ts` builds the payload (`spec`, `theme`,
 ## 2. Decisions ([owner] = reversible, conservative default taken, not asked)
 
 - D1 **Hints, not a lowering change.** A new pure `processHints(spec, lowered)` (new file
-  `src/diagrams/process-hints.ts`) returns `{ thinRows, smallCircles, labelLines3, enter }` from indexes; the worker
+  `src/diagrams/process-hints.ts`) returns `{ thinRows, smallCircles, labelLines3 }` from indexes; the worker
   validates and passes them as `LayoutOptions`. Keeps the png-scale lowering contract and its tests intact and keeps
   the canvas kind untouched.
 - D2 **Thin rows only in wrapped pictures; the lane stays** (label, tint, order). [owner: the retest recommended this]
 - D3 **Link circles 40 px**, centred; link columns stay 140 px. [owner: narrower link columns parked]
 - D4 **Diamond 3 lines in every process picture** (xor only), canvas kind keeps 2. Only pictures with a cut question
   change; no golden moves. [owner: alternative is wrapped-only]
-- D5 **Merge spreading only in wrapped pictures**, rect-like targets, 3+ incoming, top/bottom by source row, same row
-  stays auto, second segments never forced. Applied to unwrapped pictures it would move `process.purchase.light|dark`.
-  [owner]
-- D6 **One added golden** from the retest-3 04 spec (`test/fixtures/process/dispute-polish.json`), so all four rules are
+- D5 **Merge spreading: dropped** after the eye check (spread arrows knotted under the merge step on brief 04, one ran
+  into a diamond); no `enter` hint exists.
+- D6 **One added golden** from the retest-3 04 spec (`test/fixtures/process/dispute-polish.json`), so the rules are
   pinned in one picture.
 
 ## 3. Tasks (output tokens incl. helper reports)
 
-| #   | task                                                                                                                                                                                   | est |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| T0  | plan + contract (this lead run, incl. scratch golden check)                                                                                                                            | 9k  |
-| T1  | re-check row 48's final commit (section 5); test-writer (one black-box writer) from the contract: T1-T17, fixture `dispute-polish.json`, guard edits                                   | 15k |
-| T2  | `layout.ts`: options `thinRows`, `smallCircles`, `labelLines3`, `enter`; `fitBox` label cap parameter; rect of small circles in `place`; edges cloned with hinted `enter` before plans | 12k |
-| T3  | `process-hints.ts`; `custom/canvas.ts` payload `hints` + strict check; `process-render.ts` sends hints                                                                                 | 7k  |
-| T4  | golden moves + new golden via `snapshots:update` (quiet machine), guard lists, eye check of the three PNGs                                                                             | 7k  |
-| T5  | independent Opus review of T2 (layout options, routing with small rects) and the worker check; each finding a regression test                                                          | 10k |
-| T6  | fixes, full `npm run check`, commit `Process band polish: ...`, tag `process-band-polish`, STATE and decisions line                                                                    | 6k  |
-| T7  | buffer (routing surprises around 40 px rects)                                                                                                                                          | 4k  |
-|     | total                                                                                                                                                                                  | 70k |
+| #   | task                                                                                                                                                 | est |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| T0  | plan + contract (this lead run, incl. scratch golden check)                                                                                          | 9k  |
+| T1  | re-check row 48's final commit (section 5); test-writer (one black-box writer) from the contract: T1-T17, fixture `dispute-polish.json`, guard edits | 15k |
+| T2  | `layout.ts`: options `thinRows`, `smallCircles`, `labelLines3`; `fitBox` label cap parameter; rect of small circles in `place`                       | 12k |
+| T3  | `process-hints.ts`; `custom/canvas.ts` payload `hints` + strict check; `process-render.ts` sends hints                                               | 7k  |
+| T4  | golden moves + new golden via `snapshots:update` (quiet machine), guard lists, eye check of the three PNGs                                           | 7k  |
+| T5  | independent Opus review of T2 (layout options, routing with small rects) and the worker check; each finding a regression test                        | 10k |
+| T6  | fixes, full `npm run check`, commit `Process band polish: ...`, tag `process-band-polish`, STATE and decisions line                                  | 6k  |
+| T7  | buffer (routing surprises around 40 px rects)                                                                                                        | 4k  |
+|     | total                                                                                                                                                | 70k |
 
 ## 4. Risks
 
-- Merge spreading adds crossings (04: 9 -> 12) and can bundle arrows in the gutter under the merge step; the rule is
-  fixed, not crossing-aware. Eye check decides; if it reads worse, drop rule F (ship the other three) and park it.
+- Merge spreading (dropped) added crossings (04: 9 -> 12) and bundled arrows in the gutter under the merge step.
 - A 40 px rect inside a wide cell gives longer stubs from the outline to the gutter; repair rounds recompute rects from
   `colX`/`rowY`, so the centring must live in `place`. T6 checks ends on the outline and no fallback.
 - Thin rows make wrapped pictures wider for their height than the png-scale estimate; aspect tests stay (2606 -> 2480
@@ -89,5 +89,5 @@ deadline })`; `src/tools/process-render.ts` builds the payload (`spec`, `theme`,
 1. Thin rows only in wrapped pictures; lanes never dropped (D2).
 2. Link circle 40 px; link columns unchanged at 140 px (D3).
 3. Diamond 3 lines for every process xor; canvas kind stays at 2 (D4).
-4. Merge spreading only in wrapped pictures and only for rect-like targets with 3+ arrows (D5).
-5. No new stats or warnings for any of the four (picture only).
+4. Merge spreading dropped (D5).
+5. No new stats or warnings for any of the three (picture only).

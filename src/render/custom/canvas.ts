@@ -7,6 +7,7 @@ import type { Finding } from '../../checks/engine.ts';
 import type { SvgResult } from '../jobs.ts';
 import { layoutParts } from '../canvas/layout.ts';
 import { paintCanvas } from '../canvas/paint.ts';
+import { checkHints } from '../../diagrams/process-hints.ts';
 import { parsePanels } from '../../diagrams/panels.ts';
 import { attachPanels } from '../draw/panels.ts';
 
@@ -17,6 +18,8 @@ export interface CanvasPayload {
   budgetEnd: number;
   /** Side panels drawn beside the picture (the process kind; parsed again here). */
   panels?: unknown;
+  /** Layout hints of the process kind (indexes only; `src/diagrams/process-hints.ts`), checked again here. */
+  hints?: unknown;
 }
 /** SvgResult.stats plus what the canvas tool reads back. */
 export interface CanvasStats {
@@ -36,7 +39,12 @@ export async function run(payload: unknown): Promise<SvgResult> {
   if (!parsed.ok) throw new Error('canvas spec failed validation in the worker');
   const spec = parsed.spec;
   const theme = p.theme === 'dark' ? 'dark' : 'light';
-  const built = layoutParts(spec, { theme, deadline: p.budgetEnd });
+  let hints: ReturnType<typeof checkHints>;
+  if (p.hints !== undefined) {
+    hints = checkHints(p.hints, spec.rows.length, spec.boxes.length);
+    if (!hints) throw new Error('layout hints failed validation in the worker');
+  }
+  const built = layoutParts(spec, { theme, deadline: p.budgetEnd, ...hints });
   const painted = paintCanvas(spec, built, theme);
   const now = Date.now();
   const findings = canvasChecks(

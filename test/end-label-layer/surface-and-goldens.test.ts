@@ -40,6 +40,13 @@ const MOVED = [
   'test/golden/schema.ledger.dressed.svg',
 ];
 
+/** Goldens later items moved or added (docs/plans/process-band-polish.md): outside this item's own range. */
+const LATER = new Set([
+  'test/golden/process.dispute-wrap.light.svg',
+  'test/golden/process.dispute-panels-wrap.light.svg',
+  'test/golden/process.dispute-polish.light.svg',
+]);
+
 describe('T12: exactly six goldens move', () => {
   it('the list names six distinct files of test/golden/', () => {
     expect(new Set(MOVED).size).toBe(6);
@@ -60,7 +67,7 @@ describe('T12: exactly six goldens move', () => {
       .split('\n')
       .filter(Boolean)
       .map((l) => l.split('\t') as [string, string])
-      .filter(([, p]) => p.startsWith('test/golden/') || /\/expected\//.test(p));
+      .filter(([, p]) => (p.startsWith('test/golden/') || /\/expected\//.test(p)) && !LATER.has(p));
     const untracked = git(
       'ls-files',
       '--others',
@@ -70,7 +77,10 @@ describe('T12: exactly six goldens move', () => {
       'fixtures',
     )
       .split('\n')
-      .filter((p) => p !== '' && (p.startsWith('test/golden/') || /\/expected\//.test(p)));
+      .filter(
+        (p) =>
+          p !== '' && (p.startsWith('test/golden/') || /\/expected\//.test(p)) && !LATER.has(p),
+      );
     expect(untracked, 'new goldens are not part of this item').toEqual([]);
     expect(changed.map(([s, p]) => `${s} ${p}`).sort()).toEqual(MOVED.map((p) => `M ${p}`).sort());
   });

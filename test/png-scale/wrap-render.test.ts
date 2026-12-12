@@ -148,9 +148,9 @@ describe('no spec text in ids, stats or warnings; link labels are digits', () =>
       expect(d.svg.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')).toContain(
         'Continues at the same number',
       );
-      // the link circles (radius 24; this chain has no other circle) carry their number only
+      // the link circles (radius 20; this chain has no other circle) carry their number only
       const circleTexts = [
-        ...d.svg.matchAll(/A24 24 0 1 1 [^"]*Z"[^>]*\/><text[^>]*>([^<]*)<\/text>/g),
+        ...d.svg.matchAll(/A20 20 0 1 1 [^"]*Z"[^>]*\/><text[^>]*>([^<]*)<\/text>/g),
       ].map((m) => m[1]);
       expect(circleTexts).toHaveLength(2 * d.sc.stats.links);
       expect(d.sc.stats.links).toBeGreaterThan(0);

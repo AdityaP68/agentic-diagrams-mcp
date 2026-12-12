@@ -47,3 +47,4 @@
 - 2026-12-11T06:02:59.762Z state machine readability: transfer lifecycle with spine and repeated finals
 - 2026-12-11T06:58:47.748Z schema to dressed ER: ledger schema dressed through render_graph
 - 2026-12-12T09:50:43.252Z end label layer: end labels are painted after nodes and nudged out of boxes; the five member-rows sheets and the dressed ledger move
+- 2026-12-12T13:06:36.324Z process band polish: thin empty-lane rows, 40 px link circles, three-line decision text; two wrapped dispute goldens move, one polish golden added (merge-step spreading dropped after the eye check)

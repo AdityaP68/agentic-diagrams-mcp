@@ -5,6 +5,7 @@ import { INCOMPLETE_CODE, summarize } from '../checks/engine.ts';
 import type { Config } from '../config.ts';
 import { checkDeadline, processChecks, processStats } from '../diagrams/process-checks.ts';
 import { lowerProcess, mapCanvasFindings } from '../diagrams/process-lower.ts';
+import { processHints } from '../diagrams/process-hints.ts';
 import { PROCESS_ID, type ProcessSpec } from '../diagrams/process.ts';
 import { DiagramError, ok } from '../errors.ts';
 import type { CanvasStats } from '../render/custom/canvas.ts';
@@ -43,6 +44,7 @@ export async function renderProcess(
         theme: args.theme,
         budgetEnd: t0 + timeoutMs,
         ...(spec.panels?.length ? { panels: spec.panels } : {}),
+        hints: processHints(spec, lowered),
       },
       stem: args.name ? `${args.name}-${PROCESS_ID}` : PROCESS_ID,
       hashParts: [PROCESS_ID, args.theme, spec],

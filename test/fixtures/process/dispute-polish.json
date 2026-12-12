@@ -1,0 +1,521 @@
+{
+  "title": "04. Card dispute and chargeback process",
+  "audience": "ops",
+  "takeaway": "For support agents. Each row is who acts. Provisional credit stays temporary until we win; any reversal needs 5 business days notice.",
+  "layout": {
+    "maxAspect": 2.3
+  },
+  "lanes": [
+    {
+      "id": "cust",
+      "label": "Customer",
+      "kind": "role"
+    },
+    {
+      "id": "agent",
+      "label": "Support agent",
+      "kind": "role"
+    },
+    {
+      "id": "disp",
+      "label": "Disputes specialist (Cards)",
+      "kind": "role"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger service",
+      "kind": "system"
+    },
+    {
+      "id": "net",
+      "label": "CardNet (card network)",
+      "kind": "system"
+    },
+    {
+      "id": "merch",
+      "label": "Merchant and its bank",
+      "kind": "role"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "cust",
+      "type": "start",
+      "label": "Spots a wrong or unknown charge"
+    },
+    {
+      "id": "report",
+      "lane": "cust",
+      "type": "user-task",
+      "label": "Report charge in app or by phone",
+      "sla": "120 days from the charge"
+    },
+    {
+      "id": "openCase",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Verify identity, open case (fraud: block card)",
+      "sla": "during the contact"
+    },
+    {
+      "id": "canTake",
+      "lane": "agent",
+      "type": "xor",
+      "label": "Can we take it?",
+      "question": "In time and a valid reason?"
+    },
+    {
+      "id": "refuse",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Explain refusal in writing with complaint route",
+      "sla": "same day"
+    },
+    {
+      "id": "refused",
+      "lane": "cust",
+      "type": "end",
+      "label": "Not accepted (reopen after 15 days)",
+      "outcome": "failure"
+    },
+    {
+      "id": "collect",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Request evidence from the checklist",
+      "sla": "remind on day 5 and 8"
+    },
+    {
+      "id": "sendEvid",
+      "lane": "cust",
+      "type": "user-task",
+      "label": "Send evidence",
+      "sla": "10 days"
+    },
+    {
+      "id": "noEvid",
+      "lane": "cust",
+      "type": "timer",
+      "attachedTo": "sendEvid",
+      "label": "No evidence: close case",
+      "after": "10 days",
+      "interrupting": true
+    },
+    {
+      "id": "credit",
+      "lane": "disp",
+      "type": "xor",
+      "label": "Provisional credit",
+      "question": "Credit now?"
+    },
+    {
+      "id": "postPc",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Post provisional credit from suspense",
+      "sla": "one entry per case"
+    },
+    {
+      "id": "under15",
+      "lane": "disp",
+      "type": "xor",
+      "label": "Small amount",
+      "question": "Amount under 15?"
+    },
+    {
+      "id": "writeOff",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Write off: customer keeps the money",
+      "sla": "same day"
+    },
+    {
+      "id": "fileCb",
+      "lane": "disp",
+      "type": "user-task",
+      "label": "File chargeback with full evidence",
+      "sla": "5 business days"
+    },
+    {
+      "id": "route",
+      "lane": "net",
+      "type": "system-task",
+      "label": "Pass chargeback on, move funds to Quillon",
+      "sla": "1 business day"
+    },
+    {
+      "id": "mReview",
+      "lane": "merch",
+      "type": "user-task",
+      "label": "Review chargeback",
+      "sla": "45 days"
+    },
+    {
+      "id": "mSilent",
+      "lane": "merch",
+      "type": "timer",
+      "attachedTo": "mReview",
+      "label": "Merchant silent",
+      "after": "45 days",
+      "interrupting": true
+    },
+    {
+      "id": "mDecide",
+      "lane": "merch",
+      "type": "xor",
+      "label": "Merchant answer",
+      "question": "Accept or fight?"
+    },
+    {
+      "id": "checkProof",
+      "lane": "disp",
+      "type": "user-task",
+      "label": "Check proof and share it with customer",
+      "sla": "10 days"
+    },
+    {
+      "id": "answer",
+      "lane": "cust",
+      "type": "user-task",
+      "label": "Answer the merchant's proof",
+      "sla": "10 days"
+    },
+    {
+      "id": "custSilent",
+      "lane": "cust",
+      "type": "timer",
+      "attachedTo": "answer",
+      "label": "Silence: decide on what we have",
+      "after": "10 days",
+      "interrupting": true
+    },
+    {
+      "id": "fightOn",
+      "lane": "disp",
+      "type": "xor",
+      "label": "Fight on?",
+      "question": "Is our proof stronger?"
+    },
+    {
+      "id": "preArb",
+      "lane": "merch",
+      "type": "xor",
+      "label": "Pre-arbitration",
+      "question": "Bank accepts pre-arbitration?"
+    },
+    {
+      "id": "arbitrate",
+      "lane": "disp",
+      "type": "xor",
+      "label": "Arbitrate?",
+      "question": "Go to arbitration (fee 500)?"
+    },
+    {
+      "id": "ruling",
+      "lane": "net",
+      "type": "xor",
+      "label": "CardNet ruling",
+      "question": "Who wins the ruling?"
+    },
+    {
+      "id": "finalCredit",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Make credit final, clear suspense",
+      "sla": "same day"
+    },
+    {
+      "id": "tellWon",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Tell customer the dispute is won",
+      "sla": "same day"
+    },
+    {
+      "id": "won",
+      "lane": "cust",
+      "type": "end",
+      "label": "Customer keeps the money",
+      "outcome": "success"
+    },
+    {
+      "id": "tellLost",
+      "lane": "agent",
+      "type": "user-task",
+      "label": "Tell customer: lost, send proof, give notice",
+      "sla": "5 business days notice"
+    },
+    {
+      "id": "reverse",
+      "lane": "ledger",
+      "type": "system-task",
+      "label": "Reverse credit with an opposite entry",
+      "sla": "after the notice ends"
+    },
+    {
+      "id": "lost",
+      "lane": "cust",
+      "type": "end",
+      "label": "Charge stands",
+      "outcome": "failure"
+    }
+  ],
+  "flows": [
+    {
+      "from": "start",
+      "to": "report"
+    },
+    {
+      "from": "report",
+      "to": "openCase"
+    },
+    {
+      "from": "openCase",
+      "to": "canTake"
+    },
+    {
+      "from": "canTake",
+      "to": "refuse",
+      "label": "no"
+    },
+    {
+      "from": "refuse",
+      "to": "refused"
+    },
+    {
+      "from": "canTake",
+      "to": "collect",
+      "label": "yes"
+    },
+    {
+      "from": "collect",
+      "to": "sendEvid"
+    },
+    {
+      "from": "noEvid",
+      "to": "tellLost"
+    },
+    {
+      "from": "sendEvid",
+      "to": "credit"
+    },
+    {
+      "from": "credit",
+      "to": "postPc",
+      "label": "yes"
+    },
+    {
+      "from": "credit",
+      "to": "under15",
+      "label": "not yet"
+    },
+    {
+      "from": "postPc",
+      "to": "under15"
+    },
+    {
+      "from": "under15",
+      "to": "writeOff",
+      "label": "yes"
+    },
+    {
+      "from": "writeOff",
+      "to": "tellWon"
+    },
+    {
+      "from": "under15",
+      "to": "fileCb",
+      "label": "no"
+    },
+    {
+      "from": "fileCb",
+      "to": "route"
+    },
+    {
+      "from": "route",
+      "to": "mReview"
+    },
+    {
+      "from": "mSilent",
+      "to": "finalCredit"
+    },
+    {
+      "from": "mReview",
+      "to": "mDecide"
+    },
+    {
+      "from": "mDecide",
+      "to": "finalCredit",
+      "label": "accepts"
+    },
+    {
+      "from": "mDecide",
+      "to": "checkProof",
+      "label": "fights: sends proof via CardNet"
+    },
+    {
+      "from": "checkProof",
+      "to": "answer"
+    },
+    {
+      "from": "answer",
+      "to": "fightOn"
+    },
+    {
+      "from": "custSilent",
+      "to": "fightOn"
+    },
+    {
+      "from": "fightOn",
+      "to": "preArb",
+      "label": "yes: file it"
+    },
+    {
+      "from": "fightOn",
+      "to": "tellLost",
+      "label": "no"
+    },
+    {
+      "from": "preArb",
+      "to": "finalCredit",
+      "label": "accepts"
+    },
+    {
+      "from": "preArb",
+      "to": "arbitrate",
+      "label": "rejects"
+    },
+    {
+      "from": "arbitrate",
+      "to": "ruling",
+      "label": "yes"
+    },
+    {
+      "from": "arbitrate",
+      "to": "tellLost",
+      "label": "no"
+    },
+    {
+      "from": "ruling",
+      "to": "finalCredit",
+      "label": "we win"
+    },
+    {
+      "from": "ruling",
+      "to": "tellLost",
+      "label": "merchant wins"
+    },
+    {
+      "from": "finalCredit",
+      "to": "tellWon"
+    },
+    {
+      "from": "tellWon",
+      "to": "won"
+    },
+    {
+      "from": "tellLost",
+      "to": "reverse"
+    },
+    {
+      "from": "reverse",
+      "to": "lost"
+    }
+  ],
+  "panels": [
+    {
+      "kind": "table",
+      "title": "Evidence checklist by reason",
+      "side": "bottom",
+      "columns": ["Reason", "Ask the customer for", "Credit due"],
+      "rows": [
+        [
+          "Fraud: \"it was not me\"",
+          "Signed statement, where the card was, device sign-ins; police ref. if over 500",
+          "1 business day"
+        ],
+        [
+          "Not received",
+          "Order, promised date (must have passed), messages to merchant",
+          "by day 10"
+        ],
+        [
+          "Faulty or not as described",
+          "Description, photos, proof of return, merchant's answer",
+          "by day 10"
+        ],
+        [
+          "Charged twice or wrong amount",
+          "Receipt with the right amount, or proof of paying another way",
+          "by day 10"
+        ],
+        [
+          "Cancelled subscription",
+          "Cancellation date and confirmation, terms shown at sign-up",
+          "by day 10"
+        ]
+      ]
+    },
+    {
+      "kind": "keyvalue",
+      "title": "Deadlines (calendar days unless marked)",
+      "side": "bottom",
+      "items": [
+        {
+          "key": "Customer reports",
+          "value": "within 120 days of the charge",
+          "color": "blue"
+        },
+        {
+          "key": "Customer evidence",
+          "value": "10 days, reminders on day 5 and 8",
+          "color": "blue"
+        },
+        {
+          "key": "File chargeback",
+          "value": "5 business days after full evidence",
+          "color": "purple"
+        },
+        {
+          "key": "Merchant reply",
+          "value": "45 days; silence means we win",
+          "color": "orange"
+        },
+        {
+          "key": "Customer answer",
+          "value": "10 days; silence: decide on what we have",
+          "color": "blue"
+        },
+        {
+          "key": "Pre-arbitration",
+          "value": "we file within 30 days; merchant's bank has 30 days",
+          "color": "orange"
+        },
+        {
+          "key": "Arbitration",
+          "value": "file within 10 days; CardNet rules in about 60, final",
+          "color": "orange"
+        },
+        {
+          "key": "Reversal notice",
+          "value": "5 business days before the debit",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "kind": "notes",
+      "title": "Agent rules",
+      "numbered": true,
+      "side": "bottom",
+      "items": [
+        "Never promise the result; always say the provisional credit is temporary.",
+        "Record each date on the case; the case tool warns 3 days before a limit.",
+        "Customer withdraws at any step: close the case and reverse any credit.",
+        "Missing one of OUR limits loses the right to claim: escalate to the team lead.",
+        "Reverse with a new opposite entry, never edit the old one; low balance: offer a repayment plan."
+      ]
+    }
+  ]
+}

@@ -17,6 +17,10 @@ const MOVED_LATER = new Set([
   'test/golden/member-rows-sheet.elk.line-light.svg',
   'test/golden/member-rows-sheet.graphviz.classic-light.svg',
   'test/golden/schema.ledger.dressed.svg',
+  // process band polish (docs/plans/process-band-polish.md): two moved goldens and one added one
+  'test/golden/process.dispute-wrap.light.svg',
+  'test/golden/process.dispute-panels-wrap.light.svg',
+  'test/golden/process.dispute-polish.light.svg',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -79,7 +83,12 @@ describe.runIf(haveBase())(`no golden moves against ${BASE}`, () => {
       'fixtures',
     )
       .split('\n')
-      .filter((p) => p !== '' && (p.startsWith('test/golden/') || /\/expected\//.test(p)));
+      .filter(
+        (p) =>
+          p !== '' &&
+          (p.startsWith('test/golden/') || /\/expected\//.test(p)) &&
+          !MOVED_LATER.has(p),
+      );
     expect(untracked).toEqual([]);
   });
 

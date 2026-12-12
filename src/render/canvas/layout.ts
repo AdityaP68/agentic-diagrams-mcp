@@ -228,7 +228,21 @@ export interface LayoutOptions {
   maxVisits?: number;
   /** The most rounds that widen gutters for labels without a place (default 2; 0 gives the first layout). */
   maxRepairRounds?: number;
+  /**
+   * Layout hints of the process kind (docs/knowledge/spec/process-band-polish.md section 0), plain indexes the caller has
+   * checked: rows drawn thin (28 px for a one-line label), boxes whose circle is 40 x 40 and centred in its cell, boxes
+   * whose label wraps to 3 lines (diamonds). None of them: today's layout.
+   */
+  thinRows?: readonly number[];
+  smallCircles?: readonly number[];
+  labelLines3?: readonly number[];
 }
+
+/** The side length of a small link circle, and the least height of a thin row. */
+const SMALL_CIRCLE = 40;
+const THIN_ROW = 28;
+const THIN_ROW_PAD = 8;
+const DECISION_LINES = 3;
 
 // ---------------------------------------------------------------------------------------------------------
 // Shapes: how much room the text of a box has and how tall the box must be for it
@@ -251,11 +265,17 @@ interface Fit {
  * inset 12 px left and right for rect-like shapes, half the width for a diamond (its row grows to twice the text), and inside
  * the circle (or the inner ring of a bullseye) otherwise. Text beyond the lines that fit is cut and reported as clipped.
  */
-function fitBox(shape: string, label: string, body: string | undefined, boxW: number): Fit {
+function fitBox(
+  shape: string,
+  label: string,
+  body: string | undefined,
+  boxW: number,
+  maxLabelLines = LABEL_LINES,
+): Fit {
   const lhL = lineHeight(SIZE.label);
   const lhB = lineHeight(SIZE.body);
   let textW = Math.max(24, boxW - 2 * PAD_X);
-  let labelCap = LABEL_LINES;
+  let labelCap = maxLabelLines;
   let bodyCap = BODY_LINES;
   const round = shape === 'circle' || shape === 'bullseye';
   const ring = shape === 'bullseye' ? 12 : 0;
@@ -345,6 +365,10 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   spec.columns.forEach((c, i) => colIndex.set(c.id, i));
   const R = spec.rows.length;
   const C = spec.columns.length;
+  const hintSet = (v: readonly number[] | undefined): ReadonlySet<number> => new Set(v ?? []);
+  const thinRows = hintSet(opts.thinRows);
+  const smallCircles = hintSet(opts.smallCircles);
+  const labelLines3 = hintSet(opts.labelLines3);
   const edges = spec.edges ?? [];
   const zones = spec.zones ?? [];
 
@@ -413,11 +437,23 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
   };
   const fits = spec.boxes.map((b, i) => {
     check();
-    return fitBox(b.shape ?? 'rounded', b.label, b.body, unionW(cells[i]!) - 2 * INSET);
+    const small = smallCircles.has(i) && (b.shape ?? 'rounded') === 'circle';
+    return fitBox(
+      b.shape ?? 'rounded',
+      b.label,
+      b.body,
+      small ? SMALL_CIRCLE : unionW(cells[i]!) - 2 * INSET,
+      b.shape === 'diamond' && labelLines3.has(i) ? DECISION_LINES : LABEL_LINES,
+    );
   });
   const rowH = new Array<number>(R).fill(MIN_ROW);
+  // only a row with no box can be thin: a hint never takes the minimum height from a row in use
+  const filled = new Set<number>();
+  for (const k of cells) for (let r = k.r0; r <= k.r1 && r < R; r++) filled.add(r);
   rowLabels.forEach((l, i) => {
-    if (l !== undefined) rowH[i] = Math.max(rowH[i]!, l.lines.length * l.lh + 2 * PAD_X);
+    if (thinRows.has(i) && !filled.has(i))
+      rowH[i] = Math.max(THIN_ROW, (l?.lines.length ?? 0) * (l?.lh ?? 0) + THIN_ROW_PAD);
+    else if (l !== undefined) rowH[i] = Math.max(rowH[i]!, l.lines.length * l.lh + 2 * PAD_X);
   });
   spec.boxes.forEach((_, i) => {
     const k = cells[i]!;
@@ -508,13 +544,24 @@ export function layoutParts(spec: CanvasSpec, opts: LayoutOptions = {}): Built {
     const pageH = bottom + MARGIN;
     const rects: RouteBox[] = spec.boxes.map((b, i) => {
       const k = cells[i]!;
-      const bx = colX[k.c0]! + INSET;
-      const by = rowY[k.r0]! + INSET;
+      let bx = colX[k.c0]! + INSET;
+      let by = rowY[k.r0]! + INSET;
+      let bw = colX[k.c1]! + colW[k.c1]! - INSET - bx;
+      let bh = rowY[k.r1]! + rowH[k.r1]! - INSET - by;
+      if (smallCircles.has(i) && b.shape === 'circle') {
+        // a link circle: 40 x 40, centred in its cell
+        const cw = bw + 2 * INSET;
+        const ch = bh + 2 * INSET;
+        bx -= INSET - Math.floor((cw - SMALL_CIRCLE) / 2);
+        by -= INSET - Math.floor((ch - SMALL_CIRCLE) / 2);
+        bw = SMALL_CIRCLE;
+        bh = SMALL_CIRCLE;
+      }
       return {
         x: bx,
         y: by,
-        w: colX[k.c1]! + colW[k.c1]! - INSET - bx,
-        h: rowY[k.r1]! + rowH[k.r1]! - INSET - by,
+        w: bw,
+        h: bh,
         r0: k.r0,
         r1: k.r1,
         c0: k.c0,
