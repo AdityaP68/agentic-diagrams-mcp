@@ -41,6 +41,7 @@ describe('JSON Schema export', () => {
       'legend',
       'legendLabels', // authored-kind-fixes spec L5
       'notes',
+      'panels', // panels-for-lifecycle-and-graph spec G1
       'takeaway',
       'title',
     ]);

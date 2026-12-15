@@ -1,10 +1,10 @@
 # Side panels (contract)
 
-Boxed panels beside the main picture: notes, key-value lists, small tables, checklists and legend boxes. Accepted by `render_diagram` and `validate_diagram` for kinds `sequence`, `comparison-matrix` and `process`, as the optional top-level spec field `panels`. Plan: `docs/plans/side-panels.md`. No tool gains an input; the tool-definition cost stays 9,003.
+Boxed panels beside the main picture: notes, key-value lists, small tables, checklists and legend boxes. Accepted by `render_diagram` and `validate_diagram` for kinds `sequence`, `comparison-matrix`, `process` and (since `panels-for-lifecycle-and-graph.md`) `lifecycle`, as the optional top-level spec field `panels`, and by the Graph IR as `draw.panels`. A sixth kind `flow` and the lifecycle and Graph IR hosts are specified in `panels-for-lifecycle-and-graph.md`; where the two differ, that file wins. Plan: `docs/plans/side-panels.md`. No tool gains an input; the tool-definition cost stays 9,003.
 
 ## 1. Where it is accepted
 
-- S1. `panels` is an optional top-level key of the `sequence`, `comparison-matrix` and `process` specs. In every other kind (canvas, lifecycle, charts, ...) and in `export_mermaid` specs it stays an unknown key and is rejected as today.
+- S1. `panels` is an optional top-level key of the `sequence`, `comparison-matrix` and `process` specs. In every other kind (canvas, charts, ...) and in `export_mermaid` specs it stays an unknown key and is rejected as today.
 - S1a. `panels` absent or `[]`: the SVG is byte-identical to the same spec without the key (both themes). `[]` is not an error.
 - S1b. Panels never change the host drawing: a plain matrix with panels keeps its plain drawing; host checks and findings are the same with and without panels.
 
@@ -24,7 +24,7 @@ Boxed panels beside the main picture: notes, key-value lists, small tables, chec
 
 Every object is strict (unknown keys rejected). Text = non-blank, no control, bidi, invisible or zero-width characters, non-characters or lone surrogates (the kit `label()` rule), max length in code units as below.
 
-- S2. Panel common keys: `kind` (required, one of `notes | keyvalue | table | checklist | legend`), `title` (text <= 60, optional), `side` (`right | bottom`, optional).
+- S2. Panel common keys: `kind` (required, one of `notes | keyvalue | table | checklist | legend | flow`), `title` (text <= 60, optional), `side` (`right | bottom`, optional).
 - S3. `notes`: `items` 1..12 of text <= 200; `numbered` boolean, default false.
 - S4. `keyvalue`: `items` 1..16 of `{ key: text <= 40, value: text <= 120, color?: named colour }`.
 - S5. `table`: `columns` 1..6 of text <= 40; `rows` 1..24, each an array with exactly one cell per column; a cell is text <= 80 that MAY be empty `""` (same character rule, blank allowed, drawn as nothing); `align` optional, exactly one of `left | right` per column, default all `left`.
@@ -37,22 +37,22 @@ Every object is strict (unknown keys rejected). Text = non-blank, no control, bi
 
 All are `INVALID_INPUT` from `render_diagram` (issues with `path`, `expected`, `got`; first issue is the headline) and `valid: false` with the same issues from `validate_diagram`. Nothing is drawn when any panel issue exists. Paths use the spec root (`panels[1].rows[3]`).
 
-| Id  | Case                                                                  | Path                                  | Message contains                                    |
-| --- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------- |
-| E1  | `panels` not an array                                                 | `panels`                              | `array`                                             |
-| E2  | more than 6 panels                                                    | `panels`                              | `6`                                                 |
-| E3  | unknown or missing `kind`                                             | `panels[i].kind`                      | `notes`, `keyvalue`, `table`, `checklist`, `legend` |
-| E4  | unknown key (e.g. `rows` on notes, `x`)                               | `panels[i]`                           | the key name                                        |
-| E5  | item list empty or over its cap                                       | `panels[i].items` (`columns`, `rows`) | the cap                                             |
-| E6  | table row with the wrong cell count                                   | `panels[i].rows[r]`                   | `one cell per column (N)`                           |
-| E7  | `align` length differs from `columns`                                 | `panels[i].align`                     | `one per column (N)`                                |
-| E8  | legend item with neither `color` nor `line`                           | `panels[i].items[j]`                  | `color or line`                                     |
-| E9  | hostile character in any text                                         | the field                             | `must not contain control, bidi`                    |
-| E10 | blank or empty required text (title, item, key, value, column, label) | the field                             | `blank` or `at least 1`                             |
-| E11 | over 80 items or 16,384 bytes in total                                | `panels`                              | `80 items` / `16384 bytes`                          |
-| E12 | colour not in the named set                                           | `...color`                            | `blue`                                              |
-| E13 | text over its length cap                                              | the field                             | the cap                                             |
-| E14 | `side`, `state`, `line` or `align` value not in its enum              | the field                             | the allowed values                                  |
+| Id  | Case                                                                  | Path                                  | Message contains                                            |
+| --- | --------------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------- |
+| E1  | `panels` not an array                                                 | `panels`                              | `array`                                                     |
+| E2  | more than 6 panels                                                    | `panels`                              | `6`                                                         |
+| E3  | unknown or missing `kind`                                             | `panels[i].kind`                      | `notes`, `keyvalue`, `table`, `checklist`, `legend`, `flow` |
+| E4  | unknown key (e.g. `rows` on notes, `x`)                               | `panels[i]`                           | the key name                                                |
+| E5  | item list empty or over its cap                                       | `panels[i].items` (`columns`, `rows`) | the cap                                                     |
+| E6  | table row with the wrong cell count                                   | `panels[i].rows[r]`                   | `one cell per column (N)`                                   |
+| E7  | `align` length differs from `columns`                                 | `panels[i].align`                     | `one per column (N)`                                        |
+| E8  | legend item with neither `color` nor `line`                           | `panels[i].items[j]`                  | `color or line`                                             |
+| E9  | hostile character in any text                                         | the field                             | `must not contain control, bidi`                            |
+| E10 | blank or empty required text (title, item, key, value, column, label) | the field                             | `blank` or `at least 1`                                     |
+| E11 | over 80 items or 16,384 bytes in total                                | `panels`                              | `80 items` / `16384 bytes`                                  |
+| E12 | colour not in the named set                                           | `...color`                            | `blue`                                                      |
+| E13 | text over its length cap                                              | the field                             | the cap                                                     |
+| E14 | `side`, `state`, `line` or `align` value not in its enum              | the field                             | the allowed values                                          |
 
 `got` is display-safe (bounded, hostile characters shown as `\u{hex}`), as for every kit issue.
 

@@ -20,7 +20,7 @@ export const KINDS = ['sequence', 'comparison-matrix', 'process'] as const;
 export type PanelHostKind = (typeof KINDS)[number];
 /** The kinds drawn by the kit (`drawDiagram`); process has its own render path (worker). */
 export const KIT = ['sequence', 'comparison-matrix'] as const;
-export const PANEL_KINDS = ['notes', 'keyvalue', 'table', 'checklist', 'legend'] as const;
+export const PANEL_KINDS = ['notes', 'keyvalue', 'table', 'checklist', 'legend', 'flow'] as const;
 
 /** Built from code points: a write hook rewrites unicode escapes in literals. */
 export const cp = (...n: number[]): string => String.fromCodePoint(...n);
@@ -147,6 +147,11 @@ export const builderOf: Record<(typeof PANEL_KINDS)[number], (n?: number) => any
   table: (n) => table(2, n),
   checklist: (n) => checklist(n),
   legend: (n) => legend(n),
+  // a flow needs at least 2 steps (panels-for-lifecycle-and-graph F1)
+  flow: (n = 3) => ({
+    kind: 'flow',
+    steps: Array.from({ length: Math.max(2, n) }, (_, i) => ({ text: `Step ${i + 1}` })),
+  }),
 };
 
 /** The model example of section 2, verbatim. */

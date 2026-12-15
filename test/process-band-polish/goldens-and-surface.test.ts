@@ -46,15 +46,21 @@ describe('T13: exactly the goldens of section 7 move or are added', () => {
     'test/golden/process.dispute-panels-wrap.light.svg',
     'test/golden/process.dispute-wrap.light.svg',
   ];
-  const ADDED = ['test/golden/process.dispute-polish.light.svg'];
+  const ADDED = [
+    'test/golden/process.dispute-polish.light.svg',
+    // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): added later, by name
+    'test/golden/lifecycle.transfer-panels.light.svg',
+    'test/golden/schema.ledger.dressed-panels.svg',
+    'test/golden/comparison-matrix.access-rules-flow.light.svg',
+  ];
   const inScope = (p: string): boolean => p.startsWith('test/golden/') || /\/expected\//.test(p);
 
-  it('the lists name three distinct goldens of test/golden/', () => {
-    expect(new Set([...MOVED, ...ADDED]).size).toBe(3);
+  it('the lists name six distinct goldens of test/golden/', () => {
+    expect(new Set([...MOVED, ...ADDED]).size).toBe(6);
     for (const f of [...MOVED, ...ADDED]) expect(f).toMatch(/^test\/golden\/[A-Za-z0-9._-]+\.svg$/);
   });
 
-  it(`git diff --name-status ${BASE_TAG} (tracked and untracked) lists the two moved and the one added file`, (ctx) => {
+  it(`git diff --name-status ${BASE_TAG} (tracked and untracked) lists the two moved and the four added files`, (ctx) => {
     if (!haveRef(BASE_TAG)) return ctx.skip();
     const tracked = gitLines(
       'diff',

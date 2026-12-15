@@ -21,6 +21,10 @@ const MOVED_LATER = new Set([
   'test/golden/process.dispute-wrap.light.svg',
   'test/golden/process.dispute-panels-wrap.light.svg',
   'test/golden/process.dispute-polish.light.svg',
+  // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): exactly these new goldens, by name
+  'test/golden/lifecycle.transfer-panels.light.svg',
+  'test/golden/schema.ledger.dressed-panels.svg',
+  'test/golden/comparison-matrix.access-rules-flow.light.svg',
 ]);
 const git = (...args: string[]): string =>
   execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });

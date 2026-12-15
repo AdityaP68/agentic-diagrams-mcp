@@ -182,6 +182,15 @@ function styledFingerprint(): string {
 const highlightOf = (attrs: Record<string, unknown> | undefined): unknown[] =>
   attrs && attrs.highlight !== undefined ? [attrs.highlight] : [];
 
+/** JSON text with the keys of every object in code-unit order (the panel value, whatever the order it was given in). */
+function canonicalJson(v: unknown): string {
+  return JSON.stringify(v, (_k, x: unknown) =>
+    typeof x === 'object' && x !== null && !Array.isArray(x)
+      ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+      : x,
+  );
+}
+
 /** Hash of exactly what influences the drawing (not attrs, meta, provenance or reasons) plus the engine fingerprint. */
 export function contentHash(g: Graph, engine: string, req: RenderRequest): string {
   // draw fields are appended only when present (fixed field order), so graphs without `draw` keep their names
@@ -266,6 +275,10 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
       // the raw dress value (schema-to-dressed-er.md D4, K2): every value gets its own name
       ...(g.draw.dress !== undefined
         ? [['dress', g.draw.dress.numbers ?? null, g.draw.dress.domains ?? null]]
+        : []),
+      // only when non-empty (empty draws as no key): the whole panel value, keys in sorted order
+      ...(g.draw.panels !== undefined && g.draw.panels.length > 0
+        ? [['panels', canonicalJson(g.draw.panels)]]
         : []),
     ]);
   return createHash('sha256')

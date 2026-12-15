@@ -31,7 +31,6 @@ import {
   type Issue,
 } from '../helpers/side-panels.ts';
 import { base as canvasBase } from '../helpers/canvas.ts';
-import { base as lifecycleBase } from '../helpers/lifecycle.ts';
 
 const accepted = (kind: string, spec: unknown): void => {
   const v = validate(kind, spec);
@@ -65,7 +64,6 @@ describe('S1: where panels is accepted', () => {
 
   const others: [string, any][] = [
     ['canvas', canvasBase()],
-    ['lifecycle', lifecycleBase()],
     [
       'swot',
       {
@@ -93,9 +91,10 @@ describe('S2-S7: each kind at its caps is accepted, one over is refused (E5, E13
     table: 24,
     checklist: 16,
     legend: 12,
+    flow: 8,
   };
   for (const pk of PANEL_KINDS) {
-    const field = pk === 'table' ? 'rows' : 'items';
+    const field = pk === 'table' ? 'rows' : pk === 'flow' ? 'steps' : 'items';
     it(`${pk}: ${caps[pk]} ${field} accepted, ${caps[pk]! + 1} refused at panels[0].${field} naming ${caps[pk]}`, () => {
       accepted(kind, P(kind, [builderOf[pk](caps[pk])]));
       const i = refusedAt(kind, P(kind, [builderOf[pk](caps[pk]! + 1)]), `panels[0].${field}`);
@@ -105,7 +104,7 @@ describe('S2-S7: each kind at its caps is accepted, one over is refused (E5, E13
       const p = builderOf[pk](1);
       p[field] = [];
       const i = refusedAt(kind, P(kind, [p]), `panels[0].${field}`);
-      expect(said(i)).toMatch(/1/);
+      expect(said(i)).toMatch(pk === 'flow' ? /2/ : /1/);
     });
     it(`${pk}: side right and bottom accepted; a title of 60 accepted, 61 refused`, () => {
       accepted(kind, P(kind, [{ ...builderOf[pk](1), side: 'right' }]));
@@ -303,7 +302,7 @@ describe('E1: panels must be an array', () => {
 
 describe('E3: unknown or missing kind', () => {
   for (const k of ['chart', 'Notes', 'note', '', 'legends', 7, undefined])
-    it(`kind ${JSON.stringify(k)} is refused at panels[1].kind naming all five kinds`, () => {
+    it(`kind ${JSON.stringify(k)} is refused at panels[1].kind naming all six kinds`, () => {
       const p = { ...notes(1) } as any;
       if (k === undefined) delete p.kind;
       else p.kind = k;
@@ -356,6 +355,7 @@ describe('E4 / H3: unknown keys', () => {
       table: ['kind', 'title', 'side', 'columns', 'rows', 'align'],
       checklist: ['kind', 'title', 'side', 'items'],
       legend: ['kind', 'title', 'side', 'items'],
+      flow: ['kind', 'title', 'side', 'steps', 'numbered'],
     };
     for (const pk of PANEL_KINDS) {
       const i = refusedAt(

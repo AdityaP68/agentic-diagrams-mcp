@@ -3,6 +3,7 @@
 // parse and the palette. The kind is drawn by `src/render/canvas/` in the worker, not lowered to the Graph IR.
 // Contract: docs/knowledge/spec/authoring-canvas.md (sections 1, 2 and 9). Pure and worker-safe.
 import { z } from 'zod';
+import { NAMED_COLOURS, type NamedColour } from '../ir/colours.ts';
 import {
   addIssue,
   issuesFromZod,
@@ -27,17 +28,7 @@ export const MAX_OPS = 100;
 /** The largest saved source file a patch will read back. */
 export const MAX_BASE_BYTES = 512 * 1024;
 
-export const NAMED_COLOURS = [
-  'blue',
-  'yellow',
-  'green',
-  'red',
-  'orange',
-  'purple',
-  'teal',
-  'grey',
-] as const;
-export type NamedColour = (typeof NAMED_COLOURS)[number];
+export { NAMED_COLOURS, type NamedColour };
 export const CANVAS_SHAPES = [
   'rounded',
   'box',

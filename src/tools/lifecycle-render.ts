@@ -60,6 +60,7 @@ export async function renderLifecycle(
       ...lifecycleStats(args.spec),
       ...(jumps > 0 ? { jumps } : {}),
       ...(spine > 0 ? { spine } : {}),
+      ...(args.spec.panels?.length ? { panels: args.spec.panels.length } : {}),
       width: r.size.width,
       height: r.size.height,
       truncatedLabels: r.stats.truncatedLabels,

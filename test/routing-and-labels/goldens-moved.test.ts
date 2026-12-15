@@ -67,6 +67,10 @@ const ADDED_LATER: ReadonlySet<string> = new Set([
   'test/golden/schema.ledger.dressed.svg',
   // process band polish (docs/plans/process-band-polish.md): exactly this new golden, by name
   'test/golden/process.dispute-polish.light.svg',
+  // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): exactly these new goldens, by name
+  'test/golden/lifecycle.transfer-panels.light.svg',
+  'test/golden/schema.ledger.dressed-panels.svg',
+  'test/golden/comparison-matrix.access-rules-flow.light.svg',
 ]);
 
 const git = (...args: string[]): string =>

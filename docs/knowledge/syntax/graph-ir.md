@@ -43,6 +43,29 @@ Presentation fields, all optional and strict; an IR without them renders as befo
 }
 ```
 
+Side panels: `draw.panels` (optional, 0..6) draws the same boxed panels as the sequence, process and comparison-matrix kinds (`notes`, `keyvalue`, `table`, `checklist`, `legend`, `flow`; fields, caps and the `side` rule are in those guides) beside the framed picture, for rules, key facts or an approval chain that do not belong on a node. Put rules in a `notes` panel, not in `draw.notes` (which are short remarks tied to a node or edge). Unlike other draw text, panel text is rejected, not cleaned, when it holds control or invisible characters. Each list in a panel holds at most 64 entries. Panels count no draw item or byte; cut panel text counts in `truncatedLabels`. A graph whose only `draw` key is `panels` is in draw mode (`engine: "auto"` then picks ELK, as for any `draw`).
+
+```json
+{
+  "draw": {
+    "title": "Ledger and bank reconciliation",
+    "panels": [
+      {
+        "kind": "notes",
+        "title": "Rules",
+        "numbered": true,
+        "items": ["The lines of an entry sum to zero.", "A posted entry is never edited."]
+      },
+      {
+        "kind": "keyvalue",
+        "title": "Databases",
+        "items": [{ "key": "ledger", "value": "accounts and journal entries", "color": "blue" }]
+      }
+    ]
+  }
+}
+```
+
 Node shapes: `draw.shape` is `box`, `rounded`, `pill`, `circle`, `circle-thick`, `bullseye`, `diamond`, `hexagon`, `cylinder`, `queue`, `document`, `note` or `person`. Crow's-foot and UML line ends: `head` and `tail` in an edge `draw` (`crow-one`, `crow-zero-one`, `crow-one-many`, `crow-zero-many`, `triangle-hollow`, `diamond`, `diamond-filled`, `open`, `circle`, `arrow`, `none`).
 
 ## Member rows (tables, classes, services)
