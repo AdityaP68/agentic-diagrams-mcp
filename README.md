@@ -46,7 +46,7 @@ Each tool returns the path of the picture, a few statistics and a small PNG prev
 
 Plans live in `docs/plans/`; the order is decided by what makes authored diagrams read like hand-drawn ones.
 
-- **Next:** side panels on lifecycle and graph pictures plus a step-chain panel for approval flows; smaller final states and coloured failure arrows in state machines; dashed cross-database links in ER pictures.
+- **Next:** smaller final states and coloured failure arrows in state machines; dashed cross-database links in ER pictures; shared tooling that makes each step faster. Side panels (notes, legends, key-value, tables and a step chain) now work on lifecycle and graph pictures too.
 - **Then:** architecture and audience views, a decision table, folding of large partitions, cleanup of the code base, and a themed "board" look.
 - **Planned diagram types** (no renderer yet): package dependency tree, React component tree, microfrontend module map, churn heatmap, request path trace, data lineage, packet layout, requirements traceability, Petri net, RACI, stakeholder map, value chain, storyboard.
 - **Open decisions** (owner): a `draw` input on `render_graph` for saved graph files, PNG scale 2 through a named config file, higher column caps, fonts and icons, Excalidraw export.
