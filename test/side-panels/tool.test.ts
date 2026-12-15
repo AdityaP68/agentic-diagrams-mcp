@@ -5,8 +5,8 @@
 // canary: no panel text reaches stats, checks or warnings.
 import { existsSync, readdirSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { base as canvasBase } from '../helpers/canvas.ts';
 import { callTool } from '../helpers/draw.ts';
-import { base as lifecycleBase } from '../helpers/lifecycle.ts';
 import {
   KINDS,
   THEMES,
@@ -122,9 +122,8 @@ describe('S1: other tools and kinds', () => {
     expect(r.isError).toBe(true);
     expect(JSON.stringify(r.structuredContent ?? r.content)).toContain('panels');
   });
-  it('render_diagram of a canvas or lifecycle refuses panels', async () => {
-    const lifecycle = lifecycleBase();
-    const r = await t.render('lifecycle', { ...lifecycle, panels: [notes(1)] }, { preview: false });
+  it('render_diagram of a canvas refuses panels (lifecycle takes them since panels-for-lifecycle-and-graph)', async () => {
+    const r = await t.render('canvas', { ...canvasBase(), panels: [notes(1)] }, { preview: false });
     expect(r.isError).toBe(true);
     expect(JSON.stringify(errorOf(r))).toContain('panels');
   });

@@ -3,6 +3,7 @@
 // Pure and worker-safe: no fs, no value imports of errors.ts/sandbox.ts, no enums, no parameter properties.
 import { z } from 'zod';
 import { unknownFieldHint } from '../ir/allowed-keys.ts';
+import { CLEAN_MSG, isBadCode, isCleanText } from '../ir/clean-text.ts';
 import { measureText, SYSTEM_FONT_STACK } from '../render/font.ts';
 import { cleanLabel, layoutLabel } from '../render/labels.ts';
 import { defaultNodeShape } from '../render/styles/looks.ts';
@@ -36,29 +37,7 @@ export interface Issue {
   hint?: string;
 }
 
-// C0/C1 controls, DEL, line/paragraph separators, bidi controls, zero-width and non-characters.
-// Written as code-point ranges (not literal characters) so editors and formatters cannot mangle them.
-const BAD_RANGES: [number, number][] = [
-  [0x0, 0x1f],
-  [0x7f, 0x9f],
-  [0x061c, 0x061c], // Arabic letter mark (bidi)
-  [0x180e, 0x180e],
-  [0x200b, 0x200f],
-  [0x2028, 0x202e],
-  [0x2060, 0x2064], // word joiner, invisible operators
-  [0x2066, 0x2069],
-  [0xfeff, 0xfeff],
-  [0xfffe, 0xffff],
-  [0xe0000, 0xe007f], // tag characters
-  [0xd800, 0xdfff], // lone surrogates (pairs arrive as one code point)
-];
-const isBadCode = (c: number): boolean => BAD_RANGES.some(([a, b]) => c >= a && c <= b);
-export const isCleanText = (s: string): boolean => {
-  for (const ch of s) if (isBadCode(ch.codePointAt(0)!)) return false;
-  return true;
-};
-export const CLEAN_MSG =
-  'must not contain control, bidi, invisible or zero-width characters, non-characters or lone surrogates';
+export { CLEAN_MSG, isCleanText };
 
 /** Non-blank text without hostile characters. */
 export const label = (max = 120) =>

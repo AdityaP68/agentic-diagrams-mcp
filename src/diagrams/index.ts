@@ -115,7 +115,12 @@ const LOWERED = new Map<string, (spec: unknown) => Parsed<unknown>>([
 ]);
 
 /** The kinds whose spec takes side panels (docs/knowledge/spec/side-panels.md S1). */
-const PANEL_HOSTS: ReadonlySet<string> = new Set(['sequence', 'comparison-matrix', PROCESS_ID]);
+const PANEL_HOSTS: ReadonlySet<string> = new Set([
+  'sequence',
+  'comparison-matrix',
+  PROCESS_ID,
+  LIFECYCLE_ID,
+]);
 
 export type Validation =
   { valid: true; kind: KindId; spec: unknown } | { valid: false; kind: string; issues: Issue[] };

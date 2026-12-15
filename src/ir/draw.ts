@@ -1,6 +1,7 @@
 // The optional `draw` block of the Graph IR: presentation fields only (spec: docs/knowledge/spec/draw.md).
 // Strict objects, text bounds in code points, two graph-wide caps (items and UTF-8 bytes of text).
 import { z } from 'zod';
+import { PanelsSchema } from './panels.ts';
 
 export const MAX_DRAW_ITEMS = 20_000;
 export const MAX_DRAW_TEXT_BYTES = 200_000;
@@ -136,6 +137,11 @@ export const GraphDrawSchema = z.strictObject({
   legendLabels: z.array(LegendLabelSchema).min(1).max(24).optional(),
   /** Dress the IR from its analyzer facts when rendered (counts no draw item and no draw text byte). */
   dress: DressSchema.optional(),
+  /**
+   * Side panels beside the framed picture (spec: panels-for-lifecycle-and-graph.md section 2): the schema of the kit
+   * hosts, text rejected rather than cleaned; they have their own caps and count no draw item and no draw text byte.
+   */
+  panels: PanelsSchema.optional(),
 });
 
 export const VIS_NAMES = ['public', 'private', 'protected', 'package'] as const;

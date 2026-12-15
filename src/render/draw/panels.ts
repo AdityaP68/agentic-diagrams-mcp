@@ -6,12 +6,13 @@
 import { CANVAS_COLOURS, type NamedColour, type Swatch } from '../../diagrams/canvas.ts';
 import type {
   ChecklistPanel,
+  FlowPanel,
   KeyValuePanel,
   LegendPanel,
   NotesPanel,
   Panel,
   TablePanel,
-} from '../../diagrams/panels.ts';
+} from '../../ir/panels.ts';
 import { SYSTEM_FONT_STACK, measureText } from '../font.ts';
 import { cleanLabel, layoutLabel } from '../labels.ts';
 import { esc, n } from '../svg.ts';
@@ -35,6 +36,11 @@ const BOX = 12;
 const BOX_GAP = 8;
 const SAMPLE = 28;
 const SAMPLE_GAP = 8;
+const STEP_PAD_X = 10;
+const STEP_PAD_Y = 8;
+const ARROW = 20;
+const ARROW_HEAD = 6;
+const ARROW_HALF = 4;
 const COL_MIN = 40;
 const COL_MAX = 320;
 const CELL_PAD = 8;
@@ -110,7 +116,10 @@ class Ink {
   named = 0;
   /** The path of the panel being laid (`panels[i]`); a text's own path is appended to it. */
   at = '';
-  constructor(readonly t: Theme) {}
+  readonly t: Theme;
+  constructor(t: Theme) {
+    this.t = t;
+  }
 
   /** The first `max` entries; every entry past the cap counts as one cut (never dropped silently). */
   cap<T>(list: readonly T[], max: number): readonly T[] {
@@ -426,6 +435,60 @@ function legend(ink: Ink, p: LegendPanel, variant: 'light' | 'dark'): Laid {
   return { kind: 'legend', side: p.side, w, h: Math.ceil(y + PAD), body: parts.join('') };
 }
 
+/** A top-down chain: one rounded box per step (text, then its note), a down arrow between consecutive boxes. */
+function flow(ink: Ink, p: FlowPanel, variant: 'light' | 'dark'): Laid {
+  const t = ink.t;
+  const list = ink.cap(p.steps, MAX_ITEMS);
+  const numbered = p.numbered === true;
+  const head0 = (i: number): string => (numbered ? `${i + 1}. ` : '');
+  let content = titleWidth(p);
+  list.forEach((s, i) => {
+    const w = Math.max(
+      measure(head0(i) + lineOf(s.text), BODY),
+      s.note === undefined ? 0 : measure(lineOf(s.note), BODY),
+    );
+    content = Math.max(content, w + 2 * STEP_PAD_X);
+  });
+  const w = clampW(content);
+  const iw = w - 2 * PAD;
+  const tw = iw - 2 * STEP_PAD_X;
+  const head = title(ink, p, iw);
+  const parts = [head.svg];
+  let y = head.top;
+  const cx = PAD + iw / 2;
+  list.forEach((s, i) => {
+    if (i) {
+      // the arrow: a shaft and a filled head, both shapes (never glyphs), ARROW px from box to box
+      const shaftEnd = y + ARROW - ARROW_HEAD;
+      parts.push(
+        `<line x1="${n(cx)}" y1="${n(y)}" x2="${n(cx)}" y2="${n(shaftEnd)}" stroke="${t.edge}" stroke-width="1.5"/>`,
+        `<path d="M${n(cx - ARROW_HALF)} ${n(shaftEnd)}L${n(cx + ARROW_HALF)} ${n(shaftEnd)}L${n(cx)} ${n(y + ARROW)}Z" fill="${t.edge}" stroke="${t.edge}" stroke-width="1" stroke-linejoin="round"/>`,
+      );
+      y += ARROW;
+    }
+    const sw: Swatch | undefined = swatchOf(s.color, variant);
+    const numberedText = ink.wrap(head0(i) + s.text, tw, 2, BODY, false, `steps[${i}].text`);
+    // the tooltip of a cut step carries the full cleaned text, without the number
+    const tb: Block = { ...numberedText, full: cleanLabel(s.text) };
+    const nb: Block | undefined =
+      s.note === undefined ? undefined : ink.wrap(s.note, tw, 2, BODY, false, `steps[${i}].note`);
+    const h = tb.height + (nb?.height ?? 0) + 2 * STEP_PAD_Y;
+    const inner = [
+      `<rect x="${n(PAD)}" y="${n(y)}" width="${n(iw)}" height="${n(h)}" rx="4" fill="${sw ? sw.fill : t.bg}" stroke="${sw ? sw.stroke : t.nodeStroke}" stroke-width="1.2"/>`,
+      ink.draw(tb, PAD + STEP_PAD_X, y + STEP_PAD_Y, sw ? { fill: sw.text } : {}),
+    ];
+    if (nb)
+      inner.push(
+        ink.draw(nb, PAD + STEP_PAD_X, y + STEP_PAD_Y + tb.height, {
+          fill: sw ? sw.text : t.mutedText,
+        }),
+      );
+    parts.push(`<g class="flow-step">${inner.join('')}</g>`);
+    y += h;
+  });
+  return { kind: 'flow', side: p.side, w, h: Math.ceil(y + PAD), body: parts.join('') };
+}
+
 function layOne(ink: Ink, p: Panel, variant: 'light' | 'dark'): Laid {
   switch (p.kind) {
     case 'notes':
@@ -438,6 +501,8 @@ function layOne(ink: Ink, p: Panel, variant: 'light' | 'dark'): Laid {
       return checklist(ink, p);
     case 'legend':
       return legend(ink, p, variant);
+    case 'flow':
+      return flow(ink, p, variant);
   }
 }
 
@@ -469,10 +534,11 @@ export function panelTextCuts(
   return { paths: ink.paths, complete };
 }
 
+/** The host root size in px: a raw Graphviz root is in `pt` (4/3 px), read as the frame reads it. */
 function sizeOf(attrs: string, name: 'width' | 'height'): number {
-  const m = new RegExp(`\\s${name}="([\\d.]+)"`).exec(attrs);
+  const m = new RegExp(`\\s${name}="([\\d.]+)(pt|px)?"`).exec(attrs);
   if (!m) throw new Error(`panels: host SVG root has no ${name}`);
-  return Number(m[1]);
+  return Number(n(m[2] === 'pt' ? (Number(m[1]) * 4) / 3 : Number(m[1])));
 }
 
 export interface Placement {

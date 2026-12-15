@@ -3,7 +3,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { Config } from '../config.ts';
 import { DiagramError, invalidInput, toToolResult, type ToolResult } from '../errors.ts';
 import { applyEdgeAliases } from '../graph/aliases.ts';
-import { assertDrawBudget } from '../graph/draw-budget.ts';
+import { assertDrawBudget, assertPanelsBounded } from '../graph/draw-budget.ts';
 import { GraphSchema, MAX_EDGES, MAX_NODES, type Graph } from '../ir/schema.ts';
 import { noteFixup, withRequestSignal } from '../request-context.ts';
 import { setPngScale } from '../render/png-scale.ts';
@@ -44,6 +44,7 @@ export function parseGraph(source: unknown, config: Config): Graph {
   const maxE = Math.min(config.limits.maxEdges, MAX_EDGES);
   if (Array.isArray(raw?.nodes)) assertWithin('node count', raw.nodes.length, maxN);
   if (Array.isArray(raw?.edges)) assertWithin('edge count', raw.edges.length, maxE);
+  assertPanelsBounded(source);
   assertDrawBudget(source);
   // after the count checks: the correction is linear in the (bounded) number of edges
   const read = applyEdgeAliases(source);

@@ -3,6 +3,7 @@
 // by the graph pipeline; it never draws here. Contract: docs/knowledge/spec/lifecycle.md. Pure and worker-safe.
 import { z } from 'zod';
 import { TONE_NAMES } from '../ir/draw.ts';
+import { PanelsSchema } from '../ir/panels.ts';
 import {
   addIssue,
   issuesFromZod,
@@ -73,6 +74,7 @@ export const LifecycleSchema = z
     notes: list(Note, MAX_NOTES, 1).optional(),
     legend: list(LegendItem, MAX_LEGEND, 1).optional(),
     layout: Layout.optional(),
+    panels: PanelsSchema.optional(),
   })
   .superRefine((spec, ctx) => {
     const ids = uniqueIds(

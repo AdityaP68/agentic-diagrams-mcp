@@ -222,6 +222,8 @@ export function textPairs(t: Json): [string, string, string, string][] {
 // ---------- the fork scan --------------------------------------------------------------------------------------
 
 export const FORK_DIRS = ['src/render', 'src/diagrams', 'src/fs/render'];
+/** Single files outside those folders that are scanned as well (the panel schema lives in the IR folder). */
+export const FORK_FILES = ['src/ir/panels.ts'];
 /** Allowed to read and compare styles: the registry itself and the config loader (spec, "Rendering is unchanged"). */
 export const FORK_EXEMPT = (rel: string): boolean =>
   rel.startsWith('src/render/styles/') || rel === 'src/config.ts';
@@ -348,6 +350,7 @@ export function forkFiles(root = repo): string[] {
     }
   };
   for (const d of FORK_DIRS) walk(join(root, d));
+  out.push(...FORK_FILES);
   return out.filter((f) => !FORK_EXEMPT(f)).sort();
 }
 
@@ -357,7 +360,7 @@ export function forkFiles(root = repo): string[] {
  */
 export const LINE_READS_ALLOWED: readonly { file: string; text: string; reason: string }[] = [
   {
-    file: 'src/diagrams/panels.ts',
+    file: 'src/ir/panels.ts',
     text: 'l.line',
     reason:
       'side-panel legend item: its `line` field (solid, dashed, dotted, thick) is the sample dash',

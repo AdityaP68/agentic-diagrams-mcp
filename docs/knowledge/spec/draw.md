@@ -82,6 +82,10 @@ At most 12 entries; when more qualify, the first 12 are drawn and one more eleme
 
 Engine choice: with `engine: "auto"`, a draw-mode graph with at least one edge within the ELK caps (200 nodes, 500 edges) is drawn by ELK.
 
+## Panels
+
+`graph.draw.panels` (optional, 0..6) holds the side panels of `side-panels.md` (six kinds, `flow` included), drawn beside the framed picture by both engines; panel text is rejected, not cleaned; panels count no draw item or byte; a raw size check (6 panels, 64 per list) runs before the schema. Contract: `panels-for-lifecycle-and-graph.md` section 2.
+
 ## Stats
 
 - `render_graph`: `stats.truncatedLabels` includes draw text cuts; no other new fields.

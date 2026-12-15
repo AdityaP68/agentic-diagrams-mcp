@@ -3,6 +3,7 @@
 // `@jump:<from>:<to>` (state-machine-readability.md section 2); text from the spec reaches only labels and draw text,
 // and is never used to build an id.
 import type { ToneName } from '../ir/draw.ts';
+import type { Panel } from '../ir/panels.ts';
 import { planLifecycle } from './lifecycle-layout.ts';
 import type { LifecycleSpec } from './lifecycle.ts';
 
@@ -38,6 +39,7 @@ export interface LoweredGraph {
     takeaway?: string;
     notes?: { text: string; on?: string }[];
     legendLabels?: { key: string; label: string }[];
+    panels?: Panel[];
   };
 }
 
@@ -172,6 +174,8 @@ export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
       ...(spec.legend !== undefined
         ? { legendLabels: spec.legend.map((l) => ({ key: legendKey(l.of), label: l.label })) }
         : {}),
+      // side panels as given (the last key of draw); absent or empty adds no key, so the IR is today's
+      ...(spec.panels !== undefined && spec.panels.length > 0 ? { panels: spec.panels } : {}),
     },
   };
 }

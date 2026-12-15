@@ -26,7 +26,7 @@ describe('finding 1: the style guard sees a line flag destructured in a paramete
   });
   it('the legend-item exception is narrow: exact file and text, each with a reason', () => {
     expect(LINE_READS_ALLOWED.map((a) => `${a.file}: ${a.text}`)).toEqual([
-      'src/diagrams/panels.ts: l.line',
+      'src/ir/panels.ts: l.line',
       'src/render/draw/panels.ts: item.line',
     ]);
     for (const a of LINE_READS_ALLOWED) expect(a.reason).toMatch(/legend/);

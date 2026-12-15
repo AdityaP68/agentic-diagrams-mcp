@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { instance, type Viz } from '@viz-js/viz';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
+import { parsePanels } from '../ir/panels.ts';
 import type { Graph } from '../ir/schema.ts';
 import { renderFs } from '../fs/render/index.ts';
 import type { FsKind, FsRenderOpts } from '../fs/render/index.ts';
@@ -20,8 +21,10 @@ import {
   monoFontBytes,
 } from './font.ts';
 import { frameSvg } from './draw/frame.ts';
+import { attachPanels } from './draw/panels.ts';
 import { fixGraphvizDash } from './draw/gv-dash.ts';
 import { buildModel, countTruncated, type Model, type RenderOptions } from './model.ts';
+import type { ThemeName } from './theme.ts';
 import { components, mayPack, packColumns, tooElongated } from './pack.ts';
 import { layoutDot, readLayout } from './paint/gv-layout.ts';
 import { drawSvg } from './paint/paint.ts';
@@ -98,32 +101,60 @@ export function normalizeSvg(svg: string): string {
   );
 }
 
-/** Draw mode: fix the dashes Graphviz cannot set, then wrap the picture in the frame. Otherwise the result as it is. */
+/**
+ * The side panels of the graph's `draw.panels`, drawn beside the framed picture (panels-for-lifecycle-and-graph.md
+ * G5, G6). The worker never trusts its caller: the panels are parsed again here and a failure is an internal error.
+ * No panels (absent or empty): the picture as it is, byte for byte.
+ */
+function withPanels(
+  graph: Graph,
+  framedSvg: string,
+  theme: ThemeName,
+): { svg: string; cuts: number } {
+  const given: unknown = graph.draw?.panels;
+  if (given === undefined) return { svg: framedSvg, cuts: 0 };
+  const panels = parsePanels(given);
+  if (!panels) throw new Error('draw.panels failed validation in the worker');
+  if (panels.length === 0) return { svg: framedSvg, cuts: 0 };
+  const drawn = attachPanels(framedSvg, panels, theme);
+  return { svg: drawn.svg, cuts: drawn.cuts };
+}
+
+/** Draw mode: fix the dashes Graphviz cannot set, wrap the picture in the frame, then add the panels. Otherwise the result as it is. */
 function finishDraw(
   m: ReturnType<typeof buildModel>,
   r: SvgResult,
   truncatedLabels: number,
+  graph: Graph,
+  opts: RenderOptions,
 ): SvgResult {
   if (!m.draw) return { ...r, truncatedLabels };
   const framed = frameSvg(fixGraphvizDash(r.svg, m), m);
-  return { ...r, svg: framed.svg, truncatedLabels: truncatedLabels + framed.cuts };
+  const panelled = withPanels(graph, framed.svg, opts.theme);
+  return {
+    ...r,
+    svg: panelled.svg,
+    truncatedLabels: truncatedLabels + framed.cuts + panelled.cuts,
+  };
 }
 
 async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const m = buildModel(graph, opts);
   const truncatedLabels = countTruncated(m);
   const viz = await (vizPromise ??= instance());
-  if (m.shapeMode) return graphvizShaped(viz, m, opts, truncatedLabels);
+  if (m.shapeMode) return graphvizShaped(viz, m, graph, opts, truncatedLabels);
   const first = renderDot(viz, toDot(m, opts.rankdir));
   const size = /<svg width="([\d.]+)pt" height="([\d.]+)pt"/.exec(first.svg);
   if (!mayPack(m, 'graphviz') || !size || !tooElongated(Number(size[1]), Number(size[2])))
-    return finishDraw(m, first, truncatedLabels);
+    return finishDraw(m, first, truncatedLabels, graph, opts);
   const count = components(m).length;
-  if (count < 2) return finishDraw(m, first, truncatedLabels);
+  if (count < 2) return finishDraw(m, first, truncatedLabels, graph, opts);
   return finishDraw(
     m,
     renderDot(viz, toDot(m, opts.rankdir, packColumns(m, count))),
     truncatedLabels,
+    graph,
+    opts,
   );
 }
 
@@ -131,6 +162,7 @@ async function graphviz(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
 function graphvizShaped(
   viz: Viz,
   m: Model,
+  graph: Graph,
   opts: RenderOptions,
   truncatedLabels: number,
 ): SvgResult {
@@ -146,7 +178,12 @@ function graphvizShaped(
     if (count >= 2) got = run(packColumns(m, count));
   }
   const framed = frameSvg(drawSvg(m, got.laid), m);
-  return { svg: framed.svg, source: got.dot, truncatedLabels: truncatedLabels + framed.cuts };
+  const panelled = withPanels(graph, framed.svg, opts.theme);
+  return {
+    svg: panelled.svg,
+    source: got.dot,
+    truncatedLabels: truncatedLabels + framed.cuts + panelled.cuts,
+  };
 }
 
 function renderDot(viz: Viz, dot: string): SvgResult {
@@ -167,10 +204,11 @@ async function elk(graph: Graph, opts: RenderOptions): Promise<SvgResult> {
   const { unattachedLabels, ...r } = await layoutElk(m, opts.rankdir);
   if (!m.draw) return { ...r, truncatedLabels: countTruncated(m) };
   const framed = frameSvg(r.svg, m);
+  const panelled = withPanels(graph, framed.svg, opts.theme);
   return {
     ...r,
-    svg: framed.svg,
-    truncatedLabels: countTruncated(m) + framed.cuts,
+    svg: panelled.svg,
+    truncatedLabels: countTruncated(m) + framed.cuts + panelled.cuts,
     ...(unattachedLabels > 0 ? { unattachedLabels } : {}),
   };
 }

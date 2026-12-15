@@ -43,14 +43,15 @@ The result has `checks` (counts and items with a code, path and hint): unused or
 
 ## Panels
 
-`panels` (optional, 0..6) draws boxed side panels beside the picture: notes, key-value lists, small tables, checklists and legend boxes. They never change the picture itself.
+`panels` (optional, 0..6) draws boxed side panels beside the picture: notes, key-value lists, small tables, checklists, legend boxes and flow chains. They never change the picture itself.
 
-- Every panel: `kind` (`notes`, `keyvalue`, `table`, `checklist`, `legend`), optional `title` (1..60), optional `side` (`right` or `bottom`; omitted = one side for all: `bottom` when the picture is more than twice as wide as tall, else `right`).
+- Every panel: `kind` (`notes`, `keyvalue`, `table`, `checklist`, `legend`, `flow`), optional `title` (1..60), optional `side` (`right` or `bottom`; omitted = one side for all: `bottom` when the picture is more than twice as wide as tall, else `right`).
 - `notes`: `items` 1..12 texts (1..200), `numbered?` (default false: bullets).
 - `keyvalue`: `items` 1..16 of `{ key (1..40), value (1..120), color? }`; a coloured key sits on a chip.
 - `table`: `columns` 1..6 (1..40), `rows` 1..24 with **exactly one cell per column** (0..80; `""` is blank), `align?` one `left` or `right` per column.
 - `checklist`: `items` 1..16 of `{ text (1..120), state? }`, state `done`, `open` (default) or `na`.
 - `legend`: `items` 1..12 of `{ label (1..60), color?, line? }` with `color` or `line` (`solid`, `dashed`, `dotted`, `thick`) or both.
+- `flow`: `steps` 2..8 of `{ text (1..60), note? (1..120), color? }`, `numbered?` (default false). A short top-down chain of boxes with a down arrow between them (an approval chain, a few stages); always vertical, no branches, no arrow labels. Each step counts 1 item.
 - Colours: `blue yellow green red orange purple teal grey`. In all: at most 80 items (a table counts its header plus its rows) and 16,384 bytes of text. Long text is cut with an ellipsis (`stats.truncatedLabels`); `stats.panels` counts the panels drawn.
 - A key-value `key` gets one line of at most 160 px (13 px text; 12 px less on a colour chip) and a panel `title` one line of the panel width (at most 420 px with padding); `validate_diagram` reports every panel text that will be cut as a `text-cut` warning at its path, such as `panels[1].items[0].key`.
 

@@ -2,6 +2,7 @@
 // (src/ir imports nothing else of ours); the schema's own caps are in src/ir/draw.ts.
 import { DiagramError } from '../errors.ts';
 import { isObj, MAX_DRAW_ITEMS, MAX_DRAW_TEXT_BYTES, utf8Bytes, type Counter } from '../ir/draw.ts';
+import { panelsRawIssue, panelsSizeIssue } from '../ir/panels.ts';
 
 /** Same error as `assertWithin` in the sandbox. */
 function assertWithin(what: string, n: number, max: number): void {
@@ -78,4 +79,22 @@ export function assertDrawBudget(raw: unknown): void {
       }
       check(c);
     }
+}
+
+/**
+ * Size and shape pre-check of `draw.panels` on the raw input, before the schema runs (panels-for-lifecycle-and-graph.md
+ * G2): more than 6 panels, a panel list longer than 64, or a panel, item or step that is not a plain JSON object gives
+ * one INVALID_INPUT issue and nothing else is reported. Reads array lengths and at most 64 elements per list.
+ */
+export function assertPanelsBounded(raw: unknown): void {
+  if (!isObj(raw) || !Object.hasOwn(raw, 'draw') || !isObj(raw.draw)) return;
+  const found = panelsSizeIssue(raw.draw) ?? panelsRawIssue(raw.draw);
+  if (!found) return;
+  const issue = { ...found, path: `draw.${found.path}` };
+  throw new DiagramError(
+    'INVALID_INPUT',
+    `Invalid graph: 1 issue(s); first at ${issue.path}: ${issue.hint}`,
+    issue,
+    [issue],
+  );
 }
