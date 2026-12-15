@@ -2,39 +2,25 @@
 // Guard for the goldens (spec: docs/knowledge/spec/member-rows.md test list 13; plan docs/plans/member-rows.md section 4).
 // Against the commit this work was cut from, only the goldens the plan names may move, and the IR goldens only by the
 // additive card attrs; every other byte stays, and the new goldens are only the member rows ones.
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  allowedSince,
+  baseOf,
+  goldenProblems,
+  gitRunner,
+  haveRef,
+  readGoldenChanges,
+} from '../helpers/golden-moves.ts';
 import { repo } from '../helpers/styles.ts';
 
-const BASE = '0dd744f'; // the commit this work was cut from
-const git = (...args: string[]): string =>
-  execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-const haveBase = (): boolean => {
-  try {
-    git('rev-parse', '--verify', '--quiet', `${BASE}^{commit}`);
-    return true;
-  } catch {
-    return false;
-  }
-};
+const ITEM = 'readable-pictures'; // the registry item whose base is the commit this work was cut from
+const BASE = baseOf(ITEM);
+const git = gitRunner();
 const read = (rel: string): string => readFileSync(join(repo, rel), 'utf8');
 
-// the plan, section 4: these move by default, through snapshots:update with a reason
-const MOVED = new Set([
-  'test/golden/types.java-tree.readable.svg', // rows, stereotypes, UML ends (9 boxes)
-  'test/golden/m7a.schema.er.txt', // sourceCard / targetCard on the fk edges
-  'test/golden/m7b.types.ts.ir.txt', // targetCard on association edges (its fixture has a nullable field)
-  // routing and labels (docs/plans/routing-and-labels.md, spec section 6): crow ends 12/7, ELK thoroughness for labelled
-  // draw graphs; the full list of that item's moves is pinned in test/routing-and-labels/goldens-moved.test.ts
-  'test/golden/ends-sheet.elk.classic-dark.svg',
-  'test/golden/ends-sheet.elk.classic-light.svg',
-  'test/golden/ends-sheet.elk.line-dark.svg',
-  'test/golden/ends-sheet.elk.line-light.svg',
-  'test/golden/ends-sheet.graphviz.classic-light.svg',
-]);
 // four readable goldens already differed from the base commit when this work started (stable kind fills, snapshot-changes.md):
 // they are pinned by content, so a member rows change cannot hide inside that difference
 const PINNED_AT_START: Record<string, string> = {
@@ -47,64 +33,14 @@ const PINNED_AT_START: Record<string, string> = {
   'test/golden/imports.ts-repo.readable.svg':
     'ad943df6376d58779888adb7ee515168a602ae9583cbfc6a4d99778eeddaa82e',
 };
-const ADDED_PATTERN =
-  /^test\/golden\/(member-rows-sheet\.(elk\.(classic|line)-(light|dark)|graphviz\.classic-light)\.svg|schema\.shop\.rows\.svg|infra\.compose-ports\.rows\.svg)$/;
-// lifecycle kind (docs/plans/lifecycle-kind.md): exactly these new goldens, by name
-const ADDED_NAMES = new Set([
-  'test/golden/lifecycle.order.light.svg',
-  'test/golden/lifecycle.order.dark.svg',
-  'test/golden/lifecycle.order.engineer.light.svg',
-  'test/golden/lifecycle.order.ir.json',
-  // authoring canvas (docs/plans/authoring-canvas.md): exactly these new goldens, by name
-  'test/golden/canvas.base.light.svg',
-  'test/golden/canvas.base.dark.svg',
-  // canvas routing: the two brief pictures
-  'test/golden/canvas.dispute.light.svg',
-  'test/golden/canvas.dispute.dark.svg',
-  'test/golden/canvas.transfer-states.light.svg',
-  // sequence frames (docs/plans/sequence-frames.md section 5): exactly these new goldens, by name
-  'test/golden/sequence.frames.light.svg',
-  'test/golden/sequence.frames.dark.svg',
-  'test/golden/sequence.card-authorization.light.svg',
-  // matrix styling (docs/plans/matrix-styling.md section 5): exactly these new goldens, by name
-  'test/golden/comparison-matrix.styled.light.svg',
-  'test/golden/comparison-matrix.styled.dark.svg',
-  'test/golden/comparison-matrix.access-map.light.svg',
-  // process kind (docs/plans/process-kind.md): exactly these new goldens, by name
-  'test/golden/process.purchase.light.svg',
-  'test/golden/process.purchase.dark.svg',
-  // authored kind fixes (docs/plans/authored-kind-fixes.md section 5): exactly these new goldens, by name
-  'test/golden/comparison-matrix.access-rules.light.svg',
-  'test/golden/lifecycle.transfer.light.svg',
-  'test/golden/lifecycle.transfer.ir.json',
-  // side panels (docs/plans/side-panels.md section 5): exactly these new goldens, by name
-  'test/golden/sequence.card-authorization-panels.light.svg',
-  'test/golden/comparison-matrix.access-rules-panels.light.svg',
-  'test/golden/process.dispute-panels.light.svg',
-  // png scale (docs/plans/png-scale.md section 5): exactly these new goldens, by name
-  'test/golden/process.dispute-wrap.light.svg',
-  'test/golden/process.dispute-panels-wrap.light.svg',
-  // state machine readability (docs/plans/state-machine-readability.md): exactly these new goldens, by name
-  'test/golden/lifecycle.transfer.readable.light.svg',
-  'test/golden/lifecycle.transfer.readable.ir.json',
-  // schema to dressed ER (docs/plans/schema-to-dressed-er.md): exactly this new golden, by name
-  'test/golden/schema.ledger.dressed.svg',
-  // process band polish (docs/plans/process-band-polish.md): exactly this new golden, by name
-  'test/golden/process.dispute-polish.light.svg',
-  // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): exactly these new goldens, by name
-  'test/golden/lifecycle.transfer-panels.light.svg',
-  'test/golden/schema.ledger.dressed-panels.svg',
-  'test/golden/comparison-matrix.access-rules-flow.light.svg',
-]);
 
 describe('existing goldens', () => {
   it(`only the planned goldens differ from ${BASE}; the four already-moved readable goldens keep their bytes`, (ctx) => {
-    if (!haveBase()) return ctx.skip();
-    const names = git('diff', '--name-status', '--no-renames', BASE, '--', 'test/golden')
-      .split('\n')
-      .filter((l) => l && !l.startsWith('A'))
-      .map((l) => l.split('\t')[1]!);
-    const unplanned = names.filter((f) => !MOVED.has(f) && !(f in PINNED_AT_START));
+    if (!haveRef(BASE)) return ctx.skip();
+    // the registry lists what moves by default (through snapshots:update with a reason) and the exact additions
+    const unplanned = goldenProblems(ITEM, readGoldenChanges(BASE), { exact: false }).filter(
+      (p) => p.status !== 'A',
+    );
     expect(
       unplanned,
       'goldens change only through snapshots:update, and only those of the plan',
@@ -118,40 +54,35 @@ describe('existing goldens', () => {
       ).toBe(sha);
   });
   it('deleted or renamed goldens: none', (ctx) => {
-    if (!haveBase()) return ctx.skip();
-    const lines = git('diff', '--name-status', BASE, '--', 'test/golden')
-      .split('\n')
-      .filter((l) => /^[DR]/.test(l));
-    expect(lines).toEqual([]);
+    if (!haveRef(BASE)) return ctx.skip();
+    const bad = goldenProblems(ITEM, readGoldenChanges(BASE), { exact: false }).filter(
+      (p) => p.code === 'bad-status',
+    );
+    expect(bad).toEqual([]);
   });
   it('the only new goldens are the member rows sheet and the two analyzer pictures', (ctx) => {
-    if (!haveBase()) return ctx.skip();
-    const added = git('diff', '--name-status', '--no-renames', BASE, '--', 'test/golden')
-      .split('\n')
-      .filter((l) => l.startsWith('A'))
-      .map((l) => l.split('\t')[1]!);
-    const untracked = git('ls-files', '--others', '--exclude-standard', 'test/golden')
-      .split('\n')
-      .filter(Boolean);
-    expect(
-      [...added, ...untracked].filter((f) => !ADDED_PATTERN.test(f) && !ADDED_NAMES.has(f)),
-    ).toEqual([]);
+    if (!haveRef(BASE)) return ctx.skip();
+    const added = goldenProblems(ITEM, readGoldenChanges(BASE), { exact: false }).filter(
+      (p) => p.status === 'A',
+    );
+    expect(added).toEqual([]);
   });
   it('style-parity.json and style-spec-hashes.json are identical to the base (rows add no style tokens)', (ctx) => {
-    if (!haveBase()) return ctx.skip();
+    if (!haveRef(BASE)) return ctx.skip();
     for (const f of ['test/golden/style-parity.json', 'test/golden/style-spec-hashes.json'])
-      expect(read(f), f).toBe(git('show', `${BASE}:${f}`));
+      expect(read(f), f).toBe(git(['show', `${BASE}:${f}`]));
   });
   it('every other golden, Mermaid exports and m7a.infra.txt included, is byte-identical', (ctx) => {
-    if (!haveBase()) return ctx.skip();
-    const same = git('ls-tree', '-r', '--name-only', BASE, 'test/golden')
+    if (!haveRef(BASE)) return ctx.skip();
+    const may = allowedSince(ITEM);
+    const same = git(['ls-tree', '-r', '--name-only', BASE, 'test/golden'])
       .split('\n')
       .filter(Boolean)
-      .filter((f) => !MOVED.has(f) && !(f in PINNED_AT_START));
+      .filter((f) => !may.has(f) && !(f in PINNED_AT_START));
     expect(same.length).toBeGreaterThan(100);
     expect(same).toContain('test/golden/m7a.infra.txt');
     expect(same).toContain('test/golden/m8.er-diagram.mmd');
-    for (const f of same) expect(read(f), f).toBe(git('show', `${BASE}:${f}`));
+    for (const f of same) expect(read(f), f).toBe(git(['show', `${BASE}:${f}`]));
   });
 });
 
@@ -163,9 +94,9 @@ describe('the moved IR goldens differ only by the additive card attrs', () => {
     return j;
   };
   it('m7a.schema.er.txt: sourceCard and targetCard on fk edges, nothing else; the resolved fk edges carry them', (ctx) => {
-    if (!haveBase()) return ctx.skip();
+    if (!haveRef(BASE)) return ctx.skip();
     const now = read('test/golden/m7a.schema.er.txt');
-    const base = git('show', `${BASE}:test/golden/m7a.schema.er.txt`);
+    const base = git(['show', `${BASE}:test/golden/m7a.schema.er.txt`]);
     expect(stripCards(now, 'fk', ['sourceCard', 'targetCard'])).toEqual(JSON.parse(base));
     const fk = JSON.parse(now).graph.edges.filter((e: any) => e.kind === 'fk');
     const allowed = new Set(['1', '0..1', '0..*']);
@@ -178,9 +109,9 @@ describe('the moved IR goldens differ only by the additive card attrs', () => {
     expect(fk.some((e: any) => e.attrs?.sourceCard === '0..*')).toBe(true);
   });
   it('m7b.types.ts.ir.txt: targetCard on association edges, nothing else; the nullable field gives 0..1', (ctx) => {
-    if (!haveBase()) return ctx.skip();
+    if (!haveRef(BASE)) return ctx.skip();
     const now = read('test/golden/m7b.types.ts.ir.txt');
-    const base = git('show', `${BASE}:test/golden/m7b.types.ts.ir.txt`);
+    const base = git(['show', `${BASE}:test/golden/m7b.types.ts.ir.txt`]);
     const rest = (t: string) => {
       const j = JSON.parse(t);
       const g = j.graph ?? j;

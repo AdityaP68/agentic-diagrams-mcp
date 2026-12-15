@@ -1,41 +1,22 @@
 // Nothing else moves (contract: docs/knowledge/spec/guide-and-validate-text.md rule 6): the tool definitions cost
 // 9,003 tokens and name none of the new keys, no golden or expected fixture changes against the tag this work was cut
 // from, and the always-loaded docs keep their byte sizes.
-import { execFileSync } from 'node:child_process';
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startServer, type Server } from '../helpers/draw.ts';
+import {
+  baseOf,
+  gitRunner,
+  goldenProblems,
+  haveRef,
+  readGoldenChanges,
+} from '../helpers/golden-moves.ts';
 import { repo } from '../helpers/guide-and-validate-text.ts';
 
-const BASE = 'authored-retest-3'; // the tag this branch was cut from (plan)
-// Moved later by `end-label-layer` (end labels painted after nodes, nudged clear of boxes); no other golden may move.
-const MOVED_LATER = new Set([
-  'test/golden/member-rows-sheet.elk.classic-dark.svg',
-  'test/golden/member-rows-sheet.elk.classic-light.svg',
-  'test/golden/member-rows-sheet.elk.line-dark.svg',
-  'test/golden/member-rows-sheet.elk.line-light.svg',
-  'test/golden/member-rows-sheet.graphviz.classic-light.svg',
-  'test/golden/schema.ledger.dressed.svg',
-  // process band polish (docs/plans/process-band-polish.md): two moved goldens and one added one
-  'test/golden/process.dispute-wrap.light.svg',
-  'test/golden/process.dispute-panels-wrap.light.svg',
-  'test/golden/process.dispute-polish.light.svg',
-  // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): exactly these new goldens, by name
-  'test/golden/lifecycle.transfer-panels.light.svg',
-  'test/golden/schema.ledger.dressed-panels.svg',
-  'test/golden/comparison-matrix.access-rules-flow.light.svg',
-]);
-const git = (...args: string[]): string =>
-  execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-const haveBase = (): boolean => {
-  try {
-    git('rev-parse', '--verify', '--quiet', `${BASE}^{commit}`);
-    return true;
-  } catch {
-    return false;
-  }
-};
+const ITEM = 'guide-and-validate-text';
+const BASE = baseOf(ITEM); // the tag this branch was cut from (plan): refs/tags/authored-retest-3
+const git = gitRunner();
 
 describe('tool definitions unchanged', () => {
   let server: Server;
@@ -67,33 +48,10 @@ describe('tool definitions unchanged', () => {
   }, 60_000);
 });
 
-describe.runIf(haveBase())(`no golden moves against ${BASE}`, () => {
+describe.runIf(haveRef(BASE))(`no golden moves against ${BASE}`, () => {
+  // Moved later (end label layer, process band polish, panels): the registry lists them; no other golden may move.
   it('test/golden and fixtures/**/expected are unchanged (tracked and untracked)', () => {
-    const changed = git('diff', '--name-only', BASE, '--', 'test/golden', 'fixtures')
-      .split('\n')
-      .filter(
-        (p) =>
-          p !== '' &&
-          (p.startsWith('test/golden/') || /\/expected\//.test(p)) &&
-          !MOVED_LATER.has(p),
-      );
-    expect(changed).toEqual([]);
-    const untracked = git(
-      'ls-files',
-      '--others',
-      '--exclude-standard',
-      '--',
-      'test/golden',
-      'fixtures',
-    )
-      .split('\n')
-      .filter(
-        (p) =>
-          p !== '' &&
-          (p.startsWith('test/golden/') || /\/expected\//.test(p)) &&
-          !MOVED_LATER.has(p),
-      );
-    expect(untracked).toEqual([]);
+    expect(goldenProblems(ITEM, readGoldenChanges(BASE), { exact: false })).toEqual([]);
   });
 
   it('always-loaded docs keep their byte sizes', () => {
@@ -103,7 +61,7 @@ describe.runIf(haveBase())(`no golden moves against ${BASE}`, () => {
       'docs/knowledge/ir-schema.md',
       'docs/knowledge/pitfalls.md',
     ]) {
-      const was = Number(git('cat-file', '-s', `${BASE}:${rel}`).trim());
+      const was = Number(git(['cat-file', '-s', `${BASE}:${rel}`]).trim());
       expect(statSync(join(repo, rel)).size, rel).toBe(was);
     }
   });

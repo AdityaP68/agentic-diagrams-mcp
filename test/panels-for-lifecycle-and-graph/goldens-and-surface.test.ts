@@ -3,14 +3,22 @@
 // three new goldens). Create the goldens only with
 //   npm run snapshots:update -- --reason "panels for lifecycle and graph: ..."
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { drawDiagram, validateCustomDiagram } from '../../src/diagrams/index.ts';
 import { expectGolden } from '../helpers/golden.ts';
+import {
+  GOLDEN_MOVES,
+  baseOf,
+  gitRunner,
+  goldenProblems,
+  haveRef,
+  readGoldenChanges,
+} from '../helpers/golden-moves.ts';
 import { openLifecycle, type Lifecycle } from '../helpers/lifecycle.ts';
 import { renderPng } from '../helpers/m6.ts';
+import { packageFacts } from '../helpers/package-facts.ts';
 import {
   openServer,
   renderVia,
@@ -39,16 +47,8 @@ import {
   transferPanels,
 } from '../helpers/panels-for-lifecycle-and-graph.ts';
 
-const git = (...args: string[]): string =>
-  execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-const haveBase = (): boolean => {
-  try {
-    git('rev-parse', '--verify', '--quiet', `${BASE_TAG}^{commit}`);
-    return true;
-  } catch {
-    return false;
-  }
-};
+const git = gitRunner();
+const haveBase = (): boolean => haveRef(BASE_TAG);
 
 let lc: Lifecycle;
 let srv: Server;
@@ -59,12 +59,6 @@ afterAll(async () => {
   await lc?.close();
   await srv?.close();
 });
-
-const ADDED = [
-  'test/golden/lifecycle.transfer-panels.light.svg',
-  'test/golden/schema.ledger.dressed-panels.svg',
-  'test/golden/comparison-matrix.access-rules-flow.light.svg',
-];
 
 describe('the fixtures', () => {
   it('transfer-panels is transfer-readable plus two panels; access-rules-flow is access-rules-panels plus a flow', () => {
@@ -165,39 +159,17 @@ describe('T27: each new picture twice gives the same bytes', () => {
 });
 
 describe('T2: exactly the three new goldens are added, none moves', () => {
-  const inScope = (p: string): boolean => p.startsWith('test/golden/') || /\/expected\//.test(p);
+  const ITEM = 'panels-for-lifecycle-and-graph';
+  const OWN = GOLDEN_MOVES.find((m) => m.item === ITEM)!;
+  const BASE = baseOf(ITEM);
   it('the list names three distinct goldens of test/golden/', () => {
-    expect(new Set(ADDED).size).toBe(3);
-    for (const f of ADDED) expect(f).toMatch(/^test\/golden\/[A-Za-z0-9._-]+\.svg$/);
+    expect(new Set(OWN.added).size).toBe(3);
+    expect(OWN.moved).toEqual([]);
+    for (const f of OWN.added) expect(f).toMatch(/^test\/golden\/[A-Za-z0-9._-]+\.svg$/);
   });
-  it(`git diff --name-status ${BASE_TAG} (tracked and untracked) lists only the three added files`, (ctx) => {
-    if (!haveBase()) return ctx.skip();
-    const tracked = git(
-      'diff',
-      '--name-status',
-      '--no-renames',
-      BASE_TAG,
-      '--',
-      'test/golden',
-      'fixtures',
-    )
-      .split('\n')
-      .filter(Boolean)
-      .map((l) => l.split('\t') as [string, string])
-      .filter(([, p]) => inScope(p))
-      .map(([s, p]) => `${s} ${p}`);
-    const untracked = git(
-      'ls-files',
-      '--others',
-      '--exclude-standard',
-      '--',
-      'test/golden',
-      'fixtures',
-    )
-      .split('\n')
-      .filter((p) => p !== '' && inScope(p))
-      .map((p) => `A ${p}`);
-    expect([...tracked, ...untracked].sort()).toEqual(ADDED.map((p) => `A ${p}`).sort());
+  it(`git diff --name-status ${BASE} (tracked and untracked) lists only the three added files`, (ctx) => {
+    if (!haveRef(BASE)) return ctx.skip();
+    expect(goldenProblems(ITEM, readGoldenChanges(BASE), { exact: true })).toEqual([]);
   });
 });
 
@@ -224,7 +196,7 @@ describe('T1: the tool surface and the always-loaded docs are unchanged', () => 
     expect(text).not.toMatch(/\bpanels\b/);
   }, 60_000);
 
-  it('always-loaded docs keep their byte sizes; package.json and the lockfile are unchanged', (ctx) => {
+  it('always-loaded docs keep their byte sizes; every dependency table, the install and pre/post hook scripts and the lockfile are unchanged', (ctx) => {
     if (!haveBase()) return ctx.skip();
     for (const rel of [
       'CLAUDE.md',
@@ -232,11 +204,12 @@ describe('T1: the tool surface and the always-loaded docs are unchanged', () => 
       'docs/knowledge/ir-schema.md',
       'docs/knowledge/pitfalls.md',
     ]) {
-      const was = Number(git('cat-file', '-s', `${BASE_TAG}:${rel}`).trim());
+      const was = Number(git(['cat-file', '-s', `${BASE_TAG}:${rel}`]).trim());
       expect(statSync(join(repo, rel)).size, rel).toBe(was);
     }
-    expect(
-      git('diff', '--name-only', BASE_TAG, '--', 'package.json', 'package-lock.json').trim(),
-    ).toBe('');
+    expect(packageFacts(readFileSync(join(repo, 'package.json'), 'utf8'))).toEqual(
+      packageFacts(git(['show', `${BASE_TAG}:package.json`])),
+    );
+    expect(git(['diff', '--name-only', BASE_TAG, '--', 'package-lock.json']).trim()).toBe('');
   });
 });

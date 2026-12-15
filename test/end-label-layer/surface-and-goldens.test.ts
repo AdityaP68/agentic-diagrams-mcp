@@ -2,7 +2,6 @@
 // What moves and what stays (spec: docs/knowledge/spec/end-label-layer.md sections 6 and 7, tests T12 to T14): exactly
 // six goldens change against the tag this work was cut from, the tool definitions and always-loaded docs are byte for
 // byte as before, no result field is added, and the re-recorded dressed ER picture passes the placement checks.
-import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -16,40 +15,25 @@ import {
   layersOf,
   type Label,
 } from '../helpers/end-label-layer.ts';
+import {
+  GOLDEN_MOVES,
+  allowedSince,
+  baseOf,
+  gitRunner,
+  goldenProblems,
+  haveRef,
+  readGoldenChanges,
+} from '../helpers/golden-moves.ts';
+import { packageFacts } from '../helpers/package-facts.ts';
 import { repo } from '../helpers/styles.ts';
 
-const BASE = 'ca05a6c'; // the commit this work was cut from (tag guide-and-validate-text)
-const git = (...args: string[]): string =>
-  execFileSync('git', args, { cwd: repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-const haveBase = (): boolean => {
-  try {
-    git('rev-parse', '--verify', '--quiet', `${BASE}^{commit}`);
-    return true;
-  } catch {
-    return false;
-  }
-};
+const ITEM = 'end-label-layer';
+const BASE = baseOf(ITEM); // the commit this work was cut from (tag guide-and-validate-text)
+const git = gitRunner();
+const haveBase = (): boolean => haveRef(BASE);
 
-/** Spec section 6: the only goldens that move, each by `snapshots:update` with the reason in the plan. */
-const MOVED = [
-  'test/golden/member-rows-sheet.elk.classic-dark.svg',
-  'test/golden/member-rows-sheet.elk.classic-light.svg',
-  'test/golden/member-rows-sheet.elk.line-dark.svg',
-  'test/golden/member-rows-sheet.elk.line-light.svg',
-  'test/golden/member-rows-sheet.graphviz.classic-light.svg',
-  'test/golden/schema.ledger.dressed.svg',
-];
-
-/** Goldens later items moved or added (docs/plans/process-band-polish.md): outside this item's own range. */
-const LATER = new Set([
-  'test/golden/process.dispute-wrap.light.svg',
-  'test/golden/process.dispute-panels-wrap.light.svg',
-  'test/golden/process.dispute-polish.light.svg',
-  // panels for lifecycle and graph (docs/plans/panels-for-lifecycle-and-graph.md): exactly these new goldens, by name
-  'test/golden/lifecycle.transfer-panels.light.svg',
-  'test/golden/schema.ledger.dressed-panels.svg',
-  'test/golden/comparison-matrix.access-rules-flow.light.svg',
-]);
+/** Spec section 6: the only goldens that move, each by `snapshots:update` with the reason in the plan (the registry's entry). */
+const MOVED = GOLDEN_MOVES.find((m) => m.item === ITEM)!.moved;
 
 describe('T12: exactly six goldens move', () => {
   it('the list names six distinct files of test/golden/', () => {
@@ -59,34 +43,9 @@ describe('T12: exactly six goldens move', () => {
 
   it(`git diff --name-status ${BASE} lists exactly these six, each M; nothing untracked or deleted`, (ctx) => {
     if (!haveBase()) return ctx.skip();
-    const changed = git(
-      'diff',
-      '--name-status',
-      '--no-renames',
-      BASE,
-      '--',
-      'test/golden',
-      'fixtures',
-    )
-      .split('\n')
-      .filter(Boolean)
-      .map((l) => l.split('\t') as [string, string])
-      .filter(([, p]) => (p.startsWith('test/golden/') || /\/expected\//.test(p)) && !LATER.has(p));
-    const untracked = git(
-      'ls-files',
-      '--others',
-      '--exclude-standard',
-      '--',
-      'test/golden',
-      'fixtures',
-    )
-      .split('\n')
-      .filter(
-        (p) =>
-          p !== '' && (p.startsWith('test/golden/') || /\/expected\//.test(p)) && !LATER.has(p),
-      );
-    expect(untracked, 'new goldens are not part of this item').toEqual([]);
-    expect(changed.map(([s, p]) => `${s} ${p}`).sort()).toEqual(MOVED.map((p) => `M ${p}`).sort());
+    // later items' goldens (process band polish, panels) are in the registry too: outside this item's own range
+    expect(goldenProblems(ITEM, readGoldenChanges(BASE), { exact: true })).toEqual([]);
+    expect(MOVED.every((p) => allowedSince(ITEM).get(p) === 'M')).toBe(true);
   });
 
   it('each of the six holds the layer (the byte move is the layer plus nudged positions)', () => {
@@ -147,15 +106,17 @@ describe('T13: the tool surface and always-loaded docs are unchanged', () => {
       'docs/knowledge/ir-schema.md',
       'docs/knowledge/pitfalls.md',
     ]) {
-      const was = Number(git('cat-file', '-s', `${BASE}:${rel}`).trim());
+      const was = Number(git(['cat-file', '-s', `${BASE}:${rel}`]).trim());
       expect(statSync(join(repo, rel)).size, rel).toBe(was);
     }
   });
 
-  it('no new dependency: package.json and the lockfile are unchanged', (ctx) => {
+  it('no new dependency: every dependency table, the install and pre/post hook scripts and the lockfile are unchanged (npm script lines may be added)', (ctx) => {
     if (!haveBase()) return ctx.skip();
-    const diff = git('diff', '--name-only', BASE, '--', 'package.json', 'package-lock.json');
-    expect(diff.trim()).toBe('');
+    expect(packageFacts(readFileSync(join(repo, 'package.json'), 'utf8'))).toEqual(
+      packageFacts(git(['show', `${BASE}:package.json`])),
+    );
+    expect(git(['diff', '--name-only', BASE, '--', 'package-lock.json']).trim()).toBe('');
   });
 });
 
