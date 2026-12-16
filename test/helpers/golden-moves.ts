@@ -311,6 +311,15 @@ export const GOLDEN_MOVES: readonly GoldenMove[] = [
       'test/golden/lifecycle.transfer.weighted.light.svg',
     ],
   },
+  {
+    item: 'dress-cross-database-dashes',
+    base: 'refs/tags/lifecycle-weight-and-colour',
+    moved: [
+      'test/golden/schema.ledger.dressed-panels.svg',
+      'test/golden/schema.ledger.dressed.svg',
+    ],
+    added: [],
+  },
 ];
 
 /**

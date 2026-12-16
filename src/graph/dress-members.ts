@@ -275,6 +275,7 @@ function edgeDress(
   analyzer: MembersAnalyzer,
   c: EdgeCounts,
   numbers = false,
+  crossSchema = false,
 ): Partial<EdgeDraw> | undefined {
   const card = (name: string): string | undefined => {
     const v = own(e.attrs, name);
@@ -310,6 +311,7 @@ function edgeDress(
     return {
       tail: (source !== undefined ? TAIL_END.get(source) : undefined) ?? 'none',
       head: (target !== undefined ? HEAD_END.get(target) : undefined) ?? 'none',
+      ...(crossSchema ? { style: 'dashed' as const } : {}),
       ...(words
         ? {
             endLabels: {
@@ -322,6 +324,18 @@ function edgeDress(
   }
   return undefined;
 }
+
+/** The own `attrs.schema` of a table node when it is a non-empty string (read as a fact, compared only, never written). */
+function schemaOf(n: GraphNode | undefined): string | undefined {
+  if (n === undefined || n.kind !== 'table') return undefined;
+  const v = own(n.attrs, 'schema');
+  return typeof v === 'string' && v !== '' ? v : undefined;
+}
+
+const CROSS_LEGEND = {
+  key: 'style:dashed',
+  label: 'foreign key to another schema',
+} as const;
 
 const badgeOf = (members: number): string =>
   members > MAX_BADGE ? `${MAX_BADGE}+` : String(members);
@@ -468,7 +482,24 @@ export function dressMembers(
 
   const counts: EdgeCounts = { unknownCards: 0 };
   const numbers = author?.numbers === true;
-  const edgePatch = graph.edges.map((e) => edgeDress(e, analyzer, counts, numbers));
+  // cross-schema fk lines (spec dress-cross-database-dashes.md X1-X4): the facts of the two end tables only. One Map from
+  // node id to its lowercased schema (the first node wins on a duplicate id), built once; one pass over the edges
+  const schemaById = new Map<string, string | undefined>();
+  if (author && analyzer === 'schema')
+    for (const n of graph.nodes)
+      if (!schemaById.has(n.id)) schemaById.set(n.id, schemaOf(n)?.toLowerCase());
+  let crossCount = 0;
+  const edgePatch = graph.edges.map((e) => {
+    let cross = false;
+    if (schemaById.size > 0 && e.kind === 'fk' && e.unresolved !== true) {
+      const a = schemaById.get(e.source);
+      const b = schemaById.get(e.target);
+      cross = a !== undefined && b !== undefined && a !== b;
+      // the author's own `style` wins and is not counted for the legend
+      if (cross && e.draw?.style === undefined) crossCount++;
+    }
+    return edgeDress(e, analyzer, counts, numbers, cross);
+  });
   const edgesDressed = edgePatch.some((p) => p !== undefined);
 
   const domains = author?.domains === true ? domainsOf(graph, Array.from(plans.keys())) : undefined;
@@ -476,6 +507,18 @@ export function dressMembers(
     domains?.legendLabels !== undefined
       ? { ...graph.draw, legendLabels: domains.legendLabels }
       : graph.draw;
+  // the legend words of the dashes, after the domain items; an author item wins, a full list drops it (L1, L2)
+  const withCrossLegend: GraphDraw | undefined = (() => {
+    const labels = baseDraw?.legendLabels ?? [];
+    if (
+      crossCount === 0 ||
+      baseDraw === undefined ||
+      labels.length >= MAX_LEGEND_LABELS ||
+      labels.some((l) => l.key === CROSS_LEGEND.key)
+    )
+      return baseDraw;
+    return { ...baseDraw, legendLabels: [...labels, CROSS_LEGEND] };
+  })();
 
   /** The author's keys win per key on the IR render path; the analyzer path keeps its dressed-wins merge. */
   const nodeDraw = (n: GraphNode, patch: NodeDraw): NodeDraw =>
@@ -533,11 +576,12 @@ export function dressMembers(
           return patch ? { ...e, draw: edgeDraw(e, patch) } : e;
         })
       : graph.edges;
+    const drawBase = withEdges ? withCrossLegend : baseDraw;
     let out: Graph = {
       ...graph,
       nodes,
       edges,
-      ...(baseDraw !== undefined ? { draw: baseDraw } : {}),
+      ...(drawBase !== undefined ? { draw: drawBase } : {}),
     };
     if (badged > 0) {
       const notes = graph.draw?.notes ?? [];
@@ -546,7 +590,7 @@ export function dressMembers(
         out = {
           ...out,
           draw: {
-            ...baseDraw,
+            ...drawBase,
             notes: [
               ...notes,
               {
