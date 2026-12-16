@@ -2,9 +2,7 @@
   "mcpServers": {
     "diagram-mcp": {
       "command": "node",
-      "args": [
-        "/Users/adityaprakash/Documents/Agentic Diagram Generation Plugin/bin/diagram-mcp.mjs"
-      ]
+      "args": ["bin/diagram-mcp.mjs"]
     }
   }
 }

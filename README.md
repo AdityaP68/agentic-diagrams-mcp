@@ -15,6 +15,30 @@ Early but working: 18 tools, about 9,600 automated tests, byte-identical output,
 | Charts, data structures, algorithm traces                | Solid, drawn by the server.                                                                                                                                                                                                                                                        |
 | Authored diagrams (process, lifecycle, matrix, sequence) | Good and improving: side panels, wrapped bands, spine and jump stubs for dense state machines, live checks. In our own side-by-side tests against hand-drawn Excalidraw pictures the server scored about 3.75 of 5 against 4.5, and the remaining gap is what the roadmap targets. |
 
+## Examples
+
+Pictures the server drew (the same files are the regression goldens in `test/golden/`; PNGs here are scaled down).
+
+**A process in lanes**, wrapped into bands, with a checklist and rules beside it. An agent writes the spec; the server lays it out and checks it.
+
+![Dispute process](docs/images/process.dispute-polish.light.png)
+
+**A state machine** with a straight happy path, jump stubs for far targets, and side panels.
+
+![Transfer state machine](docs/images/lifecycle.transfer-panels.light.png)
+
+**A comparison matrix** (who may do what) with a pairs panel and an approval chain.
+
+![Access matrix](docs/images/comparison-matrix.access-rules-flow.light.png)
+
+**An ER diagram from code**, read from SQL by `analyze_schema` and dressed by `render_graph`.
+
+![Ledger ER](docs/images/schema.ledger.dressed-panels.png)
+
+| Import graph from code                               | Sequence diagram                               | Chart                                               | Data structure                    |
+| ---------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------- | --------------------------------- |
+| ![Imports](docs/images/imports.ts-repo.readable.png) | ![Sequence](docs/images/m6.sequence.light.png) | ![Bar chart](docs/images/m11.bar-grouped.light.png) | ![BST](docs/images/m5.ds.bst.png) |
+
 ## What it can create
 
 98 diagram types are listed in `docs/knowledge/diagram-catalog.md` (machine-checked): 74 drawn with their own notation, 20 drawn as plain boxes and lines through `render_graph`, 4 exported as Mermaid text only, and 14 planned.
@@ -24,6 +48,8 @@ Early but working: 18 tools, about 9,600 automated tests, byte-identical output,
 - **Graph-based (boxes and edges):** architecture, component, deployment, network, microservice, C4 levels, flowchart, decision tree, org chart, mind map, concept map, family tree and more.
 - **Charts:** bar, line, area, scatter, pie, donut, heatmap, histogram, boxplot, radar, treemap, sunburst, sankey, chord, waterfall, funnel.
 - **Data structures and algorithm traces:** array, linked lists, stack, queue, trees (BST, AVL, red-black, heap, trie, B-tree, segment tree), graphs, union-find, hash table, LRU cache, skip list; BFS/DFS, recursion tree, DP table, sorting frames, call stack.
+
+Design rules:
 
 - **Offline.** The server makes no network calls at runtime; a guard blocks them and tests prove it.
 - **Read-only analysis.** Analyzers only read files under allowed roots and write results to one output directory.
@@ -51,19 +77,55 @@ Plans live in `docs/plans/`; the order is decided by what makes authored diagram
 - **Planned diagram types** (no renderer yet): package dependency tree, React component tree, microfrontend module map, churn heatmap, request path trace, data lineage, packet layout, requirements traceability, Petri net, RACI, stakeholder map, value chain, storyboard.
 - **Open decisions** (owner): a `draw` input on `render_graph` for saved graph files, PNG scale 2 through a named config file, higher column caps, fonts and icons, Excalidraw export.
 
-## Install as a Claude Code plugin (from this checkout)
+## Quick start (clone and run)
 
-Needs Node 24 (see `.nvmrc`).
+You need Node 24 or newer (`.nvmrc` says 24; with nvm run `nvm install && nvm use`) and git. Run everything from the repository root; if your path contains spaces, quote it. The server itself never touches the network; the one-time `npm ci` needs the npm registry.
 
 ```bash
+git clone https://github.com/AdityaP68/agentic-diagrams-mcp.git
+cd agentic-diagrams-mcp
 npm ci --ignore-scripts
 npm run build
-npm run plugin:pack
 ```
 
-Then add this folder as a local marketplace and install `diagram-mcp@diagram-mcp-local` (`claude plugin marketplace add <this folder>`), or try it without installing with `claude --plugin-dir plugin`.
+Check the build by starting the server; it prints `[diagram-mcp] ready (stdio)` and waits for an MCP client (stop it with Ctrl-C):
 
-The skill only acts when you ask for diagram-mcp by name; the slash commands (`/diagram`, `/diagram-imports`, `/diagram-tree` and others, in `plugin/commands/`) are the quick way in.
+```bash
+npm start
+```
+
+### Use it from Claude Code (as an MCP server)
+
+```bash
+claude mcp add diagram-mcp -- node "$(pwd)/bin/diagram-mcp.mjs"
+```
+
+Then ask Claude for a diagram by name, for example: "use diagram-mcp to draw the import graph of this repo" or "use diagram-mcp to draw this checkout process as a swimlane diagram". The checked-in `.mcp.json` does the same when you open Claude Code inside this folder.
+
+### Use it as a Claude Code plugin (skill and slash commands)
+
+```bash
+npm run plugin:pack
+claude plugin marketplace add "$(pwd)"
+claude plugin install diagram-mcp@diagram-mcp-local
+```
+
+Or try it for one session without installing: `claude --plugin-dir plugin`. The skill only acts when you ask for diagram-mcp by name; the slash commands (`/diagram`, `/diagram-imports`, `/diagram-tree` and others, in `plugin/commands/`) are the quick way in.
+
+### Use it from any other MCP client
+
+Point the client at a stdio server: command `node`, argument the absolute path of `bin/diagram-mcp.mjs`, working directory wherever the code you want drawn lives.
+
+### Where things go
+
+- Pictures are written under `diagram-out/<date>/` in the working directory (change it with `DIAGRAM_MCP_OUT_DIR`); each tool result gives the path.
+- The server only reads files under its readable roots, by default the working directory. To analyze a repository elsewhere, set `DIAGRAM_MCP_READ_ROOTS` to that path (see Configuration).
+
+### Troubleshooting
+
+- `npm ci` fails with an engine error: you are on an older Node; `node -v` must be 24 or higher.
+- A tool says a path is outside the readable roots: add the folder to `DIAGRAM_MCP_READ_ROOTS`, or start the client from that folder.
+- Nothing shows in the client: run `npm start` in a terminal; any startup error is printed there. Rebuild after pulling (`npm run build`).
 
 ## Configuration
 
