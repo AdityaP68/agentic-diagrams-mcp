@@ -34,6 +34,8 @@ const State = z.strictObject({
   description: label(160).optional(),
   internalName: label(60).optional(),
   tone: z.enum(TONE_NAMES).optional(),
+  /** Repeat this state as small copies at all but one of its sources (weight-and-colour W7). */
+  jumpsInto: z.literal('allButOne').optional(),
 });
 
 const Transition = z.strictObject({
@@ -53,6 +55,10 @@ const Transition = z.strictObject({
 const Layout = z.strictObject({
   spine: z.boolean().optional(),
   repeatFinals: z.boolean().optional(),
+  /** `box` draws finals as plain boxes with the final badge (weight-and-colour W3). */
+  finalShape: z.enum(['bullseye', 'box']).optional(),
+  /** Colour the arrows into warn and bad states (weight-and-colour W10). */
+  toneArrows: z.boolean().optional(),
 });
 
 const Note = z.strictObject({ on: Id.optional(), text: label(200) });
@@ -71,6 +77,7 @@ export const LifecycleSchema = z
     states: list(State, MAX_STATES, 1),
     transitions: list(Transition, MAX_TRANSITIONS),
     noFinalReason: label(120).optional(),
+    densityReason: label(120).optional(),
     notes: list(Note, MAX_NOTES, 1).optional(),
     legend: list(LegendItem, MAX_LEGEND, 1).optional(),
     layout: Layout.optional(),

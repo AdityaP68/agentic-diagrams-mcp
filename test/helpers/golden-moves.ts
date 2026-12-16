@@ -301,6 +301,16 @@ export const GOLDEN_MOVES: readonly GoldenMove[] = [
     moved: [],
     added: [],
   },
+  {
+    item: 'lifecycle-weight-and-colour',
+    base: 'refs/tags/harness-efficiency',
+    moved: [],
+    added: [
+      'test/golden/lifecycle.transfer.weighted.dark.svg',
+      'test/golden/lifecycle.transfer.weighted.ir.json',
+      'test/golden/lifecycle.transfer.weighted.light.svg',
+    ],
+  },
 ];
 
 /**

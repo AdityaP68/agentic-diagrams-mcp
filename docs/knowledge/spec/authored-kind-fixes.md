@@ -52,7 +52,7 @@ Lowering (adds to `lifecycle.md` section 2):
 
 - A5 `tone` gives node `draw.tone`. `notes` gives graph `draw.notes` in spec order (`{ text, on? }`). A transition with `happy: true` gives edge `kind: "happy path"` and `draw: { style: "thick" }`; with `after` too, kind stays `"happy path"`, style `thick`, the label keeps its `after` group. The start edge `@start -> initial` gets the same kind and style when at least one transition has `happy: true`. No lowered element ever gets `emphasis`.
 - A6 `legend` gives graph `draw.legendLabels` in spec order: `of: <Tone>` -> key `tone:<Tone>`; `happy` -> `style:thick`; `timeout` -> `style:dashed`; `transition` -> `style:solid`.
-- A7 `lifecycle-density` hint becomes exactly `More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience).` Code, severity, paths, caps unchanged.
+- A7 `lifecycle-density` hint becomes exactly `More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience), or give densityReason if the size is deliberate.` (the last clause added by lifecycle-weight-and-colour; the part before it is the original A7 text). Code, severity, paths, caps unchanged.
 - A8 The saved IR passes `validate_diagram` kind `graph`, and `render_graph` on it gives the same SVG bytes as `render_diagram`.
 - A9 Without the new fields, `lifecycle.order.*` goldens and `lifecycle.order.ir.json` are byte-identical; no new check codes.
 

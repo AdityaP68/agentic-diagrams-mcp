@@ -1,6 +1,6 @@
 // Design tokens (svg-style-guide skill). All text/background pairs are >= 4.5:1 (WCAG AA); meaning is never color-only
 // (unresolved items are also dashed). Pure; worker-safe.
-import { DEFAULT_STYLE_ID, kindSlot, resolveTokens } from './styles/registry.ts';
+import { DEFAULT_STYLE_ID, getStyle, kindSlot, resolveTokens } from './styles/registry.ts';
 import type { Tokens, Variant } from './styles/spec.ts';
 
 export type ThemeName = 'light' | 'dark' | 'line-light' | 'line-dark';
@@ -33,6 +33,8 @@ export interface Theme {
   accent: string;
   /** Everything else a painter needs: shape, type, stroke, layout and tone tokens of this style and variant. */
   tokens: Tokens;
+  /** The style tells its kinds apart by pattern and has no line colours (not a token: the style hashes stay). */
+  shapeBacked: boolean;
 }
 
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -59,7 +61,7 @@ export const paint = (f: string): string =>
   f.startsWith('tone:') ? `url(#tone-${f.slice(5)})` : f;
 
 /** The theme (a view of the tokens) of one variant of a style. */
-export function themeFromTokens(k: Tokens): Theme {
+export function themeFromTokens(k: Tokens, shapeBacked = false): Theme {
   return {
     bg: k.colour.page,
     text: k.colour.ink,
@@ -73,11 +75,12 @@ export function themeFromTokens(k: Tokens): Theme {
     kindFills: k.fills.kind.map(paint),
     accent: k.colour.accent,
     tokens: k,
+    shapeBacked,
   };
 }
 
 const themeOf = (styleId: string, variant: Variant): Theme =>
-  themeFromTokens(resolveTokens(styleId, variant));
+  themeFromTokens(resolveTokens(styleId, variant), getStyle(styleId)?.shapeBacked === true);
 
 /** Which style and variant each theme name stands for. */
 const THEME_SOURCE: Record<ThemeName, [string, Variant]> = {

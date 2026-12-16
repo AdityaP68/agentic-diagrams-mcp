@@ -254,6 +254,7 @@ export function contentHash(g: Graph, engine: string, req: RenderRequest): strin
                 ? [[e.draw.endLabels.head ?? null, e.draw.endLabels.tail ?? null]]
                 : []),
               ...(e.draw.spine === true ? ['spine'] : []),
+              ...(e.draw.tone !== undefined ? [['tone', e.draw.tone]] : []),
             ],
           ]
         : []),

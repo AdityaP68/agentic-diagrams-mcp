@@ -8,7 +8,7 @@ Optional presentation fields on the Graph IR (version stays 1). Read by `render_
 graph.draw?  { title?: Text<=120, takeaway?: Text<=200, legend?: "auto"|"none",
                notes?: [ { text: Text<=200, on?: Id, edge?: Id } ] (<=30) }
 node.draw?   { subtitle?: Text<=80, description?: Text<=160, badge?: Text<=8, emphasis?: "highlight"|"muted" }
-edge.draw?   { style?: "solid"|"dashed"|"dotted"|"thick", step?: integer 1..99, emphasis?: "highlight"|"muted" }
+edge.draw?   { style?: "solid"|"dashed"|"dotted"|"thick", step?: integer 1..99, emphasis?: "highlight"|"muted", tone?: "warn"|"bad" }
 ```
 
 - `Text<=N`: a string of 1 to N code points (an emoji is one). Any characters are accepted; they are cleaned when drawn (see Rendering). `Id`: as node ids (1 to 512, no C0, DEL, U+2028/9).
@@ -47,7 +47,7 @@ Edge:
 
 - `style` (effective style is `solid` when absent). SVG `stroke-dasharray` (separator `,` in Graphviz, space in ELK): `solid` none; `dashed` `10 5`; `dotted` `1 5`; `thick` none with stroke width 2.6. An unresolved edge always keeps today's unresolved pattern (`5 3` ELK, `5,2` Graphviz) and colour, whatever its `style`.
 - `step`: ELK a filled circle with the number (`<g class="draw_step">`); Graphviz a number at the edge's start.
-- The edge's `<g>` carries class tokens `draw_style_<style>` (when `style` is given) and `draw_emph_<emphasis>` (when drawn emphasised) in both engines.
+- The edge's `<g>` carries class tokens `draw_style_<style>` (when `style` is given) and `draw_emph_<emphasis>` (when drawn emphasised) in both engines. An edge with `tone` also has `draw_tone_<tone>`; its look is in `lifecycle-weight-and-colour.md` (W11-W14).
 
 Precedence:
 

@@ -501,6 +501,7 @@ describe('JSON Schema and docs', () => {
       'step',
       'style',
       'tail',
+      'tone',
     ]);
     expect(edgeDraw.properties.head.enum).toEqual([...ENDS]);
     expect(edgeDraw.properties.tail.enum).toEqual([...ENDS]);

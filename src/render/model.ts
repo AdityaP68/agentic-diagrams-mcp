@@ -85,6 +85,8 @@ export interface MEdge {
   endLabelCuts?: number;
   /** `draw.spine`: a spine edge (ELK only: straightness, node placement and fixed ports). */
   spine?: true;
+  /** `draw.tone`: the edge reaches a warn or bad node; drawn in that line colour unless a higher look wins. */
+  tone?: 'warn' | 'bad';
 }
 export interface MGroup {
   id: string;
@@ -250,6 +252,7 @@ export function buildModel(g: Graph, o: RenderOptions): Model {
       ...(e.draw?.tail !== undefined ? { tail: e.draw.tail } : {}),
       ...(shapeMode ? endLabelsOf(e.draw?.endLabels) : {}),
       ...(e.draw?.spine === true ? { spine: true as const } : {}),
+      ...(e.draw?.tone !== undefined ? { tone: e.draw.tone } : {}),
     };
   });
   const prefix = sharedGroupPrefix(g.groups.map((gr) => gr.label ?? gr.id));

@@ -214,7 +214,8 @@ export function analyse(spec: any): Analysis {
   if (layout.repeatFinals === true)
     for (const s of states) {
       if (s.type !== 'final') continue;
-      const into = arrivals.get(s.id) ?? [];
+      // lifecycle-weight-and-colour M1: a self loop is not a source and is never the kept arrival nor copied
+      const into = (arrivals.get(s.id) ?? []).filter((i) => trs[i].from !== s.id);
       if (new Set(into.map((i) => trs[i].from)).size < 2) continue;
       const viaSpine = spine.find((i) => trs[i].to === s.id);
       const pick =
@@ -225,12 +226,14 @@ export function analyse(spec: any): Analysis {
       canonical.set(s.id, trs[pick].from);
     }
   const toCopy = trs.map(
-    (t) => t.jump === true || (canonical.has(t.to) && t.from !== canonical.get(t.to)),
+    (t) =>
+      t.jump === true || (canonical.has(t.to) && t.from !== t.to && t.from !== canonical.get(t.to)),
   );
   const fallbacks: number[] = [];
   for (const s of states) {
     if (s.id === spec.initial) continue;
-    const into = arrivals.get(s.id) ?? [];
+    const all = arrivals.get(s.id) ?? [];
+    const into = canonical.has(s.id) ? all.filter((i) => trs[i].from !== s.id) : all;
     if (into.length && into.every((i) => toCopy[i])) {
       toCopy[into[0]!] = false;
       fallbacks.push(into[0]!);

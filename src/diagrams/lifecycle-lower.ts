@@ -26,7 +26,7 @@ export interface LoweredEdge {
   target: string;
   kind: string;
   label?: string;
-  draw?: { style: 'dashed' | 'thick'; spine?: true };
+  draw?: { style?: 'dashed' | 'thick'; spine?: true; tone?: 'warn' | 'bad' };
 }
 export interface LoweredGraph {
   version: 1;
@@ -82,22 +82,26 @@ const SPINE_DRAW = (): { style: 'thick'; spine: true } => ({ style: 'thick', spi
 export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
   const engineer = spec.audience === 'engineer';
   const plan = planLifecycle(spec);
+  const box = spec.layout?.finalShape === 'box';
+  const toneArrows = spec.layout?.toneArrows === true;
   const onSpine = new Set<number>(plan.spine);
   const nodes: LoweredNode[] = [
     { id: START_ID, label: '', kind: 'start', draw: { shape: 'circle' } },
   ];
   for (const s of spec.states) {
     const type = s.type ?? 'normal';
+    // W3: a box final is page-coloured (`neutral`) unless the state has a tone; the badge keeps it a final
+    const boxed = box && type === 'final';
     nodes.push({
       id: s.id,
       label: s.label,
       kind: 'state',
       draw: {
-        shape: SHAPES[type],
+        shape: boxed ? 'box' : SHAPES[type],
         ...(type === 'final' ? { badge: 'final' } : {}),
         ...(engineer && s.internalName !== undefined ? { subtitle: s.internalName } : {}),
         ...(s.description !== undefined ? { description: s.description } : {}),
-        ...(s.tone !== undefined ? { tone: s.tone } : {}),
+        ...(boxed ? { tone: s.tone ?? 'neutral' } : s.tone !== undefined ? { tone: s.tone } : {}),
       },
     });
   }
@@ -117,7 +121,9 @@ export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
             id: c.id,
             label: s.label,
             kind: 'state',
-            draw: { shape: 'bullseye', badge: 'final', ...tone },
+            draw: box
+              ? { shape: 'box', badge: 'final', tone: s.tone ?? 'neutral' }
+              : { shape: 'bullseye', badge: 'final', ...tone },
           }
         : { id: c.id, label: `to ${s.label}`, kind: 'state', draw: { shape: 'pill', ...tone } },
     );
@@ -146,12 +152,22 @@ export function lowerLifecycle(spec: LifecycleSpec): LoweredGraph {
       });
       return;
     }
+    // W10: with toneArrows, an arrow into a warn or bad state (also when drawn to its copy) takes that tone
+    const goal = toneArrows ? stateOf.get(t.to)?.tone : undefined;
+    const tone = goal === 'warn' || goal === 'bad' ? goal : undefined;
     edges.push({
       source: t.from,
       target,
       kind: t.after !== undefined ? 'timeout' : 'transition',
       label,
-      ...(t.after !== undefined ? { draw: { style: 'dashed' as const } } : {}),
+      ...(t.after !== undefined || tone !== undefined
+        ? {
+            draw: {
+              ...(t.after !== undefined ? { style: 'dashed' as const } : {}),
+              ...(tone !== undefined ? { tone } : {}),
+            },
+          }
+        : {}),
     });
   });
   return {
