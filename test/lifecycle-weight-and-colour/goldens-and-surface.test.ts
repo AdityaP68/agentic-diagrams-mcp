@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   GOLDEN_MOVES,
+  allowedSince,
   baseOf,
   gitRunner,
   goldenProblems,
@@ -49,11 +50,24 @@ describe('W24: the registry entry of this row', () => {
   });
 
   it('every earlier golden is as it was at the base tag: nothing moved, nothing deleted, three added', (ctx) => {
-    if (!haveRef(BASE_TAG)) return ctx.skip();
-    const changes = readGoldenChanges(BASE_TAG);
+    const head = 'refs/tags/lifecycle-weight-and-colour';
+    if (!haveRef(BASE_TAG) || !haveRef(head)) return ctx.skip();
+    // read at this item's own tag, so later items moving other goldens never changes this answer
+    const changes = readGoldenChanges(BASE_TAG, { head });
     expect(goldenProblems(ITEM, changes, { exact: true })).toEqual([]);
     expect(changes.filter((c) => c.status !== 'A')).toEqual([]);
     expect(changes.map((c) => c.path)).toEqual(ADDED_GOLDENS);
+  });
+
+  it('the working tree still holds this row: its three goldens are added, later items only move what the registry lists', (ctx) => {
+    if (!haveRef(BASE_TAG)) return ctx.skip();
+    // later rows' goldens are in the registry too (allowedSince); a deletion or an unlisted change is still a problem
+    const changes = readGoldenChanges(BASE_TAG);
+    expect(goldenProblems(ITEM, changes, { exact: true })).toEqual([]);
+    const may = allowedSince(ITEM);
+    expect(changes.filter((c) => may.get(c.path) !== c.status)).toEqual([]);
+    for (const p of ADDED_GOLDENS)
+      expect(changes.some((c) => c.path === p && c.status === 'A')).toBe(true);
   });
 
   it('the two style tables did not move (no style token was added, so no spec hash changes)', (ctx) => {

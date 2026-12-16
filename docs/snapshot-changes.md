@@ -50,3 +50,5 @@
 - 2026-12-12T13:06:36.324Z process band polish: thin empty-lane rows, 40 px link circles, three-line decision text; two wrapped dispute goldens move, one polish golden added (merge-step spreading dropped after the eye check)
 - 2026-12-15T16:58:35.795Z panels for lifecycle and graph: flow panel kind, draw.panels on graphs and lifecycles; three new pictures, none moves
 - 2026-12-16T06:54:38.199Z lifecycle weight and colour: opt-in box finals, toned failure arrows, jumpsInto allButOne; three new weighted transfer pictures, none moves (files: test/lifecycle-weight-and-colour/worked-example.test.ts)
+- 2026-12-16T08:10:24.328Z dress cross-database dashes: foreign keys between different schemas are drawn dashed with a legend entry; only the two ledger dressed pictures move (files: test/schema-to-dressed-er/golden.test.ts test/panels-for-lifecycle-and-graph/goldens-and-surface.test.ts test/dress-cross-database-dashes/goldens-and-surface.test.ts)
+- 2026-12-16T08:10:57.526Z dress cross-database dashes: foreign keys between different schemas are drawn dashed with a legend entry; only the two ledger dressed pictures move (files: test/schema-to-dressed-er/golden.test.ts)
