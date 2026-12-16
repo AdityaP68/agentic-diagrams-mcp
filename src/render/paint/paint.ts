@@ -349,7 +349,11 @@ export function drawSvg(m: Model, laid: Laid): string {
               ? t.unresolvedStroke
               : id === 'h'
                 ? m.highlight
-                : t.clusterStroke,
+                : id === 'm'
+                  ? t.clusterStroke
+                  : id === 'w'
+                    ? t.tokens.kit.hlStroke
+                    : t.tokens.kit.redStroke,
         ),
       )
       .join('');
@@ -359,15 +363,25 @@ export function drawSvg(m: Model, laid: Laid): string {
     // as without ends: `e` and `u`, `h` and `m` when used), then the other ends sorted by id
     const ids: MarkerId[] =
       m.directed && used.size > 0
-        ? ['e', 'u', ...(['h', 'm'] as const).filter((id) => used.has(id))]
-        : (['e', 'u', 'h', 'm'] as const).filter((id) => used.has(id));
+        ? ['e', 'u', ...(['h', 'm', 'w', 'b'] as const).filter((id) => used.has(id))]
+        : (['e', 'u', 'h', 'm', 'w', 'b'] as const).filter((id) => used.has(id));
     defs =
       legacy(ids) +
-      ends.defs({ e: t.edge, u: t.unresolvedStroke, h: m.highlight, m: t.clusterStroke }, t.bg);
+      ends.defs(
+        {
+          e: t.edge,
+          u: t.unresolvedStroke,
+          h: m.highlight,
+          m: t.clusterStroke,
+          w: t.tokens.kit.hlStroke,
+          b: t.tokens.kit.redStroke,
+        },
+        t.bg,
+      );
   } else
     defs = m.directed
       ? m.draw
-        ? `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${used.has('h') ? marker('h', m.highlight) : ''}${used.has('m') ? marker('m', t.clusterStroke) : ''}`
+        ? `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${used.has('h') ? marker('h', m.highlight) : ''}${used.has('m') ? marker('m', t.clusterStroke) : ''}${used.has('w') ? marker('w', t.tokens.kit.hlStroke) : ''}${used.has('b') ? marker('b', t.tokens.kit.redStroke) : ''}`
         : `${marker('e', t.edge)}${marker('u', t.unresolvedStroke)}${m.edges.some((e) => e.highlight) ? marker('h', m.highlight) : ''}`
       : '';
   // end labels: painted after the nodes in one layer, each at the first spot clear of boxes and labels

@@ -348,6 +348,13 @@
               "spine": {
                 "type": "boolean",
                 "const": true
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "warn",
+                  "bad"
+                ]
               }
             },
             "additionalProperties": false

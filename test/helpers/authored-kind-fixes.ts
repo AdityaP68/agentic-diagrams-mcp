@@ -12,7 +12,7 @@ export const repo = resolve(import.meta.dirname, '../..');
 
 /** Rule A7: the new `lifecycle-density` hint. */
 export const DENSITY_HINT =
-  'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience).';
+  'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience), or give densityReason if the size is deliberate.';
 /** draw.md: the export_mermaid notice for a draw-mode IR. */
 export const MERMAID_DRAW_WARNING =
   'draw block ignored (export_mermaid does not draw titles, legends or line styles)';

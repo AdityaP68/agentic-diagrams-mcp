@@ -37,7 +37,11 @@ export const BADGE_MAX_WIDTH = 72;
 export const BADGE_HEIGHT = 16;
 export const BADGE_PAD_X = 6;
 
-export type MarkerId = 'e' | 'u' | 'h' | 'm';
+/** A tone line colour is used only as a plain hex colour. */
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/** Arrowhead paint keys: plain, unresolved, highlighted, muted, warn tone, bad tone. */
+export type MarkerId = 'e' | 'u' | 'h' | 'm' | 'w' | 'b';
 
 export interface EdgeLook {
   color: string;
@@ -58,6 +62,7 @@ export function edgeLook(m: Pick<Model, 'theme' | 'highlight'>, e: MEdge): EdgeL
   const classes: string[] = [];
   if (e.style) classes.push(`draw_style_${e.style}`);
   if (e.emphasis) classes.push(`draw_emph_${e.emphasis}`);
+  if (e.tone) classes.push(`draw_tone_${e.tone}`);
   const styleDash: DashKind =
     e.style === 'dashed' ? 'dashed' : e.style === 'dotted' ? 'dotted' : 'none';
   const hl = e.emphasis === 'highlight';
@@ -95,6 +100,21 @@ export function edgeLook(m: Pick<Model, 'theme' | 'highlight'>, e: MEdge): EdgeL
       heavy: e.style === 'thick',
       linecap,
     };
+  if (e.tone !== undefined) {
+    // a style that tells things apart by pattern has no line colours: the plain edge colour, the class token stays
+    // (and a token that is not a `#rrggbb` hex, such as a `tone:` pattern, never reaches stroke= or DOT color=)
+    const line = e.tone === 'warn' ? t.tokens.kit.hlStroke : t.tokens.kit.redStroke;
+    if (!t.shapeBacked && HEX.test(line))
+      return {
+        color: line,
+        width: base,
+        dash: dashed,
+        marker: e.tone === 'warn' ? 'w' : 'b',
+        classes,
+        heavy: e.style === 'thick',
+        linecap,
+      };
+  }
   return {
     color: t.edge,
     width: base,

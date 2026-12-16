@@ -68,6 +68,7 @@ describe('JSON Schema export', () => {
       'step',
       'style',
       'tail',
+      'tone',
     ]);
     expect(schema.properties.groups.items.properties.draw).toBeUndefined();
   });

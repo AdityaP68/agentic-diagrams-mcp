@@ -109,15 +109,20 @@ export function planLifecycle(spec: LifecycleSpec): LifecyclePlan {
   const arrivals = new Map<string, number[]>();
   trs.forEach((t, i) => pushTo(arrivals, t.to, i));
   const toCopy = trs.map((t) => t.jump === true);
-  if (layout?.repeatFinals === true) {
-    const spineInto = new Map<string, number>();
-    for (const i of spine) spineInto.set(trs[i]!.to, i);
+  const spineInto = new Map<string, number>();
+  for (const i of spine) spineInto.set(trs[i]!.to, i);
+  const repeatFinals = layout?.repeatFinals === true;
+  const repeated = new Set<string>();
+  // W7: a state is repeated when it is a final under repeatFinals, or has jumpsInto (any type); both need 2 sources
+  if (repeatFinals || spec.states.some((s) => s.jumpsInto !== undefined)) {
     for (const s of spec.states) {
-      if (s.type !== 'final') continue;
-      const into = arrivals.get(s.id) ?? [];
+      if (!((repeatFinals && s.type === 'final') || s.jumpsInto === 'allButOne')) continue;
+      // a self loop is neither a source nor the kept arrival: it stays on the real node
+      const into = (arrivals.get(s.id) ?? []).filter((i) => trs[i]!.from !== s.id);
       const sources = new Set<string>();
       for (const i of into) sources.add(trs[i]!.from);
       if (sources.size < 2) continue;
+      repeated.add(s.id);
       const canonical = canonicalSource(trs, into, spineInto.get(s.id));
       for (const i of into) if (trs[i]!.from !== canonical) toCopy[i] = true;
     }
@@ -126,7 +131,9 @@ export function planLifecycle(spec: LifecycleSpec): LifecyclePlan {
   const fallbacks: number[] = [];
   for (const s of spec.states) {
     if (s.id === spec.initial) continue;
-    const into = arrivals.get(s.id);
+    // a repeated state looks at the arrivals from other states only: a self loop connects nothing and is never copied
+    const all = arrivals.get(s.id);
+    const into = repeated.has(s.id) ? all?.filter((i) => trs[i]!.from !== s.id) : all;
     if (into === undefined || into.length === 0) continue;
     if (into.every((i) => toCopy[i] === true)) {
       toCopy[into[0]!] = false;

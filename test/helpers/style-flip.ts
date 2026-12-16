@@ -80,7 +80,7 @@ export async function withTokens<T>(
     ramp: RAMP[name],
     highlight: HIGHLIGHT[name],
   };
-  THEMES[name] = themeFromTokens(tokens);
+  THEMES[name] = themeFromTokens(tokens, saved.theme.shapeBacked);
   PALETTE[name] = [...tokens.series.colours];
   RAMP[name] = tokens.ramp;
   HIGHLIGHT[name] = tokens.colour.highlight;

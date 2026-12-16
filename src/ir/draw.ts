@@ -180,6 +180,8 @@ export const EdgeDrawSchema = z.strictObject({
   endLabels: z.strictObject({ head: Text(24).optional(), tail: Text(24).optional() }).optional(),
   /** A happy-path spine edge: ELK keeps it straight and its ends in one column (presentation only; no text). */
   spine: z.literal(true).optional(),
+  /** The edge reaches a warn or bad node: drawn in that tone's line colour (no text; levels, good, neutral refused). */
+  tone: z.enum(['warn', 'bad']).optional(),
 });
 
 export type Row = z.infer<typeof RowSchema>;

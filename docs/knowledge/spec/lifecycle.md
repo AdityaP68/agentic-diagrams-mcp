@@ -154,3 +154,5 @@ Verb list (fixed): `add approve archive assign cancel check confirm create delet
 ## 9. Side panels (2026-12-12)
 
 The spec takes an optional last key `panels` (the side panels of `side-panels.md`, six kinds); non-empty panels are copied as given to `draw.panels` of the lowered IR and drawn beside the framed picture; absent or `[]` changes nothing. Contract: `panels-for-lifecycle-and-graph.md` section 3 (LC1-LC5).
+
+The spec also takes `layout.finalShape` (`box`), `layout.toneArrows`, state `jumpsInto` and top-level `densityReason`, all opt-in; absent, nothing changes. Contract: `lifecycle-weight-and-colour.md` (W1-W19).

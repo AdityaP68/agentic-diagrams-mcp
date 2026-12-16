@@ -178,8 +178,9 @@ export const LIFECYCLE_RULES: readonly Rule<LifecycleInput>[] = [
   {
     code: 'lifecycle-density',
     severity: 'warn',
-    hint: 'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience).',
+    hint: 'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience), or give densityReason if the size is deliberate.',
     run(input, emit) {
+      if (input.densityReason !== undefined) return;
       const cap = DENSITY[input.audience];
       let counted = 0;
       for (const s of input.states) if (s.type !== 'choice') counted++;

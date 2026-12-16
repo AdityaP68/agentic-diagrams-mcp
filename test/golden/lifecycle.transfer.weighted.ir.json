@@ -1,0 +1,875 @@
+{
+  "version": 1,
+  "directed": true,
+  "nodes": [
+    {
+      "id": "@start",
+      "label": "",
+      "kind": "start",
+      "draw": {
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "created",
+      "label": "Created",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "CREATED",
+        "description": "asks GlobeFX/ClearPath for a quote, 5 s x3",
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "awaiting_auth",
+      "label": "Awaiting confirmation",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "AWAITING_AUTH",
+        "description": "quote locked 30 min; customer timer 10 min",
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "scheduled",
+      "label": "Scheduled",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "SCHEDULED",
+        "description": "waits for the run date; no money held",
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "screening",
+      "label": "Screening",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "SCREENING",
+        "description": "sanctions (SanctionList) + fraud score, 10 s",
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "in_review",
+      "label": "In manual review",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "IN_REVIEW",
+        "description": "case open for Risk, max 24 h",
+        "tone": "level-0"
+      }
+    },
+    {
+      "id": "reserving",
+      "label": "Reserving funds",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "RESERVING",
+        "description": "ledger hold, 2 s x5 tries",
+        "tone": "level-1"
+      }
+    },
+    {
+      "id": "converting",
+      "label": "Converting currency",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "CONVERTING",
+        "description": "GlobeFX trade, 10 s",
+        "tone": "level-1"
+      }
+    },
+    {
+      "id": "debiting",
+      "label": "Debiting",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "DEBITING",
+        "description": "capture hold, post double entry",
+        "tone": "level-2"
+      }
+    },
+    {
+      "id": "submitted",
+      "label": "Submitted to rail",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "SUBMITTED",
+        "description": "sent to ClearPath or GlobeFX, 30 s (instant 10 s)",
+        "tone": "level-2"
+      }
+    },
+    {
+      "id": "unknown",
+      "label": "Outcome unknown",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "UNKNOWN",
+        "description": "inquire at 1, 5, 15 min, then hourly; never resend",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "in_transit",
+      "label": "In transit",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "IN_TRANSIT",
+        "description": "partner accepted: point of no return",
+        "tone": "level-2"
+      }
+    },
+    {
+      "id": "completed",
+      "label": "Completed",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "COMPLETED",
+        "description": "credited; recall or return still possible",
+        "tone": "good"
+      }
+    },
+    {
+      "id": "recall_requested",
+      "label": "Recall requested",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "RECALL_REQUESTED",
+        "description": "partner asked to return the money; no guarantee",
+        "tone": "level-2"
+      }
+    },
+    {
+      "id": "returning",
+      "label": "Returning funds",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "RETURNING",
+        "description": "post to suspense, trade FX back, reversing entry, refund fee",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "reversing",
+      "label": "Reversing",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "REVERSING",
+        "description": "undo in reverse order only what was done: debit, FX, hold; idempotent, backoff",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "stuck",
+      "label": "Stuck, needs ops",
+      "kind": "state",
+      "draw": {
+        "shape": "rounded",
+        "subtitle": "STUCK",
+        "description": "pages on-call, opens case; never times out",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "REJECTED",
+        "description": "no money was held",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "CANCELLED",
+        "description": "no money was held",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "expired",
+      "label": "Expired",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "EXPIRED",
+        "description": "no money was held",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "failed",
+      "label": "Failed, money back",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "FAILED",
+        "description": "every undo confirmed",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "returned",
+      "label": "Returned, refunded",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "RETURNED",
+        "description": "customer refunded incl. fee",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "subtitle": "CLOSED",
+        "description": "recall window over",
+        "tone": "good"
+      }
+    },
+    {
+      "id": "@jump:scheduled:cancelled",
+      "label": "Cancelled",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:scheduled:rejected",
+      "label": "Rejected",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:screening:rejected",
+      "label": "Rejected",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:in_review:rejected",
+      "label": "Rejected",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:in_review:expired",
+      "label": "Expired",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:reserving:rejected",
+      "label": "Rejected",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    },
+    {
+      "id": "@jump:unknown:reversing",
+      "label": "to Reversing",
+      "kind": "state",
+      "draw": {
+        "shape": "pill",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "@jump:unknown:stuck",
+      "label": "to Stuck, needs ops",
+      "kind": "state",
+      "draw": {
+        "shape": "pill",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": "@jump:recall_requested:returning",
+      "label": "to Returning funds",
+      "kind": "state",
+      "draw": {
+        "shape": "pill",
+        "tone": "warn"
+      }
+    },
+    {
+      "id": "@jump:returning:stuck",
+      "label": "to Stuck, needs ops",
+      "kind": "state",
+      "draw": {
+        "shape": "pill",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": "@jump:reversing:stuck",
+      "label": "to Stuck, needs ops",
+      "kind": "state",
+      "draw": {
+        "shape": "pill",
+        "tone": "bad"
+      }
+    },
+    {
+      "id": "@jump:stuck:failed",
+      "label": "Failed, money back",
+      "kind": "state",
+      "draw": {
+        "shape": "box",
+        "badge": "final",
+        "tone": "neutral"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "@start",
+      "target": "created",
+      "kind": "happy path",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "created",
+      "target": "awaiting_auth",
+      "kind": "happy path",
+      "label": "quote received [valid, within limits] / lock rate 30 min",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "created",
+      "target": "rejected",
+      "kind": "transition",
+      "label": "quote refused [invalid or over limit]"
+    },
+    {
+      "source": "created",
+      "target": "rejected",
+      "kind": "timeout",
+      "label": "no quote (after 3 tries x 5 s)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "awaiting_auth",
+      "target": "screening",
+      "kind": "happy path",
+      "label": "customer confirms [passkey or code ok, date = today]",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "awaiting_auth",
+      "target": "scheduled",
+      "kind": "transition",
+      "label": "customer confirms [passkey or code ok, date in future]"
+    },
+    {
+      "source": "awaiting_auth",
+      "target": "cancelled",
+      "kind": "transition",
+      "label": "customer cancels"
+    },
+    {
+      "source": "awaiting_auth",
+      "target": "expired",
+      "kind": "timeout",
+      "label": "not confirmed (after 10 min)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "scheduled",
+      "target": "screening",
+      "kind": "transition",
+      "label": "run date reached / re-quote"
+    },
+    {
+      "source": "scheduled",
+      "target": "@jump:scheduled:cancelled",
+      "kind": "transition",
+      "label": "customer cancels"
+    },
+    {
+      "source": "scheduled",
+      "target": "@jump:scheduled:rejected",
+      "kind": "transition",
+      "label": "re-quote fails [3 tries]"
+    },
+    {
+      "source": "screening",
+      "target": "reserving",
+      "kind": "happy path",
+      "label": "screening cleared [no hit, score below review band] / request hold",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "screening",
+      "target": "in_review",
+      "kind": "transition",
+      "label": "possible match [score in review band] / open case"
+    },
+    {
+      "source": "screening",
+      "target": "in_review",
+      "kind": "timeout",
+      "label": "no screening reply / open case (after 10 s)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "screening",
+      "target": "@jump:screening:rejected",
+      "kind": "transition",
+      "label": "confirmed hit [sanctions hit or fraud block]"
+    },
+    {
+      "source": "in_review",
+      "target": "reserving",
+      "kind": "transition",
+      "label": "analyst clears [quote still valid]"
+    },
+    {
+      "source": "in_review",
+      "target": "awaiting_auth",
+      "kind": "transition",
+      "label": "analyst clears [quote expired] / re-quote, ask again"
+    },
+    {
+      "source": "in_review",
+      "target": "@jump:in_review:rejected",
+      "kind": "transition",
+      "label": "analyst rejects"
+    },
+    {
+      "source": "in_review",
+      "target": "@jump:in_review:expired",
+      "kind": "timeout",
+      "label": "no decision (after 24 h)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "reserving",
+      "target": "converting",
+      "kind": "happy path",
+      "label": "hold placed [currencies differ]",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "reserving",
+      "target": "debiting",
+      "kind": "happy path",
+      "label": "hold placed [same currency]",
+      "draw": {
+        "style": "thick"
+      }
+    },
+    {
+      "source": "reserving",
+      "target": "@jump:reserving:rejected",
+      "kind": "transition",
+      "label": "hold refused [insufficient funds]"
+    },
+    {
+      "source": "reserving",
+      "target": "reversing",
+      "kind": "timeout",
+      "label": "hold result unknown (after 5 tries x 2 s)",
+      "draw": {
+        "style": "dashed",
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "converting",
+      "target": "debiting",
+      "kind": "happy path",
+      "label": "trade booked / store FX ref",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "converting",
+      "target": "reversing",
+      "kind": "transition",
+      "label": "trade fails",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "converting",
+      "target": "reversing",
+      "kind": "timeout",
+      "label": "no trade reply (after 10 s)",
+      "draw": {
+        "style": "dashed",
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "debiting",
+      "target": "submitted",
+      "kind": "happy path",
+      "label": "debit posted / send to ClearPath or GlobeFX",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "debiting",
+      "target": "reversing",
+      "kind": "transition",
+      "label": "debit rejected [or unknown after 5 tries]",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "submitted",
+      "target": "in_transit",
+      "kind": "happy path",
+      "label": "partner accepts / store partner ref",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "submitted",
+      "target": "reversing",
+      "kind": "transition",
+      "label": "partner rejects",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "submitted",
+      "target": "unknown",
+      "kind": "timeout",
+      "label": "no partner reply / start inquiry (after 30 s (instant 10 s))",
+      "draw": {
+        "style": "dashed",
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "unknown",
+      "target": "in_transit",
+      "kind": "transition",
+      "label": "inquiry: accepted"
+    },
+    {
+      "source": "unknown",
+      "target": "@jump:unknown:reversing",
+      "kind": "transition",
+      "label": "inquiry: rejected or unseen",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "unknown",
+      "target": "@jump:unknown:stuck",
+      "kind": "timeout",
+      "label": "no inquiry answer / page on-call (after 24 h)",
+      "draw": {
+        "style": "dashed",
+        "tone": "bad"
+      }
+    },
+    {
+      "source": "in_transit",
+      "target": "completed",
+      "kind": "happy path",
+      "label": "credit confirmed [amount and ref match] / notify customer",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "in_transit",
+      "target": "stuck",
+      "kind": "timeout",
+      "label": "no credit confirmation / open case (after 2 business days)",
+      "draw": {
+        "style": "dashed",
+        "tone": "bad"
+      }
+    },
+    {
+      "source": "in_transit",
+      "target": "returning",
+      "kind": "transition",
+      "label": "return received",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "in_transit",
+      "target": "recall_requested",
+      "kind": "transition",
+      "label": "customer asks recall"
+    },
+    {
+      "source": "completed",
+      "target": "recall_requested",
+      "kind": "transition",
+      "label": "customer asks recall [within 10 days]"
+    },
+    {
+      "source": "completed",
+      "target": "returning",
+      "kind": "transition",
+      "label": "late return [funds received]",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "completed",
+      "target": "closed",
+      "kind": "happy path",
+      "label": "no recall or return (after 10 business days)",
+      "draw": {
+        "style": "thick",
+        "spine": true
+      }
+    },
+    {
+      "source": "recall_requested",
+      "target": "@jump:recall_requested:returning",
+      "kind": "transition",
+      "label": "partner returns funds",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "recall_requested",
+      "target": "in_transit",
+      "kind": "transition",
+      "label": "recall refused [not yet credited]"
+    },
+    {
+      "source": "recall_requested",
+      "target": "completed",
+      "kind": "transition",
+      "label": "recall refused [already credited]"
+    },
+    {
+      "source": "recall_requested",
+      "target": "completed",
+      "kind": "timeout",
+      "label": "no recall answer (after 10 business days)",
+      "draw": {
+        "style": "dashed"
+      }
+    },
+    {
+      "source": "returning",
+      "target": "returned",
+      "kind": "transition",
+      "label": "refund posted / reversing entry, refund fee"
+    },
+    {
+      "source": "returning",
+      "target": "@jump:returning:stuck",
+      "kind": "transition",
+      "label": "return posting dead-lettered / page on-call",
+      "draw": {
+        "tone": "bad"
+      }
+    },
+    {
+      "source": "reversing",
+      "target": "failed",
+      "kind": "transition",
+      "label": "every undo confirmed / notify customer"
+    },
+    {
+      "source": "reversing",
+      "target": "@jump:reversing:stuck",
+      "kind": "transition",
+      "label": "undo dead-lettered / page on-call",
+      "draw": {
+        "tone": "bad"
+      }
+    },
+    {
+      "source": "stuck",
+      "target": "reversing",
+      "kind": "transition",
+      "label": "ops fixed, replay [two people checked]",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "stuck",
+      "target": "returning",
+      "kind": "transition",
+      "label": "ops fixed, replay return [two people checked]",
+      "draw": {
+        "tone": "warn"
+      }
+    },
+    {
+      "source": "stuck",
+      "target": "@jump:stuck:failed",
+      "kind": "transition",
+      "label": "ops confirm money back [two people checked]"
+    },
+    {
+      "source": "stuck",
+      "target": "completed",
+      "kind": "transition",
+      "label": "ops confirm credited [two people checked]"
+    }
+  ],
+  "provenance": {
+    "analyzer": "lifecycle",
+    "version": "1"
+  },
+  "draw": {
+    "title": "Quillon Money: transfer state machine",
+    "takeaway": "Each step is idempotent, one DB transaction; a stale version is re-read. After partner acceptance only recall or return undoes a transfer.",
+    "notes": [
+      {
+        "text": "Fill = where the money is: pale no money held, light funds held in ledger, darker debited or with partner; amber outcome unknown or undo running; red needs people; green done.",
+        "on": "created"
+      },
+      {
+        "text": "An event not drawn from the current state is logged and ignored; a repeated message_id changes nothing.",
+        "on": "created"
+      },
+      {
+        "text": "Each transition is one DB transaction (state, version, outbox); a stale version is rejected and re-read. Timer and reply race: the first commit wins.",
+        "on": "reserving"
+      },
+      {
+        "text": "Customer cancel works only in AWAITING_AUTH and SCHEDULED; after partner acceptance only a recall.",
+        "on": "awaiting_auth"
+      },
+      {
+        "text": "SUBMITTED and UNKNOWN never reverse on a timeout alone, only on a definite partner answer.",
+        "on": "unknown"
+      },
+      {
+        "text": "A late success reply for a step already being undone is recorded; its undo still runs.",
+        "on": "reversing"
+      },
+      {
+        "text": "REJECTED, CANCELLED, EXPIRED: no money was ever held. Thick arrows = happy path; dashed = timeout.",
+        "on": "rejected"
+      }
+    ],
+    "legendLabels": [
+      {
+        "key": "tone:level-0",
+        "label": "no money held"
+      },
+      {
+        "key": "tone:level-1",
+        "label": "funds held in ledger"
+      },
+      {
+        "key": "tone:level-2",
+        "label": "debited or with partner"
+      },
+      {
+        "key": "tone:warn",
+        "label": "outcome unknown or undo running"
+      },
+      {
+        "key": "tone:bad",
+        "label": "needs people"
+      },
+      {
+        "key": "tone:good",
+        "label": "done"
+      },
+      {
+        "key": "style:thick",
+        "label": "happy path"
+      }
+    ]
+  }
+}

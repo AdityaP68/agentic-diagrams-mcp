@@ -256,7 +256,7 @@ describe('lifecycle and kit kinds (issuesFromZod of common.ts)', () => {
     });
     const hint = hintFor(keysAt(kinds.get('lifecycle'), ['states', 0])!);
     expect(hint.slice(PREFIX.length).split(', ').sort()).toEqual(
-      ['description', 'id', 'internalName', 'label', 'tone', 'type'].sort(), // tone: authored-kind-fixes spec section 4
+      ['description', 'id', 'internalName', 'jumpsInto', 'label', 'tone', 'type'].sort(), // tone: authored-kind-fixes section 4; jumpsInto: lifecycle-weight-and-colour W1
     );
     expect(e.issues).toEqual([
       { path: 'spec.states[0].colour', expected: 'Unrecognized key: "colour"', got: 'red', hint },

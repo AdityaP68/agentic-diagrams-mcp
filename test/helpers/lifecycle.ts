@@ -25,7 +25,7 @@ export const HINTS: Record<string, string> = {
   'lifecycle-final-marked': 'Mark at least one final state, or give noFinalReason.',
   'lifecycle-trigger-stated': 'Say who or what triggers the transition.',
   'lifecycle-density':
-    'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience).',
+    'More than this audience reads well; split the diagram (a business or external diagram may also switch to the engineer audience), or give densityReason if the size is deliberate.',
   'lifecycle-state-names': 'Name states as nouns or adjectives ("Paid"), not commands.',
   'checks-incomplete': 'Checks stopped at the time limit; the picture is complete.',
   // state-machine-readability spec section 5

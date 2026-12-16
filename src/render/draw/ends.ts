@@ -6,8 +6,11 @@ import type { EndName } from '../../ir/draw.ts';
 import { END_NAMES } from '../../ir/draw.ts';
 import { n } from '../svg.ts';
 
-/** The paint key of an edge: plain, unresolved, highlighted, muted (the suffix of the legacy `arrow-*` markers). */
-export type EndKey = 'e' | 'u' | 'h' | 'm';
+/**
+ * The paint key of an edge: plain, unresolved, highlighted, muted, warn tone, bad tone (the suffix of the legacy
+ * `arrow-*` markers).
+ */
+export type EndKey = 'e' | 'u' | 'h' | 'm' | 'w' | 'b';
 
 /** What an end contributes: its geometry in a view box, where the tip is, and how the parts are painted. */
 type Paint = 'none' | 'line' | 'page';
@@ -75,7 +78,7 @@ function glyphOf(end: EndName): Glyph | undefined {
 }
 
 const KNOWN: ReadonlySet<string> = new Set<string>(END_NAMES);
-const KEYS: ReadonlySet<string> = new Set<string>(['e', 'u', 'h', 'm']);
+const KEYS: ReadonlySet<string> = new Set<string>(['e', 'u', 'h', 'm', 'w', 'b']);
 
 /** Whether an end is drawn as a `<marker>` of its own (`none` draws nothing, `arrow` is the legacy arrowhead). */
 export const hasMarker = (end: EndName): boolean => glyphOf(end) !== undefined;

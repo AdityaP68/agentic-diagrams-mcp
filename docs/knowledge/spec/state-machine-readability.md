@@ -158,3 +158,5 @@ jump (R11 + R20); a happy cycle `a -> b -> a` plus `b -> c` (spine `a, b, c`); a
 - C9 (R17) The extra lifecycle geometry case (a spine with branches and back edges) stays.
 - C10 (R17) The overall x spread of all spine node centres (including `@start`) is at most 2 px (each spine edge still
   1 px per R17).
+
+Later addition: `jumpsInto: "allButOne"` on a state repeats any state like `repeatFinals` does for finals (W7 of `lifecycle-weight-and-colour.md`, which also adds box finals, tone-coloured arrows and `densityReason`).
